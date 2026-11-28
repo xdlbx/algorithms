@@ -1,0 +1,20 @@
+{
+  "slug": "mean-width-pair-sort",
+  "title": "Mean-Width Pair Sort",
+  "subtitle": "A one-pass scatter certificate with at most n buckets",
+  "problem": "Is the extra address space of a shift-only grid necessary? Integer division by an endpoint-derived width gives the same all-spacing acceptance guarantee in at most n buckets. This is a test of arithmetic cost against table size.",
+  "algorithm": "For n >= 2 let W = floor((max-min)/n) + 1. Compute q(x) = floor((x-min)/W) with unsigned integer arithmetic. Allocate B = q(max)+1 two-record buckets. Emit occupied buckets in order unless a third item hits the same bucket, in which case sort the original by the language fallback.",
+  "theorem": "By construction max-min < nW, so B <= n. When x_i = b+iD+u_i with 0 <= u_i < D and D an unknown positive integer, the span is less than nD and W <= D. Two source indices separated by at least two have keys more than D apart. Thus every permutation succeeds under all offsets, and the complete model sorts arbitrary inputs correctly.",
+  "example": "For [15,24,8,10], the range is 16, n=4 and W=5. Addresses are [1,3,0,0] relative to minimum 8. All four records fit three occupied cells. The different normalization matters: subtracting the minimum before division ensures at most n physical buckets.",
+  "complexity": "Linear successful time and at most n two-record buckets. This trades per-key division for tighter storage. Exact uint64 arithmetic avoids floating-point loss on large-magnitude keys. Native fallback bounds govern off-promise worst-case time.",
+  "limits": "Uniform independent values can create a triple very early. A successful scatter also need not improve latency: object allocation, interpreter loops, specialized radix kernels and existing order can dominate. Real measurements in seconds and centivolts show sharply different rankings.",
+  "prior": "Toussaint already studied extrema-derived equal-width bucket sorting. We treat this as a verified deterministic two-record specialization and a comparison of integer and dyadic fits. No universal speed or priority claim follows from the benchmark.",
+  "focus": "trace_seconds",
+  "steps": [
+    "Compute the smallest integer W with span < nW.",
+    "Use (key-min) // W to address a table of at most n buckets.",
+    "Emit locally ordered bucket contents, or delegate on a triple."
+  ],
+  "folder": "mean-width-pair-sort",
+  "stem": "Mean-Width-Pair-Sort"
+}

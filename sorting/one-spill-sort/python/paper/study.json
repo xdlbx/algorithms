@@ -1,0 +1,20 @@
+{
+  "slug": "dyadic-one-spill",
+  "title": "One-Spill Sort",
+  "subtitle": "A bounded repair for one excess bucket assignment",
+  "problem": "What does one recoverable collision buy? Exact placement loses all of its work if the last key hits an occupied slot. This variant tests a strict limit of one saved key, with a predetermined correction at output.",
+  "algorithm": "For n >= 2, set s = bit_length((max-min) // n) and q(x) = (x >> s) - (min >> s). Require q(max) = n - 1. Record the first key in each slot and one overflow key with its slot. A second overflow triggers fallback on the untouched original. With one overflow, skip the sole empty slot and emit the two keys of the double slot in sorted order.",
+  "theorem": "After the endpoint guard passes, the fast path succeeds exactly when all ranks are in bounds and at least n - 1 different ranks occur. A single doubled bucket can contain equal keys. The Lean reference returns a sorted permutation for arbitrary inputs. Two bulk-copy decompositions in the original native design are equivalent to the cell scan.",
+  "example": "In [34, 17, 42, 1, 10, 22] with width 8, the last key shares bucket 2 with 17. Bucket 3 is empty. The repair emits 17 then 22 and skips the hole, producing [1, 10, 17, 22, 34, 42]. A second excess, even in the same bucket, exhausts the budget.",
+  "complexity": "The success path takes linear time, n primary key slots, occupancy and constant spill storage. The cost is linear plus the chosen fallback on rejection. The theoretical model counts keys; allocator overhead and object representations differ by language.",
+  "limits": "A bounded repair is useful for isolated defects. It offers little help when many independently jittered keys cross a fixed grid boundary. For n >= 4 and binary width D >= 2, after half-cell translation with independent uniform within-cell residuals, the exact acceptance probability is (1 + choose(n-1,2)) / 2^(n-1).",
+  "prior": "Predicted positions and collision handlers are established. This experiment isolates a single-spill policy; it measures its benefit against a matched bucket sorter as well as mature library implementations. It also records the cost when the constructed input exceeds the budget by exactly one.",
+  "focus": "one_late",
+  "steps": [
+    "Fit the strict grid and preserve the original until success.",
+    "Save the first excess key and reject a second excess.",
+    "Emit in address order, skipping the hole and ordering the colliding pair."
+  ],
+  "folder": "one-spill-sort",
+  "stem": "One-Spill-Sort"
+}

@@ -1,0 +1,5 @@
+'PhaseWindow.gaps_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseWindow.short_input' depends on axioms: [propext, Quot.sound]

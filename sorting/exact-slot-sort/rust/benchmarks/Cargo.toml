@@ -1,0 +1,14 @@
+[package]
+name = "sort-study"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+exact-slot-sort = { path = ".." }
+one-spill-sort = { path = "../../../one-spill-sort/rust" }
+twin-bucket-sort = { path = "../../../twin-bucket-sort/rust" }
+any-spacing-pair-sort = { path = "../../../any-spacing-pair-sort/rust" }
+mean-width-pair-sort = { path = "../../../mean-width-pair-sort/rust" }
+radsort = "=0.1.1"
+sha2 = "=0.10.9"

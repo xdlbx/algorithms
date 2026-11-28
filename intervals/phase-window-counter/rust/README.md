@@ -1,0 +1,38 @@
+# Rust phase-window counter
+
+`phase_window_counter::count(&[u64], width: u64, capacity: usize)` operates on sorted words and returns an exact u64 count. The library has no runtime dependencies. A zero width or zero capacity violates the public precondition and panics. The optional benchmark feature enables SHA-256 fixture checks.
+
+The candidate intersects nonwrapping allowed phase intervals, then clips and merges the complementary gaps of wrapping intervals. All reported counts include phases 0 through width−1. Inputs must be sorted. A width of 2⁶⁴−1 is valid.
+
+The sparse baseline integrates coverage events for every forbidden arc, including arcs that wrap. The dense baseline stores endpoint increments and decrements in an array of length width and computes their prefix sum. The bitset baseline intersects allowable phases by clearing forbidden bit ranges. Dense and bitset methods run for width ≤ 2²⁰. Direct enumeration tests actual bins for every phase for width ≤ 4096 and n·width ≤ 2,000,000. The independent key-occupancy sweep begins with the true occupied bins at phase zero. It sorts per-key crossing events, moves each key into the preceding bin at its event, and integrates valid phase intervals, without using the candidate’s pair constraint. All feasible baselines are timed within each shared-input block. [Klee’s interval-union problem](https://doi.org/10.1080/00029890.1977.11994336) · [Blelloch on prefix sums](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/scandal/public/papers/CMU-CS-90-190.html)
+
+All measurements used the same checksum-verified, sorted uint64 fixtures. One full set of rep-0 warmups precedes four measured rounds; case order within each round and method order within each case are deterministically shuffled. Each timed count is checked against the per-key occupancy oracle and the independent forbidden-arc sweep. Checks and file I/O occur outside timing. There are also 15,330 differential test calls over exhaustive zero-or-one adjacent gaps at lengths 0–8, capacities 1–3 and widths 1–10, plus 600 random cases and 28 boundary cases, covering widths up to the unsigned 64-bit maximum. The CSV's result column is an unsigned decimal count.
+
+From the repository root, use the following commands. The recorded native release build used rustc 1.95.0 on AArch64. The bitset comparison stores 64 phases per word and subtracts population counts when clearing a range. [Rust u64 population count](https://doc.rust-lang.org/std/primitive.u64.html#method.count_ones)
+
+```sh
+study=intervals/phase-window-counter
+export RUSTFLAGS='-C target-cpu=native'
+python3 "$study/python/benchmarks/fixtures/generate.py"
+cargo test --release --locked --features bench --manifest-path "$study/rust/Cargo.toml"
+cargo build --release --locked --features bench --manifest-path "$study/rust/Cargo.toml"
+python3 sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py "$study/rust/target/release/phase-bench" "$study/python/benchmarks/fixtures/generated/manifest.csv" > "${TMPDIR:-/tmp}/replicate-phase-rust.csv"
+```
+
+## Short-call timing supplement
+
+Three individual calls in the original `timings.csv` registered zero elapsed nanoseconds. The separate `short-call-batches.csv` reports the two affected family and size combinations. It includes every eligible method, the same four measured fixtures per combination and a discarded warmup fixture for each combination.
+
+```sh
+study=intervals/phase-window-counter
+python3 sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py "$study/rust/target/release/phase-bench" --batch-short "$study/python/benchmarks/fixtures/generated/manifest.csv" > "${TMPDIR:-/tmp}/replicate-short-call-batches.csv"
+```
+
+Within each fixture the harness permutes method order, then doubles calls per batch until the first batch spanning at least one millisecond. Only that batch is recorded. Each invocation receives opaque inputs through `std::hint::black_box`. Its result passes through the same barrier and feeds a mismatch check against the occupancy oracle. The integer total and call count can be used to recompute time per call. This measurement includes loop overhead and reuses the same keys, which favors warm caches and branch predictors.
+
+| Family and length | Candidate median ns/call | Bitset median ns/call | Median paired bitset/candidate ratio |
+| --- | ---: | ---: | ---: |
+| Disjoint windows, 8,192 | 4.668 | 39.284 | 8.36× |
+| Duplicate cluster, 1,024 | 2.410 | 27.091 | 11.20× |
+
+Bitset had the lowest elapsed time among eligible baselines on all eight measured fixtures.

@@ -1,0 +1,16 @@
+[package]
+name = "phase-window-counter"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+bench = ["dep:sha2"]
+
+[dependencies]
+sha2 = { version = "=0.10.9", optional = true }
+
+[[bin]]
+name = "phase-bench"
+path = "src/bin/bench.rs"
+required-features = ["bench"]

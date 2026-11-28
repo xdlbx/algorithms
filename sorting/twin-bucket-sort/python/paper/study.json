@@ -1,0 +1,20 @@
+{
+  "slug": "dyadic-pair-buckets",
+  "title": "Twin-Bucket Sort",
+  "subtitle": "Removing the global collision budget on a compact binary grid",
+  "problem": "One-Spill Sort accepts one doubled bucket anywhere. Twin-Bucket Sort instead permits a pair in every bucket. It tests whether many local errors can be accommodated without building a full histogram.",
+  "algorithm": "For n >= 2 use s = bit_length((max-min) // n). Address q(x) = (x >> s) - (min >> s). Allocate B = q(max) + 1 buckets. Each bucket can hold two keys. A third insertion into the same bucket triggers native sorting of the original; otherwise scan the buckets and order each pair.",
+  "theorem": "Every permutation of one jittered key per consecutive cell of power-of-two width D is accepted for n >= 4, with any common translation that keeps keys in range. The span recovers D. Two keys whose source indices differ by at least two are more than D units apart, so they cannot collide in the same width-D cell. At most n + 1 physical buckets are required.",
+  "example": "A half-cell translation can create many doubled buckets. It defeats the previous global spill budget, yet capacity two suffices for a binary source spacing. For nonbinary spacing D=5, [15, 24, 8, 10] instead maps to [0, 2, 0, 0] under width 8: a genuine triple, despite one sample per original cell.",
+  "complexity": "With constant capacity, a successful attempt has O(n+B) time and O(B) auxiliary memory. B <= n+1. A failed attempt adds O(n) work to fallback. The C++ structure uses two words and an occupancy byte per physical bucket, excluding overhead.",
+  "limits": "Upper rounding can make a fitted bucket wider than a nonbinary source interval. A triple can then force fallback. Deciding when the additional scan and larger two-record table pay off is a hardware and runtime question.",
+  "prior": "This is fixed-capacity distribution sorting. Previous interpolation and learned sorters already distribute numerical keys to ordered buckets. The contribution is an explicit phase-robust input family, a verified finite-space bound, and a five-language cost comparison.",
+  "focus": "half_shift",
+  "steps": [
+    "Infer a binary width and allocate the actual occupied address range.",
+    "Accept arbitrarily many doubled buckets; reject any triple.",
+    "Scan the cells, ordering their two records locally."
+  ],
+  "folder": "twin-bucket-sort",
+  "stem": "Twin-Bucket-Sort"
+}

@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.83in,right=.83in,top=.78in,bottom=.72in,headheight=13pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{172E32}
+\definecolor{teal}{HTML}{0D655D}
+\definecolor{muted}{HTML}{546669}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Counting admissible phases of a uniform integer grid},pdfauthor={Algorithms research project}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\sectionline}[1]{\par\vspace{6pt}{\large\bfseries\sffamily\color{ink}#1}\par\vspace{-2pt}}
+\newcommand{\pagetitle}[1]{{\fontsize{23}{26}\selectfont\bfseries\sffamily\color{ink}#1}\par\vspace{4pt}}
+\newcommand{\figlabel}[1]{{\bfseries\small\sffamily\color{teal}#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\panel}[2]{\begin{minipage}[t]{.485\textwidth}\figlabel{#1}\par\vspace{1pt}\centering\small\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.36}\csname heat#2\endcsname\end{minipage}}
+\newcommand{\legend}{\small\textbf{Reading the charts.} Each value is the median of four same-input ratios, comparator time divided by counter time. Teal indicates a faster counter and brown a faster comparator. Color saturates at $8\times$ and $1/8\times$. E = endpoint sweep, D = difference array, B = bitset, P = direct phase checks and K = per-key sweep. A dash marks a size omitted from the fixture design.}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}PHASE WINDOW COUNTER}
+\fancyhead[R]{\small\sffamily\color{muted}Algorithm study \, / \, November 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Counting admissible grid phases}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\input{figures.tex}
+\begin{document}\thispagestyle{plain}
+{\small\bfseries\sffamily\color{teal}ALGORITHMS RESEARCH PROJECT\hfill 27 NOVEMBER 2026}\par\vspace{15pt}
+{\fontsize{32}{35}\selectfont\bfseries\sffamily\color{ink}Counting admissible phases\\of a uniform integer grid}\par\vspace{5pt}
+{\large\color{muted}A capacity certificate for translated histograms}\par\vspace{10pt}
+
+\textbf{Abstract.} Given sorted integer keys, a grid width $w$ and a bin capacity $c$, how many of the $w$ grid origins satisfy the capacity? Each pair of keys $c$ positions apart specifies a circular interval of acceptable origins. Intersecting the ordinary intervals first lets us count the remaining integer origins by merging only the clipped exclusions from intervals that cross the origin. With $m=\max(0,n-c)$ pairs and $h$ surviving exclusions, the algorithm takes $O(1+m+h\log(h+1))$ word operations. Lean verifies agreement with exhaustive occupancy counting. Across 24 workload--size combinations, the counter had the lowest median among the eligible methods in 8 combinations in Python, 10 in Ruby, 9 in Java and 11 in Rust. Each language benefited on the shared-window workloads. A small bitset won decisively on the clock trace.
+
+\sectionline{The counting problem}
+Let $x_0\le\cdots\le x_{n-1}$ be sorted nonnegative integers. An origin or \emph{phase} $p\in\{0,\ldots,w-1\}$ assigns key $x$ to integer bin $\lfloor(x-p)/w\rfloor$. Bins are left-closed, right-open and extend in both directions. For positive integers $w,c$, return
+\[
+\#\left\{p:\;0\le p<w,\quad
+    \max_{k\in\mathbb Z}\#\{i:\lfloor(x_i-p)/w\rfloor=k\}\le c\right\}.
+\]
+For empty input the occupancy constraint holds vacuously. The answer determines whether a common width can be reused by shifting its origin and, if so, how many integer offsets work.
+
+\sectionline{A feasible set can have several components}
+Take $w=8$, $c=1$ and keys $(2,9,21,28)$. Putting 2 and 9 in different bins requires a boundary in $(2,9]$. This excludes only residue 2. The gap from 9 to 21 spans every residue. The last pair excludes residue 5. Six phases survive.
+\[
+\renewcommand{\arraystretch}{1.35}\begin{array}{c|cccccccc}
+p&0&1&2&3&4&5&6&7\\\hline
+\text{admissible}&\checkmark&\checkmark&-&\checkmark&\checkmark&-&\checkmark&\checkmark
+\end{array}
+\]
+The result contains two components on the circle. Distinct keys can also exclude every phase. With $w=4$, $c=1$ and keys $(0,2,4)$, the first pair requires phase 1 or 2, while the second requires phase 3 or 0.
+
+\clearpage
+\pagetitle{From capacity to interval union}
+\sectionline{The pair certificate}
+A bin overflows if and only if it contains two keys $x_i$ and $x_{i+c}$ for some $0\le i<n-c$. An overflowing bin contains a consecutive run of at least $c+1$ sorted occurrences. Conversely, two such endpoints in the same bin bring all intervening keys with them. Thus each pair $(x,y)$ must have a boundary $z$ with $x<z\le y$ and $z\equiv p\pmod w$. The open left endpoint matters for repeated keys and keys on a boundary.
+
+Write $d=y-x$. A zero gap rules out all phases and $d\ge w$ rules out none. For $0<d<w$, the permitted residues start at $a=(x+1)\bmod w$ and end at $b=y\bmod w$, inclusive, proceeding in increasing cyclic order. If $a\le b$, the interval is $[a,b]$. If $a>b$, it forbids exactly $[b+1,a-1]$.
+
+\sectionline{Two scans and a merge}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\textbf{1} & Return $w$ immediately if $n\le c$. Start with $[L,R]=[0,w-1]$. Inspect the $m$ pairs, intersect $[L,R]$ with each ordinary allowed interval, and remember whether a wrapping interval occurred. Exit with zero on a zero gap or an empty intersection.\\
+\textbf{2} & If no interval wraps, return $R-L+1$. Otherwise inspect the pairs again. For each wrapping interval, intersect its forbidden interval with $[L,R]$ and retain the nonempty results.\\
+\textbf{3} & Sort the retained intervals by left endpoint. Merge overlaps in order and subtract the union's integer cardinality from $R-L+1$.\\
+\end{tabularx}
+The scans cost $O(m)$ and the $h$ retained intervals cost $O(h\log(h+1))$ to order. Python and Ruby grow the retained list on demand, using $O(1+h)$ auxiliary words. Java and Rust reserve capacity for all $H$ wrapping pairs before clipping, giving $O(1+H)$ allocated auxiliary words. Fixed-width arithmetic and constant-time indexing underpin these bounds. Input sorting or a separate sortedness check adds its own cost.
+
+\sectionline{Arbitrary unions occur on sorted input}
+For each nonempty interval $[a_i,b_i]\subseteq[1,w-2]$, choose
+\[
+ x_i=3iw+b_i,\qquad y_i=x_i+w-(b_i-a_i+1).
+\]
+At capacity one the pair $(x_i,y_i)$ excludes exactly $[a_i,b_i]$. Between successive pairs the gap exceeds $w$, regardless of their residue order. The combined sorted input therefore returns $w-|\bigcup_i[a_i,b_i]|$, where $|\cdot|$ counts integers. Singleton exclusions give $w$ minus the number of distinct specified residues. The reduction holds for natural numbers and for bounded-word instances whose constructed keys fit. It connects the problem to classical interval-union measure [1]. Dense tables or integer sorting can exploit the discrete universe.
+
+\clearpage
+\pagetitle{Experimental design}
+Each runtime processed the same 96 measured fixtures covering 24 combinations of family and size. There were ten families at 1,024 and 8,192 keys and four at 32,768. The harnesses used one warm-up input per combination, then four measured inputs with distinct repeat numbers. Each candidate and its applicable comparators received the same sorted data within a repeat. Method and case order were shuffled. Recorded times include allocations inside the count and exclude fixture loading and result checking.
+
+{\small\begin{tabularx}{\linewidth}{@{}llrX@{}}\toprule
+Workload & Width & $c$ & Construction or source \\ \midrule
+Shared window & 65,521 & 1 & Ordinary constraints retain a common center.\\
+Disjoint windows & 257 & 1 & Two planted constraints have disjoint allowed intervals.\\
+Triplicate & 257 & 2 & Three initial equal values force a zero answer.\\
+Wide gaps & 65,521 & 2 & Keys are spaced $w+2$ apart. Every phase works.\\
+Sparse holes & $2^{32}+15$ & 1 & Only one in 32 groups creates an exclusion.\\
+Dense holes & 65,521 & 2 & Groups create small overlapping exclusions.\\
+Mixed arcs & 257 & 2 & Ordinary and wrapping constraints intermingle.\\
+Tiny width & 32 & 2 & Dense-exclusion construction on a 32-phase universe.\\
+Trillion width & $2^{40}+87$ & 2 & A wide universe with many compact exclusions.\\
+Clock trace & 128 & 2 & Sorted slices of UCI household-power timestamps [4].\\
+\bottomrule\end{tabularx}}
+
+\sectionline{Comparators and eligibility}
+\textbf{E} sorts signed boundary events for the full forbidden set. \textbf{D} fills a difference array and scans its prefix sums. \textbf{B} clears forbidden bits and counts survivors. \textbf{P} directly assigns keys to bins for each phase and may exit early on overload. \textbf{K}, included in Java and Rust, sweeps each key's change of bin as the origin moves, maintaining the overloaded-bin count. K is independent of the pair certificate. E runs on every input. B and D run on bounded-width cases. P runs when width and its product with input size fit the harness budget. The language READMEs specify these cutoffs. Across all four files, returned counts agree for every shared input.
+
+\sectionline{Measurement and comparison}
+The host was an Apple M1 Pro with 16 GiB of unified memory running macOS 15.7.7. Toolchains were CPython 3.12.13, CRuby 4.0.6 without YJIT, Corretto 25.0.5.1 with a 1 GiB heap, and rustc 1.95.0 in release mode with native CPU tuning. These are single-host elapsed times under ordinary desktop load. Four observations capture input variation and timing noise together.
+
+Within each language and combination, we select the eligible comparator with the lowest median elapsed time. Its four per-input time ratios yield the median in the charts. The accompanying tables report every comparator's median and paired range. The main archive contains 384 measurements apiece for Python and Ruby and 468 apiece for Java and Rust.
+
+\clearpage
+\pagetitle{Python and Ruby}
+\panel{Figure 1.\quad CPython}{python}\hfill\panel{Figure 2.\quad CRuby}{ruby}
+\par\vspace{8pt}
+{\legend}\par
+\sectionline{Absolute time at 32,768 keys}
+{\small\csname tableInterpreted\endcsname}
+
+\sectionline{Where the two scans pay off}
+At 32,768 keys the counter reduced the shared-window runtime in both languages. These inputs let it finish after intersecting ordinary windows. In the dense-hole family, retaining and sorting many exclusions lost to the bounded difference array in both runtimes. At trillion-scale width, the event sweep beat the Python counter, while Ruby favored the counter. Both methods avoid width-sized allocation.
+
+The 8,192-key clock-trace fixtures all have zero valid phases. An integer bitset can become empty early. The counter can still have to visit and merge many constraints before proving that fact. Its median time was 5.16 ms in Python and 6.95 ms in Ruby. The respective bitset medians were 10.77 and 13.00 microseconds. Near-ties in the wide-gap row should be read in light of the four observations per cell.
+
+\clearpage
+\pagetitle{Java and Rust}
+\panel{Figure 3.\quad Java}{java}\hfill\panel{Figure 4.\quad Rust}{rust}
+\par\vspace{8pt}
+{\legend}\par
+\sectionline{Absolute time at 32,768 keys}
+{\small\csname tableCompiled\endcsname}
+
+\sectionline{Narrow windows and early exits}
+At 32,768 keys, shared-window median paired ratios were $2.81\times$ in Java and $2.69\times$ in Rust. Dense exclusions reversed the result. The counters took 1,433.7 and 232.4 microseconds against the difference arrays\textquotesingle{} 89.2 and 95.4 microseconds, respectively.
+
+\textbf{Timer-limited cells.} The Rust candidate recorded zero nanoseconds twice on disjoint windows at 8,192 keys (repeats 2 and 3) and once on triplicates at 1,024 keys (repeat 3). Figure 4 marks both cells \emph{limit}. All observations remain in the data. Other small nonzero times are also sensitive to timer granularity.
+
+\textbf{Supplemental Rust batches.} Batches of at least 1 ms on the same four fixtures per family gave median per-call costs of 4.67 vs. 39.28 ns for the bitset on disjoint windows and 2.41 vs. 27.09 ns on triplicates. The paired medians were $8.36\times$ and $11.20\times$. Calls reuse warm data and include loop overhead.
+
+\clearpage
+\pagetitle{Verification, scope and prior work}
+\sectionline{What Lean establishes}
+The Lean 4.36.0 reference uses the standard library. Its theorem \code{count\_exact} equates the executable interval algorithm's result to an exhaustive count of valid integer phases for every positive width and sorted list of natural keys. For each phase, the specification tests the multiplicity of every occupied bucket. Its bucket number equals $\lfloor(x-p)/w\rfloor+1$ on the phase domain, a common relabeling that preserves all occupancies.
+
+{\small\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Theorem & Checked statement \\ \midrule
+\code{hits\_iff} & A permitted residue is equivalent to a boundary in $(x,y]$.\\
+\code{capacity\_iff} & A sorted list satisfies the capacity exactly when its bucket ranks $c$ positions apart strictly increase.\\
+\code{gaps\_spec} & Sweeping sorted exclusions counts the complement on a discrete interval.\\
+\code{count\_exact} & Classification, intersection and union agree with exhaustive phase checks.\\
+\code{short\_input} & If $n\le c$, the executable returns $w$, including empty input.\\
+\bottomrule\end{tabularx}}
+
+The Lean reference materializes the endpoint pairs and orders raw wrapping exclusions before clipping them in the sweep. Its theorem proves output equality. The operational bounds on page 2 describe the two-pass ports. The proof checks with the standard axioms reported by \code{\#print axioms}. The implementations' differential tests exercise machine arithmetic and boundary behavior. Port equivalence and compiler correctness remain outside the theorem. The timed interfaces accept sorted unsigned 64-bit keys.
+
+\sectionline{Related work and interpretation}
+Klee studied the measure of a union of intervals [1]. Simonoff and Udina studied fixed-width histogram variation under changes of anchor, using a statistical stability criterion [2]. Weber characterized sets of locations and widths yielding identical histogram shapes [3]. This study isolates a discrete occupancy-cap question and reduces it to one constraint per $c$-spaced pair. Complete histogram shapes need never be enumerated. Exact phase counting can be practical for enormous $w$, while dense or bit-parallel methods can be substantially faster on small domains.
+
+\sectionline{References and research materials}
+{\small
+[1] V. Klee. \emph{Can the Measure of the Union of Intervals Be Computed in Less Than $O(n\log n)$ Steps?} American Mathematical Monthly, 84, 284--285 (1977). \href{https://doi.org/10.1080/00029890.1977.11994336}{Article}.\par
+[2] J. S. Simonoff and F. Udina. \emph{Measuring the Stability of Histogram Appearance When the Anchor Position Is Changed.} \href{https://econ-papers.upf.edu/papers/133.pdf}{Authors' paper}.\par
+[3] J. S. Weber. \emph{What Can We Learn from Correct Calculation of Histograms?} JSM, Section on Statistical Graphics (2016). \href{https://ww2.amstat.org/meetings/proceedings/2016/data/assets/pdf/389648.pdf}{Proceedings}.\par
+[4] G. Hebrail and A. Berard. \emph{Individual Household Electric Power Consumption}. UCI Machine Learning Repository, CC BY 4.0. \href{https://doi.org/10.24432/C58K54}{Dataset}.\par}
+\href{https://github.com/xdlbx/algorithms/blob/main/intervals/phase-window-counter/Phase-Window-Counter.pdf}{Paper}
+\quad\href{https://github.com/xdlbx/algorithms/blob/main/intervals/phase-window-counter/PhaseWindowCounter.lean}{Main Lean theorem}
+\quad\href{https://github.com/xdlbx/algorithms/tree/main/intervals/phase-window-counter}{Code and timings}
+\end{document}

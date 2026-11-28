@@ -1,0 +1,20 @@
+{
+  "slug": "spacing-pair-sort",
+  "title": "Any-Spacing Pair Sort",
+  "subtitle": "A shift-only scatter guarantee for unknown integer spacing",
+  "problem": "An input can contain exactly one record per sampling interval even if its interval length is not a power of two. Rounding the width down makes a shift-only scatter accept every such input, while the compact upper-rounded grid can reject it.",
+  "algorithm": "Set A = floor((max-min)/n) + 1 and take W to be the largest power of two at most A. Use q(x) = floor(x/W) - floor(min/W), implemented with two shifts. Give each of B = q(max)+1 cells two slots. A third record triggers fallback; otherwise emit singleton keys and sorted pairs.",
+  "theorem": "Assume x_i = b + i D + u_i, with integer D > 0, b >= 0 and 0 <= u_i < D, in any permutation. The span is below nD, so W <= A <= D. For j >= i+2, x_j-x_i >= D+1, too far for one width-W cell. No cell can receive three records. The executable Lean model checks the actual fitted minimum and maximum. For arbitrary inputs B <= 2n+1.",
+  "example": "For D=5, keys [15, 24, 8, 10] allocate three upper-rounded buckets, occupy only two, and overload bucket zero. The downward estimate gives W=4, with normalized addresses [1, 4, 0, 0]. One pair and two singletons suffice. The repair guarantee holds for arbitrary offsets within cells, not only for a random distribution.",
+  "complexity": "Linear time on the promised family, O(n) auxiliary storage, and at most 2n+1 two-record buckets. Accepted inputs can be much broader than the promise. Rejection adds at most linear work to the fallback. The factor of two concerns available buckets, not whole-program memory.",
+  "limits": "The theorem promises acceptance. Allocating and scanning extra buckets can make this implementation slower than a compact grid or radix sort. Independently sampled keys and multiple records per source interval have no general guarantee.",
+  "prior": "Bucket sorting with a constant load has classical linear work. Here the fitted shift ensures the load bound for an unknown integer spacing and arbitrary phase, with no training or supplied period. We found earlier equal-bucket and interpolation methods; priority for the underlying scheme is unestablished.",
+  "focus": "nondyadic_triple",
+  "steps": [
+    "Compute one plus the integer mean span; round down to a power of two.",
+    "Scatter by shifted high bits, permitting two items in every cell.",
+    "Sort each pair during placement or emission; fall back on a third item."
+  ],
+  "folder": "any-spacing-pair-sort",
+  "stem": "Any-Spacing-Pair-Sort"
+}

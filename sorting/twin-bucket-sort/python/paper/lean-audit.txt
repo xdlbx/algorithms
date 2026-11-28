@@ -1,0 +1,6 @@
+'PairBuckets.sort_correct' depends on axioms: [propext, Quot.sound]
+'PairBuckets.attempt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBuckets.checkedAttempt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicPair.correct' depends on axioms: [propext, Quot.sound]
+'DyadicPair.space' depends on axioms: [propext, Quot.sound]
+'DyadicPair.translated_acceptance' depends on axioms: [propext, Classical.choice, Quot.sound]

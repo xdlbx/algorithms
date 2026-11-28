@@ -1,0 +1,20 @@
+{
+  "slug": "dyadic-strict",
+  "title": "Exact Slot Sort",
+  "subtitle": "A five-language replication of a checked rank prediction",
+  "problem": "Can an integer array be sorted in one scatter when its high bits already identify rank? This study tests a sufficient certificate and measures the price of guessing wrong. It extends the original C++ experiment to four additional language ecosystems.",
+  "algorithm": "For n >= 2 compute R = max - min and s = bit_length(R // n). Define q(x) = (x >> s) - (min >> s). Require q(max) = n - 1. Keep one slot per predicted rank. Any repeated rank rejects the attempt and the original array is sorted with the language fallback.",
+  "theorem": "Successful placement is equivalent to the predicted ranks forming a permutation of 0 through n - 1. A monotone predictor then yields the keys in strictly increasing order. For n >= 4, one key anywhere in each consecutive binary-aligned cell of width 2^s is sufficient to recover s from the extrema. All input permutations qualify.",
+  "example": "For [18, 0, 9, 27], the span is 27. With four inputs the fitted shift is 3, giving addresses [2, 0, 1, 3]. A scan returns [0, 9, 18, 27]. Adding 4 to all four keeps the ranks in this example, but for n >= 4 and binary width D >= 2 a half-cell translation with independent uniform within-cell residuals gives success probability only 2^(1-n).",
+  "complexity": "The successful word-RAM path takes linear time and n key slots plus occupancy. A rejection adds at most linear work to a full fallback. The complete algorithm preserves all multiplicities, including when duplicate keys force fallback.",
+  "limits": "The eligibility condition is brittle. One repeated address forces a full fallback, and a range test can reject arrays that a more general bucket algorithm would handle. Existing order and a short key domain often favor a library or counting sorter.",
+  "prior": "This is a deterministic specialization of address-calculation sorting. Isaac and Singleton and the later predicted-position scatter of Kristo et al. establish the broader idea. The new material here is the replication, its per-language costs and the joined formal evidence from the original study.",
+  "focus": "aligned_jitter",
+  "steps": [
+    "Fit the power-of-two width from the extrema.",
+    "Check the endpoint guard and scatter into empty slots.",
+    "Copy the slots if all ranks are unique; otherwise run the fallback."
+  ],
+  "folder": "exact-slot-sort",
+  "stem": "Exact-Slot-Sort"
+}

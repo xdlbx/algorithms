@@ -1,0 +1,19 @@
+# Ruby phase counter
+
+`PhaseWindowCounter.count(keys, w, c)` takes presorted unsigned 64-bit integer keys, a positive uint64 width, and a positive capacity, returning the exact number of phases. The function reads its input without mutation. Ruby Integer supplies exact endpoint arithmetic. The first scan intersects the nonwrapping allowed intervals. The second stores clipped forbidden intervals from wrapping windows, then sorts and merges them.
+
+From the repository root, with Ruby 4.0 and the csv gem.
+
+```sh
+ruby intervals/phase-window-counter/ruby/test_counter.rb
+python3 intervals/phase-window-counter/python/benchmarks/fixtures/generate.py
+python3 sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py ruby intervals/phase-window-counter/ruby/benchmark.rb
+```
+
+The recorded run used arm64 CRuby 4.0.6 with YJIT disabled and CSV 3.3.5. The tests compare four methods to direct floor-division binning on 22,876 cases, plus seven large-width cases with known answers and three rejected parameter cases. The benchmark checks fixture hashes, lengths, sortedness and per-method agreement with an independent full event sweep. It measures the counting call on a frozen Array, including algorithm scratch storage, after preparation. Input loading and comparing the returned integer are outside the timing window. Each family-size cell has one discarded warm-up and four measured repetitions. Both block and method order are randomized.
+
+The comparison methods include a sorted signed-endpoint event sweep, a dense phase difference array, a bitset implemented with Ruby Integers, and direct per-phase binning. The bitset uses binary string digit count for the final population count. The dense array runs when width ≤262,144, the bitset when width ≤262,144 and width × max(1,n−c) ≤2³¹, and direct binning when width ≤16,384 and width × max(1,n) ≤4,000,000. The event sweep and candidate always run. These cutoffs keep dense allocations and enumeration bounded for billion- and trillion-scale widths.
+
+## Recorded result
+
+The candidate had the lowest median of the eligible methods in 10 of 24 family-size cells and beat the full event sweep in 18 of 24. At 32,768 keys with a shared admissible interval, its median was 4.04 ms versus 10.97 ms for the best baseline, the dense difference array. In the dense-exclusion family, the difference array was faster. Cell counts compare four-trial medians and include narrow differences.
