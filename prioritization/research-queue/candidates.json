@@ -28,7 +28,7 @@
     {
       "id": "indexed-log-windows",
       "title": "Read sparse line ranges from compressed operational logs",
-      "application": "Read the original lines around an error in a compressed log.",
+      "application": "Read the lines around a log error without unpacking the whole file.",
       "category": "compression",
       "stage": "ready",
       "reach": 2,
@@ -67,7 +67,7 @@
     {
       "id": "capped-exact-quantiles",
       "title": "Select exact pageview quantiles with a bounded histogram",
-      "application": "Summarize an hour of Wikipedia traffic with four exact percentiles.",
+      "application": "Find the median and other cutoffs for an hour of Wikipedia page views.",
       "category": "selection",
       "stage": "ready",
       "reach": 3,
@@ -86,7 +86,7 @@
     {
       "id": "exon-union-length",
       "title": "Sum covered positions in sorted annotation intervals",
-      "application": "Count covered exon bases once across overlapping transcripts.",
+      "application": "Count each exon base once, even where two records overlap.",
       "category": "intervals",
       "stage": "ready",
       "reach": 2,
@@ -127,7 +127,7 @@
     {
       "id": "guarded-json-field",
       "title": "Count an event type directly in a raw JSON-lines buffer",
-      "application": "Count pull-request events for an hourly activity dashboard.",
+      "application": "Count pull-request events for an hourly activity report.",
       "category": "parsing",
       "stage": "ready",
       "reach": 4,

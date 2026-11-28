@@ -9,6 +9,8 @@
 
 Give each result its workload, runtime or machine and comparison method. A mixed result needs both the win and the loss. Keep scores and headline comparisons outside collapsed sections. Use links or clearly labeled disclosures for repeated methods and long tables. Preserve heading links so a reader arriving from another page can find the evidence directly.
 
+Check the opening queue and release tables in GitHub at phone width. Short labels should leave room for the application, and a number should stay with its unit.
+
 Each qualified language has its own tag and package. Link its decision and tested installation. Report the limits of the proof, the strongest executable check, and evidence that could reopen a closed study. [Release policy](../release/) · [Package checks](../release/consumers/) · [Six-hour refinement policy](../../../../RESEARCH_QUEUE.md#following-up-on-a-promising-mechanism)
 
 Show the original-work CC0 notice near the title. Link proof and platform badges to the corresponding check. Keep historical timing evidence and published version pins when adding a replication. [Reuse terms](../../../../README.md#reuse) · [Platform evidence](../release/platforms/)
