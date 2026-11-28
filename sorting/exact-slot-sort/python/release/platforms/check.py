@@ -90,7 +90,9 @@ def host():
 def msvc(tmp, arch, env):
     # Preserve the command prompt's case-insensitive environment and use native MSVC link.exe.
     name = "arm64" if arch == "ARM64" else "x64"
-    roots = {Path(env[k]) for k in ("ProgramFiles", "ProgramFiles(x86)", "ProgramW6432") if k in env}
+    # os.environ retains Windows' case-insensitive lookup. dict(os.environ)
+    # emits uppercase keys, so looking up mixed-case names on that copy misses VS.
+    roots = {Path(os.environ[k]) for k in ("ProgramFiles", "ProgramFiles(x86)", "ProgramW6432") if k in os.environ}
     found = []
     for root in roots:
         for vc in root.glob("Microsoft Visual Studio/*/*/VC"):
