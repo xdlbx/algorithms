@@ -140,7 +140,7 @@ This follow-up asks whether two sorted, unique ID buffers share **at least k ele
 
 ## Six-hour cycle
 
-Continue the active experiment or take the highest-ranked ready item. Verify its answers, time it against the strongest applicable alternative, then publish the decision and update the queue.
+Continue the active experiment or take the highest-ranked ready item. Verify its answers, time it against the strongest applicable alternative, then audit the run and queue before publishing the decision.
 
 <details>
 <summary>Experiment steps and the 10% speed threshold</summary>
@@ -173,6 +173,19 @@ Apply this review on every six-hour research run to the active algorithm and its
 | The evidence supports stopping | Record the specific constraint, exhausted mechanism, or missing prerequisite and what evidence would reopen the study. If another direction offers a better use of the next cycle, rerank it. |
 
 Report mathematical proof, executable agreement and performance evidence separately. When feasible, verify that a deliberately broken version fails its proof or an independent executable check. Revisit previously closed work when new inputs, a stronger theorem or a competitor materially changes the case. Line Seek is an example of stopping based on an ablation: removing checkpoints still exceeded the storage cap in seven of eight fixtures. [Line Seek comparison](compression/line-seek/#performance-comparisons) · [Rust arithmetic and rejected mutation](intervals/rank-raster-profile/python/benchmarks/native-layout/) · [Set-intersection proof](sets/bracket-count/BracketCount.lean)
+
+</details>
+
+### End-of-run audit
+
+Close every research run, scheduled or manual, by checking the work it touched and reviewing what the queue should run next. Carry unfinished work forward with its evidence and the exact next check.
+
+<details>
+<summary>Run closeout and queue research</summary>
+
+1. Compare what the run promised with what actually finished. Check proof scope, executable tests, baseline coverage, reproduction, timing receipts and publication status where applicable. Fix in-scope gaps that can be resolved now. Record pending work, dependencies and outstanding verification without treating them as completed.
+2. Research the strongest new or changed leads. Read original papers, upstream implementations and workload documentation. Check for prior art, a stronger comparator, usable public inputs and a falsifiable performance opportunity. Reassess the leading ready candidates and credible refinements using that evidence. Add qualified proposals, update ratings or record why the order still stands.
+3. Record the dated closeout, source links, the reason for any rating changes and remaining work. Regenerate the ranked display, run its check and verify the next selection. Publish the audit with the run or link it from the affected study and ledger.
 
 </details>
 
