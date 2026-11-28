@@ -1,0 +1,35 @@
+# Phase Window Counter in Go
+
+Intersects phase restrictions and sorts the surviving exclusions. The public function `Count(keys []uint64, width uint64, capacity int) uint64` reads an ascending slice and counts offsets in [0, width) for which each width-sized bin holds at most capacity keys. The caller supplies sorted input. Zero width and nonpositive capacity panic. Empty input returns width. The input is never mutated.
+
+## Use the research module
+
+The module path is `github.com/xdlbx/algorithms/intervals/phase-window-counter/go` and its package name is `phasewindow`. It requires Go 1.22 or newer and the Go standard library. Testing used Go 1.27.4 on darwin/arm64. This is a source-level research port.
+
+For a local consumer with its own `go.mod`, replace the absolute path with the path to a checkout of the private `research/go-ports` branch.
+
+```sh
+go mod edit -require=github.com/xdlbx/algorithms/intervals/phase-window-counter/go@v0.0.0
+go mod edit -replace=github.com/xdlbx/algorithms/intervals/phase-window-counter/go=/absolute/path/to/algorithms/intervals/phase-window-counter/go
+```
+
+Import `"github.com/xdlbx/algorithms/intervals/phase-window-counter/go"` and `"fmt"`, then call the function.
+
+```go
+phases := phasewindow.Count([]uint64{98, 102, 300, 399}, 100, 1)
+fmt.Println(phases) // 3
+```
+
+## Test and reproduce
+
+Run from this Go module directory.
+
+```sh
+go test -count=1 -cover ./...
+go vet ./...
+go test -race ./...
+go test -run '^$' -fuzz '^FuzzCount$' -fuzztime=5s -parallel=2 .
+go test -run '^$' -bench . -benchmem .
+```
+
+The tests and executable example passed. The deterministic suite covered **100.0%** of Go statements. The recorded short fuzz campaign executed **132,324** inputs. The shared study records controls, paired results and the tested contract. [Go comparison study](../../anchor-mask-counter/go/study/README.md)
