@@ -229,6 +229,21 @@
       ]
     },
     {
+      "path": "searching/clock-repair/ClockRepair.lean",
+      "role": "algorithm",
+      "sha256": "6c82c5eff9ec21a56f6a007ef50724c3c06ca0a1301262798975d8fc8cee0907",
+      "exit_code": 0,
+      "axiom_queries": 6,
+      "lean_output": [
+        "'ClockRepair.bracket_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ClockRepair.repair_cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ClockRepair.clock_correct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ClockRepair.run_answer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ClockRepair.emit_eq_pointwise' depends on axioms: [propext, Quot.sound]",
+        "'ClockRepair.unsigned_age' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
       "path": "sets/bracket-count/BracketCount.lean",
       "role": "algorithm",
       "sha256": "56d02bbb51257ed686bb570810309070bfefc5f0477e2810c92feb9b6e449c3c",

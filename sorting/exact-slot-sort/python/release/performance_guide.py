@@ -259,6 +259,24 @@ def log_section():
             + link(INDEX, "Seekable Zstandard", "https://github.com/facebook/zstd/tree/v1.5.7/contrib/seekable_format"))
 
 
+def clock_section():
+    leaf = ROOT / "searching/clock-repair"
+    result = leaf / "python/benchmarks/results/summary.csv"
+    rows = data(result)
+    expected = {(w, str(i)) for w in ("A", "B") for i in range(1, 9)}
+    if len(rows) != 16 or {(row["worker"], row["month"]) for row in rows} != expected:
+        raise ValueError("Incomplete Clock Repair discovery")
+    if any(row["fastest_control"] != "merge_point" or Decimal(row["clock_group_ratio"]) <= 1
+           for row in rows):
+        raise ValueError("Review the Clock Repair recommendation after its result changes")
+    return ("## Clock Repair\n\nFor sorted wind and station timestamps, the compiled pointwise linear merge was "
+            "most often fastest on every measured NOAA month. The grouped clock predictor lost in both workers "
+            "even though it improved on the pointwise predictor. "
+            + link(INDEX, "Native linear merge", leaf / "python/native.c") + " · "
+            + link(INDEX, "Public comparison", result) + " · "
+            + link(INDEX, "Worked example", leaf / "README.md"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="update the index and generated sorting verdicts")
@@ -278,9 +296,9 @@ The counting methods use the known key bound. The PBBS study used five rounds pe
 """
     sections = [preface.rstrip(), *sorts.values(),
                 "## Counting and profiling time intervals\n\nA counter reports how many clock alignments stay within one capacity limit. A profile reports the full distribution of peaks.",
-                *interval_sections(), intersection_section(), road_section(), log_section()]
+                *interval_sections(), intersection_section(), road_section(), log_section(), clock_section()]
     apply(INDEX, "\n\n".join(sections) + "\n", args.write)
-    print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and three discovery pilots.")
+    print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and four discovery pilots.")
 
 
 if __name__ == "__main__":

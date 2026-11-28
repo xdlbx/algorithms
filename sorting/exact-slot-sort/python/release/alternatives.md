@@ -172,3 +172,7 @@ A map editor can find the two-segment neighborhood of a junction by asking for t
 ## Line Seek
 
 For short excerpts from HDFS logs, fixed-byte seekable Zstandard with a sparse row index led both Ruby workers on Apple M1 Pro. The quickest layouts used 128 KiB or 512 KiB frames, depending on the fixture. Line Seek was slower and exceeded the 110% storage budget on every fixture. [Worked example and comparison](../../../../compression/line-seek/README.md) · [Per-fixture controls](../../../../compression/line-seek/ruby/benchmarks/results/summary.csv) · [Seekable Zstandard](https://github.com/facebook/zstd/tree/v1.5.7/contrib/seekable_format)
+
+## Clock Repair
+
+For sorted wind and station timestamps, the compiled pointwise linear merge was most often fastest on every measured NOAA month. The grouped clock predictor lost in both workers even though it improved on the pointwise predictor. [Native linear merge](../../../../searching/clock-repair/python/native.c) · [Public comparison](../../../../searching/clock-repair/python/benchmarks/results/summary.csv) · [Worked example](../../../../searching/clock-repair/README.md)

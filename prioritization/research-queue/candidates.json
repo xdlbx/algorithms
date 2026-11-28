@@ -56,9 +56,10 @@
       "title": "Match wind observations to the preceding station record",
       "application": "Match each wind sample to its latest station report.",
       "category": "searching",
-      "stage": "active",
+      "stage": "closed",
       "claimant": "Algorithms research chat",
       "claimed": "2026-11-28",
+      "closed": "2026-11-28",
       "reach": 4,
       "depth": 3,
       "likelihood": 2,
@@ -71,9 +72,16 @@
         "https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz",
         "https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html",
         "https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html",
-        "https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html"
+        "https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html",
+        "https://duckdb.org/2025/02/19/asof-plans",
+        "https://github.com/xdlbx/algorithms/blob/main/searching/clock-repair/python/benchmarks/results/summary.csv"
       ],
-      "rationale": "NOAA publishes overlapping station streams on different observation schedules; regular clocks may predict row indices, but established as-of joins already exploit sorted input."
+      "rationale": "NOAA publishes overlapping station streams on different observation schedules. Grouped prediction saved work but lost every month to compiled merge controls.",
+      "refinement": {
+        "strongest_check": "Lean proof of exact grouped emission and fixed-width age; 19,609 executable cases and all 34,669 NOAA queries in each of two discovery workers.",
+        "next_question": "Can clock-guided grouped search beat galloping and sorted merge when sparse queries skip many regularly spaced source rows?",
+        "reopen_when": "An independently maintained workload with sparse queries within a mostly regular dense source supports a new preregistered comparison."
+      }
     },
     {
       "id": "capped-exact-quantiles",
@@ -168,7 +176,8 @@
       "evidence": [
         "https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2",
         "https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv",
-        "https://pyroaringbitmap.readthedocs.io/en/latest/"
+        "https://pyroaringbitmap.readthedocs.io/en/latest/",
+        "https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h"
       ],
       "rationale": "The census pilot had at least 8 shared IDs in 117 of 199 pairs. A threshold query can stop as soon as the answer is known, but incumbent early-exit kernels may already capture the gain."
     }

@@ -4,8 +4,7 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| Active | **8** (4×2)<br>Effort&nbsp;2 | [Match each wind sample to its latest station report.](#asof-clock-repair) |
-| 1 | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
+| **1 · next** | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
 | 2 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
 | 3 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
 | 4 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
@@ -14,26 +13,24 @@
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
 
-The active experiment keeps its slot. Ranks apply to the ready work behind it.
-
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Active | 4 | 3 | 4 | 2 | 2 | 8 | `asof-clock-repair` · Match wind observations to the preceding station record (searching) · [1](https://www.ndbc.noaa.gov/historical_data.shtml) · [2](https://www.ndbc.noaa.gov/data/historical/cwind/buzm3c2023.txt.gz) · [3](https://www.ndbc.noaa.gov/data/historical/stdmet/buzm3h2023.txt.gz) · [4](https://www.ndbc.noaa.gov/data/historical/cwind/desw1c2024.txt.gz) · [5](https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz) · [6](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html) · [7](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html) · [8](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) |
 | 1 | 3 | 4 | 4 | 2 | 2 | 8 | `capped-exact-quantiles` · Select exact pageview quantiles with a bounded histogram (selection) · [1](https://dumps.wikimedia.org/other/pageviews/readme.html) · [2](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [3](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/) · [4](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [5](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) |
 | 2 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) |
 | 3 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) |
-| 4 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) |
+| 4 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
 
 </details>
 
-1 active · 4 ready · 0 blocked · 3 closed.
+0 active · 4 ready · 0 blocked · 4 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
 
+- **Closed.** [Match each wind sample to its latest station report.](#asof-clock-repair)
 - **Closed.** [Show how many products match two catalog filters.](#bracket-count)
 - **Closed.** [Read lines around an error in archived logs.](#indexed-log-windows)
 - **Closed.** [Find disconnected road junctions and count hops to reachable ones.](#road-frontier-tiles)
@@ -64,21 +61,6 @@ Effort is 1 for a small local pilot, 2 for a pilot feasible in one cycle, and 4�
 ## Experiments
 
 Each example gives a small input and the answer a caller needs.
-
-<a name="asof-clock-repair"></a>
-
-### Time alignment of station measurements · searching · Python
-
-A station issued condition reports at 10:00 and 11:00. An analyst pairs a 10:45 wind sample with the 10:00 report. For a 12:05 sample, both reports are older than the one-hour limit, so the match is empty.
-
-<details>
-<summary>Inputs, controls and decision rule</summary>
-
-**API and hypothesis.** `asof_indices(observed, queries, tolerance)` takes two sorted int64 time arrays and returns the last source index at or before each query within tolerance, or −1. Predict the index from the station clock, verify its two neighboring timestamps, and repair a miss with a bounded search followed by ordinary search. A straight sorted merge also needs only one forward pass. Compare against it, NumPy searchsorted, pandas merge_asof and Polars join_asof. Include packing, conversions and allocation of the complete answer from identical array inputs. [NumPy searchsorted](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) · [pandas merge_asof](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html) · [Polars join_asof](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html)
-
-**Decision and cost.** Match continuous-wind timestamps to the latest standard observation, per station and calendar month, with a one-hour tolerance. Use January through August 2023 at BUZM3 for discovery and January through August 2024 at DESW1 for confirmation. Preserve duplicate timestamps and use the last matching row. Check every answer against a scalar upper-bound search. Gaps, duplicate runs and clock changes can defeat prediction. Apply the 10% gate per station-year. Budget one cycle. [NOAA historical observations](https://www.ndbc.noaa.gov/historical_data.shtml) · [BUZM3 wind](https://www.ndbc.noaa.gov/data/historical/cwind/buzm3c2023.txt.gz) · [BUZM3 standard](https://www.ndbc.noaa.gov/data/historical/stdmet/buzm3h2023.txt.gz) · [DESW1 wind](https://www.ndbc.noaa.gov/data/historical/cwind/desw1c2024.txt.gz) · [DESW1 standard](https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz)
-
-</details>
 
 <a name="capped-exact-quantiles"></a>
 
@@ -185,7 +167,7 @@ Close every research run, scheduled or manual, by checking the work it touched a
 
 1. Compare what the run promised with what actually finished. Check proof scope, executable tests, baseline coverage, reproduction, timing receipts and publication status where applicable. Fix in-scope gaps that can be resolved now. Record pending work, dependencies and outstanding verification without treating them as completed.
 2. Research the strongest new or changed leads. Read original papers, upstream implementations and workload documentation. Check for prior art, a stronger comparator, usable public inputs and a falsifiable performance opportunity. Reassess the leading ready candidates and credible refinements using that evidence. Add qualified proposals, update ratings or record why the order still stands.
-3. Record the dated closeout, source links, the reason for any rating changes and remaining work. Regenerate the ranked display, run its check and verify the next selection. Publish the audit with the run or link it from the affected study and ledger.
+3. Record the dated closeout, source links, the reason for any rating changes and remaining work. Regenerate the ranked display, run its check and verify the next selection. Publish the audit with the run or link it from the affected study and ledger. [Research closeout records](prioritization/research-queue/audits/)
 
 </details>
 
@@ -251,5 +233,22 @@ An alert points to line 80,000 of an archived job log. To see what led to the fa
 **API and hypothesis.** `read_lines(archive, first, count)` returns the exact source bytes of that run of lines, including original delimiters. An incident investigator may inspect several short windows in a large archive. Try independently decodable frames that end on a line boundary, with finer row offsets only in frames containing unusually many short lines. Fixed frames, seek tables and blocked gzip are established techniques. The proposed saving is fewer bytes decoded per sparse row query within the same storage budget. [Seekable Zstandard](https://github.com/facebook/zstd/tree/dev/contrib/seekable_format) · [BGZF and its index](https://www.htslib.org/doc/bgzip.html)
 
 **Decision and cost.** Use Loghub HDFS v1 for discovery and Blue Gene/L for confirmation. Take the first eight consecutive blocks of 32,768 lines per source. Freeze 64 deterministic random starts and range lengths of 1 and 32 before timing. Compare multiple frame sizes of seekable Zstandard, BGZF with a row index, and a fixed-frame version of the candidate with the same Ruby binding. A plain file with a newline index is an additional speed and space reference. Charge every index byte against a predeclared cap of 110% of single-frame Zstandard level 3. Measure archive construction and separately time opening plus a full query batch and querying an open archive. Apply the 10% gate to the predeclared open-archive batch against the fastest fitting rival. Report full sizes and build times, including alternatives outside the cap. A win applies to repeated sparse reads on a warm local archive. Estimate two cycles for the adapters and both datasets. [Loghub corpus, access terms and original downloads](https://github.com/logpai/loghub)
+
+</details>
+
+<a name="asof-clock-repair"></a>
+
+### Time alignment of station measurements · searching · Python
+
+A station issued condition reports at 10:00 and 11:00. An analyst pairs a 10:45 wind sample with the 10:00 report. For a 12:05 sample, both reports are older than the one-hour limit, so the match is empty.
+
+**Closed at discovery.** Grouped Clock Repair improved on the pointwise predictor and lost every month to compiled merge controls. [Study](searching/clock-repair/) · [Closeout and queue research](prioritization/research-queue/audits/2026-11-28-clock-repair.md)
+
+<details>
+<summary>Inputs, controls and decision rule</summary>
+
+**API and hypothesis.** `asof_indices(observed, queries, tolerance)` takes two sorted int64 time arrays and returns the last source index at or before each query within tolerance, or −1. Predict the index from the station clock, verify its two neighboring timestamps, and repair a miss with a bounded search followed by ordinary search. A straight sorted merge also needs only one forward pass. Compare against it, NumPy searchsorted, pandas merge_asof and Polars join_asof. Include packing, conversions and allocation of the complete answer from identical array inputs. [NumPy searchsorted](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) · [pandas merge_asof](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html) · [Polars join_asof](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html)
+
+**Decision and cost.** Match continuous-wind timestamps to the latest standard observation, per station and calendar month, with a one-hour tolerance. Use January through August 2023 at BUZM3 for discovery and January through August 2024 at DESW1 for confirmation. Preserve duplicate timestamps and use the last matching row. Check every answer against a scalar upper-bound search. Gaps, duplicate runs and clock changes can defeat prediction. Apply the 10% gate per station-year. Budget one cycle. [NOAA historical observations](https://www.ndbc.noaa.gov/historical_data.shtml) · [BUZM3 wind](https://www.ndbc.noaa.gov/data/historical/cwind/buzm3c2023.txt.gz) · [BUZM3 standard](https://www.ndbc.noaa.gov/data/historical/stdmet/buzm3h2023.txt.gz) · [DESW1 wind](https://www.ndbc.noaa.gov/data/historical/cwind/desw1c2024.txt.gz) · [DESW1 standard](https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz)
 
 </details>
