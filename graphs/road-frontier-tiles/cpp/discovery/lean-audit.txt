@@ -1,0 +1,31 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Source: RoadFrontierTiles.lean
+SHA-256: 9932139a6b1a5d729425bad2d8e6d5a7db95efa42a9c15087312e50beb38d07d
+Command: lean -DwarningAsError=true RoadFrontierTiles.lean
+Exit: 0
+Theorem axiom reports: 24
+
+'RoadFrontierTiles.address_exact' depends on axioms: [propext]
+'RoadFrontierTiles.testBit_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.high_bits_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.word64_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.tiled_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.mem_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.permuting_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.markStream_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.immediate_marks_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.levels_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.label_of_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.label_of_unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.tiled_labels_eq_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.unreachable_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.isolated_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.stable_after_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.exhausted_iff_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.stopped_shortest_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.finite_exhaustion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.complete_vector_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.shortest_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.unreachable_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.all_slots_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoadFrontierTiles.dropped_tile_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
