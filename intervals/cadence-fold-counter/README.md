@@ -14,6 +14,8 @@ Each cell is the lower confirmation-worker median of fastest competing time divi
 
 [Source groups and oracles](python/benchmarks/prior/) · [Python and Ruby timings](python/benchmarks/recorded-holdout/) · [C++ and Java study](python/benchmarks/native/) · [Rust and Go study](python/benchmarks/rust-go/)
 
+The ECG results use PhysioNet’s MIT-BIH Normal Sinus Rhythm Database under the Open Data Commons Attribution License 1.0. The Google job trace and UCI meter readings use Creative Commons Attribution 4.0. [ECG database](https://doi.org/10.13026/C2NK5R) · [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) · [All three sources, transformations and licenses](python/benchmarks/prior/README.md#data-sources-and-reuse)
+
 ## Source and package usage
 
 | Language | Direct source | Package |

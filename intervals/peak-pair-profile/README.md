@@ -14,6 +14,8 @@ Each cell is the lower confirmation-worker median of fastest competing time divi
 
 [Public corpus and oracle recipes](python/benchmarks/corpus/) · [Python and Ruby trials](python/benchmarks/interpreted/) · [ZJIT compiled comparison](ruby/benchmarks/native-challenge/) · [Native study](python/benchmarks/native/) · [Rust study](python/benchmarks/rust-study/) · [Go study](python/benchmarks/go-study/)
 
+Google’s cluster trace is available under Creative Commons Attribution 4.0. The taxi pickup times come from the New York City Taxi and Limousine Commission’s public trip records. [Source credits, transformations and reuse](python/benchmarks/corpus/README.md#sources-and-reuse)
+
 ## Source and package usage
 
 | Language | Direct source | Package |

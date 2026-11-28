@@ -255,6 +255,8 @@ def build(leaf):
     y=prose(y,"Formal artifact",f"Check {info['proof']} using Lean 4.36.0 with warnings treated as errors. The audit beside the paper source prints theorem dependencies. The timing logs provide independent implementation checks. These are separate forms of evidence.")
     if slug == "rank-raster-profile":
         y = prose(y, "Transfer to stable merging", info["transfer"])
+    if "data_credit" in info:
+        y = prose(y, "Data sources and reuse", info["data_credit"])
     for name,url in info["sources"]:
         source(pdf,54,y,name,url);y-=21
     end()
