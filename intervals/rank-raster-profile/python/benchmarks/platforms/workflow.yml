@@ -1,0 +1,33 @@
+name: Rank Raster native platform checks
+on:
+  push:
+    branches: [research/platform-checks]
+permissions:
+  contents: read
+jobs:
+  public-native:
+    if: github.event.repository.private == false && github.repository == 'xdlbx/algorithms'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: ubuntu-24.04, arch: X64}
+          - {label: ubuntu-24.04-arm, arch: ARM64}
+          - {label: windows-2025, arch: X64}
+          - {label: windows-11-arm, arch: ARM64}
+          - {label: macos-15-intel, arch: X64}
+          - {label: macos-15, arch: ARM64}
+    name: native / ${{ matrix.label }} / ${{ matrix.arch }}
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: intervals/rank-raster-profile/python/benchmarks/platforms
+      - name: Verify and exercise both released packages
+        env:
+          PLATFORM_LABEL: ${{ matrix.label }}
+          EXPECTED_ARCH: ${{ matrix.arch }}
+          OBSERVED_RUNNER_ARCH: ${{ runner.arch }}
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} intervals/rank-raster-profile/python/benchmarks/platforms/check.py
