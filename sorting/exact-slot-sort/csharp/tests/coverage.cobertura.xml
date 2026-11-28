@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<coverage line-rate="1" branch-rate="1" version="1.9" timestamp="1795888637" lines-covered="26" lines-valid="26" branches-covered="10" branches-valid="10">
+  <sources>
+    <source>.</source>
+  </sources>
+  <packages>
+    <package name="Algorithms.Sorting.ExactSlotSort" line-rate="1" branch-rate="1" complexity="11">
+      <classes>
+        <class name="Algorithms.Sorting.ExactSlotSort" filename="src/ExactSlotSort.cs" line-rate="1" branch-rate="1" complexity="11">
+          <methods>
+            <method name="Sort" signature="(System.UInt64[])" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="23" hits="11053" branch="False" />
+              </lines>
+            </method>
+            <method name="SortWithRoute" signature="(System.UInt64[])" line-rate="1" branch-rate="1" complexity="10">
+              <lines>
+                <line number="29" hits="22106" branch="False" />
+                <line number="30" hits="22104" branch="False" />
+                <line number="31" hits="22104" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="17" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="32" hits="24" branch="False" />
+                <line number="34" hits="22080" branch="False" />
+                <line number="35" hits="22080" branch="False" />
+                <line number="36" hits="12922420" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="86" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="38" hits="6439130" branch="False" />
+                <line number="39" hits="6439130" branch="False" />
+                <line number="43" hits="22080" branch="False" />
+                <line number="44" hits="22080" branch="False" />
+                <line number="45" hits="22080" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="124" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="47" hits="21400" branch="False" />
+                <line number="48" hits="21400" branch="False" />
+                <line number="51" hits="680" branch="False" />
+                <line number="52" hits="680" branch="False" />
+                <line number="53" hits="8412320" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="219" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="56" hits="4205696" branch="False" />
+                <line number="57" hits="4205696" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="184" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="59" hits="432" branch="False" />
+                <line number="60" hits="432" branch="False" />
+                <line number="62" hits="4205264" branch="False" />
+                <line number="63" hits="4205264" branch="False" />
+                <line number="65" hits="248" branch="False" />
+                <line number="66" hits="248" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="23" hits="11053" branch="False" />
+            <line number="29" hits="22106" branch="False" />
+            <line number="30" hits="22104" branch="False" />
+            <line number="31" hits="22104" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="17" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="32" hits="24" branch="False" />
+            <line number="34" hits="22080" branch="False" />
+            <line number="35" hits="22080" branch="False" />
+            <line number="36" hits="12922420" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="86" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="38" hits="6439130" branch="False" />
+            <line number="39" hits="6439130" branch="False" />
+            <line number="43" hits="22080" branch="False" />
+            <line number="44" hits="22080" branch="False" />
+            <line number="45" hits="22080" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="124" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="47" hits="21400" branch="False" />
+            <line number="48" hits="21400" branch="False" />
+            <line number="51" hits="680" branch="False" />
+            <line number="52" hits="680" branch="False" />
+            <line number="53" hits="8412320" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="219" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="56" hits="4205696" branch="False" />
+            <line number="57" hits="4205696" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="184" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="59" hits="432" branch="False" />
+            <line number="60" hits="432" branch="False" />
+            <line number="62" hits="4205264" branch="False" />
+            <line number="63" hits="4205264" branch="False" />
+            <line number="65" hits="248" branch="False" />
+            <line number="66" hits="248" branch="False" />
+          </lines>
+        </class>
+      </classes>
+    </package>
+  </packages>
+</coverage>

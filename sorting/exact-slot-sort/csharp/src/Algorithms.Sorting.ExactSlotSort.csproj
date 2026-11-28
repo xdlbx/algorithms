@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Algorithms.Sorting.ExactSlotSort</PackageId>
+    <Version>0.1.0-research.1</Version>
+    <Authors>Algorithms research</Authors>
+    <Description>Experimental in-place ascending UInt64 sort with checked dyadic slot prediction and a comparison-sort fallback.</Description>
+    <RepositoryUrl>https://github.com/xdlbx/algorithms</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>algorithms;sorting;research</PackageTags>
+  </PropertyGroup>
+</Project>

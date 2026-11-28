@@ -1,0 +1,42 @@
+{
+  "host": {
+    "cpu": "Apple M1 Pro",
+    "memory_bytes": 17179869184,
+    "cores": 10,
+    "machine": "arm64",
+    "os": "macOS 15.7.7 (24G720)",
+    "native_compiler": "Apple clang 17.0.0 (clang-1700.0.13.5)"
+  },
+  "official_toolchains": {
+    "sdk.json": {
+      "sdk": "10.0.404",
+      "runtime": "10.0.15",
+      "name": "dotnet-sdk-osx-arm64.tar.gz",
+      "rid": "osx-arm64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-osx-arm64.tar.gz",
+      "hash": "1c9a13f625d0c08f08ef5a53597bababe3d2473527e98db2199210940c69dd5fc599a39a4d7c30ebf297ca2334a81b2f64b9bf05ff99585de9af4a5d85215e96"
+    },
+    "runtime11.json": {
+      "runtime": "11.0.0",
+      "name": "dotnet-runtime-osx-arm64.tar.gz",
+      "rid": "osx-arm64",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0/dotnet-runtime-11.0.0-osx-arm64.tar.gz",
+      "hash": "1e09943c0fc580e4781726a9b7264b35e5052c78129619b102b295952f6a87e1805dce85864eda0dd913ab38da47649ba96a8043a638dc0be979685ea6fcc72d"
+    }
+  },
+  "native_sources": {
+    "highway": "1.4.0",
+    "highway_tar_sha256": "36f672ab48ddb3c8555e9e89e16fe400cd7d16c6eb455a1a3d0c146a63ababdc",
+    "pbbs": "3932578095bb73a2b5dbf8102ed5ebe3f5041b19",
+    "parlaylib": "f8e38c71efc209ff60cf31bce3723e74d3730832"
+  },
+  "artifacts_sha256": {
+    "package": "0545163797d6fe166034f9b9c7992ff25042f1459d0be158ef0b43e4008d7751",
+    "installed_package_il": "8b638d0961cd87195ae0620f911aa35f610716cda4ed3c80d884b1191c6d30a7",
+    "jit_driver": "6207b98393675f5da22083cfd4c2573cf3c683057ba3abf9374452071faa3e35",
+    "aot_driver": "0b474ede9f179d722a009251de1c17050e0d8609b2efa84575865b45e819f7e6",
+    "native_controls": "a656767083a4ba6987f1ab4b1086ba6761352b9e49b1dbb637bfd68ade61b793",
+    "valsort": "8a766cb58283af2514915f4c1c0e744a5ebbe6f42f0116b62b2ecf4021e215b2",
+    "proof": "08b25f605a839ef6e6475a6534d470317fd7804b5a8c5b47881c00236339cb23"
+  }
+}

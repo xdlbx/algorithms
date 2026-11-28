@@ -1,0 +1,5 @@
+id,offset,distribution,records,bytes_per_record,generator_exit,valsort_exit,generator_crc,valsort_crc,complete_record_multiset,equal_adjacent_keys
+gensort-uniform-4296015872,4296015872,uniform,65536,100,0,0,7fcb979c1484,7fcb979c1484,matched,0
+gensort-skewed-4296015872,4296015872,skewed,65536,100,0,0,80127e44eff6,80127e44eff6,matched,0
+gensort-uniform-281474977759232,281474977759232,uniform,65536,100,0,0,801decb0e8b2,801decb0e8b2,matched,0
+gensort-skewed-281474977759232,281474977759232,skewed,65536,100,0,0,804cff1955da,804cff1955da,matched,0
