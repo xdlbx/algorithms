@@ -6,12 +6,14 @@ Use these benchmarks to choose how to sort bounded integers, find peak event cou
 
 ## Released implementations
 
-**Rank Raster Profile is available in Rust and C++.** It computes how the busiest time bin changes as the start of a reporting window shifts. Both implementations beat the fastest independent competitor we measured on Apple M1 Pro using real New York City taxi pickup times. Rust also kept its lead on the smaller green-taxi workload.
+**Rank Raster Profile** shifts a time grid across sorted events and counts how often each peak occurs. We compared it with the fastest independent implementation for each date on Apple M1 Pro. The New York City workloads used 32,768 yellow-taxi pickups or 4,096 green-taxi pickups per date.
 
-| Implementation | Window | Yellow taxis, 32,768 pickups per date | Green taxis, 4,096 pickups per date | Get the release |
-|---|---:|---:|---:|---|
-| [Rust](intervals/rank-raster-profile/rust/) | 60 seconds | **25.9–29.0% less time** | **16.4–19.5% less time** | [Rust v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-rust-v0.1.0) |
-| [C++](intervals/rank-raster-profile/cpp/) | 300 seconds | **12.5–16.8% less time** | 48.9–54.9% more time | [C++ v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-cpp-v0.1.0) |
+| Release and bin width | Change in median time |
+|:---|:---|
+| [Rust&nbsp;v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-rust-v0.1.0)<br>60&nbsp;seconds | **25.9–29.0% less** on yellow&nbsp;taxis<br>**16.4–19.5% less** on green&nbsp;taxis |
+| [C++&nbsp;v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-cpp-v0.1.0)<br>300&nbsp;seconds | **12.5–16.8% less** on yellow&nbsp;taxis<br>48.9–54.9% more on green&nbsp;taxis |
+
+[Rust crate and usage](intervals/rank-raster-profile/rust/) · [C++ header and usage](intervals/rank-raster-profile/cpp/)
 
 > [!IMPORTANT]
 > **Of the 60 implementations in the ten full studies, the other 58 are research only. All five research sorts were slower than the fastest established methods on the public sorting benchmarks.** On one million bounded integers, Ruby's `Array#sort!` took **110.71 ms** against **117.11 ms** for Ruby Exact Slot Sort. A NumPy histogram including the round trip through a Python list took **49.12 ms** against **164.73 ms** for Python Exact Slot Sort. The comparison guide names the fastest tested method for each workload and links to the code you can use. [Which algorithm was fastest?](sorting/exact-slot-sort/python/release/alternatives.md) · [Ruby’s built-in sort](https://docs.ruby-lang.org/en/master/Array.html#method-i-sort-21) · [Tested NumPy implementation](sorting/exact-slot-sort/python/benchmarks/benchmark.py) · [Measurements](sorting/exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
