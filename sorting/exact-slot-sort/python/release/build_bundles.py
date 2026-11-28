@@ -56,6 +56,7 @@ def sources(port):
     elif lang == "rust":
         paths += [folder / "README.md", folder / "Cargo.lock"]
         paths += [p for p in (folder / "src").rglob("*") if p.is_file()]
+        paths += [p for p in (folder / "tests").rglob("*") if p.is_file()]
         if (folder / "build.rs").is_file():
             paths.append(folder / "build.rs")
     elif lang == "java":
@@ -68,6 +69,8 @@ def sources(port):
         paths += list(java)
     else:
         paths += [folder / "README.md", *folder.glob("*.hpp")]
+        if (folder / "test.cpp").is_file():
+            paths.append(folder / "test.cpp")
         if folder / cpp_header(leaf) not in paths:
             raise ValueError(f"missing C++ interface in {folder}")
     return checked_files(folder, paths)
@@ -284,6 +287,10 @@ def readme(port):
         "ruby": f"Run `gem install --local --no-document packages/{name}`, then `require '{module}'`.",
         "rust": f"Extract `packages/{name}` with `tar -xzf` and add `{slug} = {{ path = \"../{slug}-{port.version}\" }}` under your consumer's Cargo `[dependencies]`. Adjust the relative path to the extracted directory."
     }
+    if lang == "cpp" and (port.leaf / lang / "test.cpp").is_file():
+        commands[lang] += " From the extracted header package, run `c++ -std=c++20 -O2 -I include test.cpp -o package-test && ./package-test`."
+    if lang == "rust":
+        commands[lang] += " From the extracted crate, run `cargo test --offline --release` for the packaged test suite."
     if lang == "go":
         path = module_path(port.leaf, port.version)
         commands["go"] = (f"From a consumer with its own go.mod, a tagged private-checkout install is "

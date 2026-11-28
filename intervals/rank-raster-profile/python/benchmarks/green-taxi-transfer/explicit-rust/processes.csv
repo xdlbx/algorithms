@@ -1,0 +1,5 @@
+worker,stage,raw_file,schedule_file,process_exit_status,pid,started_utc,ended_utc
+A,march,results/A-rust-march.csv,results/A-rust-march-schedule.csv,0,not-recorded,not-recorded,not-recorded
+A,september,results/A-rust-september.csv,results/A-rust-september-schedule.csv,0,not-recorded,not-recorded,not-recorded
+B,march,results/B-rust-march.csv,results/B-rust-march-schedule.csv,0,not-recorded,not-recorded,not-recorded
+B,september,results/B-rust-september.csv,results/B-rust-september-schedule.csv,0,not-recorded,not-recorded,not-recorded

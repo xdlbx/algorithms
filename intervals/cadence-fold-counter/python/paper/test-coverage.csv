@@ -1,4 +1,4 @@
 language,suite,executable_lines_hit,executable_lines,branches_hit,branches
 Python,unittest via pytest,63,63,38,38
-Ruby,minitest,53,53,27,28
-Ruby,rspec,53,53,27,28
+Ruby,minitest,53,53,28,28
+Ruby,rspec,53,53,28,28

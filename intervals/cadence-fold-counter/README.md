@@ -48,7 +48,7 @@ For n input events and e nontrivial excursions, the sparse algorithm visits O(n)
 
 ## Verification and tests
 
-From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true CadenceFoldCounter.lean`. The language guides contain runnable tests. [Measured Python and Ruby code coverage](python/paper/test-coverage.csv). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
+From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true CadenceFoldCounter.lean`. The language guides contain runnable tests. The Python and Ruby modules reached 100% of measured executable lines and branches, with Minitest and RSpec each instrumented independently. The native kernels have separate differential tests. [Coverage counts](python/paper/test-coverage.csv) · [Reproduce the coverage runs](../../sorting/exact-slot-sort/python/paper/INTERVAL-TESTS.md). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
 
 ## Benchmarks and reproduction
 

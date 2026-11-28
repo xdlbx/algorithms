@@ -59,6 +59,8 @@ The selected language and version must qualify in the current audit and at its a
 
 Use `--at-head` for a strict current-checkout audit. It requires HEAD to match each selected tag and checks bundled file contents against that commit. Independently versioned release tags can point to different commits. The source must be a Git checkout with its annotated local tags available; fetch tags from the authorized remote when needed. A release ZIP's SHA-256 can be compared with the hosting service's upload digest.
 
+The C++ archive includes the standalone differential test when the source supplies `test.cpp`. Rust crates preserve their integration tests under `tests/`. The offline consumer check builds a separate application, then compiles and runs the package's own tests.
+
 ## Go subdirectory modules
 
 For a qualified module stored at `<category>/<slug>/go`, the Git tag is `<category>/<slug>/go/vX.Y.Z`, while the asset is a flat filename `<slug>-go-vX.Y.Z.zip`. The module directive must match `github.com/xdlbx/algorithms/<category>/<slug>/go`; for major versions 2 and later append `/vN` to the module path. The annotated tag keeps the physical subdirectory prefix. These conventions let the Go command resolve a semantic version for an individual module in a shared repository. [Go module paths and subdirectory version tags](https://go.dev/ref/mod#module-path)

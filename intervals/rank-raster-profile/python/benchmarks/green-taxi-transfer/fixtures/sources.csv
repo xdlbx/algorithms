@@ -1,0 +1,3 @@
+file,url,bytes,sha256
+green_tripdata_2018-03.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2018-03.parquet,13304186,fb7dc3dc129a0d1a8785e34da00367741d145b3793b9da56868b66f83f8a289f
+green_tripdata_2018-09.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2018-09.parquet,11232183,916be19352e7d069ce378fcf00ef96f35a583dcb5f71909430fe0b71355d6151

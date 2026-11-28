@@ -72,6 +72,10 @@ def raster(leaf):
         for r in read(path):
             rows.append(entry("rust","rust","taxi",r["w"],"",campaign+"-"+r["worker"],r["stage"],r["groups"],
                               r["wins"],r["median_candidate_over_fastest"],r["candidate_ns"],r["leaders"],comparison=r["panel"]))
+    for r in read(base / "rust-study/literal-stream-challenge/results/summary.csv"):
+        rows.append(entry("rust", "rust", "taxi", r["w"], "", "literal-"+r["worker"], r["month"],
+                          r["dates"], r["wins"], r["median_paired_ratio"], float(r["median_candidate_us"])*1000,
+                          r["leading_methods"], comparison=r["panel"]))
     for r in read(base/"bindings/summary.csv"):
         if r["candidate"]=="native-rank":
             rows.append(entry(MODES[r["mode"]],r["mode"],"taxi",r["w"],"",r["worker"],r["stage"],r["groups"],

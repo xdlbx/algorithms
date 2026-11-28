@@ -111,6 +111,9 @@ def consume(port, assets, root):
             body = ('a := []uint64{^uint64(0), 2, 0, 2}; alg.Sort(a); '
                     'if a[0] != 0 || a[1] != 2 || a[2] != 2 || a[3] != ^uint64(0) { panic("incorrect sort") }'
                     if sort else 'if alg.Count([]uint64{4,6},5,1) != 2 || alg.Count([]uint64{6,6},5,1) != 0 { panic("incorrect count") }')
+            if profile:
+                body = ('h := alg.Profile([]uint64{0,0,1,3},3); '
+                        'if len(h)!=2 || h[0].Peak!=2 || h[0].Phases!=1 || h[1].Peak!=3 || h[1].Phases!=2 { panic("incorrect profile") }')
             (consumer / "main.go").write_text(f'package main\nimport alg "{path}"\nfunc main() {{ {body} }}\n')
             run([go, "run", "-mod=readonly", "."], consumer, env)
         elif port.language == "rust":
@@ -126,22 +129,35 @@ def consume(port, assets, root):
             (work / "src/main.rs").write_text("fn main() { " + check + " }\n")
             run([os.environ.get("CARGO", "cargo"), "run", "--offline", "--quiet"], work,
                 dict(os.environ, CARGO_HOME=str(work / "empty-cargo-home")))
+            if (work / dep / "tests").is_dir():
+                run([os.environ.get("CARGO", "cargo"), "test", "--release", "--offline", "--quiet"],
+                    work / dep, dict(os.environ, CARGO_HOME=str(work / "empty-cargo-home")))
         else:
             write_files(work / "headers", zip_members(product.read_bytes()))
-            fn = {"exact-slot-sort": "grid_sort", "one-spill-sort": "grid_one_spill"}.get(slug, module)
             source = work / "check.cpp"
-            source.write_text('#include "sort.hpp"\n#include <limits>\nint main() { using namespace sorting_research; '
-                              'Key hi=std::numeric_limits<Key>::max(); Keys a{hi,2,0,2}; ' +
-                              f'{fn}(a); return a != Keys{{0,2,2,hi}}; }}\n')
             if profile:
                 source.write_text(f'#include "{cpp_header(port.leaf)}"\n#include <array>\n'
                                   'int main() { std::array<std::uint64_t,4> xs{0,0,1,3}; '
                                   f'auto h = research::algorithms::intervals::{module}(xs,3); '
                                   'return h.size()!=2 || h[0].first!=2 || h[0].second!=1 || '
                                   'h[1].first!=3 || h[1].second!=2; }\n')
+            elif sort:
+                fn = {"exact-slot-sort": "grid_sort", "one-spill-sort": "grid_one_spill"}.get(slug, module)
+                source.write_text('#include "sort.hpp"\n#include <limits>\nint main() { using namespace sorting_research; '
+                                  'Key hi=std::numeric_limits<Key>::max(); Keys a{hi,2,0,2}; ' +
+                                  f'{fn}(a); return a != Keys{{0,2,2,hi}}; }}\n')
+            else:
+                fn = {"cadence-fold-counter": "cadence_fold_count"}.get(slug, module)
+                source.write_text(f'#include "{cpp_header(port.leaf)}"\n#include <array>\n'
+                                  'int main() { std::array<std::uint64_t,2> xs{4,6}; '
+                                  f'return research::algorithms::intervals::{fn}(xs,5,1) != 2; }}\n')
             app = work / "consumer"
             run([os.environ.get("CXX", "c++"), "-std=c++20", "-I", work / "headers/include", source, "-o", app], work)
             run([app], work)
+            if (work / "headers/test.cpp").is_file():
+                run([os.environ.get("CXX", "c++"), "-std=c++20", "-O2", "-I", work / "headers/include",
+                     work / "headers/test.cpp", "-o", work / "package-test"], work)
+                run([work / "package-test"], work)
 
 
 def main():

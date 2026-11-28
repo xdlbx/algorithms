@@ -22,7 +22,7 @@
     },
     "rust": {
       "status": "Qualified",
-      "reason": "Qualified only at 60 seconds against independent methods. The standalone crate lost one date at 300 seconds. The original study excluded 900 seconds, and both excluded 3,600.",
+      "reason": "Qualified at 60 seconds on Apple M1 Pro after a separate hand-unrolled 4/8/16-stream Rust challenge. The standalone crate lost one date at 300 seconds. Earlier panels excluded 900 and 3,600 seconds.",
       "public_evidence": {
         "protocol": "rank-raster-tlc-v1",
         "source": "taxi",
@@ -31,7 +31,7 @@
           60
         ]
       },
-      "sensitivity": "Across the 60-second frozen Rust cells, the median candidate/fastest ratio against the panel including sibling implementations was 0.956 to 0.966. No width beat every sibling by 10% in both studies. The qualified claim covers independent algorithms."
+      "sensitivity": "Across the 60-second frozen Rust cells, the median candidate/fastest ratio against the panel including sibling implementations was 0.956 to 0.966. No width cleared the rule against all sibling variants. In the final 60-second panel the ratios including siblings were 0.948 to 0.960. The qualified claim covers independent algorithms."
     },
     "ruby": {
       "status": "Unreleased",
@@ -39,7 +39,7 @@
     },
     "cpp": {
       "status": "Qualified",
-      "reason": "Qualified only at 300 seconds. The bounds-checked package missed the rule at 60 and 3,600 seconds. A prior fixed-loop comparison excluded 900 seconds.",
+      "reason": "Qualified at 300 seconds on Apple M1 Pro. The checked package missed the rule at 60 and 3,600 seconds. A prior fixed-loop comparison excluded 900 seconds.",
       "public_evidence": {
         "protocol": "rank-raster-tlc-v1",
         "source": "taxi",
@@ -51,6 +51,6 @@
       "sensitivity": "Twelve variants reuse the same last-write rank construction. The paper and raw sensitivity tables preserve the relative timings, including faster sibling kernels. The release claim covers independent algorithms."
     }
   },
-  "headline": "C++ qualified at 300 seconds. The shipped C++ header used 12.5% to 16.8% less median elapsed time across its four worker/month groups. Rust qualified at 60 seconds with at least 29.8% lower median time in both studies. Python, Ruby and Java remain research-only.",
+  "headline": "On Apple M1 Pro with 32,768 yellow-taxi pickups per date, C++ qualified at 300 seconds and Rust at 60 seconds. In the final fixed-loop comparisons the shipped packages used 12.5% to 16.8% less median elapsed time in C++ and 25.9% to 29.0% less in Rust. Python, Ruby and Java remain research-only.",
   "runtime": "The Python and Ruby experiments timed native and managed entry points on ordinary arrays and prepacked buffers. Both primary runtimes ran two workers on every public date. PyPy, Cython, YJIT, ZJIT and JRuby received a smaller diagnostic panel. Only the two full primary panels can support a Python or Ruby release from this study. Real input conversion, return conversion, result allocation and foreign-call overhead are included."
 }

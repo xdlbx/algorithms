@@ -1,0 +1,5 @@
+worker,stage,raw_file,schedule_file,process_exit_status,pid,started_utc,ended_utc
+A,discovery,results/A-rust-discovery.csv,results/A-rust-discovery-schedule.csv,0,not-recorded,not-recorded,not-recorded
+A,confirmation,results/A-rust-confirmation.csv,results/A-rust-confirmation-schedule.csv,0,not-recorded,not-recorded,not-recorded
+B,discovery,results/B-rust-discovery.csv,results/B-rust-discovery-schedule.csv,0,not-recorded,not-recorded,not-recorded
+B,confirmation,results/B-rust-confirmation.csv,results/B-rust-confirmation-schedule.csv,0,not-recorded,not-recorded,not-recorded

@@ -35,6 +35,24 @@ module RankRasterCases
 end
 
 module RankRasterNativeCases
+  # RR_BENCHMARK adds an optional symbol to the companion shared library.
+  # A production-only build still runs all of the public API checks.
+  def self.check_study_controls(native, path)
+    begin
+      Fiddle.dlopen(path.to_s)['rr_control']
+    rescue Fiddle::DLError
+      return
+    end
+
+    max = 2**64 - 1
+    ticks = [max - 7, max - 6, max - 1, max]
+    expected = RankRasterCases.physical(ticks, 4)
+    # Both calls go through Fiddle. The second reuses the resolved function.
+    raise 'histogram control disagrees with physical bins' unless native.send(:control, 1, ticks, 4) == expected
+    packed = ticks.pack('Q*').freeze
+    raise 'banked control disagrees with physical bins' unless native.send(:control, 2, packed, 4) == expected
+  end
+
   def self.check(path)
     native = RankRasterProfile::Native.new(path)
     [[], [0,0,1,3], [5,5], [0,123456789]].each do |xs|
@@ -51,6 +69,7 @@ module RankRasterNativeCases
       end
       raise 'expected an argument error'
     end
+    check_study_controls(native, path)
     # Fault injection tests the two ABI status translations without exhausting memory.
     [[2, ArgumentError], [3, NoMemoryError]].each do |status, error|
       begin

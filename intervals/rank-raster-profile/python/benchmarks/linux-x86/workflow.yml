@@ -1,0 +1,65 @@
+name: Rank Raster Linux x86-64 targeted replication
+on:
+  push:
+    branches: [research/rank-raster-linux-replication]
+    paths: ['research-x86/**', '.github/workflows/rank-raster-linux.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.repository == 'xdlbx/algorithms' && github.event.repository.private == true
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [A, B]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Time the two sealed entries against independent controls
+        env:
+          WORKER: ${{ matrix.worker }}
+        run: |
+          mkdir -p "returns/$WORKER"
+          python3 -B research-x86/study.py "$WORKER" "returns/$WORKER" 2>&1 | tee "returns/$WORKER/worker.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-worker-${{ matrix.worker }}
+          path: returns/${{ matrix.worker }}
+          retention-days: 5
+  collect:
+    if: always() && github.repository == 'xdlbx/algorithms' && github.event.repository.private == true
+    needs: benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch both independent worker outputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: native-worker-*
+          path: downloads
+      - name: Verify completeness and record results on this research branch
+        env:
+          WORKER_STATUS: ${{ needs.benchmark.result }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/research/rank-raster-linux-replication
+          dest="x86-results/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$dest"
+          for worker in A B; do
+            if test -d "downloads/native-worker-$worker"; then mv "downloads/native-worker-$worker" "$dest/$worker"; fi
+          done
+          outcome=failure
+          if test "$WORKER_STATUS" = success && python3 -B research-x86/summarize.py "$dest" > "$dest/analysis.log" 2>&1; then outcome=success; fi
+          printf 'run=%s\nattempt=%s\nsource=%s\nworkers=%s\noutcome=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$WORKER_STATUS" "$outcome" > "$dest/receipt.txt"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -- "$dest"
+          git commit -m "Archive x86-64 research worker evidence for $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/research/rank-raster-linux-replication"
+          test "$outcome" = success

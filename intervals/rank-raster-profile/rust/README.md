@@ -30,10 +30,12 @@ For a source checkout, use the `intervals/rank-raster-profile/rust` directory as
 
 ## Tests
 
+Run the following command in either the extracted crate or the source checkout. The packaged tests cover exhaustive small inputs, duplicate timestamps, large widths and storage boundaries.
+
 ```sh
 cargo test --offline --release
 ```
 
 ## Version and registry
 
-Pin `rank-raster-profile-rust-v0.1.0` or the versioned ZIP. The measured release applies to 60-second bins on the NYC taxi workload. The packaged crate used 30.3% to 31.3% less median time than the strongest independent competitor in the four worker/month groups. [Language release decisions](../README.md#version-and-installation) · [Installable-crate comparison](../python/benchmarks/rust-study/packaged-reattest/)
+Pin `rank-raster-profile-rust-v0.1.0` or the versioned ZIP. The measured release applies to 60-second bins on the NYC taxi workload. On Apple M1 Pro the packaged crate used 30.3% to 31.3% less median time in its first standalone comparison. Six additional hand-unrolled frequency histograms narrowed the advantage to 25.9% to 29.0%. The same code cleared the 60-second green-taxi transfer check and missed the Linux x86-64 rule. [Language release decisions](../README.md#version-and-installation) · [Installable-crate comparison](../python/benchmarks/rust-study/packaged-reattest/) · [Final Rust challengers](../python/benchmarks/rust-study/literal-stream-challenge/)

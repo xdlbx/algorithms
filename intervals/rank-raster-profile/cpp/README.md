@@ -28,9 +28,13 @@ c++ -std=c++20 -O3 -I rank-raster-cpp/include example.cpp -o example
 
 ## Tests
 
+From a Git checkout, run CTest in the C++ directory.
+
 ```sh
 cmake -S . -B build && cmake --build build && ctest --test-dir build -C Release --output-on-failure
 ```
+
+The header ZIP carries the same differential test. Inside the extracted header package, run `c++ -std=c++20 -O2 -I include test.cpp -o package-test && ./package-test`.
 
 ## Measured behavior
 

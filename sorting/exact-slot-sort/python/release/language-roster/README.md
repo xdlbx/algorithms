@@ -35,7 +35,7 @@ Each row below is a union of past-year language responses. A person who reported
 
 | Catalog or potential roster | Count with any selected language | Share of 14,099 |
 |---|---:|---:|
-| Released language somewhere in the catalog (0) | 0 | 0.000% |
+| Released language somewhere in the catalog (2) | 4,925 | 34.932% |
 | Source language somewhere in the catalog (8) | 12,973 | 92.014% |
 | Published top 20 named categories | 13,812 | 97.964% |
 | Published top 25 named categories | 13,836 | 98.135% |

@@ -7,12 +7,13 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import random
 from statistics import median
 import struct
 
 PROTOCOL = "rank-raster-tlc-v1"
 PIN_FILE = "rank_raster_pins.json"
-PIN_SHA256 = "8fa83ae78f6c51afc3a98c051bd28fd7c8bfa45b0e39a10ea53ec54e11bf462f"
+PIN_SHA256 = "c4175c4bfb685ff18a5a3767154e8c9236020a24269ad5c481b2ec6a50bb1a25"
 N = 32768
 DAYS = (2, 5, 8, 11, 14, 17, 20, 23)
 WIDTHS = (60, 300, 900, 3600)
@@ -20,6 +21,11 @@ MONTHS = {"discovery": 4, "confirmation": 11}
 BASE = Path("python/benchmarks")
 NATIVE = BASE / "native"
 RUST = BASE / "rust-study"
+LITERAL = RUST / "literal-stream-challenge"
+# The frozen Rust runner executes each worker through this host-lock subprocess wrapper.
+RUST_LAUNCHER_SHA256 = "9b262dc7fc1aa30c70b542ef4ba4ffd7b637b467f6b62346e49066b72297ac1a"
+LITERAL_CONTROLS = frozenset(f"literal{streams}-u16-{kind}" for streams in (4, 8, 16)
+                            for kind in ("scalar", "neon"))
 NATIVE_CONTROLS = frozenset("""
 aligned-prune bank4 bank8 certified-profile component-prune cursor-merge direct event-sweep
 hist-prefix hist-tile narrow-bank4 narrow-bank8 rank-hit rolling-bank4 rolling-hist run-block8 run-hist
@@ -141,12 +147,15 @@ def public_inputs(leaf):
     return exact
 
 
-def read_arm(schedule, raw, exact, worker, stage, language, extended):
+def read_arm(schedule, raw, exact, worker, stage, language, extended, literal=False):
     rust = language == "rust"
     candidate = "rank16-special-skip" if rust else "package-rank"
     independent = RUST_CONTROLS if rust else NATIVE_CONTROLS | (EXPLICIT if extended else set())
+    if literal:
+        require(rust, "unexpected language in the literal-stream challenge")
+        independent = independent | LITERAL_CONTROLS
     siblings = RUST_SIBLINGS if rust else NATIVE_SIBLINGS
-    expected_keys = {key for key in exact if key[0] == stage}
+    expected_keys = {key for key in exact if key[0] == stage and (not literal or key[2] == 60)}
     seen = set()
     eligible_times = {}
     raw = iter(raw)
@@ -208,20 +217,53 @@ def passes_arm(ratios):
     return all(value < 1 for value in ratios) and median(ratios) <= Fraction(9, 10)
 
 
+def check_literal_schedule(schedule, worker, stage):
+    """Reproduce this worker's independently seeded order of dates and algorithms."""
+    rng = random.Random(f"yellow-literal-challenge-v1/{stage}/{worker}")
+    days = [date(2019, MONTHS[stage], day).isoformat() for day in DAYS]
+    rng.shuffle(days)
+    require([r["id"] for r in schedule] == days, "wrong worker-specific order of challenge dates")
+    for row in schedule:
+        methods = sorted(RUST_CONTROLS | LITERAL_CONTROLS | RUST_SIBLINGS | {"rank16-special-skip"})
+        rng.shuffle(methods)
+        require(row["methods"].split("|") == methods, "wrong worker-specific order of challenge methods")
+
+
+def check_literal_processes(records):
+    """The frozen driver spawns one checked child per row. OS PIDs were not retained."""
+    counts = Counter((r["worker"], r["stage"]) for r in records)
+    require(counts == Counter((w, s) for w in ("A", "B") for s in MONTHS),
+            "missing, repeated or unexpected Rust challenge process")
+    for row in records:
+        stem = f"results/{row['worker']}-rust-{row['stage']}"
+        require((row["raw_file"], row["schedule_file"], row["process_exit_status"])
+                == (stem + ".csv", stem + "-schedule.csv", "0"),
+                "wrong worker outputs or failed Rust challenge process")
+
+
 def evaluate(leaf, language, exact, pins):
     rust = language == "rust"
     series = ((RUST / "results", RUST / "packaged-reattest") if rust else
               (NATIVE / "results", NATIVE / "explicit-streams/results"))
     if language == "cpp":
         series += (NATIVE / "packaged-reattest/results",)
+    if rust:
+        series += (LITERAL / "results",)
+        launcher = leaf.parents[1] / "sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py"
+        require(digest(launcher) == RUST_LAUNCHER_SHA256, "changed Rust challenge process launcher")
+        require(str(LITERAL / "processes.csv") in pins, "missing sealed challenge process roster")
+        check_literal_processes(read_csv(leaf / LITERAL / "processes.csv"))
     passing = set(WIDTHS)
     raw_ids = set()
     for index, study in enumerate(series):
+        literal = study == LITERAL / "results"
         for stage in MONTHS:
             schedules = set()
             for worker in ("A", "B"):
                 stem = f"{worker}-{stage}"
                 if rust:
+                    if literal:
+                        stem = f"{worker}-rust-{stage}"
                     schedule = study / (stem + "-schedule.csv")
                     raw = study / (stem + ".csv")
                 else:
@@ -232,9 +274,12 @@ def evaluate(leaf, language, exact, pins):
                 raw_ids.add(pins[str(raw)])
                 require(pins[str(schedule)] not in schedules, "independent workers reused the same schedule")
                 schedules.add(pins[str(schedule)])
-                ratios = read_arm(read_csv(leaf / schedule), read_csv(leaf / raw), exact,
-                                  worker, stage, language, index >= 1)
-                for w in WIDTHS:
+                scheduled = read_csv(leaf / schedule)
+                if literal:
+                    check_literal_schedule(scheduled, worker, stage)
+                ratios = read_arm(scheduled, read_csv(leaf / raw), exact,
+                                  worker, stage, language, index >= 1, literal)
+                for w in ((60,) if literal else WIDTHS):
                     block = [value for (s, ident, width), value in ratios.items() if width == w]
                     if not passes_arm(block):
                         passing.discard(w)

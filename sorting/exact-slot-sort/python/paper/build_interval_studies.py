@@ -13,6 +13,7 @@ from reportlab.pdfgen.canvas import Canvas
 from interval_study_notes import STUDIES
 from interval_study_data import read, write_measurements
 from paper_style import header, footer, section, para, text, source, rule, right, TEAL, MUTED, INK, ORANGE
+from rank_raster_transfer import build as build_transfer_figure
 
 ROOT = Path(__file__).resolve().parents[4]
 DISPLAY = {"python":"Python","java":"Java","rust":"Rust","ruby":"Ruby","cpp":"C++","go":"Go"}
@@ -175,7 +176,7 @@ def build(leaf):
     langs=[l for l in DISPLAY if l in audit["entries"]]
     cases=cases_for(slug,rows)
     chart(leaf,info,langs,cases,rows)
-    pdf=Canvas(str(leaf/(title.replace(" ","-")+".pdf")), pagesize=letter,pageCompression=1)
+    pdf=Canvas(str(leaf/(title.replace(" ","-")+".pdf")), pagesize=letter,pageCompression=1,invariant=1)
     pdf.setTitle(title);pdf.setAuthor("Algorithms research collection")
     pg=0
     def new(label_,title_,sub=None):
@@ -189,7 +190,9 @@ def build(leaf):
     y=prose(y,"Verified result",info["result"])
     y=prose(y,"Worked example",info["example"])
     y=prose(y,"Measured result",audit["headline"])
-    y=prose(y,"Scope", "All measurements were made on one Apple M1 Pro, arm64, macOS 15.7.7. The corpus uses observations collected independently of the method. The translated-grid queries and the comparison harness were designed for this study.")
+    platform = ("The primary study used an Apple M1 Pro with macOS 15.7.7. A separate Linux experiment tested AMD EPYC and Intel Xeon processors."
+                if slug == "rank-raster-profile" else "All measurements were made on one Apple M1 Pro, arm64, macOS 15.7.7.")
+    y=prose(y,"Scope",platform+" The records were collected independently of the method. The translated-grid queries and timing harness were designed for this study.")
     text(pdf,54,y,"Algorithm",13.5,"Helvetica-Bold");y-=19
     for line in ALGORITHMS[slug]:
         text(pdf,59,y,line,9.2,"Courier");y-=17
@@ -234,10 +237,10 @@ def build(leaf):
                     right(pdf,290,y,"Package (us)",9,"Helvetica-Bold")
                     right(pdf,433,y,"Median time reduction",9,"Helvetica-Bold")
                     right(pdf,550,y,"Faster dates",9,"Helvetica-Bold");y-=17
-                    for r in rows:
-                        if (r["language"] != lang or int(r["width"]) != width or
-                                r["comparison"] != "independent" or not r["worker"].startswith("package-")):
-                            continue
+                    last_study = "literal-" if lang == "rust" else "package-"
+                    package_rows = [r for r in rows if r["language"] == lang and int(r["width"]) == width
+                                    and r["comparison"] == "independent" and r["worker"].startswith(last_study)]
+                    for r in sorted(package_rows, key=lambda trial: (trial["worker"], trial["stage"] == "confirmation")):
                         month = "April" if r["stage"] == "discovery" else "November"
                         text(pdf,54,y,r["worker"].split("-")[-1]+" / "+month,9)
                         right(pdf,290,y,fmt_time(float(r["candidate_ns"])),9)
@@ -261,6 +264,17 @@ def build(leaf):
     y=prose(y,"Which implementations qualify?",audit["headline"])
     for l in langs:y=prose(y,DISPLAY[l],audit["entries"][l]["reason"])
     end()
+    if slug == "rank-raster-profile":
+        y = new("Independent replication", "Hardware and workload transfer")
+        y = prose(y, "Same code, different processors", "Two fresh Ubuntu 24.04 virtual machines ran the unchanged C++ and Rust packages on all 16 yellow-taxi dates. One used an AMD EPYC 7763 and one an Intel Xeon 6975P-C. Three randomized rounds per worker included their previous best controls and manually unrolled frequency histograms with SSE2 prefixes. All 453,084 measured calls agreed with the full reference profile. Neither implementation met the prespecified rule on either machine.")
+        y = prose(y, "New event stream", info["green_result"])
+        transfer_image = build_transfer_figure(leaf, font)
+        h = 504 * 685 / 1210
+        pdf.drawImage(str(transfer_image),54,y-h,width=504,height=h)
+        y -= h + 18
+        y = prose(y, "Reading the transfer", "Each pair compares methods on the same date in one worker. Repeated workers reuse dates. Different taxi services, years, sample sizes and time spans changed together. This study does not isolate a causal effect of density. The timing differences on the virtual machines include processor, operating-system and compiler effects.")
+        source(pdf,54,y,"Archived Linux run, system descriptions and independent collector","https://github.com/xdlbx/algorithms/actions/runs/46102963551")
+        end()
     y=new("Runtimes and reproducibility","Python and Ruby runtime sensitivity")
     y=prose(y,"Measured execution modes",audit["runtime"])
     runtime_case = {"cadence-fold-counter":("ecg",640,"8"),"peak-pair-profile":("cluster",5000000,""),
@@ -276,7 +290,7 @@ def build(leaf):
             right(pdf,430,y,f'{1/float(r["fraction"]):.3f} x',9)
             right(pdf,550,y,f'{r["groups"]} / {r["wins"]}',9);y-=16
     y-=7
-    y=prose(y,"Reproducing the evidence","The language directories contain runnable code, correctness tests and source installation examples. The python/benchmarks directory includes the source-group assignments, workload recipes, independent oracle checks, raw timings and benchmark drivers. The accompanying comparisons.csv lists numeric values underpinning the figures.")
+    y=prose(y,"Reproducing the evidence","The language directories contain runnable code, correctness tests and installation examples. The python/benchmarks directory includes input assignments, workload recipes, oracle checks, raw timings and drivers. The comparisons.csv table contains figure values. Each Python and Ruby source module reached 100% of its measured lines and branches. The shared INTERVAL-TESTS.md guide reproduces these counts with pytest, Minitest and RSpec. Native instructions are outside that coverage denominator.")
     y=prose(y,"Releases and versions","A private release requires a specific language and public workload, paired reductions of at least 10% in discovery and confirmation, and strict wins across all named independent groups in two workers. The release record names its source revision and ships checked package bytes. Unreleased implementations remain available for research.")
     end()
     pdf.save()

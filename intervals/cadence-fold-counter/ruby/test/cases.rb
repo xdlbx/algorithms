@@ -2,6 +2,11 @@
 require_relative '../lib/cadence_fold_counter'
 module CadenceCases
   def self.each
+    # The same 2,048-tick gap has 2,048 valid origins. Shifting it
+    # across phase zero exercises both circular forms at sparse width 4,097.
+    [0, 2048, 2049].each do |start|
+      yield([start, start + 2048], 4097, 1, 2048)
+    end
     0.upto(6) do |n|
       (0..6).to_a.repeated_combination(n) do |xs|
         [2, 3, 8, 4097, 2**64-1].each do |w|

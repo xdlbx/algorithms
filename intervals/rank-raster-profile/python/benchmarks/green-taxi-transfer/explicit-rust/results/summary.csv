@@ -1,0 +1,9 @@
+language,w,panel,month,worker,dates,wins,median_paired_ratio,median_candidate_us,median_fastest_us,leading_methods,passed_group,all_groups_passed
+rust,60,independent,march,A,8,8,0.8048731993167897,4.215443794831796,5.299001620952663,freq16-special8:1|literal16-u16-neon:4|literal8-u16-neon:3,1,1
+rust,60,independent,march,B,8,8,0.8220683752861109,4.432917684195648,5.336988382969427,freq16-special8:1|literal16-u16-neon:2|literal8-u16-neon:5,1,1
+rust,60,independent,september,A,8,8,0.8218550313640698,4.8139457549897084,5.944396011945306,freq16-special8:1|literal16-u16-neon:3|literal8-u16-neon:4,1,1
+rust,60,independent,september,B,8,8,0.8362798240053398,4.995060793378518,5.927610858211886,freq16-special8:1|literal16-u16-neon:3|literal8-u16-neon:4,1,1
+rust,60,all-including-siblings,march,A,8,5,0.9922857487800327,4.215443794831796,4.4218641251611395,rank16-special:8,0,0
+rust,60,all-including-siblings,march,B,8,2,1.0215606220585667,4.432917684195648,4.304602653813339,rank16-special:8,0,0
+rust,60,all-including-siblings,september,A,8,4,1.0003078800216638,4.8139457549897084,5.439873687537412,freq16-special8:1|literal8-u16-neon:1|rank16-special:6,0,0
+rust,60,all-including-siblings,september,B,8,1,1.010821954607923,4.995060793378518,4.847314165355363,rank16-special:8,0,0

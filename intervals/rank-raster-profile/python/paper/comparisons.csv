@@ -143,6 +143,14 @@ rust,rust,taxi,3600,,package-A,discovery,8,3,1.0164674905395998,20995.2985654512
 rust,rust,taxi,3600,,package-A,confirmation,8,4,0.9987778598250181,19809.121729719554,rank16-skip:7|rank16-vector:1,standard,all-including-rank-variants,1
 rust,rust,taxi,3600,,package-B,discovery,8,3,1.0125569793456386,20727.949478755872,rank16-skip:5|rank16-special:2|rank16-vector:1,standard,all-including-rank-variants,1
 rust,rust,taxi,3600,,package-B,confirmation,8,2,1.0157914256961431,21082.214284447913,rank16-skip:7|rank16-vector:1,standard,all-including-rank-variants,1
+rust,rust,taxi,60,,literal-A,confirmation,8,8,0.7140824139971226,12454.253306432149,literal8-u16-neon:8,standard,independent,1
+rust,rust,taxi,60,,literal-B,confirmation,8,8,0.7098132147033122,12505.116583525596,literal8-u16-neon:8,standard,independent,1
+rust,rust,taxi,60,,literal-A,discovery,8,8,0.7408839916274205,12236.098768531803,literal8-u16-neon:8,standard,independent,1
+rust,rust,taxi,60,,literal-B,discovery,8,8,0.7259958298072453,12237.834963325182,literal8-u16-neon:8,standard,independent,1
+rust,rust,taxi,60,,literal-A,confirmation,8,8,0.9583019952247607,12454.253306432149,rank16-special:8,standard,all-including-siblings,1
+rust,rust,taxi,60,,literal-B,confirmation,8,8,0.9483047807703083,12505.116583525596,rank16-special:8,standard,all-including-siblings,1
+rust,rust,taxi,60,,literal-A,discovery,8,7,0.9604518641080251,12236.098768531803,rank16-skip:1|rank16-special:7,standard,all-including-siblings,1
+rust,rust,taxi,60,,literal-B,discovery,8,8,0.949787455818194,12237.834963325182,rank16-special:8,standard,all-including-siblings,1
 python,cpython,taxi,60,,A,confirmation,8,3,1.0308663937868785,417250.5,native-shared4=3|native-shared8=5,ordinary,independent,1
 python,cpython,taxi,60,,A,discovery,8,2,1.065476274270664,429479.0,native-shared16=1|native-shared4=4|native-shared8=3,ordinary,independent,1
 python,cpython,taxi,60,,B,confirmation,8,2,1.0280915387959237,404291.5,native-bank4=1|native-shared16=3|native-shared4=1|native-shared8=3,ordinary,independent,1

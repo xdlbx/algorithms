@@ -1,0 +1,17 @@
+language,w,panel,month,worker,dates,wins,median_paired_ratio,median_candidate_us,median_fastest_us,leading_methods,passed_group,all_groups_passed
+cpp,300,independent,march,A,8,0,1.4909637371420388,10.084896729838919,6.725049522088821,explicit16-u16:1|explicit8-u16:4|stream16-u16:2|stream8-u16:1,0,0
+cpp,300,independent,march,B,8,0,1.4892024687978658,9.919658886894075,6.711103644814403,explicit16-u16:3|stream16-u16:2|stream8-u16:3,0,0
+cpp,300,independent,september,A,8,0,1.510660198968371,11.563323438114125,7.661925502374863,explicit16-u16:4|explicit4-u16:1|stream16-u16:1|stream4-u16:1|stream8-u16:1,0,0
+cpp,300,independent,september,B,8,0,1.5485840504412218,11.552943223300971,7.553248219517692,explicit16-u16:2|explicit8-u16:1|stream16-u16:2|stream4-u16:1|stream8-u16:2,0,0
+cpp,300,all-including-siblings,march,A,8,0,1.4909637371420388,10.084896729838919,6.725049522088821,explicit16-u16:1|explicit8-u16:4|stream16-u16:2|stream8-u16:1,0,0
+cpp,300,all-including-siblings,march,B,8,0,1.4892024687978658,9.919658886894075,6.711103644814403,explicit16-u16:3|stream16-u16:2|stream8-u16:3,0,0
+cpp,300,all-including-siblings,september,A,8,0,1.510660198968371,11.563323438114125,7.661925502374863,explicit16-u16:4|explicit4-u16:1|stream16-u16:1|stream4-u16:1|stream8-u16:1,0,0
+cpp,300,all-including-siblings,september,B,8,0,1.5485840504412218,11.552943223300971,7.553248219517692,explicit16-u16:2|explicit8-u16:1|stream16-u16:2|stream4-u16:1|stream8-u16:2,0,0
+rust,60,independent,march,A,8,8,0.7721264479180467,4.25756154926027,5.460477009619506,freq16-special4:1|freq16-special8:7,1,1
+rust,60,independent,march,B,8,8,0.7746924450378094,4.208238239943977,5.47848576191796,freq16-special8:8,1,1
+rust,60,independent,september,A,8,8,0.7623274200793911,4.70669138046198,6.362252986176568,freq16-special4:1|freq16-special8:7,1,1
+rust,60,independent,september,B,8,8,0.7608772543461838,5.067329856167503,6.3426021426282055,freq16-special8:8,1,1
+rust,60,all-including-siblings,march,A,8,6,0.9881179210071509,4.25756154926027,4.254672456769644,rank16-special:8,0,0
+rust,60,all-including-siblings,march,B,8,6,0.9909330845153734,4.208238239943977,4.265499312069135,rank16-special:8,0,0
+rust,60,all-including-siblings,september,A,8,4,0.9998482012599067,4.70669138046198,4.698590137994157,rank16-special:8,0,0
+rust,60,all-including-siblings,september,B,8,4,0.9979040857036788,5.067329856167503,4.756456696311915,rank16-special:8,0,0

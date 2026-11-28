@@ -12,6 +12,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from public_evidence import PROTOCOLS, validate
 import rank_raster_evidence as rr
@@ -195,6 +196,12 @@ class RankRasterEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"sealed evidence fingerprint"):
             rr.fingerprints(leaf,"rust")
         shutil.copyfile(LEAF/rr.RUST/"packaged-reattest/A-confirmation.csv",raw)
+        challenge = rr.LITERAL / "results/B-rust-confirmation.csv"
+        with (leaf / challenge).open("ab") as f:
+            f.write(b"\n")
+        with self.assertRaisesRegex(ValueError, "fingerprint.*literal-stream-challenge"):
+            rr.fingerprints(leaf, "rust")
+        shutil.copyfile(LEAF / challenge, leaf / challenge)
         (leaf/"rust/src/lib.rs").write_text("// changed production candidate\n")
         with self.assertRaisesRegex(ValueError,"fingerprint"):
             rr.fingerprints(leaf,"rust")
@@ -216,6 +223,71 @@ class RankRasterEvidenceTests(unittest.TestCase):
         del pins[str(rr.RUST/"packaged-reattest/B-confirmation.csv")]
         with self.assertRaisesRegex(ValueError,"missing sealed worker"):
             rr.evaluate(LEAF,"rust",self.exact,pins)
+
+    def test_literal_challenge_is_mandatory_and_has_distinct_processes(self):
+        sealed = rr.fingerprints(LEAF, "rust")
+        for name in ("processes.csv", "results/B-rust-confirmation.csv", "results/A-rust-discovery-schedule.csv"):
+            pins = sealed.copy()
+            del pins[str(rr.LITERAL / name)]
+            with self.subTest(missing=name), self.assertRaisesRegex(ValueError, "missing sealed"):
+                rr.evaluate(LEAF, "rust", self.exact, pins)
+        processes = rr.read_csv(LEAF / rr.LITERAL / "processes.csv")
+        for records in (processes[:-1], [*processes[1:], processes[1]],
+                        [{**processes[0], "process_exit_status": "1"}, *processes[1:]],
+                        [{**processes[0], "raw_file": processes[1]["raw_file"]}, *processes[1:]]):
+            with self.assertRaisesRegex(ValueError, "challenge process"):
+                rr.check_literal_processes(records)
+
+    def test_literal_schedule_requires_all_rivals_and_correct_seed(self):
+        results = LEAF / rr.LITERAL / "results"
+        schedule = rr.read_csv(results / "A-rust-discovery-schedule.csv")
+        raw = rr.read_csv(results / "A-rust-discovery.csv")
+        with self.assertRaisesRegex(ValueError, "worker-specific"):
+            rr.check_literal_schedule(schedule, "B", "discovery")
+        methods = schedule[0]["methods"].split("|")
+        methods.remove("literal8-u16-neon")
+        changed = [{**schedule[0], "methods": "|".join(methods)}, *schedule[1:]]
+        with self.assertRaisesRegex(ValueError, "preregistered comparator"):
+            rr.read_arm(changed, raw, self.exact, "A", "discovery", "rust", True, literal=True)
+        for field, value in (("profile", "1:60"), ("calls", "4"), ("elapsed_ns", "4999999")):
+            changed_raw = [{**raw[0], field: value}, *raw[1:]]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                rr.read_arm(schedule, changed_raw, self.exact, "A", "discovery", "rust", True, literal=True)
+
+    def test_one_losing_challenge_date_vetoes_both_passing_historical_panels(self):
+        target = LEAF / rr.LITERAL / "results/B-rust-confirmation.csv"
+        read = rr.read_csv
+
+        def with_faster_control(path):
+            rows = read(path)
+            if path == target:
+                row = next(r for r in rows if r["method"] == "literal8-u16-neon" and r["id"] == "2019-11-02")
+                row.update(calls="1000", elapsed_ns="5000000")
+            return rows
+
+        pins = rr.fingerprints(LEAF, "rust")
+        with patch.object(rr, "read_csv", side_effect=with_faster_control):
+            self.assertEqual(rr.evaluate(LEAF, "rust", self.exact, pins), set())
+
+    def test_challenge_requires_ten_percent_even_with_eight_strict_wins(self):
+        target = LEAF / rr.LITERAL / "results/A-rust-discovery.csv"
+        read = rr.read_csv
+
+        def with_close_control(path):
+            rows = read(path)
+            if path == target:
+                candidate = {r["id"]: r for r in rows if r["method"] == "rank16-special-skip"}
+                for r in rows:
+                    if r["method"] == "literal8-u16-neon":
+                        baseline = candidate[r["id"]]
+                        # A candidate time fraction of 19/20 gives a strict win on every date.
+                        r.update(calls=str(19 * int(baseline["calls"])),
+                                 elapsed_ns=str(20 * int(baseline["elapsed_ns"])))
+            return rows
+
+        pins = rr.fingerprints(LEAF, "rust")
+        with patch.object(rr, "read_csv", side_effect=with_close_control):
+            self.assertEqual(rr.evaluate(LEAF, "rust", self.exact, pins), set())
 
 
 if __name__ == "__main__":

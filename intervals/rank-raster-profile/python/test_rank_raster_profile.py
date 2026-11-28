@@ -59,6 +59,16 @@ class RankRasterTest(unittest.TestCase):
                 self.assertEqual(binding.profile(array("Q", xs), w), physical(xs, w))
         with self.assertRaises(ValueError):
             binding.profile([0, 1], 0)
+
+        # This machine has eight-byte Q elements. Simulate a platform with
+        # wider unsigned long long values and verify rejection before the FFI.
+        class WiderNativeWord(array):
+            @property
+            def itemsize(self):
+                return 16
+
+        with self.assertRaisesRegex(RuntimeError, "eight bytes"):
+            binding.profile(WiderNativeWord("Q", [1, 2]), 7)
         # Exercise the documented ABI fallback and error translations in isolation.
         self.assertEqual(binding._call(lambda *args: 1, (), [0, 1, 2], 2), physical([0, 1, 2], 2))
         for status, error in ((2, ValueError), (3, MemoryError)):

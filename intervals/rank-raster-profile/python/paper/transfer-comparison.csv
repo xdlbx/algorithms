@@ -1,0 +1,9 @@
+language,cpu_and_data,min_median_time_reduction_percent,max_median_time_reduction_percent,wins,date_worker_pairs
+cpp,M1 Pro  /  yellow taxi,12.481892000000006,16.813508,32,32
+cpp,M1 Pro  /  green taxi,-54.85840504412218,-48.920246879786575,0,32
+cpp,AMD EPYC  /  yellow taxi,1.5656419000000033,1.6268210999999977,11,16
+cpp,Intel Xeon  /  yellow taxi,-21.459767000000006,-20.399858799999993,0,16
+rust,M1 Pro  /  yellow taxi,25.911600837257954,29.018678529668783,32,32
+rust,M1 Pro  /  green taxi,16.372017599466016,19.512680068321032,32,32
+rust,AMD EPYC  /  yellow taxi,10.903283100000005,14.189393800000005,12,16
+rust,Intel Xeon  /  yellow taxi,7.560190799999999,10.806950800000003,12,16

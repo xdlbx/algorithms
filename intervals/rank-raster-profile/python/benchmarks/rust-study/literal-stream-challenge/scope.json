@@ -1,0 +1,23 @@
+{
+  "study": "yellow-release-veto",
+  "method_count": 41,
+  "independent_count": 28,
+  "sibling_count": 12,
+  "candidate": "rank16-special-skip",
+  "width": 60,
+  "n": 32768,
+  "workers": [
+    "A",
+    "B"
+  ],
+  "minimum_calls": 5,
+  "minimum_aggregate_ns": 5000000,
+  "time_statistic": "elapsed_ns / calls computed by fixture per worker",
+  "compiler": "rustc 1.95.0 aarch64-apple-darwin -C opt-level=3 -C target-cpu=native",
+  "host": "Apple M1 Pro",
+  "kernel_sha256": "b10af198e87a6a04f1c05dff5c1e944f8cda29aa5dbf7ea83d758f2d7b4041aa",
+  "fallback_sha256": "fec64c3d4025920f629b32ba881d7628b5ded1d4698610539c3bedfc873ac209",
+  "additional_control_sha256": "a84f8ca894a3c896b28c2ab4dedf717134c9bcc7ecfb62e5bd073f221dca7d32",
+  "all_relative_periods_fixed": true,
+  "process_provenance": "Four separate worker invocations; all check=True returned; process IDs and wall-clock start/end were not captured."
+}

@@ -6,13 +6,21 @@ When many sorted events share integer timestamps, can we compute the busiest-bin
 
 ## Performance comparisons
 
-C++ qualified at 300 seconds. The shipped C++ header used 12.5% to 16.8% less median elapsed time across its four worker/month groups. Rust qualified at 60 seconds with at least 29.8% lower median time in both studies. Python, Ruby and Java remain research-only.
+On Apple M1 Pro with 32,768 yellow-taxi pickups per date, C++ qualified at 300 seconds and Rust at 60 seconds. In the final fixed-loop comparisons the shipped packages used 12.5% to 16.8% less median elapsed time in C++ and 25.9% to 29.0% less in Rust. Python, Ruby and Java remain research-only.
 
 [![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
 Each cell is the lower confirmation-worker median of fastest competing time divided by candidate time on the same inputs. Above 1.00× favors the candidate. The chart conservatively includes the original and subsequent package or competitor checks. A release also requires every paired date to favor the candidate and median elapsed time to fall by at least 10% in both arms. [Chart values and all runtime rows](python/paper/comparisons.csv)
 
-[Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust and standalone-crate rerun](python/benchmarks/rust-study/) · [Python and Ruby bindings](python/benchmarks/bindings/)
+[Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust crate trials](python/benchmarks/rust-study/) · [Final Rust fixed-loop challenge](python/benchmarks/rust-study/literal-stream-challenge/) · [Python and Ruby bindings](python/benchmarks/bindings/)
+
+### Hardware and workload transfer
+
+The same Rust crate also won all 16 green-taxi dates in both workers on M1 Pro. With 4,096 pickups per date and the additional hand-unrolled controls, median time fell 16.4% to 19.5%. C++ lost all 32 green-taxi comparisons. On Linux x86-64, C++ won 11 of 32 yellow-taxi comparisons and Rust won 24 of 32. Both missed the rule on AMD EPYC and Intel Xeon. Each architecture measured the same package source.
+
+[![Median elapsed-time changes by processor and input](python/paper/transfer-comparison.png)](python/paper/transfer-comparison.png)
+
+[Green-taxi recipes and results](python/benchmarks/green-taxi-transfer/) · [Linux hardware and all timing data](python/benchmarks/linux-x86/) · [Chart values](python/paper/transfer-comparison.csv)
 
 ## Source and package usage
 
@@ -30,9 +38,9 @@ Each cell is the lower confirmation-worker median of fastest competing time divi
 |---|---|---|
 | Python | Research only | Neither the pure Python function nor its native binding passed a width and representation across both workers. Packed native won 84 of 128 measured date/width races. |
 | Java | Research only | The first panel favored Java at three widths. Hand-unrolled four- and eight-stream histograms erased the advantage at every width. |
-| Rust | [v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-rust-v0.1.0) | Qualified only at 60 seconds against independent methods. The standalone crate lost one date at 300 seconds. The original study excluded 900 seconds, and both excluded 3,600. |
+| Rust | [v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-rust-v0.1.0) | Qualified at 60 seconds on Apple M1 Pro after a separate hand-unrolled 4/8/16-stream Rust challenge. The standalone crate lost one date at 300 seconds. Earlier panels excluded 900 and 3,600 seconds. |
 | Ruby | Research only | Neither the pure Ruby method nor its native binding passed a width and representation across both workers. Packed native won 60 of 128 measured date/width races. |
-| C++ | [v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-cpp-v0.1.0) | Qualified only at 300 seconds. The bounds-checked package missed the rule at 60 and 3,600 seconds. A prior fixed-loop comparison excluded 900 seconds. |
+| C++ | [v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-cpp-v0.1.0) | Qualified at 300 seconds on Apple M1 Pro. The checked package missed the rule at 60 and 3,600 seconds. A prior fixed-loop comparison excluded 900 seconds. |
 
 Independent algorithms determine the release gate. Timing tables retain same-algorithm implementation variants, including those faster than the selected implementation. Each released language uses its own annotated tag and checked offline ZIP. Unreleased revisions can be pinned by full Git commit. [Machine-readable eligibility](python/paper/eligibility.json)
 
@@ -50,7 +58,7 @@ A second study used opposing ranks to stably merge two sorted streams of keys an
 
 ## Verification and tests
 
-From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true RankRasterProfile.lean`. The language guides contain runnable tests. [Measured Python and Ruby code coverage](python/paper/test-coverage.csv). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
+From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true RankRasterProfile.lean`. The language guides contain runnable tests. The Python and Ruby modules reached 100% of measured executable lines and branches, with Minitest and RSpec each instrumented independently. The native kernels have separate differential tests. [Coverage counts](python/paper/test-coverage.csv) · [Reproduce the coverage runs](../../sorting/exact-slot-sort/python/paper/INTERVAL-TESTS.md). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
 
 ## Benchmarks and reproduction
 
@@ -58,10 +66,10 @@ February and October 2019 taxi data informed implementation development. Timed q
 
 The Python and Ruby experiments timed native and managed entry points on ordinary arrays and prepacked buffers. Both primary runtimes ran two workers on every public date. PyPy, Cython, YJIT, ZJIT and JRuby received a smaller diagnostic panel. Only the two full primary panels can support a Python or Ruby release from this study. Real input conversion, return conversion, result allocation and foreign-call overhead are included.
 
-[Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust and standalone-crate rerun](python/benchmarks/rust-study/) · [Python and Ruby bindings](python/benchmarks/bindings/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+[Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust crate trials](python/benchmarks/rust-study/) · [Final Rust fixed-loop challenge](python/benchmarks/rust-study/literal-stream-challenge/) · [Python and Ruby bindings](python/benchmarks/bindings/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
 
 ## Related work
 
-Prefix scans, empirical cumulative distributions, direct-address tables and SIMD scans are established techniques. We claim an exact application and measured implementation result for dense repeated integer times. Neither these experiments nor the prior-art search establishes a first discovery or a speed advantage for all event streams.
+Prefix scans, empirical cumulative distributions, direct-address tables and SIMD scans are established techniques. A right insertion point also yields the cumulative count and is timed in our NumPy panel. Bose et al. studied translating grids to optimize threshold occupancy. We claim an exact application and measured implementation result for dense repeated integer times. Neither these experiments nor the prior-art search establishes a first discovery or a speed advantage for all event streams.
 
-[NYC TLC, provider-submitted trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Blelloch (1990), Prefix Sums and Their Applications](https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf) · [Arm ACLE, Advanced SIMD intrinsics](https://arm-software.github.io/acle/neon_intrinsics/advsimd.html) · [Scott (1985), Averaged Shifted Histograms](https://doi.org/10.1214/aos/1176349654) · [Naus (1965), the largest cluster of points on a line](https://doi.org/10.1080/01621459.1965.10480810)
+[NYC TLC, provider-submitted trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Blelloch (1990), Prefix Sums and Their Applications](https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf) · [Arm ACLE, Advanced SIMD intrinsics](https://arm-software.github.io/acle/neon_intrinsics/advsimd.html) · [Scott (1985), Averaged Shifted Histograms](https://doi.org/10.1214/aos/1176349654) · [Naus (1965), the largest cluster of points on a line](https://doi.org/10.1080/01621459.1965.10480810) · [NumPy, searchsorted and right insertion points](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) · [Bose et al., Translating a Regular Grid over a Point Set](https://cglab.ca/~morin/publications/facility/placement-cgta.pdf)
