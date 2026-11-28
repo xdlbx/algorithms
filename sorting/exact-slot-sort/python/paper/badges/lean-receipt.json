@@ -11,6 +11,19 @@
   ],
   "files": [
     {
+      "path": "compression/line-seek/LineSeek.lean",
+      "role": "algorithm",
+      "sha256": "f8afdfe9ccb8a1ca26e21153fea3fcdb9b0c9426dbf3d99754a0421b0bdb0c81",
+      "exit_code": 0,
+      "axiom_queries": 4,
+      "lean_output": [
+        "'LineSeek.indexedFrame_valid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'LineSeek.dense_residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'LineSeek.directory_jump' depends on axioms: [propext, Quot.sound]",
+        "'LineSeek.indexedArchive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
       "path": "graphs/road-frontier-tiles/RoadFrontierTiles.lean",
       "role": "algorithm",
       "sha256": "9932139a6b1a5d729425bad2d8e6d5a7db95efa42a9c15087312e50beb38d07d",

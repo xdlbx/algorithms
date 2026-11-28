@@ -2,7 +2,7 @@
 
 [![CC0 1.0 Universal for original work](sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Latest native tests of the released C++ and Rust packages](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=research%2Fplatform-checks)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Aresearch%2Fplatform-checks) [![Native source tests on six platforms](sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](sorting/exact-slot-sort/python/release/platforms/matrix.md)
 
-Runnable code, Lean proofs and performance comparisons for 12 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
+Runnable code, Lean proofs and performance comparisons for 13 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
 
 ## Released implementations
 
@@ -20,7 +20,7 @@ Runnable code, Lean proofs and performance comparisons for 12 studies. [Fastest 
 Both releases missed the speed threshold on the tested AMD and Intel Linux machines. The comparison covers 16 dates per taxi service. Each range spans two months and two runs. [Yellow-taxi measurements](intervals/rank-raster-profile/python/benchmarks/) · [Green-taxi measurements](intervals/rank-raster-profile/python/benchmarks/green-taxi-transfer/) · [Linux replication](intervals/rank-raster-profile/python/benchmarks/linux-x86/)
 
 > [!IMPORTANT]
-> **Only the two releases above qualified for speed.** The other 58 implementations in the ten full studies and both discovery studies are research only. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
+> **Only the two releases above qualified for speed.** The other 58 implementations in the ten full studies and all three discovery studies are research only. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
 
 ![Elapsed-time changes for C++ and Rust across Apple, AMD, and Intel processors on two taxi workloads](intervals/rank-raster-profile/python/paper/transfer-comparison.png)
 
@@ -52,6 +52,10 @@ A catalog can intersect two lists of product IDs to show how many items are both
 ### Which breadth-first search is fastest for road-network hop distances?
 
 A map editor can use hop counts to find the junctions within two road segments. On the Pennsylvania road graph, an ordinary frontier or FIFO queue led at every tested source. Tiling took **35.9–37.5% more time**. [Road Frontier Tiles and alternatives](graphs/road-frontier-tiles/) · [Tested C++ traversals](graphs/road-frontier-tiles/cpp/discovery/traversal.hpp)
+
+### How do I read a few lines from a compressed log?
+
+An on-call engineer can use a sparse row index to read the lines around an error. On the HDFS workloads we measured, fixed-byte seekable Zstandard was faster and stayed within the storage budget. [Line Seek study](compression/line-seek/) · [Fastest measured frame sizes](compression/line-seek/ruby/benchmarks/results/summary.csv)
 
 ## Using and verifying a result
 

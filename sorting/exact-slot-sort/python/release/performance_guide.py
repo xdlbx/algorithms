@@ -239,6 +239,26 @@ def road_section():
             + link(INDEX, "Stanford SNAP road network", "https://snap.stanford.edu/data/roadNet-PA.html"))
 
 
+def log_section():
+    leaf = ROOT / "compression/line-seek"
+    result = leaf / "ruby/benchmarks/results/summary.csv"
+    rows = data(result)
+    expected = {(w, str(i)) for w in ("A", "B") for i in range(8)}
+    if len(rows) != 16 or {(row["worker"], row["fixture"]) for row in rows} != expected:
+        raise ValueError("Incomplete Line Seek discovery")
+    if any(row["candidate_eligible"] != "0" or not row["fastest_control_by_median"].startswith("zstd-")
+           for row in rows):
+        raise ValueError("Review the Line Seek recommendation after its result changes")
+    sizes = sorted({int(row["fastest_control_by_median"].split("-")[1].split(".")[0]) for row in rows})
+    choices = " or ".join(f"{size} KiB" for size in sizes)
+    return ("## Line Seek\n\nFor short excerpts from HDFS logs, fixed-byte seekable Zstandard with a sparse row index "
+            f"led both Ruby workers on Apple M1 Pro. The quickest layouts used {choices} frames, depending on "
+            "the fixture. Line Seek was slower and exceeded the 110% storage budget on every fixture. "
+            + link(INDEX, "Worked example and comparison", leaf / "README.md") + " · "
+            + link(INDEX, "Per-fixture controls", result) + " · "
+            + link(INDEX, "Seekable Zstandard", "https://github.com/facebook/zstd/tree/v1.5.7/contrib/seekable_format"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="update the index and generated sorting verdicts")
@@ -246,7 +266,7 @@ def main():
     sorts, best_times = sorting_guides(args.write)
     preface = f"""# Which algorithm was fastest?
 
-Rank Raster Profile qualified in Rust and C++ on the documented Apple M1 Pro taxi workloads. Use the tables below to choose a method for a particular input and runtime. [Release results](../../../../README.md#released-implementations) · [Time windows](#counting-and-profiling-time-intervals) · [Set intersections](#bracket-count) · [Road graphs](#road-frontier-tiles)
+Rank Raster Profile qualified in Rust and C++ on the documented Apple M1 Pro taxi workloads. Use the tables below to choose a method for a particular input and runtime. [Release results](../../../../README.md#released-implementations) · [Time windows](#counting-and-profiling-time-intervals) · [Set intersections](#bracket-count) · [Road graphs](#road-frontier-tiles) · [Compressed logs](#line-seek)
 
 ## Sorting integers
 
@@ -258,9 +278,9 @@ The counting methods use the known key bound. The PBBS study used five rounds pe
 """
     sections = [preface.rstrip(), *sorts.values(),
                 "## Counting and profiling time intervals\n\nA counter reports how many clock alignments stay within one capacity limit. A profile reports the full distribution of peaks.",
-                *interval_sections(), intersection_section(), road_section()]
+                *interval_sections(), intersection_section(), road_section(), log_section()]
     apply(INDEX, "\n\n".join(sections) + "\n", args.write)
-    print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and two discovery pilots.")
+    print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and three discovery pilots.")
 
 
 if __name__ == "__main__":

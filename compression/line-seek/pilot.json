@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "algorithm": "line-seek",
+  "stage": "discovery",
+  "qualified": [],
+  "evidence": "ruby/benchmarks/results/summary.csv"
+}

@@ -1,6 +1,6 @@
 # Which algorithm was fastest?
 
-Rank Raster Profile qualified in Rust and C++ on the documented Apple M1 Pro taxi workloads. Use the tables below to choose a method for a particular input and runtime. [Release results](../../../../README.md#released-implementations) · [Time windows](#counting-and-profiling-time-intervals) · [Set intersections](#bracket-count) · [Road graphs](#road-frontier-tiles)
+Rank Raster Profile qualified in Rust and C++ on the documented Apple M1 Pro taxi workloads. Use the tables below to choose a method for a particular input and runtime. [Release results](../../../../README.md#released-implementations) · [Time windows](#counting-and-profiling-time-intervals) · [Set intersections](#bracket-count) · [Road graphs](#road-frontier-tiles) · [Compressed logs](#line-seek)
 
 ## Sorting integers
 
@@ -168,3 +168,7 @@ A search interface displaying the number of items that pass two filters needs th
 A map editor can find the two-segment neighborhood of a junction by asking for the minimum hop count to every vertex. [Junction example](../../../../graphs/road-frontier-tiles/README.md#what-problem-does-this-solve)
 
 **Research only.** For complete single-source hop distances on the Pennsylvania SNAP road network, tiling the level frontier took 35.9% and 37.5% more time at the paired medians. The ordinary level frontier or FIFO queue led every source in both workers. The experiment included the dense distance-vector output from GAPBS and SuiteSparse/LAGraph. [Fastest tested C++ queue and frontier](../../../../graphs/road-frontier-tiles/cpp/discovery/traversal.hpp) · [Source-by-source timing](../../../../graphs/road-frontier-tiles/cpp/discovery/results/pairs.csv) · [Stanford SNAP road network](https://snap.stanford.edu/data/roadNet-PA.html)
+
+## Line Seek
+
+For short excerpts from HDFS logs, fixed-byte seekable Zstandard with a sparse row index led both Ruby workers on Apple M1 Pro. The quickest layouts used 128 KiB or 512 KiB frames, depending on the fixture. Line Seek was slower and exceeded the 110% storage budget on every fixture. [Worked example and comparison](../../../../compression/line-seek/README.md) · [Per-fixture controls](../../../../compression/line-seek/ruby/benchmarks/results/summary.csv) · [Seekable Zstandard](https://github.com/facebook/zstd/tree/v1.5.7/contrib/seekable_format)

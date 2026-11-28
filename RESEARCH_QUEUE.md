@@ -4,8 +4,7 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| Active | **10** (5×2)<br>Effort&nbsp;4 | [Read lines around an error in archived logs.](#indexed-log-windows) |
-| 1 | **8** (4×2)<br>Effort&nbsp;2 | [Match each wind sample to its latest station report.](#asof-clock-repair) |
+| **1 · next** | **8** (4×2)<br>Effort&nbsp;2 | [Match each wind sample to its latest station report.](#asof-clock-repair) |
 | 2 | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
 | 3 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
 | 4 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
@@ -15,14 +14,11 @@
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
 
-The active experiment keeps its slot. Ranks apply to the ready work behind it.
-
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Active | 2 | 5 | 5 | 2 | 4 | 10 | `indexed-log-windows` · Read sparse line ranges from compressed operational logs (compression) · [1](https://github.com/logpai/loghub) · [2](https://github.com/facebook/zstd/tree/dev/contrib/seekable_format) · [3](https://www.htslib.org/doc/bgzip.html) |
 | 1 | 4 | 3 | 4 | 2 | 2 | 8 | `asof-clock-repair` · Match wind observations to the preceding station record (searching) · [1](https://www.ndbc.noaa.gov/historical_data.shtml) · [2](https://www.ndbc.noaa.gov/data/historical/cwind/buzm3c2023.txt.gz) · [3](https://www.ndbc.noaa.gov/data/historical/stdmet/buzm3h2023.txt.gz) · [4](https://www.ndbc.noaa.gov/data/historical/cwind/desw1c2024.txt.gz) · [5](https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz) · [6](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html) · [7](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html) · [8](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) |
 | 2 | 3 | 4 | 4 | 2 | 2 | 8 | `capped-exact-quantiles` · Select exact pageview quantiles with a bounded histogram (selection) · [1](https://dumps.wikimedia.org/other/pageviews/readme.html) · [2](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [3](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/) · [4](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [5](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) |
 | 3 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) |
@@ -31,12 +27,13 @@ The active experiment keeps its slot. Ranks apply to the ready work behind it.
 
 </details>
 
-1 active · 5 ready · 0 blocked · 2 closed.
+0 active · 5 ready · 0 blocked · 3 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
 
 - **Closed.** [Show how many products match two catalog filters.](#bracket-count)
+- **Closed.** [Read lines around an error in archived logs.](#indexed-log-windows)
 - **Closed.** [Find disconnected road junctions and count hops to reachable ones.](#road-frontier-tiles)
 
 </details>
@@ -65,21 +62,6 @@ Effort is 1 for a small local pilot, 2 for a pilot feasible in one cycle, and 4�
 ## Experiments
 
 Each example gives a small input and the answer a caller needs.
-
-<a name="indexed-log-windows"></a>
-
-### Sparse reads of compressed logs · compression · Ruby
-
-An alert points to line 80,000 of an archived job log. To see what led to the failure, the on-call engineer needs lines 79,969–80,000 in order, with their original line endings.
-
-<details>
-<summary>Inputs, controls and decision rule</summary>
-
-**API and hypothesis.** `read_lines(archive, first, count)` returns the exact source bytes of that run of lines, including original delimiters. An incident investigator may inspect several short windows in a large archive. Try independently decodable frames that end on a line boundary, with finer row offsets only in frames containing unusually many short lines. Fixed frames, seek tables and blocked gzip are established techniques. The proposed saving is fewer bytes decoded per sparse row query within the same storage budget. [Seekable Zstandard](https://github.com/facebook/zstd/tree/dev/contrib/seekable_format) · [BGZF and its index](https://www.htslib.org/doc/bgzip.html)
-
-**Decision and cost.** Use Loghub HDFS v1 for discovery and Blue Gene/L for confirmation. Take the first eight consecutive blocks of 32,768 lines per source. Freeze 64 deterministic random starts and range lengths of 1 and 32 before timing. Compare multiple frame sizes of seekable Zstandard, BGZF with a row index, and a fixed-frame version of the candidate with the same Ruby binding. A plain file with a newline index is an additional speed and space reference. Charge every index byte against a predeclared cap of 110% of single-frame Zstandard level 3. Measure archive construction and separately time opening plus a full query batch and querying an open archive. Apply the 10% gate to the predeclared open-archive batch against the fastest fitting rival. Report full sizes and build times, including alternatives outside the cap. A win applies to repeated sparse reads on a warm local archive. Estimate two cycles for the adapters and both datasets. [Loghub corpus, access terms and original downloads](https://github.com/logpai/loghub)
-
-</details>
 
 <a name="asof-clock-repair"></a>
 
@@ -233,5 +215,22 @@ Sorting the frontier and testing GAPBS and LAGraph controls also failed to rescu
 **Decision and cost.** Use all edges of Stanford SNAP's Pennsylvania road graph for discovery and California for confirmation. Symmetrize and deduplicate consistently. Retain original vertex-ID order. Pick eight roots per graph at the midpoints of eight equal-count strata of sorted nonisolated IDs. Use a simple FIFO oracle to verify every output distance. The primary is a repeated-root, single-thread query from each library's prepared representation. Report construction time, graph and workspace bytes, and each implementation's default parallel run separately. Freeze the tile width before discovery. Apply the 10% gate across all eight roots in each arm. Small frontiers and poorly localized IDs can make extra bookkeeping slower. The result would concern hop counts on this road input class. These SNAP inputs are outside the official GAP scoring suite. Estimate one to two cycles. [Pennsylvania road network](https://snap.stanford.edu/data/roadNet-PA.html) · [California road network](https://snap.stanford.edu/data/roadNet-CA.html)
 
 On November 28, 2026, the first expanded ranking selected **Road Frontier Tiles**. It tied sparse compressed-log reads at 10 points. A smaller estimated discovery effort broke the tie. The graph experiment starts with Pennsylvania road junctions and reserves California for independent confirmation. The selection log initially transposed the state names. It was corrected to match the original queue entry before either graph was opened. [Correction and timestamp](https://github.com/xdlbx/algorithms/commit/cdb1e5a280744599dc778de08518fbff2b950038) [Pennsylvania workload](https://snap.stanford.edu/data/roadNet-PA.html) · [GAP Benchmark Suite](https://github.com/sbeamer/gapbs) · [Published test plan](https://github.com/xdlbx/algorithms/blob/9fb8faccb9f647139a474d31fc712a1df094dd74/graphs/road-frontier-tiles/cpp/discovery/PLAN.md)
+
+</details>
+
+<a name="indexed-log-windows"></a>
+
+### Sparse reads of compressed logs · compression · Ruby
+
+An alert points to line 80,000 of an archived job log. To see what led to the failure, the on-call engineer needs lines 79,969–80,000 in order, with their original line endings.
+
+**Closed at discovery.** Line Seek took 2.25–2.26× the median paired time of the fastest eligible controls and exceeded the storage limit on all eight HDFS fixtures. [Study and faster controls](compression/line-seek/)
+
+<details>
+<summary>Inputs, controls and decision rule</summary>
+
+**API and hypothesis.** `read_lines(archive, first, count)` returns the exact source bytes of that run of lines, including original delimiters. An incident investigator may inspect several short windows in a large archive. Try independently decodable frames that end on a line boundary, with finer row offsets only in frames containing unusually many short lines. Fixed frames, seek tables and blocked gzip are established techniques. The proposed saving is fewer bytes decoded per sparse row query within the same storage budget. [Seekable Zstandard](https://github.com/facebook/zstd/tree/dev/contrib/seekable_format) · [BGZF and its index](https://www.htslib.org/doc/bgzip.html)
+
+**Decision and cost.** Use Loghub HDFS v1 for discovery and Blue Gene/L for confirmation. Take the first eight consecutive blocks of 32,768 lines per source. Freeze 64 deterministic random starts and range lengths of 1 and 32 before timing. Compare multiple frame sizes of seekable Zstandard, BGZF with a row index, and a fixed-frame version of the candidate with the same Ruby binding. A plain file with a newline index is an additional speed and space reference. Charge every index byte against a predeclared cap of 110% of single-frame Zstandard level 3. Measure archive construction and separately time opening plus a full query batch and querying an open archive. Apply the 10% gate to the predeclared open-archive batch against the fastest fitting rival. Report full sizes and build times, including alternatives outside the cap. A win applies to repeated sparse reads on a warm local archive. Estimate two cycles for the adapters and both datasets. [Loghub corpus, access terms and original downloads](https://github.com/logpai/loghub)
 
 </details>

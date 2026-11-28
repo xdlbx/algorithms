@@ -30,9 +30,10 @@
       "title": "Read sparse line ranges from compressed operational logs",
       "application": "Read lines around an error in archived logs.",
       "category": "compression",
-      "stage": "active",
+      "stage": "closed",
       "claimant": "Algorithms research chat",
       "claimed": "2026-11-28",
+      "closed": "2026-11-28",
       "reach": 2,
       "depth": 5,
       "likelihood": 2,
@@ -40,9 +41,15 @@
       "evidence": [
         "https://github.com/logpai/loghub",
         "https://github.com/facebook/zstd/tree/dev/contrib/seekable_format",
-        "https://www.htslib.org/doc/bgzip.html"
+        "https://www.htslib.org/doc/bgzip.html",
+        "https://github.com/xdlbx/algorithms/blob/main/compression/line-seek/ruby/benchmarks/results/summary.csv"
       ],
-      "rationale": "Repeated short reads from logs with millions of events can make decoding expensive (depth 5). Seekable Zstandard and BGZF already skip whole blocks, so the remaining opportunity is to decode fewer bytes within a block (likelihood 2)."
+      "rationale": "Repeated short reads from logs with millions of events can make decoding expensive (depth 5). Seekable Zstandard and BGZF already skip whole blocks, so the remaining opportunity is to decode fewer bytes within a block (likelihood 2).",
+      "refinement": {
+        "strongest_check": "Lean proves byte-exact checkpoint and cross-frame slicing under the decoding and frame-boundary invariants. Two Ruby workers replayed every query and compared with real seekable Zstandard and BGZF at pinned settings.",
+        "next_question": "Can a different archive layout keep compression context while limiting how far the decoder must run to return a short query?",
+        "reopen_when": "An independently justified layout or measured workload can plausibly reduce both decoding time and frame overhead. Removing checkpoints alone exceeded the storage cap in seven of eight discovery fixtures."
+      }
     },
     {
       "id": "asof-clock-repair",
