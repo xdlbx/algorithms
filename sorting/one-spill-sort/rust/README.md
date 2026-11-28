@@ -1,4 +1,8 @@
-# OneSpillSort in Rust
+# One-Spill Sort in Rust
+
+[Algorithm guide](../README.md) · [Research paper](../One-Spill-Sort.pdf)
+
+## Overview and API
 
 Use a mutable u64 slice. The function writes the sorted words back into the slice and returns the selected route. A signed i64 can be encoded as (x as u64) ^ (1u64 << 63), and the inverse transform recovers the signed result.
 
@@ -34,6 +38,18 @@ cargo run
 
 The local package version is 0.1.0. Its [Cargo manifest](Cargo.toml) excludes research tables and fixture files from the package.
 
-## Registry releases
+## Tests
+
+Run the checks from this directory.
+
+```sh
+cargo test --locked
+```
+
+## Version and registry
 
 Version 0.1.0 is available from this checkout. If a release is published to crates.io, this section will identify its verified crate name and version. The local-package instructions above are available now.
+
+## Benchmarks
+
+The [shared Rust sorting benchmark](../../exact-slot-sort/rust/benchmarks/README.md) describes the workload, controls, timing protocol and results.

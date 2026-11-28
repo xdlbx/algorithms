@@ -1,4 +1,8 @@
-# Python experiments
+# Python sorting benchmarks
+
+[Algorithm guide](../../README.md) · [Python implementation](../README.md) · [Research paper](../../Exact-Slot-Sort.pdf)
+
+## Overview
 
 Five standalone Python implementations sort an existing list of unsigned 64-bit integers. Their public function, `sort_in_place(keys)`, mutates the supplied list and returns the route taken. Keys in the documented domain are a precondition. Python's arbitrary-precision integer arithmetic preserves all 64 bits. The candidates call CPython's `list.sort` on fallback.
 
@@ -16,7 +20,7 @@ python3 sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py sorting/ex
 
 The checks compare results and execution routes with independent reference calculations on 20,168 inputs per implementation. They cover exhaustive short arrays, zero and maximal uint64 values, duplicate keys, both hole positions for one-spill repair, multiple collisions, and translated strata with non-power-of-two widths. Each algorithm directory contains a standalone test entry.
 
-## Benchmarks and representation
+## Methods and verification
 
 `python-list-sort` calls the installed CPython's adaptive stable list sorter. NumPy's named quicksort, heapsort and stable modes run on contiguous uint64 arrays. The NumPy documentation describes integer stable sorting with radix sort. `numpy-bounded-histogram-or-stable` is a study baseline, using a count array when the integer range has at most 4n entries, otherwise NumPy stable sort. The histogram subtracts the uint64 minimum before conversion to signed relative counts. [CPython sorting notes](https://github.com/python/cpython/blob/v3.12.13/Objects/listsort.txt) · [NumPy sort kinds](https://numpy.org/doc/stable/reference/generated/numpy.sort.html)
 
@@ -25,7 +29,7 @@ The checks compare results and execution routes with independent reference calcu
 
 The benchmark checks each fixture's SHA-256, permutes block order within each repetition, and randomizes algorithm order inside each block. Every algorithm receives the same values in the same order. Fixture reads, initial copies, and comparison with a fully sorted reference occur outside the timed method call. Scratch allocation, fallback and write-back inside the sort are included. Python uses `perf_counter_ns`. Repetition zero warms all methods and is discarded. Each reported result has an exact key-for-key output check. The CSV records five measured repetitions per family and size. Runs used the shared experiment lock on the desktop host, without affinity pinning or deliberate cache flushing.
 
-## Recorded result
+## Recorded results
 
 At least one candidate had a lower median than Python list.sort in 21 of the 44 family-size cells. The best conversion-inclusive comparator beat all five candidates in each cell. On shuffled aligned jitter at 262,144 keys, the one-spill candidate took 103.4 ns/key, Python list.sort 220.4 ns/key, and the quickest NumPy list-to-list result 67.5 ns/key. The separately timed typed-array comparator reached 26.4 ns/key. These are medians of five runs per method on one machine.
 

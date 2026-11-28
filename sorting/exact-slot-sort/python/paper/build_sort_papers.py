@@ -12,12 +12,11 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 ROOT=Path(__file__).resolve().parents[4]
-LANGS=('cpp','java','rust','python','ruby')
-DISPLAY=dict(cpp='C++',java='Java',rust='Rust',python='Python',ruby='Ruby')
+from paper_style import LANGUAGE_ORDER as LANGS, DISPLAY, TEAL, INK, MUTED, LIGHT, ORANGE
+from paper_style import text, right, para, section, rule, header, footer, source, comparison_plot
 SCENARIOS={'aligned_jitter':'Aligned jitter','half_shift':'Half-cell translation','nondyadic_jitter':'Jitter, spacing 7,501','nondyadic_triple':'Forced triple, spacing 5','one_late':'One late collision','two_late':'Two late collisions','many_pairs':'Many disjoint pairs','one_triple':'One triple','uniform64':'Uniform uint64','low_cardinality':'Low cardinality','sorted':'Already sorted','reverse':'Reverse order','nearly_sorted':'1% adjacent swaps','dense':'Dense distinct','stride_three':'Stride three','skewed_outliers':'Skew + extreme outliers','trace_minutes':'Meter clock, minutes','trace_seconds':'Meter clock, seconds','trace_voltage':'Measured voltage'}
 STUDIES=[json.loads(p.read_text()) for p in sorted((ROOT/'sorting').glob('*/python/paper/study.json'))]
 CANDIDATES={s['slug'] for s in STUDIES}
-TEAL=HexColor('#08786E');INK=HexColor('#17303A');MUTED=HexColor('#4E656E');LIGHT=HexColor('#D9E5E5');GREY=HexColor('#F1F6F5');ORANGE=HexColor('#B05D2F')
 SETUPS={
 'cpp':'Apple Clang 17.0.0, C++20, -O3 and native CPU tuning. The panel includes libc++ std::sort and prescan, TimSort, Ska Sort, VQSort, byte LSD radix, raw and compressed counting, and a matched histogram bucket sort.',
 'java':'Amazon Corretto 25, primitive long arrays encoding uint64. Baselines include JDK sequential and parallel sort with timed sign normalization, a signed sort plus rotation, fastutil primitive radix, byte LSD, compressed counting and matched buckets. The parallel JDK baseline uses the common pool.',
@@ -54,47 +53,13 @@ def cell(lang,fam,n,candidate):
         baseline=best,baseline_ns=elapsed[best],ratio=elapsed[best]/elapsed[candidate],
         paired_min=min(ratios),paired_median=median(ratios),paired_max=max(ratios),
         typed=ty or '',typed_ns=elapsed[ty] if ty else '',route=' / '.join(sorted(ROUTES[lang,fam,n,candidate])))
-def text(c,x,y,msg,size=10,font='Helvetica',color=INK):
-    c.setFont(font,size);c.setFillColor(color);c.drawString(x,y,str(msg))
-def right(c,x,y,msg,size=10,font='Helvetica',color=INK):
-    c.setFont(font,size);c.setFillColor(color);c.drawRightString(x,y,str(msg))
-def para(c,x,top,width,msg,size=11,leading=15,font='Times-Roman',color=INK):
-    s=ParagraphStyle('p',fontName=font,fontSize=size,leading=leading,textColor=color)
-    q=Paragraph(escape(msg),s);_,h=q.wrap(width,9999);q.drawOn(c,x,top-h);return top-h
-def section(c,y,label,msg,width=500):
-    text(c,54,y,label,13.5,'Helvetica-Bold');return para(c,54,y-9,width,msg)-18
-def rule(c,y,x1=54,x2=558,color=LIGHT):
-    c.setStrokeColor(color);c.setLineWidth(.55);c.line(x1,y,x2,y)
-def header(c,group,title,sub=None):
-    text(c,54,742,group.upper(),8.4,'Helvetica-Bold',TEAL)
-    y=para(c,54,719,510,title,28,32,'Times-Bold')
-    if sub:y=para(c,54,y-7,510,sub,14,18,'Times-Italic',MUTED)
-    return y-24
-def footer(c,title,pg):
-    rule(c,41);text(c,54,26,title,8,'Helvetica',MUTED);right(c,558,26,str(pg),8,color=MUTED);c.showPage()
-def source(c,x,y,label,url):
-    text(c,x,y,label,8.5,'Helvetica',TEAL);c.linkURL(url,(x,y-2,x+c.stringWidth(label,'Helvetica',8.5),y+9),relative=0)
 def langpage(c,s,lang,pg):
     slug=s['slug']; y=header(c,'Performance / '+DISPLAY[lang],DISPLAY[lang]+' performance')
     y=para(c,54,y,504,SETUPS[lang],10.5,13.5)-13
-    y=para(c,54,y,504,'Figure. Median baseline time divided by candidate time at 65,536 keys. Right of 1 means the candidate finished sooner. Each page uses its own logarithmic scale. Each row uses the quickest baseline with matching input and output types. Times in the last column are candidate ns/key.',10,13)-17
+    y=para(c,54,y,504,'Figure. Median of paired baseline/candidate time ratios at 65,536 keys. Right of 1 means the candidate finished sooner. Each page uses its own logarithmic scale. Each row uses the quickest baseline with matching input and output types. Times in the last column are candidate ns/key.',10,13)-17
     vals=[cell(lang,f,65536,slug) for f in SCENARIOS]
-    lg=[math.log2(v['ratio']) for v in vals];a=min(-2,math.floor(min(lg)));b=max(2,math.ceil(max(lg)))
-    left,end=177,341
-    pos=lambda t:left+(math.log2(t)-a)/(b-a)*(end-left)
-    rowh=17;top=y-23;bottom=top-rowh*(len(vals)-1)-6
-    text(c,54,y,'Input',8.2,'Helvetica-Bold',MUTED);text(c,360,y,'Fastest baseline',8.2,'Helvetica-Bold',MUTED);right(c,558,y,'ns/key',8.2,'Helvetica-Bold',MUTED)
-    ticks=sorted(set([a,0,b]+[i for i in range(a+1,b) if i%2==0]))
-    for i in ticks:
-        t=2**i; xx=pos(t);c.setStrokeColor(TEAL if i==0 else LIGHT);c.setLineWidth(.9 if i==0 else .45);c.line(xx,bottom,xx,y-7)
-        label=f'{t:g}x' if i>=0 else f'1/{2**(-i)}'
-        right(c,xx+5,y,label,7,color=MUTED)
-    for i,v in enumerate(vals):
-        yy=top-i*rowh; xx=pos(v['ratio']);zero=pos(1)
-        text(c,54,yy-2,SCENARIOS[v['family']],8.15)
-        c.setFillColor(TEAL if xx>=zero else ORANGE);c.rect(min(xx,zero),yy-1,max(.8,abs(zero-xx)),3.1,stroke=0,fill=1);c.circle(xx,yy+.5,2.3,stroke=0,fill=1)
-        text(c,360,yy-2,ABBR.get(v['baseline'],v['baseline']),8.1);right(c,558,yy-2,f"{v['candidate_ns']:.2f}",8.3)
-    y=bottom-20
+    chart_rows=[(SCENARIOS[v['family']],v['paired_median'],ABBR.get(v['baseline'],v['baseline']),f"{v['candidate_ns']:.2f}") for v in vals]
+    y=comparison_plot(c,y,chart_rows,'ns/key')
     text(c,54,y,'At 262,144 keys',12,'Helvetica-Bold'); y-=18
     text(c,54,y,'Input',8.2,'Helvetica-Bold',MUTED);right(c,291,y,'Candidate',8.2,'Helvetica-Bold',MUTED);right(c,370,y,'Best baseline',8.2,'Helvetica-Bold',MUTED);text(c,395,y,'Baseline method',8.2,'Helvetica-Bold',MUTED)
     for f in ('aligned_jitter','nondyadic_triple','uniform64'):
@@ -175,7 +140,7 @@ def large_page(c, study, page_number):
     assert set(data) == {(f, lang) for f in LARGE_FAMILIES for lang in PACKAGE_LANGS}
     assert all(int(r['n']) == 1048576 and int(r['measured_count']) == 3 for r in data.values())
     y = header(c, 'Million-key experiment', 'What changes at 1,048,576 keys?')
-    y = para(c,54,y,504,'Seven workloads each used a warm-up input and three measured seeds. Each language sorted the same 64-bit keys. The figures below use median elapsed time for the fastest comparable baseline divided by this algorithm’s median. A ratio above 1 favors this algorithm. Small margins are sensitive to timing noise.',11,15)-21
+    y = para(c,54,y,504,'Seven workloads each used a warm-up input and three measured seeds. Each language sorted the same 64-bit keys. The figures below use the median of the three paired time ratios, fastest comparable baseline divided by candidate. A ratio above 1 favors this algorithm. Small margins are sensitive to timing noise.',11,15)-21
     xx = [271,357,444,532]
     text(c,54,y,'Workload',9,'Helvetica-Bold',MUTED)
     for lang,x in zip(PACKAGE_LANGS,xx):
@@ -185,7 +150,7 @@ def large_page(c, study, page_number):
         y -= 24
         text(c,54,y,label,9.5)
         for lang,x in zip(PACKAGE_LANGS,xx):
-            ratio = float(data[family,lang]['ratio'])
+            ratio = float(data[family,lang]['paired_median'])
             shade = TEAL if ratio > 1.05 else ORANGE if ratio < 0.95 else MUTED
             right(c,x,y,f'{ratio:.2f}x',10,'Helvetica-Bold',shade)
     y -= 30
@@ -208,11 +173,85 @@ def large_page(c, study, page_number):
     assert y>45, (title,y)
     footer(c,title,page_number)
 
+def compiler_pages(c, study, algo):
+    title = study['title']
+    compiler = algo/'cpp/compiler-study'
+    with (compiler/'summary.csv').open() as handle:
+        rows = {(r['family'],int(r['n'])):r for r in csv.DictReader(handle)
+                if r['profile']=='O3-native' and r['method']=='mean-certified'}
+    assert len(rows)==14
+    y = header(c,'Native code generation','Replacing division inside the scatter')
+    y = section(c,y,'Invariant divisor','With B = 2^64, choose m = floor((B-1)/W) once per array. Let p = floor(xm/B), the high word of an unsigned product. The exact bucket is p plus one if x - pW is at least W, or p otherwise. Here x is the offset from the minimum key. This lower reciprocal works for every word x and positive word W.')
+    y = section(c,y,'One range check for the whole input','When W > 1, let M = m+1 and e = MW-B. If R*e < B for the observed span R, every offset x in [0,R] has bucket floor(xM/B). An upper word multiply then suffices. Lean checks both quotient identities and the high-word certificate using the low word of MW. Width one uses the identity. Division by invariant integers and bounded-numerator reciprocals are established techniques.')
+    y = section(c,y,'Compiler and experiment','Apple Clang 17 on an M1 Pro compiled generic and native ARM64 targets at O2 and O3. The generated scatter loops contained one UDIV for the original, one UMULH plus correction for the generic lower reciprocal, and one UMULH for the certified upper reciprocal. The identity path used neither. We timed 4,928 complete sorts across 11 methods and checked 6,198,300 quotients and 2,003 full-sort differentials in a sanitizer build.')
+    text(c,54,y,'Original divide time / certified sorter time',12,'Helvetica-Bold');y-=17
+    text(c,54,y,'Workload',8.8,'Helvetica-Bold',MUTED);right(c,359,y,'65,536 keys',8.8,'Helvetica-Bold',MUTED);right(c,526,y,'262,144 keys',8.8,'Helvetica-Bold',MUTED);rule(c,y-5)
+    descriptions={'trace_seconds':'Meter timestamps','trace_voltage':'Meter voltage','nondyadic_strata':'Nonbinary strata','fullspan_strata':'Full-span strata','near_max':'Near uint64 maximum','dense':'Dense keys','uniform64':'Uniform random words'}
+    for f,label in descriptions.items():
+        y-=16;text(c,54,y,label,9.3)
+        for n,x in [(65536,359),(262144,526)]:
+            v=float(rows[f,n]['median_divide_over_method']);right(c,x,y,f'{v:.3f}x',9.3,color=TEAL if v>1 else ORANGE)
+    y-=20
+    y=para(c,54,y,504,'Ratios are medians of eight paired observations at O3 with native tuning. Removing a divide helped some strata and slowed the 65,536-key clock input. A separate 560-call libdivide comparison likewise favored different methods across inputs. The default keeps the original divide.',10,13)-13
+    source(c,54,y,'Lemire et al. (2021), Integer division by constants: optimal bounds.','https://doi.org/10.1016/j.heliyon.2021.e07442')
+    source(c,54,y-14,'Compiler source, assembly counts, paired timings and full comparison panel.','https://github.com/xdlbx/algorithms/tree/main/sorting/mean-width-pair-sort/cpp/compiler-study')
+    assert y>62
+    footer(c,title,11)
+
+    with (algo/'python/benchmarks/native-binding/summary.csv').open() as handle:
+        ffi={(r['language'],r['family'],r['contract'],int(r['n'])):r for r in csv.DictReader(handle)}
+    y=header(c,'Calling from Python and Ruby','What an optimized kernel saves end to end')
+    y=section(c,y,'Matched foreign-function control','Python and Ruby called a Clang O3 C++ implementation through a small C interface. A second entry point ran C++ standard sort through the same boundary. Ordinary list and Array calls include both conversions and writing the result back. Separate measurements used an existing uint64 NumPy array or mutable packed Ruby bytes. The C++ core copied into and out of its vector for every call.')
+    y=section(c,y,'Five families, two sizes','Five measured fixtures followed one warm-up. Each final output was checked against an independent sort. The table uses 262,144 keys per input. It shows median end-to-end ns/key and the median paired time ratio of the fastest eligible library to the compiled Mean-Width call. The full diagnostic contains 1,200 method timings.')
+    text(c,54,y,'Ordinary lists and arrays',12,'Helvetica-Bold');y-=18
+    text(c,54,y,'Family',9,'Helvetica-Bold',MUTED)
+    for x,h in [(281,'Python ns/key'),(352,'Ratio'),(482,'Ruby ns/key'),(550,'Ratio')]:
+        right(c,x,y,h,8.5,'Helvetica-Bold',MUTED)
+    rule(c,y-5)
+    for f in ('trace_seconds','trace_voltage','stride_three','uniform64','skewed_outliers'):
+        y-=20;text(c,54,y,SCENARIOS[f],9.5)
+        for lang,x,b in [('python',281,352),('ruby',482,550)]:
+            r=ffi[lang,f,'object',262144]
+            v=float(r['paired_library_over_ffi'])
+            right(c,x,y,format(float(r['ffi_ns_per_key']),'.2f'),9.5)
+            right(c,b,y,f'{v:.2f}x',9.5,color=TEAL if v>1 else ORANGE)
+    y-=28
+    y=section(c,y,'Where the remaining time goes','On shuffled meter seconds, the end-to-end foreign call was 3.58x as fast as the pure Python implementation and 4.07x as fast as the pure Ruby implementation. About 88 percent of the end-to-end time was outside the foreign call in each runtime. An existing NumPy uint64 array took 4.91 ns/key and an existing packed Ruby byte string took 4.59 ns/key. Each packed result has its own input and output contract.')
+    y=section(c,y,'Why the input still matters','The same native call lost on meter voltage. Repeated values force a collision fallback and give histogram or tally controls an advantage. Data representation and fast-path eligibility both matter to a usable package. These figures measure the study bridge. Package wrappers with additional validation have their own costs.')
+    source(c,54,y,'Native study source, exact compiler flags, matching controls, raw timings and reproducible fixtures.','https://github.com/xdlbx/algorithms/tree/main/sorting/mean-width-pair-sort/python/benchmarks/native-binding')
+    assert y>46
+    footer(c,title,12)
+
+    with (algo/'python/benchmarks/native-binding/package-summary.csv').open() as handle:
+        public={(r['language'],r['family'],int(r['n'])):r for r in csv.DictReader(handle)}
+    assert len(public)==20
+    y=header(c,'Package implementation','What users get from the native API')
+    y=section(c,y,'An opt-in, versioned call','The Python wheel and Ruby gem expose an optional checked native sorter for ordinary lists and Arrays. The standalone C++20 shared library implements ABI version 1 and can be built from the release sources. Conversion and in-place writeback are charged to the call. The default API remains available in each language.')
+    y=section(c,y,'Matched input and output','This panel times the actual package entry point on the same five workload families as the study bridge. Candidate, pure implementation and established controls receive the same keys. Each displayed ratio is the median of five paired library/candidate times at 262,144 keys. Values above 1 favor the package.')
+    for lang in ('python','ruby'):
+        text(c,54,y,DISPLAY[lang]+' package',12,'Helvetica-Bold');y-=18
+        for x,h in [(54,'Input'),(203,'Native ns/key'),(293,'Library ns/key'),(394,'Library/native'),(491,'Pure/native')]:
+            text(c,x,y,h,8.5,'Helvetica-Bold',MUTED)
+        rule(c,y-5)
+        for f in ('trace_seconds','trace_voltage','stride_three','uniform64','skewed_outliers'):
+            r=public[lang,f,262144];y-=16
+            text(c,54,y,SCENARIOS[f],9)
+            right(c,251,y,format(float(r['native_ns_per_key']),'.2f'),9)
+            right(c,346,y,format(float(r['library_ns_per_key']),'.2f'),9)
+            v=float(r['paired_library_over_public'])
+            right(c,445,y,f'{v:.2f}x',9,color=TEAL if v>1 else ORANGE)
+            right(c,534,y,format(float(r['paired_pure_over_public']),'.2f')+'x',9)
+        y-=25
+    y=section(c,y,'Practical limits','Moving the inner loop into compiled code changes its cost. The public wrapper still validates and transports data, and those costs depend on the runtime. Users can compare these full-call results with the separately timed prepacked study. Measurements are from one ARM64 machine. Public installation guides document the source build and the tested ABI.')
+    source(c,54,y,'Versioned API measurements, baseline names and all original method timings.','https://github.com/xdlbx/algorithms/blob/main/sorting/mean-width-pair-sort/python/benchmarks/native-binding/package-results.md')
+    assert y>46
+    footer(c,title,13)
+
 def build(s):
     slug=s['slug'];algo=ROOT/'sorting'/s['folder'];folder=algo/'python/paper'
     output=algo/(s['stem']+'.pdf');c=Canvas(str(output),pagesize=(612,792),invariant=1)
     c.setTitle(s['title']+' — '+s['subtitle']);c.setAuthor('Codex')
-    y=header(c,'Sorting / research preprint • 27 November 2026',s['title'],s['subtitle'])
+    y=header(c,'Sorting / research preprint / 27 November 2026',s['title'],s['subtitle'])
     y=section(c,y,'Research question',s['problem'])
     y=section(c,y,'Algorithm',s['algorithm'])
     y=section(c,y,'Verified result',s['theorem'])
@@ -240,6 +279,8 @@ def build(s):
     if s['folder']=='mean-width-pair-sort':
         missing_page(c,s,folder)
     large_page(c,s,10 if s['folder']=='mean-width-pair-sort' else 9)
+    if s['folder']=='mean-width-pair-sort':
+        compiler_pages(c,s,algo)
     c.save()
     cells=sorted({(lang,f,n) for lang,f,n,m in RAW if m==slug})
     rows=[cell(lang,f,n,slug) for lang,f,n in cells]

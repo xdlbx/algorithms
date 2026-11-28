@@ -1,4 +1,8 @@
-# PhaseWindowCounter in Ruby
+# Phase Window Counter in Ruby
+
+[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf)
+
+## Overview and API
 
 Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64.
 
@@ -26,11 +30,19 @@ gem install --local "$GEM_HOME/phase-window-counter-0.1.0.gem" --no-document
 
 The local gem specification is [phase-window-counter.gemspec](phase-window-counter.gemspec).
 
-## Registry releases
+## Tests
+
+Run the checks from this directory.
+
+```sh
+ruby test_counter.rb
+```
+
+## Version and registry
 
 Version 0.1.0 is available from this checkout. If a release is published to RubyGems, this section will identify its verified gem name and version. The local-package instructions above are available now.
 
-## Benchmark and verification notes
+## Benchmarks
 
 `PhaseWindowCounter.count(keys, w, c)` takes presorted unsigned 64-bit integer keys, a positive uint64 width, and a positive capacity, returning the exact number of phases. The function reads its input without mutation. Ruby Integer supplies exact endpoint arithmetic. The first scan intersects the nonwrapping allowed intervals. The second stores clipped forbidden intervals from wrapping windows, then sorts and merges them.
 
@@ -46,6 +58,6 @@ The recorded run used arm64 CRuby 4.0.6 with YJIT disabled and CSV 3.3.5. The te
 
 The comparison methods include a sorted signed-endpoint event sweep, a dense phase difference array, a bitset implemented with Ruby Integers, and direct per-phase binning. The bitset uses binary string digit count for the final population count. The dense array runs when width ≤262,144, the bitset when width ≤262,144 and width × max(1,n−c) ≤2³¹, and direct binning when width ≤16,384 and width × max(1,n) ≤4,000,000. The event sweep and candidate always run. These cutoffs keep dense allocations and enumeration bounded for billion- and trillion-scale widths.
 
-## Recorded result
+### Recorded result
 
 The candidate had the lowest median of the eligible methods in 10 of 24 family-size cells and beat the full event sweep in 18 of 24. At 32,768 keys with a shared admissible interval, its median was 4.04 ms versus 10.97 ms for the best baseline, the dense difference array. In the dense-exclusion family, the difference array was faster. Cell counts compare four-trial medians and include narrow differences.

@@ -5,6 +5,6 @@ Gem::Specification.new do |spec|
   spec.authors = ['Algorithm study contributors']
   spec.summary = 'MeanWidthPairSort for lists of unsigned 64-bit keys.'
   spec.required_ruby_version = '>= 2.7'
-  spec.files = ['lib/mean_width_pair_sort.rb', 'README.md']
+  spec.files = ['lib/mean_width_pair_sort.rb', 'lib/mean_width_pair_sort/native.rb', 'README.md']
   spec.require_paths = ['lib']
 end

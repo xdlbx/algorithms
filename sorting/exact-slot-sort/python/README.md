@@ -1,6 +1,10 @@
-# ExactSlotSort in Python
+# Exact Slot Sort in Python
 
-Pass a mutable Python list of integer keys in the inclusive range 0 through 2⁶⁴−1. The function mutates that list and returns the selected route. Signed 64-bit integer keys can be encoded by adding 2⁶³ to each mathematical value. Subtract 2⁶³ after sorting to recover the signed keys. Keep the payload separately if reconstructing associated records. 
+[Algorithm guide](../README.md) · [Research paper](../Exact-Slot-Sort.pdf)
+
+## Overview and API
+
+Pass a mutable Python list of integer keys in the inclusive range 0 through 2⁶⁴−1. The function mutates that list and returns the selected route. Signed 64-bit integer keys can be encoded by adding 2⁶³ to each mathematical value. Subtract 2⁶³ after sorting to recover the signed keys. The scalar API returns only sorted keys. Keep record identities with a separate, explicitly defined tie policy if you need to recover payload order. 
 
 Run the commands from this language directory with Python 3.9 or newer.
 
@@ -27,6 +31,18 @@ python3 -m venv "$env_dir"
 
 The local distribution is `exact-slot-sort`, version 0.1.0. The manifest is [pyproject.toml](pyproject.toml).
 
-## Registry releases
+## Tests
+
+Run the checks from this directory.
+
+```sh
+python3 test_exact_slot_sort.py
+```
+
+## Version and registry
 
 Version 0.1.0 is available from this checkout. If a release is published to PyPI, this section will identify its verified distribution name and version. The local-package instructions above are available now.
+
+## Benchmarks
+
+The [shared Python sorting benchmark](benchmarks/README.md) describes the workload, controls, timing protocol and results.

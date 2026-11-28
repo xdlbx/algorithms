@@ -1,5 +1,9 @@
 # Mean-Width Pair Sort with missing source cells
 
+[Algorithm guide](../../../README.md) · [Python implementation](../../README.md) · [Research paper](../../../Mean-Width-Pair-Sort.pdf)
+
+## Overview
+
 This companion experiment tests a separate 60,000-key matrix. The original five-language 44-cell experiment is unchanged. See [the latency and acceptance table](results.md) for all fifteen language/workload combinations and [the paired-repetition figures](comparison.csv) for the matching and typed baselines.
 
 | Workload | Construction | Measured geometry |
@@ -12,7 +16,7 @@ The omissions in the first workload are imposed experimentally. The archived tim
 
 The existing C++, Java, Rust, Python and Ruby study drivers received the same files on the same Apple M1 Pro. Each language ran under the shared timing lock with a fresh discarded warm-up per case and five measured input shuffles. Each timed output passed its harness's full element-for-element comparison. The C++ panel contained 14 total methods, Java 12, Rust 10, Python 14 and Ruby 10, giving 900 timed calls. Allocation, fallback and writing the output are inside the original timing windows. Python and Ruby compare ordinary list/Array round trips with those container types and report typed-only baselines separately. The matched baseline in each table row is selected among the noncandidate methods for that language. The short Java replay has limited JVM warm-up. Ratios are descriptive measurements on one host.
 
-## Replay
+## Reproduce
 
 Use the same language environments and build commands documented in the five [original language panels](../../../../exact-slot-sort). In particular, build a C++ benchmark executable, the Rust release sort-study executable, and the Java Benchmark classes with the pinned fastutil jar. Python requires NumPy and Ruby requires the Numo and CSV gems. Provide the finished binaries to run.py and use a scratch directory to store generated inputs and repeat measurements. Run from this directory.
 

@@ -1,5 +1,9 @@
 # Million-key sorting and key-type study
 
+[Algorithm guide](../../../README.md) · [Python implementation](../../README.md) · [Research paper](../../../Exact-Slot-Sort.pdf)
+
+## Overview
+
 All five candidates in Java, Rust, Python and Ruby sort seven families of **1,048,576 unsigned 64-bit keys**. The study also exercises signed integers, finite binary64 values, and fixed-width byte identifiers through documented order-preserving encodings. These encodings are prepared before timing. Each timed method accepts and returns its native unsigned-key container. The corpus is separate from the original 44-cell experiment.
 
 | Family | Original domain and construction | What is checked |
@@ -31,7 +35,7 @@ Every family has one discarded warm-up and three measured repetitions. Synthetic
 - [Method timings](method-summary.csv), [route frequencies](route-counts.csv), and [raw trials](raw) retain all observed methods and decisions. The five candidate names in the CSV are the original study IDs mapped to their publication directories in the [sorting harness README](../README.md).
 - [Type probes](type-probes.csv) records actual dynamic and compile-time outcomes. The [fixture manifest](fixture-manifest.csv) pins every generated input by SHA-256. Large binary fixtures are regenerated in a scratch directory.
 
-## Replay
+## Reproduce
 
 From this directory, use the Java, Rust, Python and Ruby environments described in the corresponding Exact Slot Sort benchmark READMEs. Build the Java Benchmark classes with the pinned fastutil jar, and build the Rust sort-study executable in release mode with native CPU tuning. Ruby needs Numo NArray Alternative 0.12.0 and CSV 3.3.5. Python needs NumPy 2.5.5. The reference run used CPython 3.12.13, CRuby 4.0.6 with YJIT disabled, Corretto 25, and rustc 1.95.0.
 
@@ -53,3 +57,7 @@ python3.12 type_checks.py --ruby "$STUDY_RUBY" --rustc /path/to/rustc \
 ```
 
 All input generation, hash checks, decoding to the harness's native container, reference sorting and output comparisons take place outside the timer. The timing interval covers each sorting method and its internal allocation, fallback and write-back. The results do not measure end-to-end sorting of a boxed float list or string-record array.
+
+## Recorded results
+
+All 966 measured output vectors matched their full references. Only the timestamp-strata family produced a lower candidate median than the fastest matching-container baseline in Java, Rust or Ruby. In Java, One-Spill Sort took 2.40 ns/key against 5.31 for matched buckets. In Rust it took 2.93 against 6.77. In Ruby, Exact Slot Sort took 90.97 against 110.91 for the Numo round trip. In Python, the fastest candidate on that family took 118.53, compared with 69.04 for NumPy's conversion-inclusive quicksort. On real voltage, compressed counting took 1.19 ns/key in Java and 0.82 in Rust, ahead of every candidate. Eighty probes recorded native uint64 success and observed unsupported-input behavior across all five implementations in the four languages.

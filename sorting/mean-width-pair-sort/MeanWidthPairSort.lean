@@ -739,3 +739,41 @@ end MeanWidthPair.Reciprocal
 
 #print axioms MeanWidthPair.Reciprocal.corrected_eq_div
 #print axioms MeanWidthPair.Reciprocal.certified_eq_div
+namespace MeanWidthPair.Reciprocal
+
+/-- The native certificate stores the reciprocal error in a single unsigned word
+and tests the high word of its product with the inclusive maximum offset. -/
+theorem certified_machine_words (B w x R : Nat) (hb : 1 < B) (hw : 1 < w)
+    (hwB : w < B) (hx : x ≤ R) (hR : R < B) :
+    let M := (B-1)/w+1
+    let e := (M*w)%B
+    M < B ∧ e = M*w-B ∧ (R*e/B=0 → x*M/B=x/w) ∧ x*M < B*B := by
+  let M := (B-1)/w+1
+  have wpos : 0 < w := by omega
+  have basepos : 0 < B := by omega
+  have mword : M < B := by
+    have h := Nat.div_lt_self (n:=B-1) (by omega) hw
+    dsimp [M]
+    omega
+  obtain ⟨bound,small⟩ := upper_setup B w basepos wpos
+  change B ≤ M*w at bound
+  change M*w-B < w at small
+  have emod : M*w % B = M*w-B := by
+    calc
+      M*w % B = ((M*w-B)+B) % B := by rw [Nat.sub_add_cancel bound]
+      _ = (M*w-B) % B := Nat.add_mod_right _ _
+      _ = M*w-B := Nat.mod_eq_of_lt (by omega)
+  refine ⟨mword,emod,?_,?_⟩
+  · intro cert
+    rw [emod] at cert
+    apply certified_eq_div B w x R basepos wpos hx
+    rcases Nat.div_eq_zero_iff.mp cert with h | h
+    · omega
+    · exact h
+  · calc
+      x*M ≤ B*M := Nat.mul_le_mul_right _ (by omega)
+      _ < B*B := Nat.mul_lt_mul_of_pos_left mword basepos
+
+end MeanWidthPair.Reciprocal
+
+#print axioms MeanWidthPair.Reciprocal.certified_machine_words

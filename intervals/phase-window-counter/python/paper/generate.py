@@ -185,6 +185,5 @@ if __name__=="__main__":
         print("32k",[(r["family"],r["baseline"],round(r["candidate_median_ns"]/1000,1),
              round(r["baseline_median_ns"]/1000,1),round(r["median_paired_baseline_over_candidate"],2)) for r in rec if r["n"]==32768])
     if "--pdf" in sys.argv:
-        with tempfile.TemporaryDirectory() as out:
-            subprocess.run(["tectonic","--outdir",out,"paper.tex"],cwd=HERE,check=True)
-            shutil.copy2(Path(out)/"paper.pdf",STUDY/"Phase-Window-Counter.pdf")
+        from build_paper import build
+        build()

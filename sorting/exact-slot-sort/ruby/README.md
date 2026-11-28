@@ -1,6 +1,10 @@
-# ExactSlotSort in Ruby
+# Exact Slot Sort in Ruby
 
-Pass a mutable Array of Integer keys in the inclusive range 0 through 2⁶⁴−1. The method sorts that array in place and returns the selected route. Signed 64-bit integer keys can be encoded by adding 2⁶³ to each mathematical value. Subtract 2⁶³ after sorting to recover the signed keys. Keep the payload separately if reconstructing associated records. 
+[Algorithm guide](../README.md) · [Research paper](../Exact-Slot-Sort.pdf)
+
+## Overview and API
+
+Pass a mutable Array of Integer keys in the inclusive range 0 through 2⁶⁴−1. The method sorts that array in place and returns the selected route. Signed 64-bit integer keys can be encoded by adding 2⁶³ to each mathematical value. Subtract 2⁶³ after sorting to recover the signed keys. The scalar API returns only sorted keys. Keep record identities with a separate, explicitly defined tie policy if you need to recover payload order. 
 
 Run these commands from this language directory with Ruby 2.7 or newer.
 
@@ -28,6 +32,18 @@ gem install --local "$GEM_HOME/exact-slot-sort-0.1.0.gem" --no-document
 
 The local gem specification is [exact-slot-sort.gemspec](exact-slot-sort.gemspec).
 
-## Registry releases
+## Tests
+
+Run the checks from this directory.
+
+```sh
+ruby test_sorter.rb
+```
+
+## Version and registry
 
 Version 0.1.0 is available from this checkout. If a release is published to RubyGems, this section will identify its verified gem name and version. The local-package instructions above are available now.
+
+## Benchmarks
+
+The [shared Ruby sorting benchmark](benchmarks/README.md) describes the workload, controls, timing protocol and results.

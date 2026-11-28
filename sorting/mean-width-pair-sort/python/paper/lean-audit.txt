@@ -10,3 +10,4 @@
 'MeanWidthPair.missing_strata_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeanWidthPair.Reciprocal.corrected_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeanWidthPair.Reciprocal.certified_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanWidthPair.Reciprocal.certified_machine_words' depends on axioms: [propext, Classical.choice, Quot.sound]
