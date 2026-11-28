@@ -28,3 +28,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 release-queue/publish.py
+      - name: Record remote verification
+        if: ${{ hashFiles('release-queue/manifest.json') != '' }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add release-receipts/
+          if ! git diff --cached --quiet; then
+            git commit -m "Record verified GitHub language releases and withdrawn aggregate versions"
+            git push origin HEAD:refs/heads/release-operations
+          fi

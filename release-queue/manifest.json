@@ -1,0 +1,55 @@
+{
+  "migration": true,
+  "commit": "63bc7a93e7c3dac07ce7f686d8ca03a3a8b33bc2",
+  "releases": {
+    "anchor-mask-counter-java-v0.1.1": {
+      "title": "Anchor Mask Counter for Java 0.1.1",
+      "sha256": "25da3db2b433ae260a7da4bb4e351ab7e64aeabdebc24e5b39ec45b03117c273"
+    },
+    "any-spacing-pair-sort-java-v0.1.1": {
+      "title": "Any-Spacing Pair Sort for Java 0.1.1",
+      "sha256": "a52afb3ed0f3625b0c02cb018f68287c38358dfe02aabb50e67e85deedd19207"
+    },
+    "mean-width-pair-sort-python-v0.1.1": {
+      "title": "Mean-Width Pair Sort for Python 0.1.1",
+      "sha256": "62b4e1505def8b6bd7ed5b525b2eb26ccd16092ed78c8a7fb3f673e72019f6fb"
+    },
+    "mean-width-pair-sort-java-v0.1.1": {
+      "title": "Mean-Width Pair Sort for Java 0.1.1",
+      "sha256": "d17edeb17e75dd3199838abcfea022a1a9d2a76e359969cab6b716c580a44e84"
+    },
+    "mean-width-pair-sort-ruby-v0.1.1": {
+      "title": "Mean-Width Pair Sort for Ruby 0.1.1",
+      "sha256": "ef204e423366035a6e3d92c28c058e03982863b297bc5392d01f76130948dfdd"
+    },
+    "mean-width-pair-sort-cpp-v0.1.1": {
+      "title": "Mean-Width Pair Sort for C++ 0.1.1",
+      "sha256": "5d0ff2ee77f0383693769dcdb4ae90ee569d0453bc3cc09250c47547b641fe7a"
+    },
+    "one-spill-sort-java-v0.1.1": {
+      "title": "One-Spill Sort for Java 0.1.1",
+      "sha256": "17b14b576f1ee43078b20b8f3d410c755a22a0ee6839cf57c694e29a6f84ac7f"
+    },
+    "one-spill-sort-rust-v0.1.1": {
+      "title": "One-Spill Sort for Rust 0.1.1",
+      "sha256": "3275e3f319ef99a86f155f214fbf5a11430058b30d8da12fdf190f2325a5e31d"
+    },
+    "one-spill-sort-cpp-v0.1.1": {
+      "title": "One-Spill Sort for C++ 0.1.1",
+      "sha256": "17214902fa2c4370fdb124d8910a1ae8cf6eb1e3a367705a49806a8d7fa500e1"
+    },
+    "twin-bucket-sort-cpp-v0.1.1": {
+      "title": "Twin-Bucket Sort for C++ 0.1.1",
+      "sha256": "d557e98ae98837e84b375a0ed3976aaaf729a0e4085a0b751cfafe5802ac2ac0"
+    }
+  },
+  "legacy": {
+    "anchor-mask-counter-v0.1.0": "257c6f913d16176ce3d662f4905190ea96e4b427",
+    "phase-window-counter-v0.1.0": "9c478d0efadc74daab1f19c8125e343b6b6dfe3e",
+    "any-spacing-pair-sort-v0.1.0": "9dbfee6392ac43d694e56cb3e32603b95ad769f6",
+    "exact-slot-sort-v0.1.0": "0c0957078185d83a51ac0ea5e5be696bec12661e",
+    "mean-width-pair-sort-v0.1.0": "4a0a23123fe132002d00af30661d6556f17a5035",
+    "one-spill-sort-v0.1.0": "68a1df3bb6d951074190d7eff8e7aad2df0848b2",
+    "twin-bucket-sort-v0.1.0": "3ca06e25476fdc6e066c131ac7e2e4344716e07c"
+  }
+}
