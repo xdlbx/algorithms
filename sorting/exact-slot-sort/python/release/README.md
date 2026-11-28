@@ -4,7 +4,7 @@ Each qualified algorithm and language has an independent version, annotated sour
 
 ## Private prelaunch lifecycle
 
-While this repository is private and prelaunch, individual language releases may be added, withdrawn and reinstated as often as the evidence warrants. A prior withdrawal leaves the port eligible for future evaluation under the current benchmark rule. Record each change in the algorithm README, paper and release receipt. Assign a fresh version to a changed build so an existing or historical pin always identifies its original content. Revisit the withdrawal policy with the owner at public launch.
+While this repository is private and prelaunch, individual language releases may be added, withdrawn and reinstated as often as the evidence warrants. A prior withdrawal leaves the port eligible for future evaluation under the current benchmark rule. Record each change in the algorithm README, paper and release receipt. Assign a fresh version to a changed build so an existing or historical pin always identifies its original content. After public launch, keep every published release, tag and downloadable asset available at its original version. Correct or deprecate earlier performance claims in the documentation. Ship code changes as new versions.
 
 ## Release evidence
 
