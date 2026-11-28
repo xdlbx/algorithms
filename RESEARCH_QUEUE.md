@@ -4,32 +4,34 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| **1 · next** | **10** (5×2)<br>Effort&nbsp;4 | [Read lines around an error in archived logs.](#indexed-log-windows) |
-| 2 | **8** (4×2)<br>Effort&nbsp;2 | [Match each wind sample to its latest station report.](#asof-clock-repair) |
-| 3 | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
-| 4 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
-| 5 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
-| 6 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
+| Active | **10** (5×2)<br>Effort&nbsp;4 | [Read lines around an error in archived logs.](#indexed-log-windows) |
+| 1 | **8** (4×2)<br>Effort&nbsp;2 | [Match each wind sample to its latest station report.](#asof-clock-repair) |
+| 2 | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
+| 3 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
+| 4 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
+| 5 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
 
-**Why rank 1?** Repeated short reads from logs with millions of events can make decoding expensive (depth 5). Seekable Zstandard and BGZF already skip whole blocks, so the remaining opportunity is to decode fewer bytes within a block (likelihood 2).
+**Why rank 1?** NOAA publishes overlapping station streams on different observation schedules; regular clocks may predict row indices, but established as-of joins already exploit sorted input.
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
+
+The active experiment keeps its slot. Ranks apply to the ready work behind it.
 
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 2 | 5 | 5 | 2 | 4 | 10 | `indexed-log-windows` · Read sparse line ranges from compressed operational logs (compression) · [1](https://github.com/logpai/loghub) · [2](https://github.com/facebook/zstd/tree/dev/contrib/seekable_format) · [3](https://www.htslib.org/doc/bgzip.html) |
-| 2 | 4 | 3 | 4 | 2 | 2 | 8 | `asof-clock-repair` · Match wind observations to the preceding station record (searching) · [1](https://www.ndbc.noaa.gov/historical_data.shtml) · [2](https://www.ndbc.noaa.gov/data/historical/cwind/buzm3c2023.txt.gz) · [3](https://www.ndbc.noaa.gov/data/historical/stdmet/buzm3h2023.txt.gz) · [4](https://www.ndbc.noaa.gov/data/historical/cwind/desw1c2024.txt.gz) · [5](https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz) · [6](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html) · [7](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html) · [8](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) |
-| 3 | 3 | 4 | 4 | 2 | 2 | 8 | `capped-exact-quantiles` · Select exact pageview quantiles with a bounded histogram (selection) · [1](https://dumps.wikimedia.org/other/pageviews/readme.html) · [2](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [3](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/) · [4](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [5](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) |
-| 4 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) |
-| 5 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) |
-| 6 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) |
+| Active | 2 | 5 | 5 | 2 | 4 | 10 | `indexed-log-windows` · Read sparse line ranges from compressed operational logs (compression) · [1](https://github.com/logpai/loghub) · [2](https://github.com/facebook/zstd/tree/dev/contrib/seekable_format) · [3](https://www.htslib.org/doc/bgzip.html) |
+| 1 | 4 | 3 | 4 | 2 | 2 | 8 | `asof-clock-repair` · Match wind observations to the preceding station record (searching) · [1](https://www.ndbc.noaa.gov/historical_data.shtml) · [2](https://www.ndbc.noaa.gov/data/historical/cwind/buzm3c2023.txt.gz) · [3](https://www.ndbc.noaa.gov/data/historical/stdmet/buzm3h2023.txt.gz) · [4](https://www.ndbc.noaa.gov/data/historical/cwind/desw1c2024.txt.gz) · [5](https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz) · [6](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html) · [7](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html) · [8](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) |
+| 2 | 3 | 4 | 4 | 2 | 2 | 8 | `capped-exact-quantiles` · Select exact pageview quantiles with a bounded histogram (selection) · [1](https://dumps.wikimedia.org/other/pageviews/readme.html) · [2](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [3](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/) · [4](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [5](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) |
+| 3 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) |
+| 4 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) |
+| 5 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) |
 
 </details>
 
-0 active · 6 ready · 0 blocked · 2 closed.
+1 active · 5 ready · 0 blocked · 2 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
