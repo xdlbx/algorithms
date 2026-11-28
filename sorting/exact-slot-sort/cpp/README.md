@@ -47,7 +47,7 @@ ctest --test-dir build --output-on-failure
 
 ## Version and registry
 
-This implementation is available for source use and local testing. Its benchmark results have not qualified for a language release. See the [decision and evidence](../README.md#version-and-installation).
+This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.141x. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

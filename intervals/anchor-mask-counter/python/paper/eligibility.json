@@ -1,29 +1,30 @@
 {
   "schema": 1,
   "algorithm": "anchor-mask-counter",
-  "qualified": [
-    "java"
-  ],
-  "versions": {
-    "java": "0.1.1"
-  },
+  "qualified": [],
+  "versions": {},
   "minimum_median_time_reduction": 0.1,
   "entries": {
     "python": {
       "status": "Unreleased",
-      "reason": "On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.606x with 0/8 winning pairs."
+      "reason": "Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels."
     },
     "java": {
-      "status": "Qualified",
-      "reason": "Warm JVM, ordinary alternating exclusions at 8,192 and 65,536 keys. Across three processes all 48 inputs won. Each process saved 14.0–16.3% median time across the two sizes. Short warm-up lost the first observation at both sizes."
+      "status": "Unreleased",
+      "reason": "The warmed JVM saved 41.1% and 30.6% on 61s meter bins, with 5/6 and 6/6 winning months. No public query passed both panels."
     },
     "rust": {
       "status": "Unreleased",
-      "reason": "On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.973x with 2/8 winning pairs."
+      "reason": "Across eight public event queries, 1 met the paired rule in discovery and 0 in confirmation. No query passed both panels."
     },
     "ruby": {
       "status": "Unreleased",
-      "reason": "On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.958x with 1/8 winning pairs. The original Ruby lead did not replicate."
+      "reason": "Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels."
+    },
+    "go": {
+      "status": "Unreleased",
+      "reason": "Across eight public event queries, 1 met the paired rule in discovery and 0 in confirmation. No query passed both panels."
     }
-  }
+  },
+  "release_evidence": "public-workloads"
 }

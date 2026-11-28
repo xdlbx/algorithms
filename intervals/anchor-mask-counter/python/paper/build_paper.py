@@ -18,7 +18,7 @@ from build_readme_charts import draw_comparison_grid
 
 LANGS = LANGUAGE_ORDER[:4]
 TITLE = "Anchor Mask Counter"
-WEB = "https://github.com/xdlbx/algorithms/tree/anchor-mask-counter-v0.1.0/intervals/anchor-mask-counter"
+WEB = "https://github.com/xdlbx/algorithms/tree/89c6745d151acc00c1d9b53268228d95e5f42660/intervals/anchor-mask-counter"
 BLOB = WEB.replace("/tree/", "/blob/")
 FAMILIES = {
     "early_ordinary":"Early ordinary anchor", "early_wrap":"Early wrapping anchor",
@@ -162,7 +162,7 @@ def write_readme(table, previous, held):
     pilot = csvrows(LEAF/'python/benchmarks/discovery-pilot/timings.csv')
     originals=[int(r['elapsed_ns'])/int(r['calls']) for r in pilot if r['method']=='anchor-mask' and int(r['rep'])>0]
     final=table['python','no_short_empty',n]['candidate_median_ns']
-    lines+=["", f"The first Python prototype spent {median(originals)/1e6:.1f} ms on a million-key query whose first two restrictive windows already contradicted each other. Fusing the contradiction check into discovery reduced the released implementation’s median to {final/1000:.2f} µs on those inputs. This is a before/after diagnostic with different timing batches. [Original scout and trial data](python/benchmarks/discovery-pilot/) · [Final measurements](python/benchmarks/timings.csv)."]
+    lines+=["", f"The first Python prototype spent {median(originals)/1e6:.1f} ms on a million-key query whose first two restrictive windows already contradicted each other. Fusing the contradiction check into discovery reduced the tested implementation’s median to {final/1000:.2f} µs on those inputs. This is a before/after diagnostic with different timing batches. [Original scout and trial data](python/benchmarks/discovery-pilot/) · [Final measurements](python/benchmarks/timings.csv)."]
     start,end="<!-- findings:start -->","<!-- findings:end -->"
     p=LEAF/'README.md'
     before,rest=p.read_text().split(start,1)
@@ -241,7 +241,7 @@ def build():
     y=section(c,y,'Encoding any subset','Choose integers 1 <= d < w and an arbitrary selection among phases 1 through d. Start with the two keys 0,d. For each u from 1 through d, set k = 3+4(u-1) and emit x = kw+u. Emit x+w when u is selected and x+w-1 otherwise. A length-w gap is neutral. A length-(w-1) gap forbids just phase u. The gaps between successive blocks exceed a grid period, so they impose no further restriction. All encoded prefixes have exactly 2+2d keys.')
     y=section(c,y,'Read one bit with a common continuation','For any index r from 1 through d, put K=(3+4d)w. Append K+r-1 and K+r. These two coordinates have a unit gap permitting only phase r, and the preceding gap is neutral for every prefix. The final exact count is one if that phase was selected and zero otherwise. The same two-coordinate suffix works for every selection at a fixed r.')
     y=section(c,y,'A deterministic streaming lower bound','Two different d-bit selections disagree at some r. If an exact left-to-right counter had the same state after both prefixes, the common suffix would force equal answers, contradicting the construction. There must be at least 2^d distinct states and hence at least d bits in a fixed-width state encoding. Every coordinate in the construction is at most (3+4d)w+d. The lower bound applies to uint64 instances whenever that bound fits.')
-    y=section(c,y,'What the proof covers','AnchorPatterns.vector_state_injective machine-checks the injection from Boolean vectors to states of any exact deterministic fold on these bounded sorted inputs. This is an Index-style reduction. The released algorithm may revisit its input, and its constant-space word path assumes random access to sorted keys. The theorem gives a worst-case bound on a one-pass counter.')
+    y=section(c,y,'What the proof covers','AnchorPatterns.vector_state_injective machine-checks the injection from Boolean vectors to states of any exact deterministic fold on these bounded sorted inputs. This is an Index-style reduction. The tested algorithm may revisit its input, and its constant-space word path assumes random access to sorted keys. The theorem gives a worst-case bound on a one-pass counter.')
     source(c,54,y,'Standalone Lean definitions, word-level proofs and streaming construction.',BLOB+'/AnchorMaskCounter.lean')
     assert y>44
     footer(c,TITLE,8)

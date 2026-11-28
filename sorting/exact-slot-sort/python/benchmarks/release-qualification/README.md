@@ -1,4 +1,8 @@
-# Sorting release qualification
+# Original sorting release qualification
+
+**Historical release study.** This panel explains earlier decisions on targeted inputs. The current release rule also requires evidence on applicable independently published workloads. [Current public benchmark evidence](../public-workloads/)
+
+The stronger-control audit revisited every row that qualified in this panel. Five implementation entries retained at least one confirmed workload. The table below preserves the original control set and decisions. [Earlier decisions after retesting](../strengthened-controls/)
 
 Four of the five sorting algorithms demonstrated a repeatable speed advantage on at least one tested language entry point. Exact Slot Sort beat several established controls but did not establish a material advantage over all four sibling algorithms on the same inputs. Its formal proof and empirical results remain valid research evidence. [Algorithm decisions](algorithm-decisions.csv) · [All 27 entry-point decisions](entry-decisions.csv) · [All 14 qualifying workload cells](qualifying-cells.csv)
 

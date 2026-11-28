@@ -41,7 +41,7 @@ The synthetic fixtures construct independent pairs or triples five grid widths a
 ## Methods and measurement
 
 - **anchor-mask** is the candidate implementation for each language. Its discovery scan intersects broad ordinary windows as it searches for the first short witness. If none appears, it uses the saved interval bounds to finish the general case.
-- **phase-window** uses the four kernels from the repository's `phase-window-counter-v0.1.0` tag. The experiment verified that those source files match the tagged versions.
+- **phase-window** uses the four kernels from the original Phase Window Counter revision. The experiment verified those source files against the historical tagged versions. [Pinned source](https://github.com/xdlbx/algorithms/tree/5a4fd70cc1ffc83dc4aa4eb0a688a310f4b1125f/intervals/phase-window-counter)
 - **anchor-scalar** enumerates at most 64 possible phases after the same discovery procedure, stopping at the first failed constraint for each phase. **anchor-difference** uses that same discovery, maintains a live interval, trims addressable edges and records internal exclusions in a small difference array. Its final prefix sum counts survivors.
 - **endpoint-sweep** sorts and sweeps boundary events for the forbidden arcs. **dense-difference** uses a grid-sized array when width ≤65,536. **bitset** uses a full-domain bitset when the same width limit holds and width × max(1, n−capacity) ≤2³¹. **direct** checks the occupancy of each bin at every phase when n × width ≤2,000,000. Language-specific implementations retain the short-circuits used in the Phase Window study.
 

@@ -17,7 +17,7 @@ import tomllib
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from verify_release import NS, eligible, git, identity, manifest, options, ports
+from verify_release import NS, eligible, git, identity, local_ports, manifest, module_path, options, ports
 
 
 def digest(data):
@@ -40,6 +40,13 @@ def sources(port):
         paths += [folder / (name.replace(".", "/") + ".py")
                   for name in project["tool"]["setuptools"]["py-modules"]]
         paths += [folder / project["project"]["readme"]]
+    elif lang == "go":
+        paths += [folder / "go.mod", *folder.glob("*.go")]
+        for name in ("go.sum", "README.md", "LICENSE", "LICENSE.txt"):
+            if (folder / name).is_file():
+                paths.append(folder / name)
+        if not any(p.suffix == ".go" and not p.name.endswith("_test.go") for p in paths):
+            raise ValueError(f"missing public Go package in {folder}")
     elif lang == "ruby":
         paths += list((folder / "lib").rglob("*.rb")) + [folder / "README.md"]
     elif lang == "rust":
@@ -104,8 +111,8 @@ def package_name(port):
     version = port.version
     if port.language == "python":
         return f"{slug.replace('-', '_')}-{version}-py3-none-any.whl"
-    ext = {"java": "jar", "ruby": "gem", "rust": "crate", "cpp": "zip"}[port.language]
-    suffix = "-headers" if port.language == "cpp" else ""
+    ext = {"java": "jar", "ruby": "gem", "rust": "crate", "cpp": "zip", "go": "zip"}[port.language]
+    suffix = {"cpp": "-headers", "go": "-go-source"}.get(port.language, "")
     return f"{slug}-{version}{suffix}.{ext}"
 
 
@@ -148,6 +155,8 @@ def build_package(port, inputs):
     lang, slug = port.language, port.leaf.name
     if lang == "cpp":
         return zipped(cpp_package_files(inputs))
+    if lang == "go":
+        return zipped(inputs)
     with TemporaryDirectory() as td:
         work = Path(td)
         stage = work / "project"
@@ -187,13 +196,16 @@ def build_package(port, inputs):
 def verify_package(port, package, inputs):
     """Check the actual payload and version metadata, even when a build cache is reused."""
     lang, slug = port.language, port.leaf.name
-    if lang in ("cpp", "java", "python"):
+    if lang in ("cpp", "go", "java", "python"):
         members = zip_members(package)
     else:
         members = tar_members(package)
     if lang == "cpp":
         if members != cpp_package_files(inputs):
             raise ValueError("C++ header package differs from source")
+    elif lang == "go":
+        if members != inputs:
+            raise ValueError("Go source ZIP differs from its release sources")
     elif lang == "java":
         prefix = f"META-INF/maven/research.algorithms/{slug}/"
         expected = {prefix + name for name in ("pom.xml", "pom.properties")}
@@ -237,7 +249,7 @@ def verify_package(port, package, inputs):
 
 
 def cached_package(port, inputs, cache, rebuild):
-    cache = cache / port.tag
+    cache = cache / port.asset_stem
     cache.mkdir(parents=True, exist_ok=True)
     product = cache / package_name(port)
     record = cache / "build.json"
@@ -268,6 +280,13 @@ def readme(port):
         "ruby": f"Run `gem install --local --no-document packages/{name}`, then `require '{module}'`.",
         "rust": f"Extract `packages/{name}` with `tar -xzf` and add `{slug} = {{ path = \"../{slug}-{port.version}\" }}` under your consumer's Cargo `[dependencies]`. Adjust the relative path to the extracted directory."
     }
+    if lang == "go":
+        path = module_path(port.leaf, port.version)
+        commands["go"] = (f"From a consumer with its own go.mod, a tagged private-checkout install is "
+                          f"`GOPRIVATE=github.com/xdlbx/algorithms go get {path}@v{port.version}`. "
+                          f"For offline use, unzip `packages/{name}` into `../{slug}-go`, run "
+                          f"`go mod edit -require={path}@v{port.version} -replace={path}@v{port.version}=../{slug}-go` "
+                          f"and import `{path}`. Run the extracted module's tests with `go test ./...` from its root.")
     extra = ""
     if abi_sources(port):
         example = ("mean_width_pair_sort_native.NativeMeanWidthPairSort.load(path)" if lang == "python" else
@@ -309,7 +328,7 @@ def members_for(port, package, extra):
 def verify_archive(path, port, root, recompile_java=False):
     if port.language not in eligible(port.leaf):
         raise ValueError(f"ineligible release: {port.tag}")
-    if path.name != port.tag + ".zip":
+    if path.name != port.asset_stem + ".zip":
         raise ValueError(f"wrong asset filename for {port.tag}")
     inputs = sources(port)
     extra = {**docs(port), **abi_sources(port)}
@@ -337,18 +356,21 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     cache = (args.packages or out.parent / "release-language-packages").resolve()
-    for port in chosen:
+    flags = ["--output", out, "--packages", cache]
+    if args.rebuild:
+        flags.append("--rebuild")
+    for port in local_ports(chosen, args, "build_bundles.py", flags):
         inputs = sources(port)
         extra = {**docs(port), **abi_sources(port)}
         check_tagged_inputs(port, args.root.resolve(), inputs, extra)
         package = cached_package(port, inputs, cache, args.rebuild)
         payload = zipped(members_for(port, package, extra))
         with TemporaryDirectory(dir=out) as temp:
-            staged = Path(temp) / (port.tag + ".zip")
+            staged = Path(temp) / (port.asset_stem + ".zip")
             staged.write_bytes(payload)
             verify_archive(staged, port, args.root.resolve())
             staged.replace(out / staged.name)
-        print(f"{port.tag}.zip  {digest(payload)}", flush=True)
+        print(f"{port.asset_stem}.zip  {digest(payload)}", flush=True)
     print(f"{len(chosen)} qualified language releases")
 
 

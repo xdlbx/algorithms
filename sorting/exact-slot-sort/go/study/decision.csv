@@ -1,0 +1,16 @@
+method,panel,cells,passing_cells,detail
+exact-slot-sort,primary,44,0,none
+exact-slot-sort,confirmation,18,0,none
+exact-slot-sort,matched family-size across panels,16,0,none
+one-spill-sort,primary,44,0,none
+one-spill-sort,confirmation,18,0,none
+one-spill-sort,matched family-size across panels,16,0,none
+twin-bucket-sort,primary,44,1,two_late/4096
+twin-bucket-sort,confirmation,18,0,none
+twin-bucket-sort,matched family-size across panels,16,0,none
+any-spacing-pair-sort,primary,44,3,nondyadic_triple/4096 | nondyadic_triple/65536 | nondyadic_triple/262144
+any-spacing-pair-sort,confirmation,18,1,nondyadic_triple/4096
+any-spacing-pair-sort,matched family-size across panels,16,1,nondyadic_triple/4096
+mean-width-pair-sort,primary,44,1,half_shift/262144
+mean-width-pair-sort,confirmation,18,1,trace_seconds/4096
+mean-width-pair-sort,matched family-size across panels,16,0,none

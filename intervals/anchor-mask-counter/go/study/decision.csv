@@ -1,0 +1,7 @@
+method,panel,cells,passing_cells,detail
+anchor-mask,primary,28,0,none
+anchor-mask,interior-holes,8,0,none
+anchor-mask,matched family-size across panels,0,0,none
+phase-window,primary,28,0,none
+phase-window,interior-holes,8,0,none
+phase-window,matched family-size across panels,0,0,none

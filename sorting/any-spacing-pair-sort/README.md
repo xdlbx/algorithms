@@ -28,6 +28,28 @@ On the `nondyadic_triple` workload with 65,536 keys, the table compares median n
 | Ruby | 272.69 | 106.66 |
 | C++ | 5.77 | 7.06 |
 
+### Go performance
+
+On 4,096 jittered width-five keys an initial 24% saving disappeared against a bounded presence bitmap. The bitmap won on all 24 fresh inputs with duplicate detection and general fallback included.
+
+[![Paired timings for the first full Go comparison panel](../exact-slot-sort/go/study/go-sorting-confirmation.png)](../exact-slot-sort/go/study/go-sorting-confirmation.png)
+
+[Study and raw trials](../exact-slot-sort/go/study/) · [Independent bitmap challenge](go/challenge/)
+
+<!-- public-workloads:start -->
+
+### Published benchmark workloads
+
+[![C++ performance on NASA, PBBS and Sort Benchmark workloads](python/paper/public-workloads.png)](python/paper/public-workloads.png)
+
+Across eleven C++ workload and size combinations, the candidate beat the fastest named external control on median paired time in **0 of 11**. The NASA rows use ten successive official integer-ranking inputs replayed as full sorts in three blocks. PBBS supplies fixed uniform and exponential inputs up to ten million keys. The record rows use three offsets of uniform or skewed 100-byte records and validate every output with upstream valsort. Disk I/O is outside the comparison.
+
+PBBS also tested the same inputs in every language that implements this algorithm, including any available checked native wrappers. Mean-Width additionally has Swift and JavaScript measurements. Across this algorithm’s 14 paired PBBS cases, 0 had a median lead over the fastest external method on each repetition. The five passes at each size reuse the same fixture. The linked data identify the baseline, input representation and runtime.
+
+[Source, protocol and three reproductions](../exact-slot-sort/python/benchmarks/public-workloads/) · [C++ chart values](../exact-slot-sort/python/benchmarks/public-workloads/cpp-summary.csv) · [PBBS comparisons by language](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv) · [Specialized release workloads](../exact-slot-sort/python/benchmarks/strengthened-controls/)
+
+<!-- public-workloads:end -->
+
 ## Source and package usage
 
 Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
@@ -39,27 +61,24 @@ Each guide includes a direct-source example, a local package build and runnable 
 | Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
 | Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
 | C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) |
+| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) |
 
 ## Version and installation
 
-For each input, we measure the fraction of time saved against its fastest eligible same-contract competitor. The median must reach **10%** on a named workload, both in the initial study and in independent confirmation. This audit also requires every confirmation pair to favor the candidate in the qualifying operating mode. Each version pin names one implementation.
+A language release requires a repeatable **10% reduction in elapsed time** against the strongest applicable alternatives on a relevant public workload, with full-output checks and independent confirmation. The tables above retain earlier gains on specialized inputs. A ratio below 1.0x in the decision table favors the control.
 
-| Language | Decision | Benchmark finding |
+| Language | Decision | Public workload evidence |
 |---|---|---|
-| Python | Research only | No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18. |
-| Java | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/any-spacing-pair-sort-java-v0.1.1) | 13.8% less median time on nondyadic_triple (65,536 keys). All nine paired runs beat every eligible control. The fastest by median was matched-bucket. |
-| Rust | Research only | No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18. |
-| Ruby | Research only | No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18. |
-| C++ | Research only | An initial lead did not meet the release rule on the matched confirmation family and size. Independent panel tested 18 cells. |
+| Python | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.314x. The public benchmark missed the 10% saving. |
+| Java | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.137x. The public benchmark missed the 10% saving. |
+| Rust | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.461x. The public benchmark missed the 10% saving. |
+| Ruby | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.913x. The public benchmark missed the 10% saving. |
+| C++ | Research only | On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.142x. |
+| Go | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.092x. The public benchmark missed the 10% saving. |
 
-[Paired timings and decision method](../exact-slot-sort/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../exact-slot-sort/python/release/language-roster/) · [Python and Ruby execution modes](../exact-slot-sort/python/benchmarks/runtime-modes/)
+Use the language guides for direct imports, local package builds and tests. To reproduce a research revision, pin its exact Git commit.
 
-Each release ZIP contains one language package with its paper, proof, usage instructions and checksums. Select the version in the table to download it. To pin a source checkout, use a language-specific tag.
-
-```sh
-git clone --depth 1 --branch any-spacing-pair-sort-java-v0.1.1 git@github.com:xdlbx/algorithms.git
-cd algorithms/sorting/any-spacing-pair-sort/java
-```
+[Public benchmark results](../exact-slot-sort/python/benchmarks/public-workloads/) · [Earlier specialized-input results](../exact-slot-sort/python/benchmarks/strengthened-controls/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../exact-slot-sort/python/release/language-roster/) · [Python and Ruby runtime modes](../exact-slot-sort/python/benchmarks/runtime-modes/)
 
 ## How it works
 

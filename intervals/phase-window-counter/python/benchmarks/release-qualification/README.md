@@ -1,10 +1,12 @@
 # Interval study language audit
 
+**Historical release study.** These synthetic comparisons informed the original Java Anchor release. Current language eligibility is based on the [public event benchmark](../public-workloads/) and the per-algorithm manifests.
+
 Run `python3 rollup.py /path/to/pre-migration-checkout` using checkout 89c6745d151acc00c1d9b53268228d95e5f42660. The script checks agreement of all reported exact answers within each fixture, paired repetition identities, available controls, and timing aggregates. The two CSVs reconstruct every cell and summarize each language. Ratios divide control time by candidate time within the same fixture and repetition. A strict witness wins every measured repetition against every control timed on that fixture. A median win is weaker. Neither statistic establishes a population effect or performance on every input. Rust's two original zero-denominator cells stay masked. The Anchor paper excludes a cell from timing-resolved claims if either median is under 1 μs or any selected timing batch is under 50 μs.
 
-## Final release gate after new held-out measurements
+## Earlier release decision on synthetic holdouts
 
-The original panels supplied candidates for confirmation. On the eight-fixture Phase held-out panels, the ordinary shared-window advantages disappeared against the stronger controls, and no port met the release gate. On Anchor's ordinary-alternating 8,192-key held-out panel, Ruby won 1/8 and Java 7/8. A separately preplanned persistent-JVM scenario qualified Java on all 24 fresh alternating 65,536-key fixtures across three process starts, with per-process median advantages of 1.173×, 1.177× and 1.163×. The Java qualification is scoped to that warmed-service workload. The confirmations, fixed plan and raw results are in [Phase confirmation](../phase-confirm/ratios.csv), [Anchor confirmation](../interval-confirm/ratios.csv) and [JVM service plan](../interval-confirm/service-plan.md).
+The original panels supplied candidates for confirmation. On the eight-fixture Phase held-out panels, the ordinary shared-window advantages disappeared against the stronger controls, and no port met the release gate. On Anchor's ordinary-alternating 8,192-key held-out panel, Ruby won 1/8 and Java 7/8. A separately preplanned persistent-JVM scenario qualified Java on all 24 fresh alternating 65,536-key fixtures across three process starts, with per-process median advantages of 1.173×, 1.177× and 1.163×. The Java qualification is scoped to that warmed-service workload. The confirmations, fixed plan and raw results are in [Phase confirmation](phase-confirm/ratios.csv), [Anchor confirmation](interval-confirm/ratios.csv) and [JVM service plan](interval-confirm/service-plan.md).
 
 ## Phase Window Counter
 

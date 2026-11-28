@@ -6,6 +6,7 @@ from reportlab.lib.utils import ImageReader
 from paper_style import TEAL, ORANGE, MUTED, text, para, header, footer, rule, source
 
 NAMES = {
+    "go": "Go",
     "python": "Python",
     "java": "Java",
     "rust": "Rust",
@@ -30,7 +31,7 @@ def release_pages(canvas, leaf):
             54,
             y,
             504,
-            "For each paired input, calculate the time saved against its fastest eligible same-contract alternative. The median of these savings must reach 10% in discovery and again in independent confirmation. A qualifying route must also win each paired confirmation run in its stated operating mode. All timings are from one Apple M1 Pro host.",
+            "A release requires correct outputs and at least 10% less median paired time than the strongest applicable alternatives on a relevant public workload, in discovery and independent confirmation. Every confirmation pair must favor the candidate in the claimed mode. Ratios below 1.0x in this table favor the control. All timings are from one Apple M1 Pro.",
             10.5,
             14,
         )
@@ -56,7 +57,7 @@ def release_pages(canvas, leaf):
             54,
             y - 3,
             505,
-            "The repository retains the unsuccessful implementations, differential tests and original timings. Reported gains apply to the measured input representation and workload. The individual language tag identifies the distributable version.",
+            "The repository retains the unsuccessful implementations, differential tests and original timings. Reported gains apply to the measured input representation and workload. A qualifying language build receives its own version pin. A withheld port can qualify in a later benchmark audit.",
             9.8,
             13,
         )
@@ -76,6 +77,10 @@ def release_pages(canvas, leaf):
         "Language decisions, complete paired results and reproducible tests.",
         url,
     )
+    if leaf.parent.name == "intervals":
+        y = para(canvas, 54, y - 18, 505, "The public application workload uses UCI meter records and the USGS earthquake catalog. We have not identified a maintained reference suite that ranks this exact one-dimensional offset-counting contract. Related planar work asks for an optimizing or feasible translation.", 9.8, 13) - 14
+        source(canvas, 54, y, "Bose et al. Translating a Regular Grid over a Point Set.", "https://cglab.ca/~morin/publications/facility/placement-cgta.pdf")
+        assert y > 49
     footer(canvas, title, canvas.getPageNumber())
     if leaf.name == "mean-width-pair-sort":
         y = header(
@@ -126,6 +131,18 @@ def release_pages(canvas, leaf):
         assert y > 56
         footer(canvas, title, canvas.getPageNumber())
 
+    if (leaf / "go").is_dir():
+        from go_page import go_page
+        go_page(canvas, leaf, title)
+    if leaf.parent.name == "sorting":
+        from public_page import public_pages, strengthened_page
+        strengthened_page(canvas, leaf, title)
+        public_pages(canvas, leaf, title)
+    else:
+        import sys
+        sys.path.insert(0, str(leaf.parents[1] / "intervals/phase-window-counter/python/paper"))
+        from public_page_intervals import paper as public_interval_paper
+        public_interval_paper(canvas, leaf, title)
     runtime_page(canvas, leaf, title)
 
 
@@ -204,7 +221,7 @@ def runtime_page(canvas, leaf, title):
                 54,
                 y,
                 500,
-                "The table above measures the ordinary language API. For the same timestamp workload the optional native wrapper saved 53.2% on CPython (8/9 wins), 32.0% on CRuby with YJIT (9/9) and took 49.1% longer on PyPy with its JIT enabled (1/9). On CPython the separate stride-three workload retained nine wins in nine. These repeat measurements qualify the scope of the package claim.",
+                "The table above measures the ordinary language API. For the same timestamp workload the optional native wrapper saved 53.2% on CPython (8/9 wins), 32.0% on CRuby with YJIT (9/9) and took 49.1% longer on PyPy with its JIT enabled (1/9). On CPython the separate stride-three workload retained nine wins in nine. The later comparison against identically wrapped progression and bitmap controls withdrew both language releases. The table records the earlier runtime panel.",
                 10.3,
                 14,
             )

@@ -18,6 +18,26 @@ Each cell names the eligible baseline with the smallest median elapsed time and 
 
 On 32,768 sorted keys with a common feasible window, the counter beat the fastest eligible baseline in every language. On the dense-exclusion inputs at that size, a difference array was faster in every language. [All 96 language and workload comparisons](python/paper/best-baselines.csv).
 
+### Go performance
+
+None of the 28 primary or eight interior-hole cells met the Go release rule against the full interval-control panel.
+
+[![Paired timings for the first full Go comparison panel](../anchor-mask-counter/go/study/go-intervals.png)](../anchor-mask-counter/go/study/go-intervals.png)
+
+[Study and raw trials](../anchor-mask-counter/go/study/)
+
+<!-- public-workloads:start -->
+
+### Published benchmark workloads
+
+[![Elapsed time on public meter and earthquake event windows](python/paper/public-workloads.png)](python/paper/public-workloads.png)
+
+0 of five language implementations qualified on at least one of the eight public event queries. For each source we took six discovery and six independent confirmation months, selected 256 chronological events per month and tested four bin-width and capacity settings. An independent oracle enumerated every offset and counted the actual events per bin. All five implementations ran on the same windows. The chart shows confirmation savings against the fastest competing method on each month.
+
+The event archives were collected independently. We designed the capacity queries because we have not identified a maintained reference suite for this exact counting problem. [Protocol, fixtures, checks and results](../phase-window-counter/python/benchmarks/public-workloads/) · [Source hashes](../phase-window-counter/python/benchmarks/public-workloads/source-digests.csv) · [Per-language results](../phase-window-counter/python/benchmarks/public-workloads/results/summary.csv)
+
+<!-- public-workloads:end -->
+
 ## Source and package usage
 
 Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
@@ -28,19 +48,23 @@ Each guide includes a direct-source example, a local package build and runnable 
 | Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
 | Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
 | Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
+| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) |
 
 ## Version and installation
 
-For each input, we measure the fraction of time saved against its fastest eligible same-contract competitor. The median must reach **10%** on a named workload, both in the initial study and in independent confirmation. This audit also requires every confirmation pair to favor the candidate in the qualifying operating mode. Each version pin names one implementation.
+Qualification requires a 10% median reduction against the fastest eligible control on a relevant public workload in both discovery and independent confirmation. Six distinct calendar months per panel must all favor the candidate. The measured studies use a fresh worker to check provisional wins.
 
-| Language | Decision | Benchmark finding |
+| Language | Decision | Public workload evidence |
 |---|---|---|
-| Python | Research only | Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.969x and the candidate won 0/8 paired inputs. |
-| Java | Research only | Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 1.030x and the candidate won 7/8 paired inputs. |
-| Rust | Research only | Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.960x and the candidate won 1/8 paired inputs. |
-| Ruby | Research only | Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.971x and the candidate won 1/8 paired inputs. |
+| Python | Research only | Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
+| Java | Research only | Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
+| Rust | Research only | Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
+| Ruby | Research only | Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
+| Go | Research only | Across eight public event queries, 0 met the paired rule in discovery and 1 in confirmation. No query passed both panels. |
 
-[Paired timings and decision method](python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../../sorting/exact-slot-sort/python/release/language-roster/) · [Python and Ruby execution modes](../../sorting/exact-slot-sort/python/benchmarks/runtime-modes/)
+Use the language guides for direct source use, local package builds and tests. Pin an exact Git commit to reproduce a research revision.
+
+[Public application benchmarks](../phase-window-counter/python/benchmarks/public-workloads/) · [Earlier synthetic comparisons](../phase-window-counter/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json)
 
 ## How it works
 
@@ -67,3 +91,5 @@ Six [million-coordinate correctness cases](python/benchmarks/large-inputs/) gave
 ## Related work
 
 The method combines Klee’s interval-union measure with a discrete grid-occupancy constraint. Earlier work on shifting histogram anchors studies stability and shapes. The [paper](Phase-Window-Counter.pdf) explains this distinction and the scope of the Lean result. [Klee](https://doi.org/10.1080/00029890.1977.11994336) · [Simonoff and Udina](https://econ-papers.upf.edu/papers/133.pdf) · [Weber](https://ww2.amstat.org/meetings/proceedings/2016/data/assets/pdf/389648.pdf).
+
+Bose, van Kreveld, Maheshwari, Morin and Morrison study translations of a square grid over planar points, including finding a placement that avoids overoccupied cells. Here the output is the count of feasible integer offsets in one dimension. [Translating a Regular Grid over a Point Set](https://cglab.ca/~morin/publications/facility/placement-cgta.pdf)

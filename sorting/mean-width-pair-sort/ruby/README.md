@@ -66,7 +66,7 @@ Use the platform's shared-library filename on Linux or Windows.
 
 ## Version and registry
 
-Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-ruby-v0.1.1). Pin the annotated tag `mean-width-pair-sort-ruby-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums. The performance qualification applies to the optional native binding with all conversion and writeback costs included.
+This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. Across 4 PBBS comparisons including the native wrapper, the best median fastest-control/candidate time ratio was 0.952x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Optional compiled Mean-Width sort
 

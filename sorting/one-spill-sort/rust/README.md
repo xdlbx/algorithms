@@ -48,7 +48,7 @@ cargo test --locked
 
 ## Version and registry
 
-Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/one-spill-sort-rust-v0.1.1). Pin the annotated tag `one-spill-sort-rust-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums.
+This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.485x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

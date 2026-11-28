@@ -18,7 +18,7 @@ Each cell names the eligible baseline with the smallest median elapsed time and 
 
 Uniform independent values can create a triple very early. A successful scatter also need not improve latency: object allocation, interpreter loops, specialized radix kernels and existing order can dominate. Real measurements in seconds and centivolts show sharply different rankings. Linear successful time and at most n two-record buckets. This trades per-key division for tighter storage. Exact uint64 arithmetic avoids floating-point loss on large-magnitude keys. Native fallback bounds govern off-promise worst-case time.
 
-On the `trace_seconds` workload with 65,536 keys, the table compares median nanoseconds per key across five runs on an Apple M1 Pro. “Baseline” means the quickest tested competitor with the same input/output representation in that language. See the paper's language pages and the [full comparison table](python/paper/comparison.csv) for the baseline names, timing ranges and typed-array results.
+In the original panel on `trace_seconds` with 65,536 keys, the table compares median nanoseconds per key across five runs on an Apple M1 Pro. “Baseline” means the quickest tested competitor with the same input/output representation in that language. See the paper's language pages and the [full comparison table](python/paper/comparison.csv) for the baseline names, timing ranges and typed-array results.
 
 | Language | This algorithm | Fastest baseline |
 | --- | ---: | ---: |
@@ -30,7 +30,7 @@ On the `trace_seconds` workload with 65,536 keys, the table compares median nano
 
 ### Compiler and language bindings
 
-The optional native **0.1.0 package API** sorted 262,144 shuffled meter timestamps in 28.94 ns/key from a Python list and 63.83 ns/key from a Ruby Array, including validation, conversion, and writeback. That was **2.10×** the speed of the fastest measured Python library control and **1.63×** in Ruby. On duplicate-rich meter voltage, the same ratios fell to **0.74×** and **0.26×**. See the [public package timings](python/benchmarks/native-binding/package-results.md) and the separately measured [native bridge and prepacked inputs](python/benchmarks/native-binding/). The [Python](python/README.md) and [Ruby](ruby/README.md) guides show how to opt in. The default is the pure implementation.
+The optional native **0.1.0 package API** sorted 262,144 shuffled meter timestamps in 28.94 ns/key from a Python list and 63.83 ns/key from a Ruby Array, including validation, conversion, and writeback. That was **2.10×** the speed of the fastest measured Python library control and **1.63×** in Ruby. On duplicate-rich meter voltage, the same ratios fell to **0.74×** and **0.26×**. See the [public package timings](python/benchmarks/native-binding/package-results.md) and the separately measured [native bridge and prepacked inputs](python/benchmarks/native-binding/). The [Python](python/README.md) and [Ruby](ruby/README.md) guides show how to opt in. The default is the pure implementation. On the later 65,536-key comparison, both native wrappers lost to identically converted specialized controls. [Stronger-control study](../exact-slot-sort/python/benchmarks/strengthened-controls/)
 
 A Lean-verified, range-checked reciprocal can reduce the inner bucket calculation to one multiply-high instruction on ARM64. On this CPU it helped some nonbinary strata and lost to the original division on the smaller real clock input. See the [compiler study](cpp/compiler-study/) for the disassembly, all four compilation profiles and an independent libdivide comparison.
 
@@ -41,6 +41,28 @@ The full-strength controls reversed the Swift screening result. JavaScript impro
 ![Swift and JavaScript screening and confirmation](python/benchmarks/language-expansion/qualification.png)
 
 [Raw observations and fixtures](python/benchmarks/language-expansion/)
+
+### Go performance
+
+Initial and confirmation leads occurred on different workloads and sizes. No matched family and size qualified.
+
+[![Paired timings for the first full Go comparison panel](../exact-slot-sort/go/study/go-sorting-confirmation.png)](../exact-slot-sort/go/study/go-sorting-confirmation.png)
+
+[Study and raw trials](../exact-slot-sort/go/study/)
+
+<!-- public-workloads:start -->
+
+### Published benchmark workloads
+
+[![C++ performance on NASA, PBBS and Sort Benchmark workloads](python/paper/public-workloads.png)](python/paper/public-workloads.png)
+
+Across eleven C++ workload and size combinations, the candidate beat the fastest named external control on median paired time in **0 of 11**. The NASA rows use ten successive official integer-ranking inputs replayed as full sorts in three blocks. PBBS supplies fixed uniform and exponential inputs up to ten million keys. The record rows use three offsets of uniform or skewed 100-byte records and validate every output with upstream valsort. Disk I/O is outside the comparison.
+
+PBBS also tested the same inputs in every language that implements this algorithm, including any available checked native wrappers. Mean-Width additionally has Swift and JavaScript measurements. Across this algorithm’s 24 paired PBBS cases, 0 had a median lead over the fastest external method on each repetition. The five passes at each size reuse the same fixture. The linked data identify the baseline, input representation and runtime.
+
+[Source, protocol and three reproductions](../exact-slot-sort/python/benchmarks/public-workloads/) · [C++ chart values](../exact-slot-sort/python/benchmarks/public-workloads/cpp-summary.csv) · [PBBS comparisons by language](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv) · [Specialized release workloads](../exact-slot-sort/python/benchmarks/strengthened-controls/)
+
+<!-- public-workloads:end -->
 
 ## Source and package usage
 
@@ -55,29 +77,26 @@ Each guide includes a direct-source example, a local package build and runnable 
 | C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) |
 | JavaScript | [Example](javascript/README.md#source-usage) | [Build and use](javascript/README.md#local-package-usage) |
 | Swift | [Example](swift/README.md#source-usage) | [Build and use](swift/README.md#local-package-usage) |
+| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) |
 
 ## Version and installation
 
-For each input, we measure the fraction of time saved against its fastest eligible same-contract competitor. The median must reach **10%** on a named workload, both in the initial study and in independent confirmation. This audit also requires every confirmation pair to favor the candidate in the qualifying operating mode. Each version pin names one implementation.
+A language release requires a repeatable **10% reduction in elapsed time** against the strongest applicable alternatives on a relevant public workload, with full-output checks and independent confirmation. The tables above retain earlier gains on specialized inputs. A ratio below 1.0x in the decision table favors the control.
 
-| Language | Decision | Benchmark finding |
+| Language | Decision | Public workload evidence |
 |---|---|---|
-| Python | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-python-v0.1.1) | The optional native binding qualified on stride_three (65,536 keys), saving 35.6% median time and winning 9/9 fresh pairs. The runtime repeat also won 9/9. Timestamp repeats were mixed on CPython and lost under the PyPy JIT. Pure CPython missed the rule. |
-| Java | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-java-v0.1.1) | 30.3% less median time on stride_three (65,536 keys). All nine paired runs beat every eligible control. The fastest by median was spacing-pair-sort. |
-| Rust | Research only | An initial lead did not meet the release rule on the matched confirmation family and size. Independent panel tested 18 cells. |
-| Ruby | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-ruby-v0.1.1) | The optional native binding saved 32.7% median time on 65,536 shuffled timestamps and won 9/9 fresh pairs. CRuby interpreter, YJIT and ZJIT repeated the advantage. JRuby JIT lost it. Pure CRuby missed the rule. |
-| C++ | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-cpp-v0.1.1) | 38.8% less median time on trace_seconds (4,096 keys). All nine paired runs beat every eligible control. The fastest by median was dyadic-pair-buckets. |
-| JavaScript | Research only | On 65,536 shuffled meter timestamps the optimized typed-array route beat all controls on eight of nine new inputs. The median ratio was 1.079x, about 7.3% less time. |
-| Swift | Research only | On 65,536 shuffled meter timestamps the initial 1.54x lead became 0.49x against the strengthened panel. A verified progression control won on all nine new inputs. |
+| Python | Research only | Across 4 PBBS comparisons including the native wrapper, the best median fastest-control/candidate time ratio was 0.738x. The public benchmark missed the 10% saving. |
+| Java | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.138x. The public benchmark missed the 10% saving. |
+| Rust | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.472x. The public benchmark missed the 10% saving. |
+| Ruby | Research only | Across 4 PBBS comparisons including the native wrapper, the best median fastest-control/candidate time ratio was 0.952x. The public benchmark missed the 10% saving. |
+| C++ | Research only | On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.139x. |
+| JavaScript | Research only | Across 4 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.173x. The public benchmark missed the 10% saving. |
+| Swift | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.095x. The public benchmark missed the 10% saving. |
+| Go | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.091x. The public benchmark missed the 10% saving. |
 
-[Paired timings and decision method](../exact-slot-sort/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../exact-slot-sort/python/release/language-roster/) · [Python and Ruby execution modes](../exact-slot-sort/python/benchmarks/runtime-modes/)
+Use the language guides for direct imports, local package builds and tests. To reproduce a research revision, pin its exact Git commit.
 
-Each release ZIP contains one language package with its paper, proof, usage instructions and checksums. Select the version in the table to download it. To pin a source checkout, use a language-specific tag.
-
-```sh
-git clone --depth 1 --branch mean-width-pair-sort-python-v0.1.1 git@github.com:xdlbx/algorithms.git
-cd algorithms/sorting/mean-width-pair-sort/python
-```
+[Public benchmark results](../exact-slot-sort/python/benchmarks/public-workloads/) · [Earlier specialized-input results](../exact-slot-sort/python/benchmarks/strengthened-controls/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../exact-slot-sort/python/release/language-roster/) · [Python and Ruby runtime modes](../exact-slot-sort/python/benchmarks/runtime-modes/)
 
 ## How it works
 

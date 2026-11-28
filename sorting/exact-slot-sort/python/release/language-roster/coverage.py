@@ -1,5 +1,5 @@
 """Count respondent unions for the fixed 2026 roster. Emit aggregate counts only."""
-import argparse,csv,hashlib,json
+import argparse,csv,hashlib,json,re
 from collections import Counter
 from pathlib import Path
 from urllib.request import urlopen
@@ -16,8 +16,13 @@ def analyze(path):
     data=json.loads((ROOT/'stack-overflow-2026-usage.json').read_text())
     ranked=[r['response'] for r in data['data'] if r['response']!='Other']
     markup_query={'SQL','HTML/CSS'}
-    released={'C++','Java','Python','Ruby','Rust'}
-    groups={'catalog_released_languages':released,'catalog_source_languages':released|{'JavaScript','Swift'}}
+    labels = {'cpp':'C++','java':'Java','rust':'Rust','go':'Go','python':'Python','ruby':'Ruby','javascript':'JavaScript','swift':'Swift'}
+    manifests = [json.loads(p.read_text()) for p in ROOT.parents[4].glob('*/*/python/paper/eligibility.json')]
+    if not manifests:
+        raise ValueError("missing catalog eligibility manifests")
+    released = {labels[l] for m in manifests for l in m['qualified']}
+    source = {labels[l] for m in manifests for l in m['entries']}
+    groups={'catalog_released_languages':released,'catalog_source_languages':source}
     for n in (20,25,30):
         ranked_n=ranked[:n]
         groups[f'top_{n}_named']=set(ranked_n)
@@ -42,6 +47,15 @@ def analyze(path):
         for name,choices in groups.items():
             k=counts[name]
             out.writerow([name,len(choices),k,any_grid,f'{100*k/any_grid:.3f}',used_rows,f'{100*k/used_rows:.3f}',all_rows,f'{100*k/all_rows:.3f}','|'.join(x for x in ranked if x in choices)])
+    guide = ROOT / "README.md"
+    body = guide.read_text()
+    for group_name, label in [("catalog_released_languages", "Released"), ("catalog_source_languages", "Source")]:
+        k = counts[group_name]
+        line = f"| {label} language somewhere in the catalog ({len(groups[group_name])}) | {k:,} | {100*k/any_grid:.3f}% |"
+        body, replacements = re.subn(rf"^\| {label} language somewhere in the catalog .*$", line, body, flags=re.M)
+        if replacements != 1:
+            raise ValueError(f"missing coverage table row for {label}")
+    guide.write_text(body)
     with (ROOT/'marginal-check.csv').open('w',newline='') as file:
         out=csv.writer(file);out.writerow(['published_label','site_count','export_raw_count','difference_export_minus_site'])
         for row in data['data']:

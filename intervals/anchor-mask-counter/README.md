@@ -24,8 +24,30 @@ Across the primary panel, the candidate had a lower paired time than the fastest
 
 The reproducible advantage was narrow. With an ordinary 64-phase anchor and alternating holes, Java at 65,536 keys ran **1.17×** as fast as its strongest control and Ruby at 8,192 ran **1.32×**. Both won on all five measured fixtures. All contiguous-hole conditions favored a baseline. No timing-resolved primary cell beat its fastest control on all five fixtures.
 
-The first Python prototype spent 75.2 ms on a million-key query whose first two restrictive windows already contradicted each other. Fusing the contradiction check into discovery reduced the released implementation’s median to 0.86 µs on those inputs. This is a before/after diagnostic with different timing batches. [Original scout and trial data](python/benchmarks/discovery-pilot/) · [Final measurements](python/benchmarks/timings.csv).
+The first Python prototype spent 75.2 ms on a million-key query whose first two restrictive windows already contradicted each other. Fusing the contradiction check into discovery reduced the tested implementation’s median to 0.86 µs on those inputs. This is a before/after diagnostic with different timing batches. [Original scout and trial data](python/benchmarks/discovery-pilot/) · [Final measurements](python/benchmarks/timings.csv).
 <!-- findings:end -->
+
+### Go performance
+
+None of the 28 primary or eight interior-hole cells met the Go release rule against the full interval-control panel.
+
+[![Paired timings for the first full Go comparison panel](go/study/go-intervals.png)](go/study/go-intervals.png)
+
+[Study and raw trials](go/study/)
+
+<!-- public-workloads:start -->
+
+### Published benchmark workloads
+
+[![Elapsed time on public meter and earthquake event windows](python/paper/public-workloads.png)](python/paper/public-workloads.png)
+
+0 of five language implementations qualified on at least one of the eight public event queries. For each source we took six discovery and six independent confirmation months, selected 256 chronological events per month and tested four bin-width and capacity settings. An independent oracle enumerated every offset and counted the actual events per bin. All five implementations ran on the same windows. The chart shows confirmation savings against the fastest competing method on each month.
+
+The event archives were collected independently. We designed the capacity queries because we have not identified a maintained reference suite for this exact counting problem. [Protocol, fixtures, checks and results](../phase-window-counter/python/benchmarks/public-workloads/) · [Source hashes](../phase-window-counter/python/benchmarks/public-workloads/source-digests.csv) · [Per-language results](../phase-window-counter/python/benchmarks/public-workloads/results/summary.csv)
+
+On 61-second household-meter bins at capacity one, warmed Java saved 41.1% median time in discovery and 30.6% in confirmation. One of the six discovery months lost. Two fresh Java processes repeated the median gain on new 2009 and 2010 records, but January 2009 was slower in both. [Follow-up on twelve new months](../phase-window-counter/python/benchmarks/public-workloads/near-wins/)
+
+<!-- public-workloads:end -->
 
 ## Source and package usage
 
@@ -37,26 +59,23 @@ Each guide includes a direct-source example, a local package build and runnable 
 | Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
 | Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
 | Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
+| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) |
 
 ## Version and installation
 
-For each input, we measure the fraction of time saved against its fastest eligible same-contract competitor. The median must reach **10%** on a named workload, both in the initial study and in independent confirmation. This audit also requires every confirmation pair to favor the candidate in the qualifying operating mode. Each version pin names one implementation.
+Qualification requires a 10% median reduction against the fastest eligible control on a relevant public workload in both discovery and independent confirmation. Six distinct calendar months per panel must all favor the candidate. The measured studies use a fresh worker to check provisional wins.
 
-| Language | Decision | Benchmark finding |
+| Language | Decision | Public workload evidence |
 |---|---|---|
-| Python | Research only | On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.606x with 0/8 winning pairs. |
-| Java | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/anchor-mask-counter-java-v0.1.1) | Warm JVM, ordinary alternating exclusions at 8,192 and 65,536 keys. Across three processes all 48 inputs won. Each process saved 14.0–16.3% median time across the two sizes. Short warm-up lost the first observation at both sizes. |
-| Rust | Research only | On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.973x with 2/8 winning pairs. |
-| Ruby | Research only | On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.958x with 1/8 winning pairs. The original Ruby lead did not replicate. |
+| Python | Research only | Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
+| Java | Research only | The warmed JVM saved 41.1% and 30.6% on 61s meter bins, with 5/6 and 6/6 winning months. No public query passed both panels. |
+| Rust | Research only | Across eight public event queries, 1 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
+| Ruby | Research only | Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
+| Go | Research only | Across eight public event queries, 1 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
 
-[Paired timings and decision method](../phase-window-counter/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../../sorting/exact-slot-sort/python/release/language-roster/) · [Python and Ruby execution modes](../../sorting/exact-slot-sort/python/benchmarks/runtime-modes/)
+Use the language guides for direct source use, local package builds and tests. Pin an exact Git commit to reproduce a research revision.
 
-Each release ZIP contains one language package with its paper, proof, usage instructions and checksums. Select the version in the table to download it. To pin a source checkout, use a language-specific tag.
-
-```sh
-git clone --depth 1 --branch anchor-mask-counter-java-v0.1.1 git@github.com:xdlbx/algorithms.git
-cd algorithms/intervals/anchor-mask-counter/java
-```
+[Public application benchmarks](../phase-window-counter/python/benchmarks/public-workloads/) · [Earlier synthetic comparisons](../phase-window-counter/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json)
 
 ## How it works
 
@@ -89,3 +108,5 @@ The [paper and figure generator](python/paper/build_paper.py) checks all reporte
 ## Related work
 
 The [Phase Window Counter](../phase-window-counter/) supplies the capacity-to-interval reduction and wide-case fallback. Adaptive set intersection, word-level bitsets, interval union, and Index-style streaming lower bounds are established techniques. The paper distinguishes these ingredients from the short-pair construction and its measured tradeoffs. [Adaptive set intersections](https://cs.uwaterloo.ca/~alopez-o/cspap/adaptive_set/) · [Bitsets and population counting](https://arxiv.org/abs/1611.07612) · [One-way communication](https://theory.stanford.edu/~tim/w15/l/l2.pdf).
+
+Bose, van Kreveld, Maheshwari, Morin and Morrison study translations of a square grid over planar points, including finding a placement that avoids overoccupied cells. Here the output is the count of feasible integer offsets in one dimension. [Translating a Regular Grid over a Point Set](https://cglab.ca/~morin/publications/facility/placement-cgta.pdf)

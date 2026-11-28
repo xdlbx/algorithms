@@ -1,0 +1,4 @@
+class,n,iterations,threads,reported_seconds,reported_mops,verification
+S,65536,10,1,0.00,460.20,SUCCESSFUL
+W,1048576,10,1,0.02,637.98,SUCCESSFUL
+A,8388608,10,1,0.16,522.57,SUCCESSFUL

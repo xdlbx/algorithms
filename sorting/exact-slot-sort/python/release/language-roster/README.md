@@ -31,12 +31,12 @@ The [top 30 named language categories](top-30-named.csv) also give respondent co
 
 ## Unique respondent coverage
 
-Each row below is a union of past-year language responses. A person who reported three included languages counts once. The primary denominator is the 14,099 people who answered any of the language grid's usage, desired-use or AI-use columns. The past-use field was populated for 13,924 of them. Across the catalog the five languages with released artifacts are C++, Java, Python, Ruby and Rust. Two additional research source ports exist for Mean-Width Pair Sort in Swift and JavaScript. A respondent's language overlap is potential reach. It gives no evidence that the person installed an algorithm, requires unsigned sorting, or achieved a performance improvement.
+Each row below is a union of past-year language responses. A person who reported three included languages counts once. The primary denominator is the 14,099 people who answered any of the language grid's usage, desired-use or AI-use columns. The past-use field was populated for 13,924 of them. The release row counts respondents who used at least one language with a currently qualified entry. The source row includes implementations retained for research. The generator recomputes both unions from the current eligibility manifests. [Sorting evidence](../../benchmarks/public-workloads/) · [Interval evidence](../../../../../intervals/phase-window-counter/python/benchmarks/release-qualification/) A respondent's language overlap is potential reach. It gives no evidence that the person installed an algorithm, requires unsigned sorting, or achieved a performance improvement.
 
 | Catalog or potential roster | Count with any selected language | Share of 14,099 |
 |---|---:|---:|
-| Released language somewhere in the catalog (5) | 10,774 | 76.417% |
-| Source language somewhere in the catalog (7) | 12,881 | 91.361% |
+| Released language somewhere in the catalog (0) | 0 | 0.000% |
+| Source language somewhere in the catalog (8) | 12,973 | 92.014% |
 | Published top 20 named categories | 13,812 | 97.964% |
 | Published top 25 named categories | 13,836 | 98.135% |
 | Published top 30 named categories | 13,841 | 98.170% |

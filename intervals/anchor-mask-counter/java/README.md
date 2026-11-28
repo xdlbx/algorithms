@@ -66,7 +66,7 @@ The differential suite performs 12,760 comparisons with an independent bin-occup
 
 ## Version and registry
 
-Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/anchor-mask-counter-java-v0.1.1). Pin the annotated tag `anchor-mask-counter-java-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums.
+This port is available for source use and local packaging. Its public workload results did not qualify for a language release. The warmed JVM saved 41.1% and 30.6% on 61s meter bins, with 5/6 and 6/6 winning months. No public query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

@@ -1,10 +1,10 @@
 # Mean-Width Pair Sort native ABI 1
 
-This C-compatible shared library runs the existing C++20 Mean-Width Pair Sort on unsigned 64-bit keys. The Python and Ruby 0.1.0 packages contain explicit loaders. Build the native library from the matching source checkout. The language packages distribute source-level loaders. A platform-specific binary wheel or gem would be a separate release.
+This C-compatible shared library runs the existing C++20 Mean-Width Pair Sort on unsigned 64-bit keys. The Python and Ruby source directories contain optional loaders. Both bindings are research-only following the [comparison with identically wrapped alternatives](../../../exact-slot-sort/python/benchmarks/strengthened-controls/). Build the native library and its loader from the same revision.
 
 ## Build from a pinned checkout
 
-Use the commit SHA for the version of the repository you are integrating. To select the current published snapshot and record an exact revision before building, run these commands. Keep ALG_REV with the resulting library for replay.
+Use the commit SHA for the version of the repository you are integrating. These commands select the current source checkout and record its revision before building. Keep ALG_REV with the resulting library for replay.
 
 ~~~sh
 git clone https://github.com/xdlbx/algorithms.git algorithms

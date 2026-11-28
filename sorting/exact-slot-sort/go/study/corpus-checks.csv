@@ -1,0 +1,6 @@
+algorithm,cases,keys,million_cases,full_sequence_and_route
+exact-slot-sort,12626,12304134,6,pass
+one-spill-sort,12626,12304134,6,pass
+twin-bucket-sort,12626,12304134,6,pass
+any-spacing-pair-sort,12626,12304134,6,pass
+mean-width-pair-sort,12626,12304134,6,pass

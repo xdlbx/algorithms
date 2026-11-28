@@ -7,19 +7,24 @@
   "entries": {
     "python": {
       "status": "Unreleased",
-      "reason": "Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.969x and the candidate won 0/8 paired inputs."
+      "reason": "Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels."
     },
     "java": {
       "status": "Unreleased",
-      "reason": "Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 1.030x and the candidate won 7/8 paired inputs."
+      "reason": "Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels."
     },
     "rust": {
       "status": "Unreleased",
-      "reason": "Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.960x and the candidate won 1/8 paired inputs."
+      "reason": "Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels."
     },
     "ruby": {
       "status": "Unreleased",
-      "reason": "Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.971x and the candidate won 1/8 paired inputs."
+      "reason": "Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels."
+    },
+    "go": {
+      "status": "Unreleased",
+      "reason": "Across eight public event queries, 0 met the paired rule in discovery and 1 in confirmation. No query passed both panels."
     }
-  }
+  },
+  "release_evidence": "public-workloads"
 }

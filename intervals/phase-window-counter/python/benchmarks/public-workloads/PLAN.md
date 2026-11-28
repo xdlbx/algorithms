@@ -1,0 +1,20 @@
+# Recorded-event window protocol
+
+The protocol was fixed before any timing. Primary analyses cover elapsed time on 256 ascending integer-second event times. Two calendar-separated panels for each source contain six nonoverlapping monthly samples each. Every method receives the same public API representation used by its language.
+
+| Source | Discovery | Confirmation | Selection in each month | (width in seconds, cap) |
+|---|---|---|---|---|
+| UCI household meter | Jan–Jun 2007 | Jan–Jun 2008 | First 256 valid observations with global active power ≥3 kW | (60,1), (61,1), (300,5), (900,6) |
+| USGS ComCat worldwide earthquakes | Jan–Jun 2019 | Jul–Dec 2019 | First 256 earthquakes of magnitude ≥2.5, chronological | (60,1), (300,1), (900,2), (3600,3) |
+
+For the household meter, treat the recorded civil labels as naive civil seconds, without a timezone adjustment. Discard missing power measurements. The earthquake catalog reports UTC. Round fractional event seconds down. Preserve duplicate times. Both arms sample naturally ordered event streams; one-minute cadences, possible earthquake aftershock clusters and source-specific missingness all remain. The width-61 meter scenario is a deliberately off-cadence diagnostic. The other settings are minute, five-minute, quarter-hour or hour capacity queries. Different event sources and fixed year ranges have different scientific meanings; no pooled estimate is planned.
+
+Both candidates compete with each other, independent full-domain endpoint and dense sweeps, the shared-witness scalar and projected-difference controls, a word-set control where feasible and a direct certificate for all/zero results. If any 2c+1 observations fit in a span ≤w, at most two bins can cover them, so every phase overflows. If every c-neighbor gap is at least w, every phase is valid. Otherwise that control calls Phase Window Counter. The expected count comes directly from enumerating every phase, counting occupied physical bins and checking the capacity. Six distinct months supply the timed observations for each panel. The same predetermined samples and workload settings are used in all five languages. Controlled timing is single-threaded; the JVM receives warmup in the same process. Fixture preparation, hash checks and decoding are outside sampling, while every returned answer is checked.
+
+A candidate passes one external source/width/cap cell only if it beats every eligible other method on every one of the six months in each panel and its median candidate/fastest-other time is ≤0.90 in both. Include all cells and report the observed output range, input identities, methods and marginal/paired summaries. These are chronological holdouts on one host. They give no claim beyond the specific operations and populations measured.
+
+A sub-microsecond amortized observation is timing-resolved only if it includes at least 16 calls in a batch spanning at least 20 microseconds. The shorter of these limits would otherwise admit nearly instantaneous early returns. A provisional pass in either language API requires a repeat in fresh workers on the same held-out protocol before being reported as repeatable.
+
+### Stronger-control follow-up fixed before its timings
+
+The nine-method first pass produced one provisional gate, Go Phase Window on the meter's 60-second cadence. Every phase on that cell was valid. A joint earlier test checked the two certificates at each step, with additional work even on a fully separated stream. Preserve that panel under `pilot/results`. Rerun **all** methods and all 80 cells with two single-purpose alternatives. `separated` returns the width when all c-neighbor gaps are at least w, otherwise it calls Phase Window. `crowded` returns zero on the first 2c+1 observations in span ≤w, otherwise it calls Phase Window. These are full-contract general methods. Preserve the originally planned monthly samples, families, resolutions and cutoffs. Any provisional survivor of this stronger panel requires fresh-worker confirmation.

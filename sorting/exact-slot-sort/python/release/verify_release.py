@@ -2,14 +2,19 @@
 import argparse
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import tomllib
 from xml.etree import ElementTree
 
+from public_evidence import validate as validate_public_evidence
+
 ROOT = Path(__file__).resolve().parents[4]
-LANGUAGES = ("cpp", "java", "python", "ruby", "rust")
+LANGUAGES = ("cpp", "go", "java", "python", "ruby", "rust")
 NS = "{http://maven.apache.org/POM/4.0.0}"
 
 
@@ -39,7 +44,10 @@ def eligible(leaf):
         raise ValueError(f"missing physical eligibility manifest: {audit}")
     physical = [name for name in LANGUAGES if (leaf / name).is_dir() and not (leaf / name).is_symlink()]
     try:
-        return qualify(physical, audit.read_text())
+        raw = audit.read_text()
+        listed = qualify(physical, raw)
+        validate_public_evidence(leaf, json.loads(raw))
+        return listed
     except (TypeError, ValueError) as exc:
         raise ValueError(f"{leaf.name}: {exc}") from exc
 
@@ -59,12 +67,15 @@ def selected(root, names=None, languages=None):
         if names and languages and (missing := set(languages) - set(qualified)):
             raise ValueError(f"{leaf.name} does not qualify for {sorted(missing)}")
         pairs.extend((leaf, lang) for lang in qualified if not languages or lang in languages)
-    if languages and not pairs:
-        raise ValueError("no qualified port matches the selected languages")
     return pairs
 
 
 def manifest(leaf, lang):
+    if lang == "go":
+        versions = [p for p in (leaf / lang).iterdir() if p.name in ("VERSION.txt", "version.txt")]
+        if len(versions) != 1:
+            raise ValueError(f"expected exactly one VERSION.txt or version.txt in {leaf / lang}")
+        return versions[0]
     return leaf / lang / {"cpp": "VERSION.txt", "python": "pyproject.toml", "ruby": leaf.name + ".gemspec",
                           "rust": "Cargo.toml", "java": "pom.xml"}[lang]
 
@@ -92,6 +103,30 @@ def identity(leaf, lang, content):
     return version
 
 
+
+def module_path(leaf, version):
+    base = f"github.com/xdlbx/algorithms/{leaf.parent.name}/{leaf.name}/go"
+    major = int(version.split(".")[0])
+    return base if major < 2 else f"{base}/v{major}"
+
+
+def validate_go_mod(leaf, version):
+    path = leaf / "go/go.mod"
+    if not path.is_file() or path.resolve() != path:
+        raise ValueError(f"missing physical module manifest: {path}")
+    # Use the Go parser for quoted paths and directives. This operation has no network dependencies.
+    env = dict(os.environ, GOWORK="off", GOPROXY="off", GOSUMDB="off", GOTOOLCHAIN="local")
+    parsed = subprocess.check_output([env.get("GO", "go"), "mod", "edit", "-json", path], cwd=path.parent, env=env)
+    if json.loads(parsed)["Module"]["Path"] != module_path(leaf, version):
+        raise ValueError(f"{path} must declare {module_path(leaf, version)}")
+
+
+def release_tag(leaf, lang, version):
+    if lang == "go":
+        return f"{leaf.parent.name}/{leaf.name}/go/v{version}"
+    return f"{leaf.name}-{lang}-v{version}"
+
+
 def git(root, *args, check=True):
     return subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=check)
 
@@ -103,6 +138,10 @@ class Port:
     version: str
     tag: str
     commit: str | None
+
+    @property
+    def asset_stem(self):
+        return f"{self.leaf.name}-{self.language}-v{self.version}"
 
 
 def tagged_eligibility(root, leaf, commit):
@@ -128,12 +167,14 @@ def verify(leaf, lang, root, require_tag=False, at_head=False, expected_version=
     if path.resolve() != path or not path.is_file():
         raise ValueError(f"missing physical language manifest: {path}")
     version = identity(leaf, lang, path.read_text())
+    if lang == "go":
+        validate_go_mod(leaf, version)
     audit = json.loads((leaf / AUDIT).read_text())
     if "versions" in audit and audit["versions"].get(lang) != version:
         raise ValueError(f"{leaf.name}/{lang}: manifest version differs from qualification record")
     if expected_version is not None and version != expected_version:
         raise ValueError(f"{leaf.name}/{lang} has version {version}, expected {expected_version}")
-    tag = f"{leaf.name}-{lang}-v{version}"
+    tag = release_tag(leaf, lang, version)
     ref = f"refs/tags/{tag}"
     found = git(root, "show-ref", "--verify", "--quiet", ref, check=False)
     if found.returncode == 1 and not (require_tag or at_head):
@@ -149,7 +190,8 @@ def verify(leaf, lang, root, require_tag=False, at_head=False, expected_version=
     # Each language can remain on its own commit while other ports are changed.
     if lang not in tagged_eligibility(root, leaf, commit):
         raise ValueError(f"{lang} was ineligible at {tag}")
-    if git(root, "show", f"{commit}:{path.relative_to(root).as_posix()}").stdout != path.read_bytes():
+    tagged = git(root, "show", f"{commit}:{path.relative_to(root).as_posix()}").stdout
+    if identity(leaf, lang, tagged.decode()) != version or (at_head and tagged != path.read_bytes()):
         raise ValueError(f"manifest differs from {tag} for {lang}")
     if at_head and commit != git(root, "rev-parse", "HEAD").stdout.decode().strip():
         raise ValueError(f"{tag} does not point to HEAD")
@@ -171,6 +213,38 @@ def ports(args):
             for leaf, lang in selected(root, args.algorithm, args.language)]
 
 
+
+def local_ports(chosen, args, script, flags):
+    """Dispatch tagged releases to their immutable source and original release recipe."""
+    root = args.root.resolve()
+    with TemporaryDirectory() as temp:
+        snapshots = {}
+        for port in chosen:
+            if args.at_head or not port.commit:
+                yield port
+                continue
+            if port.commit not in snapshots:
+                checkout = Path(temp) / port.commit
+                subprocess.run(["git", "clone", "--quiet", "--local", "--no-checkout", "--", str(root), str(checkout)], check=True)
+                git(checkout, "checkout", "--quiet", "--detach", port.commit)
+                snapshots[port.commit] = checkout
+            checkout = snapshots[port.commit]
+            recipe = checkout / "sorting/exact-slot-sort/python/release" / script
+            if not recipe.is_file():
+                raise ValueError(f"no pinned release recipe in {port.tag}: {script}")
+            cmd = [sys.executable, str(recipe), "--root", str(checkout), "--algorithm", port.leaf.name,
+                   "--language", port.language, "--version", port.version, "--at-head", *map(str, flags)]
+            # Leave the outer caller responsible for the multi-port total and exact ZIP inventory.
+            completed = subprocess.run(cmd, capture_output=True, text=True)
+            if completed.returncode:
+                raise RuntimeError(f"{script} failed at {port.tag}:\n{completed.stdout}{completed.stderr}")
+            for line in completed.stdout.splitlines():
+                if script == "verify_release.py" and line == f"{port.tag} {port.commit}":
+                    continue
+                if not re.fullmatch(r"\d+ qualified (language releases|package consumers passed)", line):
+                    print(line, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     options(parser)
@@ -181,15 +255,24 @@ def main():
     if args.recompile_java and not args.assets:
         parser.error("--recompile-java requires --assets")
     chosen = ports(args)
+    if args.assets and not args.assets.is_dir():
+        parser.error("--assets must name an existing directory")
     if args.exact_assets and not args.assets:
         parser.error("--exact-assets requires --assets")
+    if args.at_head and not args.assets:
+        from build_bundles import abi_sources, check_tagged_inputs, docs, sources
+        for port in chosen:
+            check_tagged_inputs(port, args.root.resolve(), sources(port), {**docs(port), **abi_sources(port)})
     if args.assets:
         from build_bundles import verify_archive
-        for port in chosen:
-            verify_archive(args.assets / (port.tag + ".zip"), port, args.root.resolve(), args.recompile_java)
+        flags = ["--assets", args.assets.resolve()]
+        if args.recompile_java:
+            flags.append("--recompile-java")
+        for port in local_ports(chosen, args, "verify_release.py", flags):
+            verify_archive(args.assets / (port.asset_stem + ".zip"), port, args.root.resolve(), args.recompile_java)
         if args.exact_assets:
             available = {p.name for p in args.assets.glob("*.zip")}
-            expected = {p.tag + ".zip" for p in chosen}
+            expected = {p.asset_stem + ".zip" for p in chosen}
             if available != expected:
                 raise ValueError(f"asset set difference: {sorted(available ^ expected)}")
     for port in chosen:

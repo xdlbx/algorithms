@@ -1,5 +1,6 @@
 """Smoke-test the actual installed contents of each qualified language ZIP offline."""
 import argparse
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -7,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from build_bundles import package_name, run, tar_members, verify_archive, zip_members
-from verify_release import options, ports
+from verify_release import local_ports, module_path, options, ports
 
 
 def write_files(root, contents):
@@ -40,7 +41,7 @@ def native_library(work):
 
 
 def consume(port, assets, root):
-    archive = assets / (port.tag + ".zip")
+    archive = assets / (port.asset_stem + ".zip")
     verify_archive(archive, port, root)
     with TemporaryDirectory() as temp:
         work = Path(temp)
@@ -84,6 +85,26 @@ def consume(port, assets, root):
                                "class Use { public static void main(String[] args) { " + check + " } }")
             run([os.environ.get("JAVAC", "javac"), "--release", "17", "-cp", product, program], work)
             run([os.environ.get("JAVA", "java"), "-cp", os.pathsep.join((str(work), str(product))), "Use"], work)
+        elif port.language == "go":
+            dep = work / "dependency"
+            write_files(dep, zip_members(product.read_bytes()))
+            go = os.environ.get("GO", "go")
+            env = dict(os.environ, GOPROXY="off", GOSUMDB="off", GOWORK="off", GOTOOLCHAIN="local",
+                       GOMODCACHE=str(work / "empty-module-cache"))
+            run([go, "test", "-count=1", "-mod=readonly", "./..."], dep, env)
+            consumer = work / "app"
+            consumer.mkdir()
+            path = module_path(port.leaf, port.version)
+            # Use the declared minimum Go version so the external main module can build read-only.
+            go_version = json.loads(subprocess.check_output([go, "mod", "edit", "-json"], cwd=dep, env=env))["Go"]
+            (consumer / "go.mod").write_text(f"module example/consumer\n\ngo {go_version}\n"
+                                             f"require {path} v{port.version}\n"
+                                             f"replace {path} v{port.version} => ../dependency\n")
+            body = ('a := []uint64{^uint64(0), 2, 0, 2}; alg.Sort(a); '
+                    'if a[0] != 0 || a[1] != 2 || a[2] != 2 || a[3] != ^uint64(0) { panic("incorrect sort") }'
+                    if sort else 'if alg.Count([]uint64{4,6},5,1) != 2 || alg.Count([]uint64{6,6},5,1) != 0 { panic("incorrect count") }')
+            (consumer / "main.go").write_text(f'package main\nimport alg "{path}"\nfunc main() {{ {body} }}\n')
+            run([go, "run", "-mod=readonly", "."], consumer, env)
         elif port.language == "rust":
             write_files(work, tar_members(product.read_bytes()))
             dep = slug + "-" + port.version
@@ -112,8 +133,10 @@ def main():
     options(parser)
     parser.add_argument("--assets", type=Path, required=True)
     args = parser.parse_args()
+    if not args.assets.is_dir():
+        parser.error("--assets must name an existing directory")
     chosen = ports(args)
-    for port in chosen:
+    for port in local_ports(chosen, args, "check_consumers.py", ["--assets", args.assets.resolve()]):
         consume(port, args.assets.resolve(), args.root.resolve())
         print(f"PASS {port.tag}", flush=True)
     print(f"{len(chosen)} qualified package consumers passed")

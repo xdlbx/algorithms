@@ -49,7 +49,7 @@ ctest --test-dir build --output-on-failure
 
 ## Version and registry
 
-Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-cpp-v0.1.1). Pin the annotated tag `mean-width-pair-sort-cpp-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums.
+This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.139x. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

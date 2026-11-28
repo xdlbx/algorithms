@@ -1,0 +1,10 @@
+language,algorithm,prior_qualified_cells,old5_pass,old9_pass,challengeA_pass,challengeB_pass,passes_both_fresh,passes_all_four,matching_both,matching_all_four,decision
+java,any-spacing-pair-sort,1,0,0,0,0,0,0,none,none,withdraw
+java,mean-width-pair-sort,2,0,0,0,0,0,0,none,none,withdraw
+java,one-spill-sort,2,2,1,2,2,2,1,one_late/4096|one_late/65536,one_late/65536,retain
+cpp,mean-width-pair-sort,3,1,1,1,1,1,1,trace_seconds/4096,trace_seconds/4096,retain
+cpp,one-spill-sort,1,1,1,1,1,1,1,one_late/4096,one_late/4096,retain
+cpp,twin-bucket-sort,1,1,1,1,1,1,1,two_late/4096,two_late/4096,retain
+rust,one-spill-sort,1,1,1,1,1,1,1,one_late/4096,one_late/4096,retain
+python,mean-width-pair-sort,2,0,0,0,0,0,0,none,none,withdraw
+ruby,mean-width-pair-sort,1,0,0,0,0,0,0,none,none,withdraw

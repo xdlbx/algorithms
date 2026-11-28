@@ -1,0 +1,51 @@
+
+
+ NAS Parallel Benchmarks (NPB3.4-OMP) - IS Benchmark
+
+ Size:  8388608  (class A)
+ Iterations:  10
+ Number of available threads:  1
+
+
+   iteration
+        1
+        2
+        3
+        4
+        5
+        6
+        7
+        8
+        9
+        10
+
+
+ IS Benchmark Completed
+ Class           =                        A
+ Size            =                  8388608
+ Iterations      =                       10
+ Time in seconds =                     0.16
+ Total threads   =                        1
+ Avail threads   =                        1
+ Mop/s total     =                   522.57
+ Mop/s/thread    =                   522.57
+ Operation type  =              keys ranked
+ Verification    =               SUCCESSFUL
+ Version         =                    3.4.4
+ Compile date    =              27 Nov 2026
+
+ Compile options:
+    CC           = clang
+    CLINK        = $(CC)
+    C_LIB        = -L/opt/homebrew/opt/libomp/lib -lomp -lm
+    C_INC        = -I/opt/homebrew/opt/libomp/include
+    CFLAGS       = -O3 -Xpreprocessor -fopenmp
+    CLINKFLAGS   = -O3 -Xpreprocessor -fopenmp
+
+
+ Please send all errors/feedbacks to:
+
+ NPB Development Team
+ npb@nas.nasa.gov
+
+

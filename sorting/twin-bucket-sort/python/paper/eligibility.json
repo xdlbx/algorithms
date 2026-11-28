@@ -1,33 +1,34 @@
 {
   "schema": 1,
   "algorithm": "twin-bucket-sort",
-  "qualified": [
-    "cpp"
-  ],
-  "versions": {
-    "cpp": "0.1.1"
-  },
+  "qualified": [],
+  "versions": {},
   "minimum_median_time_reduction": 0.1,
   "entries": {
     "python": {
       "status": "Unreleased",
-      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.316x. The public benchmark missed the 10% saving."
     },
     "java": {
       "status": "Unreleased",
-      "reason": "An initial lead did not meet the release rule on the matched confirmation family and size. Independent panel tested 18 cells."
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.137x. The public benchmark missed the 10% saving."
     },
     "rust": {
       "status": "Unreleased",
-      "reason": "An initial lead did not meet the release rule on the matched confirmation family and size. Independent panel tested 18 cells."
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.463x. The public benchmark missed the 10% saving."
     },
     "ruby": {
       "status": "Unreleased",
-      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.963x. The public benchmark missed the 10% saving."
     },
     "cpp": {
-      "status": "Qualified",
-      "reason": "30.9% less median time on two_late (4,096 keys). All nine paired runs beat every eligible control. The fastest by median was matched-bucket."
+      "status": "Unreleased",
+      "reason": "On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.142x."
+    },
+    "go": {
+      "status": "Unreleased",
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.093x. The public benchmark missed the 10% saving."
     }
-  }
+  },
+  "release_evidence": "public-workloads"
 }

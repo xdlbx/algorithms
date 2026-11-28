@@ -7,23 +7,28 @@
   "entries": {
     "python": {
       "status": "Unreleased",
-      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.322x. The public benchmark missed the 10% saving."
     },
     "java": {
       "status": "Unreleased",
-      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.137x. The public benchmark missed the 10% saving."
     },
     "rust": {
       "status": "Unreleased",
-      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.492x. The public benchmark missed the 10% saving."
     },
     "ruby": {
       "status": "Unreleased",
-      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.983x. The public benchmark missed the 10% saving."
     },
     "cpp": {
       "status": "Unreleased",
-      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+      "reason": "On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.141x."
+    },
+    "go": {
+      "status": "Unreleased",
+      "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.091x. The public benchmark missed the 10% saving."
     }
-  }
+  },
+  "release_evidence": "public-workloads"
 }

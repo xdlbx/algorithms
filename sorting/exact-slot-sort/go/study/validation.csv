@@ -1,0 +1,8 @@
+algorithm,go_version,architecture,statement_coverage_pct,exhaustive_short_cases,portable_sort_sequences,measured_fuzz_executions,race,vet,unit_examples
+exact-slot-sort,1.27.4,darwin/arm64,100.0,19531,12626,129761,pass,pass,pass
+one-spill-sort,1.27.4,darwin/arm64,100.0,19531,12626,6857,pass,pass,pass
+twin-bucket-sort,1.27.4,darwin/arm64,95.7,19531,12626,4172,pass,pass,pass
+any-spacing-pair-sort,1.27.4,darwin/arm64,95.7,19531,12626,16229,pass,pass,pass
+mean-width-pair-sort,1.27.4,darwin/arm64,95.6,19531,12626,11515,pass,pass,pass
+phase-window-counter,1.27.4,darwin/arm64,100.0,33264,,132324,pass,pass,pass
+anchor-mask-counter,1.27.4,darwin/arm64,100.0,33264,,122236,pass,pass,pass

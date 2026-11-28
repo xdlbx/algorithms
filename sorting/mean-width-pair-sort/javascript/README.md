@@ -40,7 +40,7 @@ The Node test runner measured 122/122 production lines, 61/62 branch sites and 2
 
 ## Version and registry
 
-This implementation is available for source use and local testing. Its benchmark results have not qualified for a language release. See the [decision and evidence](../README.md#version-and-installation).
+This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. Across 4 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.173x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

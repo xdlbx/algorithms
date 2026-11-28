@@ -1,0 +1,56 @@
+suite,family,n,algorithm,pairs,control,candidate_median_ms,control_median_ms,median_control_over_candidate,median_candidate_over_control,min_pair_ratio,max_pair_ratio,wins_vs_control,route_counts
+NAS,S,65536,exact-slot-sort,30,bounded-count32,2.044812,0.055958,0.027445573,36.435764609,0.017237733,0.303202853,0,range_fallback:30
+NAS,S,65536,one-spill-sort,30,bounded-count32,2.036146,0.055958,0.027795793,35.976688024,0.012292382,0.231150449,0,range_fallback:30
+NAS,S,65536,twin-bucket-sort,30,bounded-count32,2.042708,0.055958,0.027554484,36.291735678,0.018680047,0.295558796,0,collision_fallback:30
+NAS,S,65536,any-spacing-pair-sort,30,bounded-count32,2.041937,0.055958,0.027769255,36.011071332,0.009318071,0.294986777,0,collision_fallback:30
+NAS,S,65536,mean-width-pair-sort,30,bounded-count32,2.037167,0.055958,0.027715128,36.081378648,0.020738209,0.133701043,0,collision_fallback:30
+NAS,W,1048576,exact-slot-sort,30,bounded-count32,47.125791,1.246771,0.026552346,37.661537456,0.025342308,0.031922115,0,range_fallback:30
+NAS,W,1048576,one-spill-sort,30,bounded-count32,47.172479,1.246771,0.026553670,37.659727697,0.025570708,0.032009510,0,range_fallback:30
+NAS,W,1048576,twin-bucket-sort,30,bounded-count32,47.349208,1.246771,0.026430558,37.834993280,0.025136079,0.031820482,0,collision_fallback:30
+NAS,W,1048576,any-spacing-pair-sort,30,bounded-count32,47.173291,1.246771,0.026415665,37.856343641,0.024539129,0.031759555,0,collision_fallback:30
+NAS,W,1048576,mean-width-pair-sort,30,bounded-count32,47.345500,1.246771,0.026462097,37.789927114,0.025413018,0.031811413,0,collision_fallback:30
+NAS,A,8388608,exact-slot-sort,30,bounded-count32,449.667958,13.967604,0.030888563,32.374448875,0.027951788,0.033664028,0,range_fallback:30
+NAS,A,8388608,one-spill-sort,30,bounded-count32,447.383375,13.967604,0.031057504,32.198418619,0.029621680,0.033873606,0,range_fallback:30
+NAS,A,8388608,twin-bucket-sort,30,bounded-count32,450.834416,13.967604,0.030995771,32.262467683,0.029206778,0.033614750,0,collision_fallback:30
+NAS,A,8388608,any-spacing-pair-sort,30,bounded-count32,451.251104,13.967604,0.030848920,32.416095070,0.029714640,0.033814243,0,collision_fallback:30
+NAS,A,8388608,mean-width-pair-sort,30,bounded-count32,449.611854,13.967604,0.031051949,32.204156208,0.030049787,0.033770897,0,collision_fallback:30
+PBBS,randomSeq,1000000,exact-slot-sort,5,pbbs-parallel-w1-u64-copyback,54.821917,5.040625,0.092156797,10.851071543,0.091433992,0.093506167,0,collision_fallback:5
+PBBS,randomSeq,1000000,one-spill-sort,5,pbbs-parallel-w1-u64-copyback,54.456584,5.040625,0.092939872,10.759644687,0.091341583,0.093983005,0,collision_fallback:5
+PBBS,randomSeq,1000000,twin-bucket-sort,5,pbbs-parallel-w1-u64-copyback,54.995375,5.040625,0.091655435,10.910427774,0.070195313,0.093974011,0,collision_fallback:5
+PBBS,randomSeq,1000000,any-spacing-pair-sort,5,pbbs-parallel-w1-u64-copyback,54.827541,5.040625,0.092141803,10.852837297,0.090459655,0.093856381,0,collision_fallback:5
+PBBS,randomSeq,1000000,mean-width-pair-sort,5,pbbs-parallel-w1-u64-copyback,55.001958,5.040625,0.091709649,10.903978010,0.062225879,0.093914161,0,collision_fallback:5
+PBBS,exptSeq,1000000,exact-slot-sort,5,counting-sort,39.492500,4.666375,0.117561536,8.506183494,0.109511698,0.123482307,0,range_fallback:5
+PBBS,exptSeq,1000000,one-spill-sort,5,counting-sort,39.816542,4.666375,0.116523430,8.581965016,0.112483626,0.124712962,0,range_fallback:5
+PBBS,exptSeq,1000000,twin-bucket-sort,5,counting-sort,39.349666,4.666375,0.117790161,8.489673462,0.113215931,0.123962818,0,collision_fallback:5
+PBBS,exptSeq,1000000,any-spacing-pair-sort,5,counting-sort,39.307084,4.666375,0.116233791,8.603350138,0.107625595,0.124064787,0,collision_fallback:5
+PBBS,exptSeq,1000000,mean-width-pair-sort,5,counting-sort,39.457750,4.666375,0.117290176,8.525863224,0.107151168,0.123591056,0,collision_fallback:5
+PBBS,randomSeq,10000000,exact-slot-sort,5,pbbs-parallel-w1-u64-copyback,633.638333,50.677292,0.080277127,12.456848312,0.079458641,0.080481135,0,collision_fallback:5
+PBBS,randomSeq,10000000,one-spill-sort,5,pbbs-parallel-w1-u64-copyback,638.672417,50.677292,0.080151901,12.476310488,0.078561010,0.081314803,0,collision_fallback:5
+PBBS,randomSeq,10000000,twin-bucket-sort,5,pbbs-parallel-w1-u64-copyback,636.219666,50.677292,0.079725893,12.542976527,0.077923317,0.081925897,0,collision_fallback:5
+PBBS,randomSeq,10000000,any-spacing-pair-sort,5,pbbs-parallel-w1-u64-copyback,647.192584,50.677292,0.078939973,12.667853286,0.077526769,0.079657422,0,collision_fallback:5
+PBBS,randomSeq,10000000,mean-width-pair-sort,5,pbbs-parallel-w1-u64-copyback,634.359833,50.677292,0.079986775,12.502066708,0.079095093,0.080376085,0,collision_fallback:5
+PBBS,exptSeq,10000000,exact-slot-sort,5,counting-sort,450.547167,63.454708,0.140838301,7.100341286,0.127115661,0.147143510,0,range_fallback:5
+PBBS,exptSeq,10000000,one-spill-sort,5,counting-sort,448.195167,63.454708,0.141578296,7.063229524,0.118098219,0.148380007,0,range_fallback:5
+PBBS,exptSeq,10000000,twin-bucket-sort,5,counting-sort,451.308792,63.454708,0.141786745,7.052845472,0.128839425,0.147305873,0,collision_fallback:5
+PBBS,exptSeq,10000000,any-spacing-pair-sort,5,counting-sort,454.606084,63.454708,0.141829144,7.050737023,0.137109912,0.144393425,0,collision_fallback:5
+PBBS,exptSeq,10000000,mean-width-pair-sort,5,counting-sort,451.563875,63.454708,0.139129005,7.187573872,0.137916872,0.146634201,0,collision_fallback:5
+Sort Benchmark,uniform,65536,exact-slot-sort,3,radix-records,4.774125,3.751542,0.690936033,1.447311983,0.540039566,1.125180007,1,collision-fallback:2|range-fallback:1
+Sort Benchmark,uniform,65536,one-spill-sort,3,radix-records,4.622250,3.751542,0.709764292,1.408918441,0.684088621,1.167105728,1,collision-fallback:2|range-fallback:1
+Sort Benchmark,uniform,65536,twin-bucket-sort,3,radix-records,5.775667,3.751542,0.784045629,1.275435973,0.649542642,0.857753103,0,collision-fallback:3
+Sort Benchmark,uniform,65536,any-spacing-pair-sort,3,radix-records,5.267334,3.751542,0.712227856,1.404045057,0.649575432,0.818136861,0,collision-fallback:3
+Sort Benchmark,uniform,65536,mean-width-pair-sort,3,radix-records,5.787208,3.751542,0.648247307,1.542621141,0.546496208,1.005224153,1,collision-fallback:3
+Sort Benchmark,skewed,65536,exact-slot-sort,3,radix-records,5.550667,3.873125,0.684842189,1.460190415,0.583961351,0.845487473,0,range-fallback:3
+Sort Benchmark,skewed,65536,one-spill-sort,3,radix-records,5.279792,3.873125,0.733575300,1.363186574,0.566372744,0.927991601,0,range-fallback:3
+Sort Benchmark,skewed,65536,twin-bucket-sort,3,radix-records,5.694667,3.873125,0.666473081,1.500435695,0.569194827,1.000570761,1,collision-fallback:3
+Sort Benchmark,skewed,65536,any-spacing-pair-sort,3,radix-records,5.312500,3.873125,0.729058824,1.371631435,0.629851834,0.823863342,0,collision-fallback:3
+Sort Benchmark,skewed,65536,mean-width-pair-sort,3,radix-records,6.279709,3.873125,0.666390835,1.500620878,0.516166434,0.683583081,0,collision-fallback:3
+Sort Benchmark,uniform,1000000,exact-slot-sort,3,pdq-records,117.020375,95.716208,0.810461776,1.233864482,0.809058934,0.871749852,0,range-fallback:3
+Sort Benchmark,uniform,1000000,one-spill-sort,3,pdq-records,121.123042,95.716208,0.783009900,1.277123061,0.710255183,0.840125343,0,range-fallback:3
+Sort Benchmark,uniform,1000000,twin-bucket-sort,3,pdq-records,111.352500,95.716208,0.888267367,1.125787164,0.771827903,0.895434204,0,collision-fallback:3
+Sort Benchmark,uniform,1000000,any-spacing-pair-sort,3,pdq-records,123.430459,95.716208,0.795659542,1.256818963,0.775466678,0.887864513,0,collision-fallback:3
+Sort Benchmark,uniform,1000000,mean-width-pair-sort,3,pdq-records,110.453709,95.716208,0.874028580,1.144127347,0.858645145,0.943346376,0,collision-fallback:3
+Sort Benchmark,skewed,1000000,exact-slot-sort,3,std-records,130.431625,94.301167,0.750829499,1.331860297,0.722993116,0.833641113,0,range-fallback:3
+Sort Benchmark,skewed,1000000,one-spill-sort,3,std-records,125.498625,94.301167,0.751411954,1.330827910,0.633502642,0.851699718,0,range-fallback:3
+Sort Benchmark,skewed,1000000,twin-bucket-sort,3,std-records,130.596000,94.301167,0.845073417,1.183329140,0.572512119,0.854543319,0,collision-fallback:3
+Sort Benchmark,skewed,1000000,any-spacing-pair-sort,3,std-records,138.374250,94.301167,0.797570415,1.253807791,0.654181339,0.809789355,0,collision-fallback:3
+Sort Benchmark,skewed,1000000,mean-width-pair-sort,3,std-records,120.997500,94.301167,0.870361358,1.148948067,0.614552209,0.912111473,0,collision-fallback:3

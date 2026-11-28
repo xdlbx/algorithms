@@ -1,24 +1,38 @@
 # Independent language releases
 
-Each qualified algorithm and language has an independent version, annotated source tag and offline ZIP. For example, the Java tag and ZIP stem for Anchor Mask Counter 0.1.1 are both `anchor-mask-counter-java-v0.1.1`. Use the exact language folder token from the audit, including `cpp` for C++. A project with an empty qualification list produces zero releases. The tools inspect existing Git refs and build local files.
+Each qualified algorithm and language has an independent version, annotated source tag and offline ZIP. The usual tag and ZIP stem is `<algorithm>-<language>-v<version>`. Use the exact language folder token from the audit, including `cpp` for C++. A project with an empty qualification list produces zero releases. The tools read existing Git refs and build local files. Go uses the module subdirectory tag described below.
+
+## Private prelaunch lifecycle
+
+While this repository is private and prelaunch, individual language releases may be added, withdrawn and reinstated as often as the evidence warrants. A prior withdrawal leaves the port eligible for future evaluation under the current benchmark rule. Record each change in the algorithm README, paper and release receipt. Assign a fresh version to a changed build so an existing or historical pin always identifies its original content. Revisit the withdrawal policy with the owner at public launch.
+
+## Release evidence
+
+An external public benchmark is required for every release, including previously published packages. A qualifying algorithm must demonstrate at least a 10% median elapsed-time reduction against the fastest applicable same-contract control on a named public workload, with every paired confirmation favoring the candidate in the claimed mode. Record the upstream version and workload, verify the complete output, and distinguish independent inputs from repeated timings on a fixed public input. Published benchmark rules govern official scores. A port replay reports its own API timings. Controlled experiments, proofs and correctness tests remain available as research evidence.
+
+When a new control or public benchmark overturns an earlier qualification, the current manifest and decision guide record the outcome. A catalog with zero qualifying entries has zero language releases and package assets. The unfiltered verifier, builder and consumer check report zero. Language-only filters may also return zero; an explicitly requested algorithm-language pair must qualify. An exact-asset verification rejects any stale ZIP in an otherwise empty inventory.
+
+A qualified entry must name its registered public protocol in `entries[language].public_evidence`, and the manifest must declare `"release_evidence": "public-workloads"`. For the recorded-events protocol, the evidence object identifies the input source, number of events, grid width and capacity, for example `{"protocol":"recorded-events-v1","source":"meter","n":256,"w":60,"c":1}`. This example identifies a query; it becomes eligible only if its raw observations pass.
+
+The [offline evidence checker](public_evidence.py) verifies pinned source/sample digests, distinct calendar months for both arms, full count answers, the required method set, time resolution, six pairwise wins, exact median fractions, and a fresh-worker replay. Repeated timings of one fixed public input cannot establish an independent holdout. To add a new external benchmark for any algorithm family, implement a protocol adapter, register its identifier in `PROTOCOLS` and add verification tests. The adapter binds public input identities to an independently checked complete output, names all applicable controls, validates independent discovery and confirmation units, and feeds paired raw measurements through the common threshold check. [Verifier tests](test_public_evidence.py)
 
 ## Select packages
 
-Every algorithm requires `python/paper/eligibility.json`, containing a list such as `{"qualified":["java","rust"]}`. The verifier rejects duplicates, unknown language names, absent language directories and missing manifests. Other audit fields can document the evidence behind each decision. Language source directories may remain available for research independently of eligibility. Versions come from the qualified language's own `pyproject.toml`, gemspec, `Cargo.toml`, Maven POM or `cpp/VERSION.txt`.
+Every algorithm requires `python/paper/eligibility.json`, containing a list such as `{"qualified":[]}` when no language meets the public evidence rule. The verifier rejects duplicates, unknown language names, absent language directories and missing manifests. Other audit fields can document the evidence behind each decision. Language source directories may remain available for research independently of eligibility. Versions come from the qualified language's own `pyproject.toml`, gemspec, `Cargo.toml`, Maven POM `cpp/VERSION.txt`, or `go/VERSION.txt` (`go/version.txt` is also accepted).
 
 Run with Python 3.11+ from the repository root:
 
 ```sh
 tools=sorting/exact-slot-sort/python/release
 python3 "$tools/verify_release.py"
-python3 "$tools/verify_release.py" --algorithm anchor-mask-counter --language java --version 0.1.1
+python3 "$tools/public_evidence.py" --root .
 ```
 
 Without filters, the tools select all qualified releases. Repeat `--algorithm` to select multiple projects or `--language` to restrict the language set. An explicit algorithm/language request must qualify. A language-wide filter without an algorithm selects that language wherever qualified. All commands accept `--root PATH` to operate on another checkout.
 
 ## Build and validate
 
-Build tools depend on the selected languages. Python requires pip and the setuptools/wheel build backend. Ruby requires RubyGems. Java uses JDK 17+ javac. Rust uses Cargo in offline mode with any optional benchmark dependencies already available to the package builder. C++ header packages need only Python to assemble. The scripts honor `GEM`, `CARGO` and `JAVAC` executable overrides.
+Build tools depend on the selected languages. Python requires pip and the setuptools/wheel build backend. Ruby requires RubyGems. Java uses JDK 17+ javac. Rust uses Cargo in offline mode with any optional benchmark dependencies already available to the package builder. C++ header packages need only Python to assemble. Go uses its local toolchain to parse go.mod and to run the offline tests. The scripts honor `GEM`, `CARGO`, `GO` and `JAVAC` executable overrides.
 
 ```sh
 python3 "$tools/build_bundles.py" --output /tmp/language-assets --packages /tmp/package-cache --rebuild
@@ -26,7 +40,7 @@ python3 "$tools/verify_release.py" --assets /tmp/language-assets --exact-assets 
 python3 "$tools/check_consumers.py" --assets /tmp/language-assets
 ```
 
-Use a dedicated output directory. Each language archive contains one wheel, gem, JAR, crate or C++ headers ZIP under `packages/`, along with the paper, standalone Lean source, offline instructions and SHA-256 checksums. Qualified Python or Ruby Mean-Width packages additionally carry CMake/ABI sources and their own wrapper test. Their C++ headers serve as a dependency for the opted-in wrapper. The C++ header product places headers under `include/` and its guide and version at the package root.
+Use a dedicated output directory. Each language archive contains one wheel, gem, JAR, crate or source ZIP for C++ or Go under `packages/`, along with the paper, standalone Lean source, offline instructions and SHA-256 checksums. Qualified Python or Ruby Mean-Width packages additionally carry CMake/ABI sources and their own wrapper test. Their C++ headers serve as a dependency for the opted-in wrapper. The C++ header product places headers under `include/` and its guide and version at the package root.
 
 The default verifier checks the selected packages' source identities and annotated tags when present. Passing `--assets` checks the ZIP allowlist, checksums, paper, proof, package contents/metadata and companion source files. Add `--exact-assets` to reject missing and stray ZIPs in a dedicated batch directory. Add `--recompile-java` to byte-compare JARs to fresh source builds with the same JDK. The builder caches each package under its individual tag and rejects stale inputs or changed cached products. Use `--rebuild` to refresh it.
 
@@ -35,8 +49,18 @@ The consumer check installs the wheel and gem in temporary locations, invokes a 
 ## Build from release tags
 
 ```sh
-python3 "$tools/build_bundles.py" --output /tmp/tagged-release --algorithm anchor-mask-counter --language java --require-tags
-python3 "$tools/verify_release.py" --algorithm anchor-mask-counter --language java --assets /tmp/tagged-release --require-tags --exact-assets --recompile-java
+python3 "$tools/build_bundles.py" --output /tmp/tagged-release --require-tags
+python3 "$tools/verify_release.py" --assets /tmp/tagged-release --require-tags --exact-assets --recompile-java
 ```
 
-The selected port must qualify in both the working tree and the tagged commit. When a tag exists, the package manifest, consumed source files, paper, proof and optional ABI sources must match it byte for byte for bundled assets. `--at-head` additionally requires the selected tags to name the current HEAD. Independently versioned release tags can validly identify different commits. Regenerate pre-tag assets after the annotated tag exists so the install guide records the revision. A release ZIP's outer SHA-256 can then be compared with the hosting service's upload digest.
+The selected language and version must qualify in the current audit and at its annotated tag. By default the build, asset verification and consumer commands run the tagged release recipe in a temporary local clone of that revision. The paper, proof, source documentation, packages, archive guide and cache checks therefore come from that release even when later commits revise them. The original working tree stays in place. Select an older still-qualified version by working from its tag if the development version has advanced. When no tag exists, draft builds read the working source. Rebuild draft ZIPs after tagging so the guide records the revision.
+
+Use `--at-head` for a strict current-checkout audit. It requires HEAD to match each selected tag and checks bundled file contents against that commit. Independently versioned release tags can point to different commits. The source must be a Git checkout with its annotated local tags available; fetch tags from the authorized remote when needed. A release ZIP's SHA-256 can be compared with the hosting service's upload digest.
+
+## Go subdirectory modules
+
+For a qualified module stored at `<category>/<slug>/go`, the Git tag is `<category>/<slug>/go/vX.Y.Z`, while the asset is a flat filename `<slug>-go-vX.Y.Z.zip`. The module directive must match `github.com/xdlbx/algorithms/<category>/<slug>/go`; for major versions 2 and later append `/vN` to the module path. The annotated tag keeps the physical subdirectory prefix. These conventions let the Go command resolve a semantic version for an individual module in a shared repository. [Go module paths and subdirectory version tags](https://go.dev/ref/mod#module-path)
+
+The source ZIP contains the single root Go package, its tests, go.mod, version file, and root go.sum, README or license when present. Separate nested study modules stay outside this package. This ZIP is an offline source distribution. Standard online Go consumers fetch the tagged module directly from the private repository. Supply authorized Git credentials and scope direct lookup to the repository with `GOPRIVATE=github.com/xdlbx/algorithms`. From a consumer project, run `go get github.com/xdlbx/algorithms/<category>/<slug>/go@vX.Y.Z` after the tag is published.
+
+For offline use, extract the inner ZIP locally and use the version-specific `require` and local `replace` commands in the outer archive's guide. The consumer check runs the module's tests and a separate importing program with module proxy access and checksum lookups disabled, an empty module cache, and workspace inheritance disabled. No Go proxy, registry or duplicate flat Git tag is required.

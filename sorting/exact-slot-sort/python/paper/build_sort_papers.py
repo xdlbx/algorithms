@@ -226,7 +226,7 @@ def compiler_pages(c, study, algo):
         public={(r['language'],r['family'],int(r['n'])):r for r in csv.DictReader(handle)}
     assert len(public)==20
     y=header(c,'Package implementation','What users get from the native API')
-    y=section(c,y,'An opt-in, versioned call','The Python wheel and Ruby gem expose an optional checked native sorter for ordinary lists and Arrays. The standalone C++20 shared library implements ABI version 1 and can be built from the release sources. Conversion and in-place writeback are charged to the call. The default API remains available in each language.')
+    y=section(c,y,'An opt-in, versioned call','The Python wheel and Ruby gem expose an optional checked native sorter for ordinary lists and Arrays. The standalone C++20 shared library implements ABI version 1 and can be built from the research sources. Conversion and in-place writeback are charged to the call. The default API remains available in each language.')
     y=section(c,y,'Matched input and output','This panel times the actual package entry point on the same five workload families as the study bridge. Candidate, pure implementation and established controls receive the same keys. Each displayed ratio is the median of five paired library/candidate times at 262,144 keys. Values above 1 favor the package.')
     for lang in ('python','ruby'):
         text(c,54,y,DISPLAY[lang]+' package',12,'Helvetica-Bold');y-=18
