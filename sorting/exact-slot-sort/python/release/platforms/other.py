@@ -14,6 +14,7 @@ import os
 import platform
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -317,7 +318,15 @@ Console.WriteLine($"{cases} exhaustive unsigned-boundary arrays checked through 
     return call([binary,'run','--no-restore','-c','Release'], tmp, env)
 
 
-def suite_name(slug, lang):
+def confirmed_swift(output):
+    if '9,331 exhaustive input arrays and explicit routes passed' not in output:
+        raise ValueError('Swift test did not report its exhaustive run: ' + output[-600:])
+    return output
+
+
+def suite_name(slug, lang, target):
+    if lang == 'swift' and SYSTEM == 'Windows' and target == 'X64':
+        return 'swift build -c release --product MeanWidthPairSortChecks; native PE executable'
     if lang == 'ruby':
         return ('ruby test/cases.rb differential streams + large cases (source API)' if slug in RUBY_CASES
                 else 'ruby test_' + ('sorter' if slug.endswith('-sort') else 'counter') + '.rb')
@@ -373,8 +382,35 @@ def run_suite(path, lang, info, tmp, target):
     if lang == 'javascript':
         return call([binary,'--test','test/sort.test.mjs'], path)
     if lang == 'swift':
-        return call([binary,'run','-c','release','--scratch-path',tmp/'build','MeanWidthPairSortChecks'],
-                    path, swift_environment(), timeout=400)
+        env = swift_environment()
+        build = tmp/'build'
+        product = 'MeanWidthPairSortChecks'
+        if SYSTEM == 'Windows' and target == 'X64':
+            # SwiftPM 6.4.1 can build the PE correctly but its "run" launcher
+            # attempts to exec the suffixless product name under out/Products.
+            call([binary,'build','-c','release','--scratch-path',build,'--product',product],
+                 path,env,timeout=400)
+            outputs = sorted(build.rglob(product+'.exe'))
+            if not outputs:
+                outputs = sorted(f for f in build.rglob(product) if f.is_file())
+            if not outputs:
+                raise ValueError(f'SwiftPM did not emit {product} under its build directory')
+            exe = outputs[0]
+            with exe.open('rb') as f:
+                if f.read(2) != b'MZ':
+                    raise ValueError(f'Unrecognized Windows executable: {exe}')
+                f.seek(0x3c)
+                f.seek(struct.unpack('<I', f.read(4))[0])
+                signature, cpu = struct.unpack('<4sH', f.read(6))
+            if signature != b'PE\0\0' or cpu != {'X64':0x8664,'ARM64':0xaa64}[target]:
+                raise ValueError(f'SwiftPM PE machine {cpu:#x} does not match {target}')
+            if not exe.suffix:
+                # Some Swift Build backends emit the PE without Win32's suffix.
+                exe = Path(shutil.copyfile(exe,exe.with_suffix('.exe')))
+            output = call([exe],path,env)
+            return f'{exe.relative_to(build)}; PE machine {cpu:#x}; {confirmed_swift(output)}'
+        output = call([binary,'run','-c','release','--scratch-path',build,product],path,env,timeout=400)
+        return confirmed_swift(output)
     return csharp(path,tmp,binary,target)
 
 
@@ -417,7 +453,7 @@ def main():
                 summary['tools'][lang] = dict(info) if info else dict(status=state, reason=reason)
                 for path in paths:
                     key = path.relative_to(ROOT).as_posix()
-                    row = dict(port=key,language=lang,status=state,suite=suite_name(path.parent.name, lang))
+                    row = dict(port=key,language=lang,status=state,suite=suite_name(path.parent.name, lang, target))
                     if info:
                         row['target'] = info['target']
                     if reason:
