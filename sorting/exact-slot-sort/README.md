@@ -65,6 +65,8 @@ For a Rust consumer, add the tagged Git dependency under `[dependencies]` in Car
 exact-slot-sort = { git = "ssh://git@github.com/xdlbx/algorithms.git", tag = "exact-slot-sort-v0.1.0", version = "=0.1.0" }
 ```
 
+If Git can access the private repository over SSH and Cargo reports an SSH-agent authentication error, run `CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build` in the consumer project. Cargo then uses the same Git executable and SSH configuration as the successful clone.
+
 For a Ruby consumer, add the following to its Gemfile, then run `bundle install`:
 
 ```ruby
