@@ -112,7 +112,7 @@
       ],
       "rationale": "The two SNAP road networks each exceed one million intersections; sparse frontiers may benefit from adjacency locality, but tuned queue and direction-optimizing BFS are strong.",
       "refinement": {
-        "strongest_check": "Full distance vectors for eight sources in two workers; comparisons with FIFO, ungrouped and sorted frontiers, GAPBS and SuiteSparse/LAGraph.",
+        "strongest_check": "Full distance vectors for eight sources in two workers; comparisons with FIFO, ungrouped and sorted frontiers, GAPBS and SuiteSparse/LAGraph. The finite-domain Lean proof covers the whole output vector, shortest labels, unreachable entries and exhaustion.",
         "next_question": "A per-level trace could distinguish useful locality from tile-management overhead on genuinely wide frontiers.",
         "reopen_when": "Independent traces from an applicable operator or public graph show routinely wide frontiers and poor ordinary-frontier locality sufficient to justify a new timed hypothesis."
       }

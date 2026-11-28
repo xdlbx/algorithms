@@ -419,6 +419,35 @@ theorem unreachable_entry (adj : Graph) {s v n : Nat} (index_ok : v < n)
     (no_walk : ∀ d, ¬ Walk adj s d v) : (distances adj tiled s n)[v]? = some (-1) := by
   simp [distances, List.getElem?_range index_ok, unreachable_label adj s v n no_walk]
 
+private theorem shortest_of_within {adj : Graph} {s v : Vertex} (k : Nat)
+    (reach : Within adj s k v) : ∃ d, Shortest adj s d v := by
+  induction k with
+  | zero =>
+    obtain ⟨d, bound, path⟩ := reach
+    have eq : d = 0 := by omega
+    subst d
+    exact ⟨0, path, fun j hj => by omega⟩
+  | succ k ih =>
+    by_cases old : Within adj s k v
+    · exact ih old
+    · obtain ⟨d, bound, path⟩ := reach
+      have newer : ¬ d ≤ k := fun h => old ⟨d, h, path⟩
+      have eq : d = k + 1 := by omega
+      subst d
+      exact ⟨k + 1, path, fun j hj p => old ⟨j, by omega, p⟩⟩
+
+/-- Every valid slot records a minimum walk length if reachable, or −1 otherwise. -/
+theorem all_slots_exact (adj : Graph) {s v n : Nat} (source_ok : s < n) (index_ok : v < n)
+    (closed : ∀ u < n, ∀ x ∈ adj u, x < n) :
+    (∃ d, Shortest adj s d v ∧ (distances adj tiled s n)[v]? = some (d : Int)) ∨
+      ((∀ d, ¬ Walk adj s d v) ∧ (distances adj tiled s n)[v]? = some (-1)) := by
+  by_cases can_reach : ∃ k, Walk adj s k v
+  · obtain ⟨k, path⟩ := can_reach
+    obtain ⟨d, shortest⟩ := shortest_of_within k ⟨k, Nat.le_refl _, path⟩
+    exact Or.inl ⟨d, shortest, shortest_entry adj source_ok index_ok closed shortest⟩
+  · have no_walk : ∀ d, ¬ Walk adj s d v := fun d h => can_reach ⟨d, h⟩
+    exact Or.inr ⟨no_walk, unreachable_entry adj index_ok no_walk⟩
+
 /-- Losing the touched tile containing the source on a one-edge graph loses its neighbor. -/
 theorem dropped_tile_counterexample :
     let adj : Graph := fun u => if u = 0 then [256] else []
@@ -447,6 +476,7 @@ theorem dropped_tile_counterexample :
 #print axioms complete_vector_agrees
 #print axioms shortest_entry
 #print axioms unreachable_entry
+#print axioms all_slots_exact
 #print axioms dropped_tile_counterexample
 
 end RoadFrontierTiles

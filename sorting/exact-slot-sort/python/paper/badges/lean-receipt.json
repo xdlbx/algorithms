@@ -13,9 +13,9 @@
     {
       "path": "graphs/road-frontier-tiles/RoadFrontierTiles.lean",
       "role": "algorithm",
-      "sha256": "532ad46a63195a20890fc44d5e89992df8e9437a1d64293be3e144ae21c27ddb",
+      "sha256": "9932139a6b1a5d729425bad2d8e6d5a7db95efa42a9c15087312e50beb38d07d",
       "exit_code": 0,
-      "axiom_queries": 23,
+      "axiom_queries": 24,
       "lean_output": [
         "'RoadFrontierTiles.address_exact' depends on axioms: [propext]",
         "'RoadFrontierTiles.testBit_mask' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -39,6 +39,7 @@
         "'RoadFrontierTiles.complete_vector_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'RoadFrontierTiles.shortest_entry' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'RoadFrontierTiles.unreachable_entry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'RoadFrontierTiles.all_slots_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'RoadFrontierTiles.dropped_tile_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
