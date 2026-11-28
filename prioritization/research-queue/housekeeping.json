@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "timezone": "America/Chicago",
+  "checks": [
+    {
+      "date": "2026-11-28",
+      "area": "guides-and-comparators",
+      "result": "Checked the research or release verdict before usage across all ten completed studies and all 60 language guides. Verified public competitor links, the linked local implementations and the sorting times against the benchmark tables. Fixed the Ruby reference to the in-place Array#sort! call used in the timed harness.",
+      "evidence": [
+        "sorting/exact-slot-sort/python/release/performance_guide.py",
+        "sorting/exact-slot-sort/python/release/alternatives.md",
+        "sorting/exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/ruby_port.rb",
+        "sorting/exact-slot-sort/python/paper/check_publications.py"
+      ]
+    }
+  ]
+}

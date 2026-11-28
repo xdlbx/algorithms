@@ -1,0 +1,129 @@
+{
+  "candidates": [
+    {
+      "id": "bracket-count",
+      "title": "Count matches in two packed posting lists",
+      "category": "sets",
+      "stage": "closed",
+      "reach": 4,
+      "depth": 4,
+      "likelihood": 3,
+      "effort": 2,
+      "evidence": [
+        "https://github.com/RoaringBitmap/real-roaring-datasets",
+        "https://arxiv.org/abs/1709.07821",
+        "https://pyroaringbitmap.readthedocs.io/en/latest/",
+        "https://github.com/lemire/SIMDCompressionAndIntersection",
+        "https://github.com/xdlbx/algorithms/tree/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery"
+      ],
+      "rationale": "On census-income the frozen candidate missed all eight fixture groups in both discovery workers; weather confirmation stayed sealed."
+    },
+    {
+      "id": "indexed-log-windows",
+      "title": "Read sparse line ranges from compressed operational logs",
+      "category": "compression",
+      "stage": "ready",
+      "reach": 2,
+      "depth": 5,
+      "likelihood": 2,
+      "effort": 4,
+      "evidence": [
+        "https://github.com/logpai/loghub",
+        "https://github.com/facebook/zstd/tree/dev/contrib/seekable_format",
+        "https://www.htslib.org/doc/bgzip.html"
+      ],
+      "rationale": "Loghub records millions of events in each chosen system log; seekable Zstandard and BGZF already support block access, making row-index layout the narrow opportunity."
+    },
+    {
+      "id": "asof-clock-repair",
+      "title": "Match wind observations to the preceding station record",
+      "category": "searching",
+      "stage": "ready",
+      "reach": 4,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://www.ndbc.noaa.gov/historical_data.shtml",
+        "https://www.ndbc.noaa.gov/data/historical/cwind/buzm3c2023.txt.gz",
+        "https://www.ndbc.noaa.gov/data/historical/stdmet/buzm3h2023.txt.gz",
+        "https://www.ndbc.noaa.gov/data/historical/cwind/desw1c2024.txt.gz",
+        "https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz",
+        "https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html",
+        "https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html",
+        "https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html"
+      ],
+      "rationale": "NOAA publishes overlapping station streams on different observation schedules; regular clocks may predict row indices, but established as-of joins already exploit sorted input."
+    },
+    {
+      "id": "capped-exact-quantiles",
+      "title": "Select exact pageview quantiles with a bounded histogram",
+      "category": "selection",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://dumps.wikimedia.org/other/pageviews/readme.html",
+        "https://dumps.wikimedia.org/other/pageviews/2025/2025-01/",
+        "https://dumps.wikimedia.org/other/pageviews/2025/2025-07/",
+        "https://numpy.org/doc/stable/reference/generated/numpy.partition.html",
+        "https://numpy.org/doc/stable/reference/generated/numpy.bincount.html"
+      ],
+      "rationale": "Wikimedia publishes large hourly count files, while NumPy already supports multi-rank selection and integer histograms, leaving a possible saving from avoiding tail work."
+    },
+    {
+      "id": "exon-union-length",
+      "title": "Sum covered positions in sorted annotation intervals",
+      "category": "intervals",
+      "stage": "ready",
+      "reach": 2,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://www.gencodegenes.org/human/release_47.html",
+        "https://www.gencodegenes.org/mouse/release_M36.html",
+        "https://bedtools.readthedocs.io/en/latest/content/tools/merge.html"
+      ],
+      "rationale": "Comprehensive annotation files contain multiple transcripts; overlapping exons may share coverage, but a compiled one-pass merge is already linear."
+    },
+    {
+      "id": "road-frontier-tiles",
+      "title": "Compute complete road-network distances with tiled frontiers",
+      "category": "graphs",
+      "stage": "active",
+      "reach": 2,
+      "depth": 5,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://snap.stanford.edu/data/roadNet-CA.html",
+        "https://snap.stanford.edu/data/roadNet-PA.html",
+        "https://github.com/sbeamer/gapbs",
+        "https://github.com/GraphBLAS/LAGraph"
+      ],
+      "rationale": "The two SNAP road networks each exceed one million intersections; sparse frontiers may benefit from adjacency locality, but tuned queue and direction-optimizing BFS are strong."
+    },
+    {
+      "id": "guarded-json-field",
+      "title": "Count an event type directly in a raw JSON-lines buffer",
+      "category": "parsing",
+      "stage": "ready",
+      "reach": 4,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://www.gharchive.org/",
+        "https://data.gharchive.org/2025-02-03-0.json.gz",
+        "https://data.gharchive.org/2025-08-04-0.json.gz",
+        "https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md",
+        "https://github.com/stanford-futuredata/sparser",
+        "https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/"
+      ],
+      "rationale": "GH Archive exposes hourly JSON events; a guarded common prefix could skip large payloads, but simdjson, Sparser and Mison already exploit selective parsing."
+    }
+  ]
+}
