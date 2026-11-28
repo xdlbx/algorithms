@@ -1,0 +1,71 @@
+name: Catalog source portability (seven languages)
+on:
+  push:
+    branches: [research/catalog-portability]
+    paths:
+      - '.github/workflows/catalog-language-platforms.yml'
+      - 'sorting/exact-slot-sort/python/release/platforms/other*'
+      - 'sorting/*/cpp/**'
+      - 'sorting/*/csharp/**'
+      - 'sorting/*/go/**'
+      - 'sorting/*/java/**'
+      - 'sorting/*/javascript/**'
+      - 'sorting/*/ruby/**'
+      - 'sorting/*/swift/**'
+      - 'intervals/*/cpp/**'
+      - 'intervals/*/go/**'
+      - 'intervals/*/java/**'
+      - 'intervals/*/ruby/**'
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    if: github.event.repository.private == false && github.repository == 'xdlbx/algorithms'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: ubuntu-24.04, arch: X64}
+          - {label: ubuntu-24.04-arm, arch: ARM64}
+          - {label: windows-2025, arch: X64}
+          - {label: windows-11-arm, arch: ARM64}
+          - {label: macos-15-intel, arch: X64}
+          - {label: macos-15, arch: ARM64}
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*/*/ruby/*.rb
+            /*/*/ruby/lib/
+            /*/*/ruby/test/
+            /sorting/exact-slot-sort/ruby/benchmarks/check.rb
+            /sorting/exact-slot-sort/ruby/benchmarks/support.rb
+            /*/*/cpp/*.hpp
+            /*/*/cpp/test.cpp
+            /*/*/cpp/CMakeLists.txt
+            /*/*/go/*.go
+            /*/*/go/go.mod
+            /*/*/go/go.sum
+            /*/*/java/*.java
+            /*/*/java/src/test/java/
+            /sorting/mean-width-pair-sort/javascript/package.json
+            /sorting/mean-width-pair-sort/javascript/*.mjs
+            /sorting/mean-width-pair-sort/javascript/test/
+            /sorting/mean-width-pair-sort/swift/Package.swift
+            /sorting/mean-width-pair-sort/swift/Sources/
+            /sorting/mean-width-pair-sort/swift/Tests/
+            /sorting/exact-slot-sort/csharp/src/
+            /sorting/exact-slot-sort/csharp/tests/consumer/
+            /sorting/exact-slot-sort/python/release/platforms/other.py
+      - name: Test installed native language ports
+        env:
+          CATALOG_LABEL: ${{ matrix.label }}
+          CATALOG_ARCH: ${{ matrix.arch }}
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} sorting/exact-slot-sort/python/release/platforms/other.py --fetch-junit
