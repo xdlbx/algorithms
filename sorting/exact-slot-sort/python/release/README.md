@@ -23,3 +23,5 @@ python3 sorting/exact-slot-sort/python/release/build_bundles.py --output /tmp/re
 The first run stages fresh source files in temporary directories, builds the wheel, gem, crate and JAR, and stores hash-checked packages in the cache. Subsequent invocations recheck cached input and output digests, insert the current algorithm-specific PDF and self-contained Lean source, write offline usage instructions and SHA256SUMS, and verify every ZIP member. If package inputs change, run with `--rebuild` again. When tags are present the bundler also checks each packaged source, paper, and Lean file against the tag before assembling a release ZIP. Environment variables `GEM`, `CARGO`, `JAVAC` and `JAR` can select tools explicitly.
 
 Every archive contains the four packages for that algorithm, its paper, proof, install README and checksums. Mean-Width Pair Sort additionally includes portable C ABI source, build files and tests for its optional native wrappers. The build and verification tools only read Git refs.
+
+To build one independently versioned release, add `--algorithm <folder-name>` to the bundle command. Repeat the option to select several algorithms.

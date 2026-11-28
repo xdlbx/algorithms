@@ -156,6 +156,11 @@ def ratio_text(r):
 def draw_chart(path, slug, rows):
     phase = slug == "phase-window-counter"
     families = PHASE_FAMILIES if phase else SORT_FAMILIES
+    foot = "Zero-duration candidate calls mask the Rust disjoint-window ratio." if phase else "Python list and Ruby Array comparisons include conversion costs for typed-library controls."
+    draw_comparison_grid(path, STUDIES[slug][0], rows, families, METHODS, foot)
+
+
+def draw_comparison_grid(path, study_title, rows, families, methods, foot, masked_label="Timer limit"):
     lookup = {(r["language"],r["family"]):r for r in rows}
     width, left, margin, col, row, top = 1200, 238, 24, 234, 56, 177
     height = top + row*len(families) + 53
@@ -168,7 +173,7 @@ def draw_chart(path, slug, rows):
             assert d.textlength(text,font=f) <= limit, text
         d.text((x,y),text,font=f,fill=ink if bold else muted,anchor=anchor)
     d.rectangle((0,0,width,7),fill="#216c69")
-    label(margin,42,STUDIES[slug][0],36,True)
+    label(margin,42,study_title,36,True)
     size = rows[0]["n"]
     label(margin,83,f"All {len(families)} input families at {size:,} keys  •  {rows[0]['pairs']} paired fixtures per cell",23)
     label(margin,119,"Baseline time ÷ candidate time. Above 1× favors the candidate. Below 1× favors the named baseline.",21)
@@ -184,9 +189,8 @@ def draw_chart(path, slug, rows):
             r = lookup[lang,family]
             val = r["paired_median"]
             d.rounded_rectangle((x+2,y+3,x+col-2,y+row-3),radius=4,fill=color(val))
-            label(x+col/2,y+18,ratio_text(val),22,True,"mm",col-8)
-            label(x+col/2,y+39,METHODS[r["baseline"]],16,False,"mm",col-8)
-    foot = "Zero-duration candidate calls mask the Rust disjoint-window ratio." if phase else "Python list and Ruby Array comparisons include conversion costs for typed-library controls."
+            label(x+col/2,y+18,masked_label if val is None else ratio_text(val),22,True,"mm",col-8)
+            label(x+col/2,y+39,methods[r["baseline"]],16,False,"mm",col-8)
     label(margin,height-26,foot,17)
     img.save(path,optimize=True)
 

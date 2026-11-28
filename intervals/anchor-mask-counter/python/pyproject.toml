@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anchor-mask-counter"
+version = "0.1.0"
+description = "Count admissible grid phases using an anchored 64-bit mask on sorted coordinates."
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+py-modules = ["anchor_mask_counter"]

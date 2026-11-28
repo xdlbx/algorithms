@@ -1,0 +1,13 @@
+language,family,n,w,c,rep,method,order,elapsed_ns,calls,result
+Python,no_short_empty,1048576,4093,1,0,anchor-mask,2,75242167,1,0
+Python,no_short_empty,1048576,4093,1,0,phase-window,5,3584,1,0
+Python,no_short_empty,1048576,4093,1,1,anchor-mask,1,75235250,1,0
+Python,no_short_empty,1048576,4093,1,1,phase-window,4,126125,140,0
+Python,no_short_empty,1048576,4093,1,2,anchor-mask,0,76919500,1,0
+Python,no_short_empty,1048576,4093,1,2,phase-window,3,123750,140,0
+Python,no_short_empty,1048576,4093,1,3,phase-window,2,128833,140,0
+Python,no_short_empty,1048576,4093,1,3,anchor-mask,5,74609500,1,0
+Python,no_short_empty,1048576,4093,1,4,phase-window,1,127208,140,0
+Python,no_short_empty,1048576,4093,1,4,anchor-mask,4,74897583,1,0
+Python,no_short_empty,1048576,4093,1,5,phase-window,0,133375,140,0
+Python,no_short_empty,1048576,4093,1,5,anchor-mask,3,75808500,1,0

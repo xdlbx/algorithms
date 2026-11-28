@@ -1,0 +1,10 @@
+[package]
+name = "anchor-mask-benchmark"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anchor-mask-counter = { path = ".." }
+phase-window-counter = { path = "../../../phase-window-counter/rust" }
+sha2 = "=0.10.9"

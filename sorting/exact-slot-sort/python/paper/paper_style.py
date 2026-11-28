@@ -29,7 +29,7 @@ def footer(c,title,pg):
 def source(c,x,y,label,url):
     text(c,x,y,label,8.5,'Helvetica',TEAL);c.linkURL(url,(x,y-2,x+c.stringWidth(label,'Helvetica',8.5),y+9),relative=0)
 
-def comparison_plot(c, y, rows, unit, row_height=17):
+def comparison_plot(c, y, rows, unit, row_height=17, masked_label="Timer limit"):
     """Each row has (input label, paired ratio or None, control label, absolute time)."""
     finite = [math.log2(ratio) for _,ratio,_,_ in rows if ratio is not None and ratio > 0]
     a, b = min(-2,math.floor(min(finite))), max(2,math.ceil(max(finite)))
@@ -51,7 +51,7 @@ def comparison_plot(c, y, rows, unit, row_height=17):
         yy=top-i*row_height
         text(c,54,yy-2,name,8.15)
         if ratio is None:
-            text(c,181,yy-2,'Timer limit',8,'Helvetica-Oblique',MUTED)
+            text(c,181,yy-2,masked_label,8,'Helvetica-Oblique',MUTED)
         else:
             xx=pos(math.log2(ratio))
             zero=pos(0)

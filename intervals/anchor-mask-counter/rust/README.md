@@ -1,0 +1,58 @@
+# Anchor Mask Counter in Rust
+
+[Algorithm guide](../README.md) · [Research paper](../Anchor-Mask-Counter.pdf)
+
+## Overview and API
+
+Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64. Use a shared &[u64] slice, u64 width, and usize capacity.
+
+For widths up to 64, a single word represents all phases. For larger widths, the first positive gap of at most 64 between coordinates separated by the capacity anchors the mask. Constraints intersect the live bits after circular rotation. While seeking the first short gap, the same pass intersects all broad nonwrapping intervals and returns zero as soon as they disagree. If the scan finds no witness and saw no wrapping constraint, it returns the surviving window length immediately. Otherwise it merges the clipped wrapping exclusions in a second pass. Equal coordinates c positions apart imply that the count is zero.
+
+## Source usage
+
+From this language directory, save the example as `example.rs` in a temporary directory. Compile the standalone source and link that example against it.
+
+```rust
+use anchor_mask_counter::count;
+
+fn main() {
+    assert_eq!(count(&[0, 1], 4, 1), 1);
+}
+```
+
+```sh
+out=$(mktemp -d)
+rustc --edition=2021 --crate-name anchor_mask_counter --crate-type rlib src/lib.rs --out-dir "$out"
+rustc --edition=2021 /path/to/example.rs --extern anchor_mask_counter="$out/libanchor_mask_counter.rlib" -o "$out/example"
+"$out/example"
+```
+
+## Local package usage
+
+In a consumer project, add this crate by local path and put the same example in `src/main.rs`.
+
+```sh
+cargo add anchor-mask-counter --path /absolute/path/to/algorithms/intervals/anchor-mask-counter/rust
+cargo run
+```
+
+The local package version is 0.1.0. Its [Cargo manifest](Cargo.toml) excludes research tables and fixture files from the package.
+
+## Tests
+
+Run the checks from this directory.
+
+```sh
+cargo test --locked --release
+```
+
+The differential suite performs 12,760 comparisons with an independent bin-occupancy oracle. It includes duplicate keys, positive witness gaps of 1, 63, 64 and 65, unsigned extremes, and invalid parameters.
+
+## Version and registry
+
+Version 0.1.0 is available from this checkout. If a release is published to crates.io, this section will identify its verified crate name and version. The local-package instructions above are available now.
+
+
+## Benchmarks
+
+See the [shared benchmark and reproduction guide](../python/benchmarks/README.md) for the timed controls, input families and validation protocol.

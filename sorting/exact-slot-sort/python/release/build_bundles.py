@@ -10,6 +10,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from xml.etree import ElementTree
 
 from verify_release import ROOT, algorithms, verify
 import tomllib
@@ -38,6 +39,19 @@ def inputs(leaf):
     return {name:digest((leaf/name).read_bytes()) for name in sorted(files)}
 
 
+def java_sources(java_directory):
+    """Compile the files selected by this package's Maven compiler configuration."""
+    ns = {"m": "http://maven.apache.org/POM/4.0.0"}
+    project = ElementTree.parse(java_directory/"pom.xml")
+    compiler = project.find(".//m:plugin[m:artifactId='maven-compiler-plugin']", ns)
+    included = compiler.findall("m:configuration/m:includes/m:include", ns) if compiler is not None else []
+    patterns = [item.text for item in included] or ["*.java"]
+    sources = sorted({path for pattern in patterns for path in java_directory.glob(pattern) if path.is_file()})
+    if not sources:
+        raise ValueError(f"no Java package sources matched {patterns}")
+    return sources
+
+
 def build_native(leaf,version,cache):
     cache.mkdir(parents=True,exist_ok=True)
     slug=leaf.name
@@ -56,7 +70,7 @@ def build_native(leaf,version,cache):
              "--manifest-path",work/"rust/Cargo.toml","--target-dir",work/"target"])
         shutil.copyfile(work/"target/package"/f"{slug}-{version}.crate",out/f"{slug}-{version}.crate")
         classes=work/"classes";classes.mkdir()
-        run([os.environ.get("JAVAC","javac"),"--release","17","-d",classes,*sorted((work/"java").glob("*.java"))])
+        run([os.environ.get("JAVAC","javac"),"--release","17","-d",classes,*java_sources(work/"java")])
         meta=classes/"META-INF/maven/research.algorithms"/slug;meta.mkdir(parents=True)
         shutil.copyfile(work/"java/pom.xml",meta/"pom.xml")
         (meta/"pom.properties").write_text(f"groupId=research.algorithms\nartifactId={slug}\nversion={version}\n")
@@ -97,7 +111,7 @@ def offline_readme(leaf,version,tag,commit,artifacts,pdf,lean):
     module=slug.replace("-","_")
     by_ext={Path(f).suffix:f for f in artifacts}
     cls=lean.stem
-    dimension="intervals" if leaf.parent.name=="intervals" else "sorting"
+    dimension=leaf.parent.name
     java_api=f"research.algorithms.{dimension}.{cls}"
     optional_native = ("""
 
@@ -148,11 +162,16 @@ def main():
     parser.add_argument("--packages",type=Path,help="native package cache; default beside output")
     parser.add_argument("--rebuild",action="store_true",help="rebuild even when package inputs are unchanged")
     parser.add_argument("--require-tags",action="store_true")
+    parser.add_argument("--algorithm", action="append", help="build the named algorithm; repeat for multiple packages")
     args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     cache=(args.packages or out.parent/"release-native-packages").resolve()
     leaves=algorithms()
-    if len(leaves)!=6:raise ValueError("expected six algorithm leaves")
+    names = {leaf.name for leaf in leaves}
+    requested = set(args.algorithm or names)
+    if not requested or requested - names:
+        parser.error("select at least one known algorithm")
+    leaves = [leaf for leaf in leaves if leaf.name in requested]
     for leaf in leaves:
         version,tag,commit=verify(leaf,require_tag=args.require_tags)
         pdf,=leaf.glob("*.pdf"); lean,=leaf.glob("*.lean")

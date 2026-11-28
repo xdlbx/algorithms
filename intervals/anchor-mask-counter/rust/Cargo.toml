@@ -1,0 +1,9 @@
+[package]
+name = "anchor-mask-counter"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Count admissible grid phases using an anchored 64-bit mask on sorted coordinates."
+readme = "README.md"
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md"]
+

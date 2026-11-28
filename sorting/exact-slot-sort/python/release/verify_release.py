@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[4]
 
 
 def algorithms(root=ROOT):
-    paths=sorted((*root.glob("sorting/*/python/pyproject.toml"),*root.glob("intervals/*/python/pyproject.toml")))
+    paths=sorted(root.glob("*/*/python/pyproject.toml"))
     return [p.parents[1] for p in paths]
 
 
