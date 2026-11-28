@@ -11,13 +11,11 @@
 
 For a meter report with a per-bin cap, this function counts how many clock offsets work across all recorded readings. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf)
+[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf) · [Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
-Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64. The width and result use unsigned long bit patterns. The capacity is a positive Java int. Use Long.toUnsignedString to print the result.
+Supply sorted uint64 keys, a positive uint64 width and a positive capacity. The return value counts valid offsets. Signed coordinates can be translated together if the result fits uint64. The width and result use unsigned long bit patterns. The capacity is a positive Java int. Use Long.toUnsignedString to print the result.
 
 The examples use JDK 17 or newer. Run commands from this language directory.
 
@@ -136,9 +134,14 @@ java -cp "$classes" PhaseBench --check
 
 ## Version and registry
 
-This port is available for source use and local packaging. Its public workload results did not qualify for a language release. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
+Research source. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
 
 ## Benchmarks
+
+[Public household-meter and earthquake results](../python/benchmarks/public-workloads/README.md).
+
+<details>
+<summary>Original benchmark commands, controls and workload</summary>
 
 `PhaseWindowCounter.count(long[] sorted, long width, int capacity)` accepts unsigned words encoded as Java longs. Print the result with `Long.toUnsignedString`. Width zero and nonpositive capacity are rejected. The implementation uses unsigned comparisons, unsigned remainders and subtraction over word bit patterns. Interval lengths fit an unsigned long.
 
@@ -158,3 +161,5 @@ javac -d "$build_dir" "$study"/java/*.java
 java -cp "$build_dir" PhaseBench --check
 python3 sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py java -Xms1g -Xmx1g -cp "$build_dir" PhaseBench "$study/python/benchmarks/fixtures/generated/manifest.csv" > "$build_dir/replicate-phase-java.csv"
 ```
+
+</details>

@@ -4,18 +4,16 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, One-Spill Sort took **67.54 ms**. The fastest method tested was counting sort with the known key bound at **6.22 ms**. [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/go_ports.go) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+> **Research only.** On one million uniform PBBS keys on Apple M1 Pro, One-Spill Sort was slower than counting sort with the known key bound (**67.54&nbsp;ms** versus **6.22&nbsp;ms**). [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/go_ports.go) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
 When a scheduled logger capture happens in the following interval, `Sort(keys)` can still order the timestamps. On `[27, 3, 18, 17]` it skips the empty 8-tick interval and orders the crowded pair to produce `[3, 17, 18, 27]`. [How one delayed capture is repaired](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-Fits a dyadic slot table and repairs one double occupancy. A second spill or endpoint mismatch selects the standard sorter. The public function `Sort(keys []uint64) string` sorts the caller's slice in ascending unsigned order. Aliases observe the same result. Duplicates, nil, empty and full-width values are supported. Its return value names the placement, repair, or fallback path. Fallback uses standard-library `slices.Sort`. The API accepts keys without payloads.
+[Source example](#source-usage) · [Install from GitHub](#install-from-github) · [Study](../README.md) · [Paper](../One-Spill-Sort.pdf) · [Free reuse (CC0)](../../../README.md#reuse)
 
 ## Overview and API
 
-The module path is `github.com/xdlbx/algorithms/sorting/one-spill-sort/go` and its package name is `onespill`. It requires Go 1.22 or newer and the Go standard library. Testing used Go 1.27.4 on darwin/arm64. This is a source-level research port.
+In Go 1.22+, `onespill.Sort(keys)` sorts a `[]uint64` in place and returns the route taken. It handles nil and empty slices, duplicates and the full unsigned range. On fallback it uses `slices.Sort`. The module path is `github.com/xdlbx/algorithms/sorting/one-spill-sort/go`.
 
 ## Source usage
 
@@ -26,6 +24,9 @@ go test -run '^Example' -v .
 ~~~
 
 ### Install from GitHub
+
+<details>
+<summary>Go module and consumer example</summary>
 
 In an empty application directory, initialize a module and fetch this exact source revision. An existing Go project can start with the second command. The command uses GitHub directly and leaves Go checksum verification enabled.
 
@@ -51,7 +52,12 @@ func main() {
 }
 ```
 
+</details>
+
 ## Local package usage
+
+<details>
+<summary>Use a local module with go mod replace</summary>
 
 For a local consumer with its own `go.mod`, replace the absolute path with the path to a local checkout of this repository.
 
@@ -68,9 +74,16 @@ route := onespill.Sort(keys)
 fmt.Println(keys, route)
 ```
 
+</details>
+
 ## Tests
 
-Run from this Go module directory.
+Run `go test -count=1 ./...` in this directory.
+
+<details>
+<summary>Coverage, race detection, fuzzing and benchmarks</summary>
+
+These commands run from this Go module directory. Testing used Go 1.27.4 on darwin/arm64.
 
 ```sh
 go test -count=1 -cover ./...
@@ -82,6 +95,8 @@ go test -run '^$' -bench . -benchmem .
 
 The tests and executable example passed. The deterministic suite covered **100.0%** of Go statements. The recorded short fuzz campaign executed **6,857** inputs. The shared study records controls, paired results and the tested contract. [Go comparison study](../../exact-slot-sort/go/study/README.md)
 
+</details>
+
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.092x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+Research source and local packages are available. [Qualification by language](../README.md#version-and-installation) · [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)

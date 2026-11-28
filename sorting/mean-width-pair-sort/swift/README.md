@@ -4,18 +4,16 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Mean-Width Pair Sort took **68.54 ms**. The fastest method tested was counting sort with the known key bound at **6.76 ms**. [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/main.swift) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+> **Research only.** On one million uniform PBBS keys on Apple M1 Pro, Mean-Width Pair Sort was slower than counting sort with the known key bound (**68.54&nbsp;ms** versus **6.76&nbsp;ms**). [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/main.swift) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
 When a meter reports once a minute at varying seconds, `meanWidthPairSort(&keys)` can reconstruct the timestamp order from the batch. The times `[180, 61, 297, 58, 165]` use five fitted 48-second buckets and sort to `[58, 61, 165, 180, 297]`. [How meter times fit into five buckets](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Mean-Width-Pair-Sort.pdf)
+[Source example](#source-usage) · [Install from GitHub](#install-from-github) · [Study](../README.md) · [Paper](../Mean-Width-Pair-Sort.pdf) · [Free reuse (CC0)](../../../README.md#reuse)
 
 ## Overview and API
 
-`meanWidthPairSort(&keys)` sorts a Swift `[UInt64]` in place. It returns `trivial`, `placed`, `pairs`, or `collision_fallback`. The sort preserves duplicates and covers the full unsigned 64-bit range. This research port passed the published correctness checks. A verified arithmetic-progression control was faster on every held-out real timestamp input at both tested sizes.
+`meanWidthPairSort(&keys)` sorts a Swift `[UInt64]` in place, preserving duplicates. It returns `trivial`, `placed`, `pairs` or `collision_fallback`. The [held-out timestamp study](../python/benchmarks/language-expansion/README.md) found a verified arithmetic progression faster at both sizes.
 
 ## Source usage
 
@@ -35,6 +33,9 @@ swiftc -O Sources/MeanWidthPairSort/MeanWidthPairSort.swift /path/to/main.swift 
 ```
 
 ### Install from GitHub
+
+<details>
+<summary>SwiftPM manifest and consumer</summary>
 
 For a SwiftPM executable, save this `Package.swift` at the consumer project root. SwiftPM derives the package identity `algorithms` from the Git URL. The exported library module is `MeanWidthPairSort`.
 
@@ -68,7 +69,12 @@ print(route)
 
 The example prints `collision_fallback`. This revision places the exact Swift package from catalog revision `7d0fbc0` at the repository root for SwiftPM. [Pinned package tree](https://github.com/xdlbx/algorithms/tree/a845740c9ebdb1674d12765d3a55662a68993a95) · [Catalog source](https://github.com/xdlbx/algorithms/tree/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/mean-width-pair-sort/swift)
 
+</details>
+
 ## Local package usage
+
+<details>
+<summary>Use the local package in SwiftPM</summary>
 
 Declare the local package in the dependencies list of your consumer's `Package.swift`.
 
@@ -84,6 +90,8 @@ Add the library product to the executable target's dependencies.
 
 In your consumer, add `import MeanWidthPairSort` above the example and run `swift run -c release`. The manifest requires Swift tools 5.7 or newer. The measured toolchain used Swift 6.1.2.
 
+</details>
+
 ## Tests
 
 The test executable uses only the standard library. It verifies 9,331 arrays over an alphabet with unsigned endpoints and tests each reported route.
@@ -96,7 +104,7 @@ SwiftPM and LLVM measured 39/39 instrumented production lines, 20/20 regions and
 
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.095x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+Research source and local packages are available. [Qualification by language](../README.md#version-and-installation) · [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

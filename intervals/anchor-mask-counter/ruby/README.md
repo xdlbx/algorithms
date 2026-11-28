@@ -11,13 +11,11 @@
 
 For a batch processor with bursty arrivals, this function counts clock offsets that keep every fixed-width batch within capacity. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Anchor-Mask-Counter.pdf)
+[Algorithm guide](../README.md) · [Research paper](../Anchor-Mask-Counter.pdf) · [Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
-Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64.
+Supply sorted uint64 keys, a positive uint64 width and a positive capacity. The return value counts valid offsets. Signed coordinates can be translated together if the result fits uint64.
 
 Run these commands from this language directory with Ruby 2.7 or newer.
 
@@ -70,6 +68,9 @@ Run the checks from this directory.
 ruby test_counter.rb
 ```
 
+<details>
+<summary>Coverage, additional suites and boundary cases</summary>
+
 The differential suite performs 12,760 comparisons with an independent bin-occupancy oracle. It includes duplicate keys, positive witness gaps of 1, 63, 64 and 65, unsigned extremes, and invalid parameters.
 
 Minitest and RSpec each exercise the public API against shared behavior cases. Install the pinned developer dependencies into a local directory, then run either framework from this Ruby directory.
@@ -85,9 +86,11 @@ bundle exec ruby ../../../sorting/exact-slot-sort/ruby/test_support/measure.rb m
 
 The coverage command reports line and branch counts for this implementation. Pass `rspec` to measure that framework. [Coverage results and test scope](../../../sorting/exact-slot-sort/ruby/test_support/README.md)
 
+</details>
+
 ## Version and registry
 
-This port is available for source use and local packaging. Its public workload results did not qualify for a language release. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
+Research source. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

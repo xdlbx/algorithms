@@ -11,13 +11,11 @@
 
 For a batch processor with bursty arrivals, this function counts clock offsets that keep every fixed-width batch within capacity. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Anchor-Mask-Counter.pdf)
+[Algorithm guide](../README.md) · [Research paper](../Anchor-Mask-Counter.pdf) · [Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
-Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64. Use a shared &[u64] slice, u64 width, and usize capacity.
+Supply sorted uint64 keys, a positive uint64 width and a positive capacity. The return value counts valid offsets. Signed coordinates can be translated together if the result fits uint64. Use a shared &[u64] slice, u64 width, and usize capacity.
 
 For widths up to 64, a single word represents all phases. For larger widths, the first positive gap of at most 64 between coordinates separated by the capacity anchors the mask. Constraints intersect the live bits after circular rotation. While seeking the first short gap, the same pass intersects all broad nonwrapping intervals and returns zero as soon as they disagree. If the scan finds no witness and saw no wrapping constraint, it returns the surviving window length immediately. Otherwise it merges the clipped wrapping exclusions in a second pass. Equal coordinates c positions apart imply that the count is zero.
 
@@ -72,7 +70,7 @@ The differential suite performs 12,760 comparisons with an independent bin-occup
 
 ## Version and registry
 
-This port is available for source use and local packaging. Its public workload results did not qualify for a language release. Across eight public event queries, 1 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
+Research source. Across eight public event queries, 1 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

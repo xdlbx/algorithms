@@ -4,20 +4,16 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Exact Slot Sort took **59.58 ms**. The fastest method tested was counting sort with the known key bound at **8.12 ms**. [Tested implementation](../python/benchmarks/public-workloads/pbbs/src/JavaPorts.java) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+> **Research only.** On one million uniform PBBS keys on Apple M1 Pro, Exact Slot Sort was slower than counting sort with the known key bound (**59.58&nbsp;ms** versus **8.12&nbsp;ms**). [Tested implementation](../python/benchmarks/public-workloads/pbbs/src/JavaPorts.java) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
 For a parallel file comparison, `ExactSlotSort.sort(keys)` can put the first differing byte of each consecutive aligned block back in file order. The offsets `[27, 3, 17, 12]` occupy four different 8-byte blocks and sort to `[3, 12, 17, 27]` by direct placement. [Why one offset per block helps](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Exact-Slot-Sort.pdf)
+[Source example](#source-usage) · [Install from GitHub](#install-from-github) · [Study](../README.md) · [Paper](../Exact-Slot-Sort.pdf) · [Free reuse (CC0)](../../../README.md#reuse)
 
 ## Overview and API
 
-Use a primitive long array whose bit patterns encode unsigned 64-bit keys. The method reorders the original array and returns the selected route. To encode signed long order, XOR each key with Long.MIN_VALUE. Apply the same XOR to decode each sorted word.
-
-The examples use JDK 17 or newer. Run commands from this language directory.
+On JDK 17+, `ExactSlotSort.sort(keys)` reorders a primitive `long[]` in unsigned order and returns the route taken. For signed order, XOR each key with `Long.MIN_VALUE` before and after sorting. Run the examples from this directory.
 
 ## Source usage
 
@@ -37,8 +33,6 @@ if (!java.util.Arrays.equals(keys, new long[] {0, 8, 8, -1L})) throw new Asserti
 ```
 
 ### Install from GitHub
-
-For an experiment on **JDK 17+**, Maven or Gradle can fetch this single dependency-free Java class at a fixed Git commit during a consumer build. This is a research port. The two configurations below use the public repository directly. The coordinates in the Gradle example are local to its GitHub resolver.
 
 <details><summary>Maven · paste under <code>build/plugins</code> in your application's pom.xml</summary>
 
@@ -95,9 +89,12 @@ Run `gradle compileJava`. Gradle resolves the pinned Java source as a dependency
 
 </details>
 
-The import and API in the source example above are the same in both builds. [Pinned Java source](https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/exact-slot-sort/java/ExactSlotSort.java)
+[Pinned Java source](https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/exact-slot-sort/java/ExactSlotSort.java)
 
 ## Local package usage
+
+<details>
+<summary>Build the JAR and use it from Maven or JShell</summary>
 
 Install the JAR into your local Maven repository, then use the dependency declaration in a Maven consumer project. The same Java import and method calls apply.
 
@@ -115,6 +112,8 @@ mvn install
 
 To try the packaged JAR directly, run `jshell --class-path target/exact-slot-sort-0.1.0.jar` and use the example above. The [Maven manifest](pom.xml) packages the dependency-free public class.
 
+</details>
+
 ## Tests
 
 Maven runs the JUnit Jupiter contract suite against the public API. It includes unsigned boundaries and independent oracle comparisons. Test dependencies have test scope.
@@ -122,6 +121,9 @@ Maven runs the JUnit Jupiter contract suite against the public API. It includes 
 ```sh
 mvn test
 ```
+
+<details>
+<summary>JaCoCo coverage and standalone checks</summary>
 
 Run `mvn -Pcoverage verify` to measure JaCoCo line and branch coverage. [Production coverage and scope](benchmarks/coverage/README.md)
 
@@ -133,9 +135,11 @@ javac --release 17 -d "$classes" ExactSlotSort.java
 java -cp "$classes" research.algorithms.sorting.ExactSlotSort
 ```
 
+</details>
+
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.137x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+Research source and local packages are available. [Qualification by language](../README.md#version-and-installation) · [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

@@ -4,18 +4,18 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only in all five languages.** Java came closest on 256 UCI meter readings with 61-second bins and capacity one. It saved 41.1% and 30.6% at the discovery and confirmation paired medians, winning five of six and six of six months. Two fresh JVMs both lost January 2009. In the first confirmation month, Anchor Mask took 0.397 µs and the fastest alternative, a dense difference array, took 0.628 µs.
+> **Research only in all five languages.** On 61-second UCI meter bins, Java saved 41.1% and 30.6% at the two paired medians but lost one discovery month. Two fresh JVMs also lost January 2009. The first confirmation month took 0.397 µs versus 0.628 µs for the dense difference array.
 >
 > [Java dense difference array](../phase-window-counter/java/PhaseBench.java#L65) · [Timings](../phase-window-counter/python/benchmarks/public-workloads/results/summary.csv) · [Monthly timings](../phase-window-counter/python/benchmarks/public-workloads/results/paired.csv) · [Fresh JVMs and months](../phase-window-counter/python/benchmarks/public-workloads/near-wins/README.md)
 <!-- /performance-verdict -->
 
-Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+[Original code, proof and paper are free to reuse under CC0.](../../README.md#reuse)
 
 ## What problem does this solve?
 
-An engineer processing timestamped arrivals may need a fixed-size batch to contain at most two events. The start of every batch can move by the same integer offset. Anchor Mask counts how many offsets satisfy the cap over the full recorded trace. A short burst can narrow the search even when a batch spans thousands of clock ticks.
+A batch processor may have a two-event limit. How many ways can it align one-second batches so every batch stays within that limit?
 
-With arrivals at millisecond ticks `[1000, 1002, 1005]`, width 1000 and capacity two, the answer is `5`. Any boundary from 1001 through 1005 ms splits the three arrivals across two batches, so offsets 1 through 5 work. With offset 0 all three land in `[1000, 2000)`. The result counts usable alignments. Choosing one specific alignment would require recovering its offset. [Worked benchmark inputs and controls](python/benchmarks/)
+For arrivals at millisecond ticks `[1000, 1002, 1005]`, the answer is **5**. Offsets 1 through 5 place a boundary within the burst. Offset 0 puts all three in `[1000, 2000)`. The result counts valid alignments. [1000, 2000)`. The result counts usable alignments. Choosing one specific alignment would require recovering its offset. [Worked benchmark inputs and controls](python/benchmarks/)
 
 [Paper](Anchor-Mask-Counter.pdf) · [Lean proof](AnchorMaskCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
@@ -24,6 +24,9 @@ With arrivals at millisecond ticks `[1000, 1002, 1005]`, width 1000 and capacity
 [![Anchor Mask Counter against the fastest eligible baseline in each language and scenario](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
 The chart shows all twelve workload families at 8,192 keys. Each cell names the fastest eligible control by median time and shows the median of the five paired baseline/candidate time ratios. Ratios above one favor Anchor Mask Counter. Gray identifies a timing-sensitive comparison. [Exact chart values](python/paper/readme-comparison.csv) · [All scenarios](python/benchmarks/comparison.csv) · [Run protocol](python/benchmarks/README.md).
+
+<details>
+<summary>Million-key timings, synthetic workload detail and early prototype</summary>
 
 <!-- findings:start -->
 At **1,048,576 keys** with an early wrapping witness, the grid has 4,294,967,311 possible offsets and the first short pair leaves eight. Times below include discovery and the full count. Both ratio columns are medians over five paired inputs.
@@ -41,6 +44,8 @@ The reproducible advantage was narrow. With an ordinary 64-phase anchor and alte
 
 The first Python prototype spent 75.2 ms on a million-key query whose first two restrictive windows already contradicted each other. Fusing the contradiction check into discovery reduced the tested implementation’s median to 0.86 µs on those inputs. This is a before/after diagnostic with different timing batches. [Original scout and trial data](python/benchmarks/discovery-pilot/) · [Final measurements](python/benchmarks/timings.csv).
 <!-- findings:end -->
+
+</details>
 
 ### Go performance
 
@@ -66,7 +71,10 @@ On 61-second household-meter bins at capacity one, warmed Java saved 41.1% media
 
 ## Source and package usage
 
-Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
+Runnable examples and installation instructions by language. [Python](python/README.md) · [Java](java/README.md) · [Rust](rust/README.md) · [Ruby](ruby/README.md) · [Go](go/README.md)
+
+<details>
+<summary>Direct source, local package and pinned GitHub links</summary>
 
 | Language | Source | Local package | GitHub dependency |
 |---|---|---|---|
@@ -76,9 +84,14 @@ Each guide includes a direct-source example, a local package build and runnable 
 | Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
 | Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
+</details>
+
 ## Version and installation
 
-Qualification requires a 10% median reduction against the fastest eligible control on a relevant public workload in both discovery and independent confirmation. Six distinct calendar months per panel must all favor the candidate. The measured studies use a fresh worker to check provisional wins.
+All implementations are available as research source. None qualified for a versioned performance release.
+
+<details>
+<summary>Full release decision and evidence for each language</summary>
 
 | Language | Decision | Public workload evidence |
 |---|---|---|
@@ -88,17 +101,26 @@ Qualification requires a 10% median reduction against the fastest eligible contr
 | Ruby | Research only | Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
 | Go | Research only | Across eight public event queries, 1 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
 
-Use the language guides for direct source use, local package builds and tests. Pin an exact Git commit to reproduce a research revision.
+Qualification requires a 10% median reduction against the fastest eligible control on a relevant public workload in both discovery and independent confirmation. Six distinct calendar months per panel must all favor the candidate. The measured studies use a fresh worker to check provisional wins.
+
+</details>
 
 [Public application benchmarks](../phase-window-counter/python/benchmarks/public-workloads/) · [Earlier synthetic comparisons](../phase-window-counter/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json)
 
 ## How it works
+
+When a short burst leaves at most 64 possible offsets, the implementation can track them in one machine word. A wider case uses the Phase Window approach.
+
+<details>
+<summary>Mask construction, fallback and example</summary>
 
 For grid width **w**, capacity **c**, and phase **p**, key **x** belongs to bin ⌊(x − p)/w⌋. With sorted keys, no bin exceeds capacity exactly when every pair `keys[i], keys[i+c]` has a grid boundary in the interval **(xᵢ, xᵢ₊꜀]**. A zero gap rules out every phase. A gap at least as large as the width permits every phase for that pair.
 
 For widths up to 64, one bit represents each phase. For larger widths, a positive gap **d ≤ 64** identifies at most **d** candidates. Rotate the coordinate system so the first residue after the left endpoint is bit zero. Each subsequent constraint permits an ordinary or wrapping run of bits. Intersect the live word with those runs and count the surviving bits. While seeking a witness the implementation also intersects broad ordinary windows and exits if they contradict. When no witness exists it finishes the prior interval method using the bounds already computed.
 
 For example, at width 100 and capacity one, the sorted keys `[98, 102, 300, 399]` admit **three** offsets. The first pair allows `99, 0, 1, 2`. The last pair removes `0`.
+
+</details>
 
 ### How much must an exact stream remember?
 

@@ -4,14 +4,12 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Any-Spacing Pair Sort took **54.83 ms**. The fastest method tested was CMU PBBS radix sort (one worker) at **5.04 ms**. [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/cpp.cpp) · [PBBS radix source](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+> **Research only.** On one million uniform PBBS keys on Apple M1 Pro, Any-Spacing Pair Sort was slower than CMU PBBS radix sort (one worker) (**54.83&nbsp;ms** versus **5.04&nbsp;ms**). [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/cpp.cpp) · [PBBS radix source](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
 To order survey locations collected one per five-metre section, `sorting_research::any_spacing_pair_sort(keys)` can use narrower power-of-two buckets. The distances `[15, 8, 22, 0, 11]` contain one pair on the fitted grid and sort to `[0, 8, 11, 15, 22]`. [Why the fitted 4-metre buckets work](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Any-Spacing-Pair-Sort.pdf)
+[Source example](#source-usage) · [Install from GitHub](#install-from-github) · [Study](../README.md) · [Paper](../Any-Spacing-Pair-Sort.pdf) · [Free reuse (CC0)](../../../README.md#reuse)
 
 ## Overview and API
 
@@ -32,6 +30,9 @@ int main() {
 ```
 
 ### Install from GitHub
+
+<details>
+<summary>CMake FetchContent and consumer build</summary>
 
 Save the example above as `app.cpp` in your consumer project. This `CMakeLists.txt` fetches an immutable, experiment-only source revision, verifies the source archive and links the public C++20 interface target.
 
@@ -58,6 +59,8 @@ cmake --build build --config Release --target app
 
 Run `build/app` with a single-configuration generator, or `build/Release/app.exe` with Visual Studio. The first configure needs internet access.
 
+</details>
+
 ## Local package usage
 
 Add this directory to the include path of a C++20 consumer, or copy its `.hpp` files together. The implementation is header-only. From this directory, build a consumer source file using
@@ -75,6 +78,9 @@ Run the differential checks from this directory.
 clang++ -std=c++20 -O2 test.cpp -o /tmp/algorithm-cpp-check && /tmp/algorithm-cpp-check
 ```
 
+<details>
+<summary>Run the same checks with CTest</summary>
+
 The same differential suite is available through CTest.
 
 ```sh
@@ -83,9 +89,11 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+</details>
+
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.142x. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+Research source and local packages are available. [Qualification by language](../README.md#version-and-installation) · [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

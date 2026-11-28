@@ -84,26 +84,83 @@ class RankingTests(unittest.TestCase):
         self.assertIn(r"\_text\_ \`code\`", actual)
         self.assertIn("(https://example.org/paper/%28phase%29%7Craw?one=%7C&two=yes)", actual)
 
+    def test_old_ledger_display_remains_byte_compatible(self):
+        rows = [candidate("ready"), candidate("hold", stage="blocked"), candidate("done", stage="closed")]
+        self.assertEqual(rank.render(rows, {"ready"}), """No candidate is active.
+
+| Ready rank | Candidate and sources | Category | Reach | Depth | Impact | Likelihood | Effort | Score |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Count posting-list matches (`ready`) · [1](https://example.org/paper) | sets | 2 | 4 | 4 | 3 | 2 | 12 |
+
+The ledger contains 1 blocked and 1 closed.""")
+
     def test_valid_ipv6_evidence_link_preserves_host(self):
         url = "https://[2001:db8::1]/one(two)?topic=a|b"
         self.assertTrue(rank.valid_url(url))
         self.assertEqual(rank.source_link(1, url), "[1](https://[2001:db8::1]/one%28two%29?topic=a%7Cb)")
 
-    def test_applications_follow_priority_and_stage_and_escape_prose(self):
+    def test_ready_scores_and_order_are_visible_without_opening_details(self):
         rows = [
-            candidate("later", title="Second", depth=1, application="Later use."),
-            candidate("first", title="First", application="Read <raw> lines | preserve spaces."),
+            candidate("c", title="Third", depth=4, effort=3, application="Third use."),
+            candidate("a", title="First", application="Read <raw> lines | preserve spaces."),
+            candidate("b", title="Second", application="Second use."),
+        ]
+        display = rank.render(rows, {"a", "c"})
+        visible, detail = display.split("<details>", 1)
+        self.assertTrue(visible.startswith("| Rank | Score | Use and test plan |\n"))
+        table = [line for line in visible.splitlines() if line.startswith("|")]
+        self.assertEqual(len(table), 5)
+        self.assertEqual(table[2:], [
+            r"| **1 · next** | **12** (4×3)<br>Effort&nbsp;2 | [Read &lt;raw&gt; lines \| preserve spaces.](#a) |",
+            "| 2 | **12** (4×3)<br>Effort&nbsp;2 | Second use. |",
+            "| 3 | **12** (4×3)<br>Effort&nbsp;3 | [Third use.](#c) |",
+        ])
+        self.assertIn("lower effort, then higher likelihood, then permanent ID", visible)
+        self.assertIn("Why rank 1?", visible)
+        self.assertIn(rows[1].rationale, visible)
+        self.assertNotIn("Second use.", detail)
+        self.assertNotIn("(#b)", display)
+        self.assertIn("| Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |", detail)
+        self.assertIn("| 2 | 2 | 4 | 4 | 3 | 2 | 12 | `b` · Second (sets) · ", detail)
+        self.assertIn("| 3 | 2 | 4 | 4 | 3 | 3 | 12 | `c`", detail)
+        self.assertEqual(detail.count("https://example.org/paper"), 3)
+
+    def test_active_keeps_slot_and_archived_work_is_outside_ready_table(self):
+        rows = [
+            candidate("ready", application="Next in line."),
             candidate("active", stage="active", application="Current use."),
             candidate("hold", stage="blocked", application="Blocked use."),
             candidate("done", stage="closed", application="Completed use."),
         ]
-        display = rank.render(rows, {"first", "active"})
-        self.assertLess(display.index("Current use."), display.index("1. **[First](#first)"))
-        self.assertLess(display.index("Read &lt;raw&gt; lines \\| preserve spaces."), display.index("2. **Second"))
-        self.assertLess(display.index("Later use."), display.index("| Ready rank"))
-        self.assertIn("(closed). Completed use.", display)
-        self.assertIn("(blocked). Blocked use.", display)
-        self.assertNotIn("(#later)", display)
+        display = rank.render(rows, {"active", "done"})
+        visible = display.split("<details>", 1)[0]
+        self.assertIn("| Active | **12** (4×3)<br>Effort&nbsp;2 | [Current use.](#active) |", visible)
+        self.assertIn("| 1 | **12** (4×3)<br>Effort&nbsp;2 | Next in line. |", visible)
+        self.assertNotIn("1 · next", visible)
+        self.assertNotIn("Completed use.", visible)
+        self.assertIn("- **Closed.** [Completed use.](#done)", display)
+        self.assertIn("- **Blocked.** Blocked use.", display)
+        no_ready = rank.render(rows[1:], {"active"})
+        self.assertIn("No candidates are ready.", no_ready)
+        self.assertNotIn("Why rank 1?", no_ready)
+
+    def test_protocol_fragments_land_outside_closed_disclosures(self):
+        # GitHub need not auto-expand <details> to reach the linked heading and its example.
+        page = (rank.POLICY.parents[1] / "RESEARCH_QUEUE.md").read_text(encoding="utf-8")
+        anchored = set()
+        depth = 0
+        for line in page.splitlines():
+            if line == "<details>":
+                depth += 1
+            elif line == "</details>":
+                depth -= 1
+                self.assertGreaterEqual(depth, 0)
+            elif line.startswith('<a name="'):
+                self.assertEqual(depth, 0, line)
+                anchored.add(line.split('"')[1])
+        self.assertEqual(depth, 0)
+        ready = rank.ready_order(rank.read_ledger(rank.POLICY / "candidates.json"))
+        self.assertTrue(all(c.id in anchored for c in ready))
 
     def test_invalid_or_ambiguous_marker_spans(self):
         for page in ("", rank.START, rank.END, rank.END + "\n" + rank.START,
@@ -222,7 +279,7 @@ class LedgerAndCliTests(unittest.TestCase):
         self.ledger.write_text(json.dumps(ledger))
         self.page.write_bytes((rank.START + "\r\n" + rank.END + '\r\n<a name="base"></a>\r\n').encode())
         self.assertEqual(self.cli("--write")[0], 0)
-        self.assertIn(b"[Count posting-list matches](#base)", self.page.read_bytes())
+        self.assertIn(b"[A reader needs a count.](#base)", self.page.read_bytes())
         self.assertEqual(self.cli("--check")[0], 0)
 
     def test_no_items_and_unwritable_display_inputs(self):

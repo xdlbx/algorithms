@@ -11,13 +11,11 @@
 
 For a reporting dashboard, each returned pair gives a busiest-bin count and the number of clock offsets that produced it in the observed data. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Paper](../Peak-Pair-Profile.pdf)
+[Algorithm guide](../README.md) · [Paper](../Peak-Pair-Profile.pdf) · [Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
-For each integer origin p from zero through width−1, assign timestamp x to bin floor((x−p)/width). Return ascending (peak occupancy, number of origins) entries. Their counts sum to width. Input timestamps must be sorted unsigned 64-bit integers. Duplicate timestamps are separate events. The width must be a positive unsigned 64-bit integer. An empty input yields a peak of zero at every origin.
+Pass sorted uint64 timestamps and a positive uint64 width. The result lists `(peak, number of offsets)` pairs in ascending peak order. Counts sum to the width. Equal timestamps count separately. Empty input gives peak 0 at every offset.
 
 ## Source usage
 

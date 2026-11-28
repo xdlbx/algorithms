@@ -11,9 +11,7 @@
 
 For a periodic event log, this counter measures how many reporting-grid offsets keep every bin within a chosen capacity. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Cadence-Fold-Counter.pdf)
+[Algorithm guide](../README.md) · [Research paper](../Cadence-Fold-Counter.pdf) · [Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 

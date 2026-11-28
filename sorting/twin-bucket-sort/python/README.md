@@ -4,20 +4,23 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Twin-Bucket Sort took **167.23 ms**. The fastest method tested was NumPy histogram with list conversion at **49.12 ms**. The NumPy time includes converting the list and writing the result back. [Tested implementation](../../exact-slot-sort/python/benchmarks/benchmark.py) · [NumPy bincount](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+> **Research only.** On one million uniform PBBS keys on Apple M1 Pro, Twin-Bucket Sort was slower than NumPy histogram with list conversion (**167.23&nbsp;ms** versus **49.12&nbsp;ms**). The NumPy time includes converting the list and writing the result back. [Tested implementation](../../exact-slot-sort/python/benchmarks/benchmark.py) · [NumPy bincount](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
 To restore playback order for per-frame audio peaks, `sort_in_place(keys)` can handle several pairs caused by a clip offset. For 8-sample frames starting at 4, `[42, 14, 30, 10, 46, 24]` sorts to `[10, 14, 24, 30, 42, 46]` by ordering three pairs. [How a clip offset produces several pairs](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Twin-Bucket-Sort.pdf)
+[Source example](#source-usage) · [Install from GitHub](#install-from-github) · [Study](../README.md) · [Paper](../Twin-Bucket-Sort.pdf) · [Free reuse (CC0)](../../../README.md#reuse)
 
 ## Overview and API
 
-Pass a mutable Python list of integer keys in the inclusive range 0 through 2⁶⁴−1. The function mutates that list and returns the selected route. Signed 64-bit integer keys can be encoded by adding 2⁶³ to each mathematical value. Subtract 2⁶³ after sorting to recover the signed keys. The scalar API returns only sorted keys. Keep record identities with a separate, explicitly defined tie policy if you need to recover payload order. 
+With Python 3.9+, pass a mutable Python `list` of integers from 0 through 2⁶⁴−1. `sort_in_place(keys)` sorts it in place, preserves duplicates and returns the route taken. Run the examples from this directory.
 
-Run the commands from this language directory with Python 3.9 or newer.
+<details>
+<summary>Signed keys and record order</summary>
+
+For signed 64-bit order, add 2⁶³ to each key before sorting and subtract it afterward. To retain associated records, carry their identities separately and define how to order ties.
+
+</details>
 
 ## Source usage
 
@@ -38,12 +41,17 @@ Add this pinned source dependency to your project’s `requirements.txt`. The su
 twin-bucket-sort @ git+https://github.com/xdlbx/algorithms.git@7d0fbc028d0c8607f3c45bdff8980532f45ac1fb#subdirectory=sorting/twin-bucket-sort/python
 ```
 
+<details>
+<summary>Install and check the pinned requirement</summary>
+
 From your project’s Python environment, install the requirement and call the public function.
 
 ```sh
 python -m pip install -r requirements.txt
 python -c 'import twin_bucket_sort as m; keys = [7, 1, 7, 0]; m.sort_in_place(keys); assert keys == [0, 1, 7, 7]'
 ```
+
+</details>
 
 ## Local package usage
 
@@ -58,6 +66,11 @@ python3 -m venv "$env_dir"
 The local distribution is `twin-bucket-sort`, version 0.1.0. The manifest is [pyproject.toml](pyproject.toml).
 
 ## Tests
+
+Run `python3 -m unittest discover -v` in this directory.
+
+<details>
+<summary>Coverage, independent checks and reproduction</summary>
 
 From this directory, the same 2 unit tests run with standard-library unittest or pytest. To measure the implementation files, install pytest and coverage.py in a test environment and run:
 
@@ -77,9 +90,11 @@ The standalone command `python3 test_twin_bucket_sort.py` remains available. The
 
 CPython 3.12.13 with coverage.py 7.17.5 and pytest 9.2.0 recorded all listed lines and branch outcomes. [Per-file coverage data](../../exact-slot-sort/python/benchmarks/python-coverage/coverage.csv)
 
+</details>
+
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.316x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+Research source and local packages are available. [Qualification by language](../README.md#version-and-installation) · [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

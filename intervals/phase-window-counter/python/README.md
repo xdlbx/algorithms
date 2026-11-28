@@ -11,13 +11,11 @@
 
 For a meter report with a per-bin cap, this function counts how many clock offsets work across all recorded readings. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf)
+[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf) · [Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
-Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64.
+Supply sorted uint64 keys, a positive uint64 width and a positive capacity. The return value counts valid offsets. Signed coordinates can be translated together if the result fits uint64.
 
 Run the commands from this language directory with Python 3.9 or newer.
 
@@ -68,6 +66,9 @@ python3 -m coverage run --branch --include='counter.py,phase_window_counter.py' 
 python3 -m coverage report -m
 ```
 
+<details>
+<summary>Coverage, additional suites and boundary cases</summary>
+
 The standalone command `python3 test_counter.py` remains available. The direct-binning reference checks 22,876 cases, seven uint64-width extremes and three invalid parameter combinations. The differential tests use Python 3.10 or newer for the bitset reference. A separate check preserves the caller’s original sequence.
 
 | Measured source | Executable lines | Branch outcomes |
@@ -77,11 +78,18 @@ The standalone command `python3 test_counter.py` remains available. The direct-b
 
 CPython 3.12.13 with coverage.py 7.17.5 and pytest 9.2.0 recorded all listed lines and branch outcomes. [Per-file coverage data](../../../sorting/exact-slot-sort/python/benchmarks/python-coverage/coverage.csv)
 
+</details>
+
 ## Version and registry
 
-This port is available for source use and local packaging. Its public workload results did not qualify for a language release. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
+Research source. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
 
 ## Benchmarks
+
+[Public household-meter and earthquake results](../python/benchmarks/public-workloads/README.md).
+
+<details>
+<summary>Original benchmark commands, controls and workload</summary>
 
 `counter.count(keys, w, c)` accepts a sorted ascending sequence of unsigned 64-bit keys, a positive uint64 width, and a positive capacity. The function returns an exact Python integer and leaves the input untouched. Keys and endpoints use integer arithmetic, including when translated phases would place a key in a negative-numbered bin. The first scan intersects the nonwrapping allowed intervals. The second stores only clipped forbidden intervals from wrapping windows, then sorts and merges those intervals.
 
@@ -96,6 +104,8 @@ python3 sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py python3.12
 The test suite checks four methods against direct per-phase binning on 22,876 cases, followed by seven exact large-width cases and three rejected parameter cases. The recorded harness uses CPython 3.12.13 without third-party packages. It verifies fixture hashes, array lengths, sortedness, and equality with a separately computed event-sweep count. One warm-up and four measured repetitions use the shared fixtures. Family order within a repetition and method order within an input are randomized. The timed operation includes method-internal allocation and computation. Input loading and checking the return value are excluded.
 
 The full event sweep builds and sorts signed endpoints for all forbidden intervals. Dense difference accumulates coverage in an array indexed by the phase, up to width 262,144. The integer bitset masks forbidden phases using Python integer operations and popcount. It runs when width ≤262,144 and width × max(1,n−c) ≤2³¹. The direct comparator assigns each key to its translated floor-division bin for each phase and can stop at the first overloaded bin. It runs when width ≤16,384 and width × max(1,n) ≤4,000,000. Both the candidate and full event sweep run on every input. Counts with wide phase domains can exceed 32 bits.
+
+</details>
 
 ### Recorded result
 

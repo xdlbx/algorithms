@@ -101,6 +101,7 @@ def sorting_guides(write):
                 if (r["implementation"], r["family"], r["n"]) == ("public-source", "randomSeq", "1000000")}
     cpp10 = {r["algorithm"]: r for r in rows if (r["language"], r["family"], r["n"]) == ("cpp", "randomSeq", "10000000")}
     sections = {}
+    fastest_times = {}
     for study in sorted((ROOT / "sorting").glob("*/python/paper/eligibility.json")):
         leaf = study.parents[2]
         name = (leaf / "README.md").read_text().splitlines()[0][2:]
@@ -112,16 +113,16 @@ def sorting_guides(write):
         if intro["fastest_external_by_median"] != c.method:
             raise ValueError(f"{leaf.name}: review the new 10M winner")
         alg_page = leaf / "README.md"
-        example = (f"At CMU PBBS's official small size of 10 million uniform keys, {name} in C++ took "
-                   f"{Decimal(intro['candidate_median_ms']):.2f} ms. CMU's radix sort took "
-                   f"{Decimal(intro['external_median_ms']):.2f} ms on the same Apple M1 Pro, using one worker and copying its result back.")
-        body = (f"**Research only. Established sorts were faster on the public benchmarks.** {example} "
+        example = (f"On 10 million uniform PBBS keys, C++ {name} took **{Decimal(intro['candidate_median_ms']):.2f}&nbsp;ms**. "
+                   f"One-worker CMU radix sort was faster at **{Decimal(intro['external_median_ms']):.2f}&nbsp;ms** "
+                   "on Apple M1 Pro, including writeback.")
+        body = (f"**Research only.** {example} "
                 + link(alg_page, "CMU radix implementation", UPSTREAM) + " · "
                 + link(alg_page, "Fastest measured alternatives by language", f"{INDEX}#{leaf.name}") + " · "
                 + link(alg_page, "Paired timings", summary))
         apply(alg_page, with_verdict(alg_page.read_text(), body), write)
-        table = [f"## {name}", "", example + " " + link(INDEX, "CMU implementation", UPSTREAM) + " · "
-                 + link(INDEX, "Practical problem and worked example", f"{alg_page}#what-problem-does-this-solve"), "",
+        table = [f"### {name}", "", example + " " + link(INDEX, "Worked example", f"{alg_page}#what-problem-does-this-solve"), "",
+                 "<details>", "<summary>Compare timings by language on one million keys</summary>", "",
                  "| Language and guide | Research sort | Fastest tested method | Fastest median |", "|---|---:|---|---:|"]
         for lang in LANG:
             if lang not in audit["entries"]:
@@ -136,13 +137,13 @@ def sorting_guides(write):
                 row, = (r for r in data(results) if (r["stage"], r["worker"], r["mode"]) == ("discovery", "A", "jit10"))
                 winner = row["fastest"]
                 ours, fastest = (Decimal(row[k]) / 1000000 for k in ("candidate_ns", "fastest_ns"))
-                context = "one million uniform PBBS keys on .NET 10 JIT, discovery worker A"
+                context = "one million uniform PBBS keys (.NET 10 JIT, discovery worker A)"
                 suffix = " The three .NET modes won 11 of 12 comparisons on constructed jittered slots and 0 of 72 on public inputs."
             else:
                 row = selected[leaf.name, lang]
                 winner = row["fastest_external_by_median"]
                 ours, fastest = (Decimal(row[k]) for k in ("candidate_median_ms", "external_median_ms"))
-                context = "one million uniform CMU PBBS integer keys on an Apple M1 Pro"
+                context = "one million uniform PBBS keys on Apple M1 Pro"
                 if lang == "python":
                     suffix = " The NumPy time includes converting the list and writing the result back."
                 if leaf.name == "mean-width-pair-sort" and lang in ("python", "ruby"):
@@ -151,13 +152,22 @@ def sorting_guides(write):
                     suffix += f" The compiled binding took {Decimal(binding['candidate_median_ms']):.2f} ms on the same input."
             if winner != ctrl.method or ours <= fastest:
                 raise ValueError(f"{leaf.name}/{lang}: review changed winner or speed decision")
-            body = (f"**Research only. This implementation was slower on the public benchmark.** For {context}, "
-                    f"{name} took **{ours:.2f} ms**. The fastest method tested was {ctrl.name} at **{fastest:.2f} ms**."
+            body = (f"**Research only.** On {context}, {name} was slower than {ctrl.name} "
+                    f"(**{ours:.2f}&nbsp;ms** versus **{fastest:.2f}&nbsp;ms**)."
                     + suffix + " " + control_links(port, lang, results))
             apply(port, with_verdict(port.read_text(), body), write)
-            table.append(f"| {link(INDEX, LANG[lang], port)} | {ours:.2f} ms | {link(INDEX, ctrl.name, ctrl.source)} | {fastest:.2f} ms |")
+            fastest_times.setdefault(lang, []).append(fastest)
+            table.append(f"| {link(INDEX, LANG[lang], port)} | {ours:.2f}&nbsp;ms | {link(INDEX, ctrl.name, ctrl.source)} | {fastest:.2f}&nbsp;ms |")
+        table.extend(["", "</details>"])
         sections[leaf.name] = "\n".join(table)
-    return sections
+    summary_rows = ["| Language | Fastest measured method | Median |", "|---|---|---:|"]
+    for lang in LANG:
+        if lang in fastest_times:
+            low, high = min(fastest_times[lang]), max(fastest_times[lang])
+            time = f"{low:.2f}" if low == high else f"{low:.2f}–{high:.2f}"
+            ctrl = CONTROLS[lang]
+            summary_rows.append(f"| {LANG[lang]} | {link(INDEX, ctrl.name, ctrl.source)} | {time}&nbsp;ms |")
+    return sections, "\n".join(summary_rows)
 
 
 def relocate(match, origin):
@@ -184,7 +194,7 @@ def interval_sections():
         ports = json.loads(path.read_text())["entries"]
         guides = " · ".join(link(INDEX, LANG[l], leaf / l / "README.md") for l in LANG if l in ports)
         application = link(INDEX, "Practical problem and worked example", f"{guide}#what-problem-does-this-solve")
-        sections.append(f"## {guide.read_text().splitlines()[0][2:]}\n\n{overview}\n\n{application} · {guides}")
+        sections.append(f"### {guide.read_text().splitlines()[0][2:]}\n\n{overview}\n\n{application} · {guides}")
     return sections
 
 
@@ -233,19 +243,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="update the index and generated sorting verdicts")
     args = parser.parse_args()
-    sorts = sorting_guides(args.write)
+    sorts, best_times = sorting_guides(args.write)
     preface = f"""# Which algorithm was fastest?
 
-An event dashboard can give a different busiest-minute count when the minute starts a few seconds later. Rank Raster Profile counts how many clock alignments give each peak. The only qualified releases are Rust for 60-second bins and C++ for 300-second bins on the documented Apple M1 Pro taxi samples. Those samples supply recorded event times to test the computation. The comparisons below name the fastest implementation for each measured input, representation and machine. [Released implementations, worked example and transfer results](../../../../README.md#released-implementations)
+Rank Raster Profile qualified in Rust and C++ on the documented Apple M1 Pro taxi workloads. Use the tables below to choose a method for a particular input and runtime. [Release results](../../../../README.md#released-implementations) · [Time windows](#counting-and-profiling-time-intervals) · [Set intersections](#bracket-count) · [Road graphs](#road-frontier-tiles)
 
-### Sorting integers
+## Sorting integers
 
-The structured cases ask whether an application can order keys cheaply when their source already spaces them out, such as readings taken on a schedule or offsets from consecutive file blocks. All five research sorters lost to established methods on the measured public benchmarks. The tables give median milliseconds for **one million unsigned keys** drawn uniformly from 0 to 999,999. We timed each ordinary public entry point, including any conversion and result writeback. The common PBBS study used five rounds per method on the same Apple M1 Pro. C# comes from a separate .NET 10 JIT study with three rounds on discovery worker A. Compare implementations within a row. The C++ paragraphs also give the official small benchmark of **ten million** keys. [CMU workload definition]({PBBS_SPEC}) · {link(INDEX, "Raw PBBS tables and method order", PBBS / "results")} · {link(INDEX, "All .NET inputs and workers", NET / "results")}
+All five research sorts were slower on the public workloads. These winners sorted **one million unsigned keys drawn uniformly from 0 to 999,999**. Times include required conversions and writeback. Compare each candidate with its own language's baseline.
 
-For the Ruby Array used here, the fastest call was the built-in `sort!`. For a Python list of these same bounded integers, the fastest method counted occurrences with NumPy and wrote the sorted values back to the list. The Java, Rust, Go, JavaScript and Swift counting controls allocate a counter for each possible key and use the generator's known bound. Applying them to sparse 64-bit keys would require a different space budget or a fallback. [Ruby Array#sort!]({RUBY}) · [NumPy bincount]({NUMPY}) · [Counting sort]({COUNTING}) · [CMU radix implementation]({UPSTREAM})
+{best_times}
+
+The counting methods use the known key bound. The PBBS study used five rounds per method on Apple M1 Pro. C# used three rounds on .NET 10 JIT, discovery worker A. The individual studies also report C++ times on the official ten-million-key input. [CMU workload]({PBBS_SPEC}) · {link(INDEX, "PBBS timings", PBBS / "results")} · {link(INDEX, ".NET timings", NET / "results")} · [Ruby sort!]({RUBY}) · [NumPy bincount]({NUMPY}) · [CMU radix implementation]({UPSTREAM})
 """
     sections = [preface.rstrip(), *sorts.values(),
-                "### Counting and profiling time intervals\n\nA capacity audit can ask how many clock alignments kept every batch within a fixed limit. A dashboard comparing several possible limits can use the full distribution of peaks. Each alternative below computes the same answer as the study it accompanies.",
+                "## Counting and profiling time intervals\n\nA counter reports how many clock alignments stay within one capacity limit. A profile reports the full distribution of peaks.",
                 *interval_sections(), intersection_section(), road_section()]
     apply(INDEX, "\n\n".join(sections) + "\n", args.write)
     print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and two discovery pilots.")

@@ -11,7 +11,7 @@
 
 For a five-minute burst report, pickups at seconds `[299, 300, 301]` produce `[(2, 2), (3, 298)]` at width 300. Two clock alignments split these observations. The other 298 put all three in one bin. Each pair records the peak and the number of alignments with that peak. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+[Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
@@ -36,6 +36,9 @@ int main() {
 
 Save the example above as `app.cpp` in your consumer project. This `CMakeLists.txt` fetches the C++ v0.1.0 release tag, verifies the source archive and links the public C++20 interface target.
 
+<details>
+<summary>CMakeLists.txt for the pinned dependency</summary>
+
 ```cmake
 cmake_minimum_required(VERSION 3.28)
 project(consumer LANGUAGES CXX)
@@ -51,6 +54,8 @@ FetchContent_MakeAvailable(rank_raster_profile_source)
 add_executable(app app.cpp)
 target_link_libraries(app PRIVATE algorithms::rank_raster_profile)
 ```
+
+</details>
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release

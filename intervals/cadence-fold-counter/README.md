@@ -4,34 +4,35 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only in all six languages.** On eight held-out PhysioNet ECG records of 2,048 beats each (640-tick bins, capacity six), CPython Cadence Fold took 9.30× the fastest alternative’s time at the paired median in worker A. A span check was fastest on seven records. For a similar workload, compare against that short-circuit before adopting the fold.
+> **Research only in all six languages.** On eight held-out PhysioNet ECG records (2,048 beats, 640-tick bins, capacity six), CPython took 9.30× the fastest control’s time at the paired median in worker A. The span check led on seven records.
 >
 > [Python span check](python/benchmarks/recorded-holdout/cadence_controls.py#L64) · [Timings](python/benchmarks/recorded-holdout/summary.csv)
 <!-- /performance-verdict -->
 
-Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+[Original code, proof and paper are free to reuse under CC0.](../../README.md#reuse)
 
 ## What problem does this solve?
 
-A data engineer auditing a periodic event recorder can ask whether a reporting grid can be shifted to avoid putting successive events in the same bin. Supply the observed event times, a fixed bin width and the maximum allowed count per bin. Cadence Fold counts the integer offsets that satisfy every bin. Runs of similar event gaps let it combine several restrictions in one calculation.
+A recorder’s ticks can drift against its reporting grid. Count the clock offsets that keep every fixed-width bin within a chosen capacity.
 
-For events at ticks `[0, 9, 18, 27]`, a width of 10 and capacity one, the answer is `7`. Offsets 1 through 7 separate all four events. Offset 0 puts 0 and 9 together, offset 8 puts 18 and 27 together, and offset 9 puts 9 and 18 together. The same calculation applies to recorded beat timestamps in the ECG benchmark. It uses their timing to study bin occupancy. [PhysioNet beat records](https://physionet.org/content/nsrdb/1.0.0/) · [Held-out workload](python/benchmarks/prior/)
+Given ticks `[0, 9, 18, 27]`, width 10 and capacity one, offsets 1 through 7 work, giving **7** valid alignments. The other offsets put either 0 and 9, 9 and 18, or 18 and 27 together. The ECG benchmark applies this occupancy question to observed beat timestamps. [PhysioNet beat records](https://physionet.org/content/nsrdb/1.0.0/) · [Held-out workload](python/benchmarks/prior/)
 
 [Paper](Cadence-Fold-Counter.pdf) · [Lean proof](CadenceFoldCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
 ## Performance comparisons
 
-All six language implementations remain research-only. The exact record-peak reduction did not pass the complete public workload rule in any primary runtime.
-
 [![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
-Each cell is the lower confirmation-worker median of fastest competing time divided by candidate time on the same inputs. Above 1.00× favors the candidate. A release also requires every paired date to favor the candidate and median elapsed time to fall by at least 10% in both arms. [Chart values and all runtime rows](python/paper/comparisons.csv)
-
-[Source groups and oracles](python/benchmarks/prior/) · [Python and Ruby timings](python/benchmarks/recorded-holdout/) · [C++ and Java study](python/benchmarks/native/) · [Rust and Go study](python/benchmarks/rust-go/)
+Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. Qualification also requires a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
 
 The ECG results use PhysioNet’s MIT-BIH Normal Sinus Rhythm Database under the Open Data Commons Attribution License 1.0. The Google job trace and UCI meter readings use Creative Commons Attribution 4.0. [ECG database](https://doi.org/10.13026/C2NK5R) · [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) · [All three sources, transformations and licenses](python/benchmarks/prior/README.md#data-sources-and-reuse)
 
 ## Source and package usage
+
+Runnable examples and installation instructions by language. [Python](python/README.md) · [Java](java/README.md) · [Rust](rust/README.md) · [Ruby](ruby/README.md) · [C++](cpp/README.md) · [Go](go/README.md)
+
+<details>
+<summary>Direct source, local package and pinned GitHub links</summary>
 
 | Language | Direct source | Package | GitHub dependency |
 |---|---|---|---|
@@ -42,7 +43,14 @@ The ECG results use PhysioNet’s MIT-BIH Normal Sinus Rhythm Database under the
 | C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
 | Go | [Source and tests](go/README.md#source-usage) | [Local installation](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
+</details>
+
 ## Version and installation
+
+All implementations are available as research source. None qualified for a versioned performance release.
+
+<details>
+<summary>Full release decision and evidence for each language</summary>
 
 | Language | Release | Decision |
 |---|---|---|
@@ -55,7 +63,14 @@ The ECG results use PhysioNet’s MIT-BIH Normal Sinus Rhythm Database under the
 
 Independent algorithms determine the release gate. Timing tables retain same-algorithm implementation variants, including those faster than the selected implementation. Each released language uses its own annotated tag and checked offline ZIP. Unreleased revisions can be pinned by full Git commit. [Machine-readable eligibility](python/paper/eligibility.json)
 
+</details>
+
 ## How it works
+
+For a run of near-periodic events, several adjacent capacity restrictions can be folded into one forbidden interval of clock offsets.
+
+<details>
+<summary>Derivation, example and time bounds</summary>
 
 Sorted keys x[i] satisfy the capacity limit at origin p exactly when the bins of x[i] and x[i+c] differ for all legal i. For one residue i modulo c, let z[k] = x[i+kc] - kw. The requirement is that floor((z[k]-p)/w) never decreases. During an excursion every rounded value must equal the rounded record until the next higher record. Its minimum is sufficient to check this condition. Splitting modular arcs where they wrap gives an ordinary interval-union problem.
 
@@ -63,17 +78,24 @@ With width 4, capacity 1 and events [0, 1, 5, 6], the pair [0, 1] requires phase
 
 For n input events and e nontrivial excursions, the sparse algorithm visits O(n) events and sorts O(e) endpoints, using O(e) scratch space and O(n + e log(e+1)) time. A bounded-width bitmap replaces endpoint sorting on small grids. The number of excursions can be linear. A high repetition rate alone does not guarantee compression or a speed advantage.
 
+</details>
+
 ## Verification and tests
 
 From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true CadenceFoldCounter.lean`. The language guides contain runnable tests. The Python and Ruby modules reached 100% of measured executable lines and branches, with Minitest and RSpec each instrumented independently. The native kernels have separate differential tests. [Coverage counts](python/paper/test-coverage.csv) · [Reproduce the coverage runs](../../sorting/exact-slot-sort/python/paper/INTERVAL-TESTS.md). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
 
 ## Benchmarks and reproduction
 
+[Source groups and oracles](python/benchmarks/prior/) · [Python and Ruby timings](python/benchmarks/recorded-holdout/) · [C++ and Java study](python/benchmarks/native/) · [Rust and Go study](python/benchmarks/rust-go/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+
+<details>
+<summary>Study design, source splits and runtime panels</summary>
+
 Source subjects and calendar records were split before native holdout timing. ECG uses 2,048 annotated beat ticks from each of 16 subjects. Google uses 256 selected job events from each of 16 disjoint shards. The later UCI panel contained six full discovery months and five full confirmation months. August supplied 236 of the required 256 readings and could only be used diagnostically. Synthetic progression challenges and older meter/earthquake results are retained separately.
 
 Primary CPython and CRuby trials covered the entire held-out panel twice. The additional PyPy, Cython, YJIT, ZJIT and JRuby runs each covered three fixed settings in each arm. All eighteen methods were checked. None of these reduced panels passed an arm at the chosen settings. Distinct VM executions of the same timestamps supply a sensitivity check.
 
-[Source groups and oracles](python/benchmarks/prior/) · [Python and Ruby timings](python/benchmarks/recorded-holdout/) · [C++ and Java study](python/benchmarks/native/) · [Rust and Go study](python/benchmarks/rust-go/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+</details>
 
 ## Related work
 

@@ -23,6 +23,9 @@ Every expected count for all 168 primary fixtures also matched a separate algori
 
 Every family runs at 1,024 and 8,192 keys. A star marks the four that also run at 1,048,576. Six fixtures per cell provide one warm-up and five measured repetitions. Check the digest, actual first-short-window index, short-window length and expected count in the fixture manifest. [Fixture manifest](fixture-manifest.csv)
 
+<details>
+<summary>Parameters and geometry of all 12 workload families</summary>
+
 | Family | Width | Capacity | Constraint geometry |
 |---|---:|---:|---|
 | early_ordinary | 65,521 | 1 | First gap admits 24 consecutive nonwrapping phases, all survive. |
@@ -37,6 +40,8 @@ Every family runs at 1,024 and 8,192 keys. A star marks the four that also run a
 | n_le_c | 65,521 | n | Capacity alone permits every phase. |
 | trace_clock_clear ★ | 120 | 2 | Minute-spaced timestamps have two-step gap exactly equal to width. All 120 phases survive. |
 | trace_clock_overbooked | 61 | 1 | One-minute source cadence against a 61-second grid ultimately rules out every phase. |
+
+</details>
 
 The synthetic fixtures construct independent pairs or triples five grid widths apart. Several cross the signed 64-bit boundary. The capacity-only fixture is identical across repetitions. Some early-contradiction replicates share a byte sequence because their random displacement has few possible values. The UCI cases use overlapping, deterministically sampled windows of the same regular clock. The observations measure run-to-run performance on those workload designs. [Generator and independent reference](generate.py)
 

@@ -4,36 +4,35 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only in all six languages.** Ruby ZJIT passed the pure-Ruby comparison on 20,000 Google cluster submissions per block at five-second width. In the follow-up, compiled aligned-bin and threshold-window counters called from Ruby beat it on all 32 block/worker comparisons, including conversion. Ruby Peak Pair took 6.44–8.69× the fastest control’s time across the four paired medians.
+> **Research only in all six languages.** Ruby ZJIT passed the pure-Ruby comparison on 20,000 Google job submissions at five-second width. Compiled aligned-bin and threshold-window controls called from Ruby then won all 32 block/worker comparisons. Peak Pair took 6.44–8.69× their time across the four paired medians, including conversion.
 >
 > [Compiled controls and Ruby boundary](ruby/benchmarks/native-challenge/bridge.cpp) · [Timings](ruby/benchmarks/native-challenge/worker-1.csv) · [All four medians](ruby/benchmarks/native-challenge/README.md)
 <!-- /performance-verdict -->
 
-Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+[Original code, proof and paper are free to reuse under CC0.](../../README.md#reuse)
 
 ## What problem does this solve?
 
-A reporting analyst wants to know whether a burst looks large because of where a clock boundary falls. For a width of `w` ticks and each offset from 0 through `w−1`, shift all boundaries together. Partition the observed events into consecutive, nonoverlapping bins and find the largest count. Return pairs `(peak count, number of offsets)`. One profile lets the analyst check several capacity limits.
+An analyst wants to know whether a reported burst depends on where the reporting minute starts. Shift the entire nonoverlapping grid one tick at a time and count the offsets giving each busiest-bin size.
 
-For pickups at seconds `[59, 60, 61]` and 60-second bins, the profile is `[(2, 2), (3, 58)]`. Offsets 0 and 1 split the pickups across two minutes, whose busiest minute has two pickups. Each of the other 58 offsets puts all three together. A report tied to wall-clock minutes uses only offset 0. A rolling-window maximum gives the largest count of three but omits how often a reporting grid produces it.
-
-The benchmark reuses recorded pickup times and Google cluster job submissions to measure this historical calculation. For taxis the inputs are timestamps from sampled trips, with simultaneous pickups retained. Forecasting future demand would require additional data and a predictive model. [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Workload definitions](python/benchmarks/corpus/)
+Pickups at seconds `[59, 60, 61]` with width 60 give `[(2, 2), (3, 58)]`. Offsets 0 and 1 split the pickups and give a peak of two. The other 58 keep all three together. A rolling-window maximum gives three, while this profile also shows how often that peak appears. The benchmarks use recorded pickups and cluster submissions. [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Workload definitions](python/benchmarks/corpus/)
 
 [Paper](Peak-Pair-Profile.pdf) · [Lean proof](PeakPairProfile.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
 ## Performance comparisons
 
-The rank-witness reduction is exact. Ruby ZJIT passed the managed-language panel on five-second job bins; compiled competitors called from the same Ruby array beat it on all 16 dates in both workers. All implementations remain research-only.
-
 [![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
-Each cell is the lower confirmation-worker median of fastest competing time divided by candidate time on the same inputs. Above 1.00× favors the candidate. A release also requires every paired date to favor the candidate and median elapsed time to fall by at least 10% in both arms. [Chart values and all runtime rows](python/paper/comparisons.csv)
-
-[Public corpus and oracle recipes](python/benchmarks/corpus/) · [Python and Ruby trials](python/benchmarks/interpreted/) · [ZJIT compiled comparison](ruby/benchmarks/native-challenge/) · [Native study](python/benchmarks/native/) · [Rust study](python/benchmarks/rust-study/) · [Go study](python/benchmarks/go-study/)
+Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. Qualification also requires a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
 
 Google’s cluster trace is available under Creative Commons Attribution 4.0. The taxi pickup times come from the New York City Taxi and Limousine Commission’s public trip records. [Source credits, transformations and reuse](python/benchmarks/corpus/README.md#sources-and-reuse)
 
 ## Source and package usage
+
+Runnable examples and installation instructions by language. [Python](python/README.md) · [Java](java/README.md) · [Rust](rust/README.md) · [Ruby](ruby/README.md) · [C++](cpp/README.md) · [Go](go/README.md)
+
+<details>
+<summary>Direct source, local package and pinned GitHub links</summary>
 
 | Language | Direct source | Package | GitHub dependency |
 |---|---|---|---|
@@ -44,7 +43,14 @@ Google’s cluster trace is available under Creative Commons Attribution 4.0. Th
 | C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
 | Go | [Source and tests](go/README.md#source-usage) | [Local installation](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
+</details>
+
 ## Version and installation
+
+All implementations are available as research source. None qualified for a versioned performance release.
+
+<details>
+<summary>Full release decision and evidence for each language</summary>
 
 | Language | Release | Decision |
 |---|---|---|
@@ -57,7 +63,14 @@ Google’s cluster trace is available under Creative Commons Attribution 4.0. Th
 
 Independent algorithms determine the release gate. Timing tables retain same-algorithm implementation variants, including those faster than the selected implementation. Each released language uses its own annotated tag and checked offline ZIP. Unreleased revisions can be pinned by full Git commit. [Machine-readable eligibility](python/paper/eligibility.json)
 
+</details>
+
 ## How it works
+
+A shifted bin receives the suffix of one original bin and the prefix of its neighbor. A lower bound on the peak lets the algorithm skip pairs that cannot change the answer.
+
+<details>
+<summary>Rank sampling, worked calculation and time bounds</summary>
 
 A shifted bin has the suffix of one aligned bin and the prefix of its successor. Any m sorted events in a span d meet at most 1+ceil(d/w) shifted bins, furnishing a lower bound on their largest load. Deterministic rank samples give such bounds without scanning the entire sequence. A marked run of L+1 consecutive events intersects every possible overload. Binary searches recover neighboring bin boundaries. Some ports also prune a phase interval when its upper load cannot exceed an already certified lower load.
 
@@ -65,17 +78,24 @@ At width 3, events [0, 0, 1, 3] give peaks 3, 2 and 3 at phases 0, 1 and 2. The 
 
 The mark list has floor(n/(L+1)) entries and identifies at most twice as many aligned pairs before deduplication. Discovery uses random access and binary search. Remaining costs depend on events, phase sectors and the envelope representation. A broad survivor set can take longer than a direct sweep. The complete output contains at most min(n+1,w) entries.
 
+</details>
+
 ## Verification and tests
 
 From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true PeakPairProfile.lean`. The language guides contain runnable tests. The Python and Ruby modules reached 100% of measured executable lines and branches, with Minitest and RSpec each instrumented independently. The native kernels have separate differential tests. [Coverage counts](python/paper/test-coverage.csv) · [Reproduce the coverage runs](../../sorting/exact-slot-sort/python/paper/INTERVAL-TESTS.md). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
 
 ## Benchmarks and reproduction
 
+[Public corpus and oracle recipes](python/benchmarks/corpus/) · [Python and Ruby trials](python/benchmarks/interpreted/) · [ZJIT compiled comparison](ruby/benchmarks/native-challenge/) · [Native study](python/benchmarks/native/) · [Rust study](python/benchmarks/rust-study/) · [Go study](python/benchmarks/go-study/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+
+<details>
+<summary>Study design, source splits and runtime panels</summary>
+
 Use 20,000 unrounded submitted jobs in each of 16 Google cluster blocks at widths of 1, 5 and 60 seconds, plus 32,768 taxi pickups per date on eight February and eight October 2019 source days at widths of 60, 300 and 900 seconds. Each public query has two independent construction oracles. The taxi set also has a physical phase-by-phase check. Two fresh timing workers reuse the same independent groups.
 
 CPython, PyPy, Cython, the CRuby interpreter, YJIT and ZJIT each ran two fresh workers over all 96 public queries. ZJIT recorded a managed-Ruby win at five-second job bins. In the compiled follow-up, its candidate/fastest ratios ranged from 6.44 to 8.69 across the four arm/worker medians. Cython compiled the candidate module and shared helpers. Unrelated Python control code remained interpreted; NumPy used compiled code.
 
-[Public corpus and oracle recipes](python/benchmarks/corpus/) · [Python and Ruby trials](python/benchmarks/interpreted/) · [ZJIT compiled comparison](ruby/benchmarks/native-challenge/) · [Native study](python/benchmarks/native/) · [Rust study](python/benchmarks/rust-study/) · [Go study](python/benchmarks/go-study/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+</details>
 
 ## Related work
 

@@ -4,36 +4,32 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Choose the published port by grid width and CPU.** On Apple M1 Pro with 32,768 NYC yellow-taxi pickups per date, C++ at 300 seconds saved 12.5–16.8% and Rust at 60 seconds saved 25.9–29.0% across the four paired medians against the fastest independent controls. With 4,096 green-taxi pickups, Rust won all 32 date/worker comparisons and C++ lost all 32. Neither met the rule on Linux x86-64. Java, Python and Ruby remain research implementations.
+> **Two scoped releases on Apple M1 Pro.** For 32,768 yellow-taxi pickups per date, C++ at 300 seconds saved 12.5–16.8% and Rust at 60 seconds saved 25.9–29.0% across four paired medians. Rust won all 32 green-taxi comparisons and C++ lost all 32. Neither qualified on Linux x86-64. Java, Python and Ruby remain research-only.
 >
 > [C++ histogram](python/benchmarks/native/refined.hpp#L31) · [C++ timings](python/benchmarks/native/packaged-reattest/results/summary.csv) · [Rust histogram](python/benchmarks/rust-study/literal-stream-challenge/control.rs#L31) · [Rust timings](python/benchmarks/rust-study/literal-stream-challenge/results/summary.csv) · [C++ green taxi](python/benchmarks/green-taxi-transfer/results/summary.csv) · [Rust green taxi](python/benchmarks/green-taxi-transfer/explicit-rust/results/summary.csv) · [Linux x86-64](python/benchmarks/linux-x86/summary.csv)
 <!-- /performance-verdict -->
 
-Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+[Original code, proof and paper are free to reuse under CC0.](../../README.md#reuse)
 
 ## What problem does this solve?
 
-A dashboard analyst comparing traffic bursts across days can ask how much a reported peak changes when the reporting minute starts a second earlier or later. Give the algorithm sorted integer event timestamps and a bin width. For a width of `w` ticks, it tries offsets 0 through `w−1`. At each offset it shifts every boundary together, finds the busiest nonoverlapping bin, and counts that offset toward the corresponding peak. A timestamp on a boundary belongs to the bin starting there.
+A dashboard analyst can check how sensitive a day’s peak is to the clock boundary. From observed pickup times, return `(busiest-bin count, number of offsets)` for each possible peak on a fixed-width, nonoverlapping grid.
 
-With pickups at seconds `[59, 60, 61]` and width 60, the output is `[(2, 2), (3, 58)]`. At offset 0, second 59 falls in `[0, 60)` and the other two in `[60, 120)`. Offset 1 also splits the three. The other 58 offsets keep them together. Thus a capacity of two works for exactly two alignments. A fixed wall-clock report uses just offset 0. Scanning rolling 60-second windows gives a maximum of three but omits the alignment counts.
-
-The NYC study applies this calculation to recorded pickup times. It measures completed samples of 32,768 yellow-taxi pickups per date and separately tests 4,096 green-taxi pickups per date at lower event density. Pickup timestamps may repeat within the same second. Those details affect the cost of scanning a dense timeline. The returned counts describe the recorded sample. Forecasting future ridership is a separate task. [TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Yellow-taxi samples](python/benchmarks/corpus/) · [Green-taxi samples](python/benchmarks/green-taxi-transfer/)
+For pickups at seconds `[59, 60, 61]` and width 60, the profile is `[(2, 2), (3, 58)]`. Offsets 0 and 1 split the pickups across two bins. The other 58 put all three together. A wall-clock report uses only offset 0. The taxi trials measure this historical calculation on sampled yellow and lower-density green trips. Future demand requires a forecast. [TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Yellow-taxi samples](python/benchmarks/corpus/) · [Green-taxi samples](python/benchmarks/green-taxi-transfer/)
 
 [Paper](Rank-Raster-Profile.pdf) · [Lean proof](RankRasterProfile.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
 ## Performance comparisons
 
-On Apple M1 Pro with 32,768 yellow-taxi pickups per date, C++ qualified at 300 seconds and Rust at 60 seconds. In the final fixed-loop comparisons the shipped packages used 12.5% to 16.8% less median elapsed time in C++ and 25.9% to 29.0% less in Rust. Python, Ruby and Java remain research-only.
-
 [![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
-Each cell is the lower confirmation-worker median of fastest competing time divided by candidate time on the same inputs. Above 1.00× favors the candidate. The chart conservatively includes the original and subsequent package or competitor checks. A release also requires every paired date to favor the candidate and median elapsed time to fall by at least 10% in both arms. [Chart values and all runtime rows](python/paper/comparisons.csv)
+Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. Qualification also requires a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
 
 [Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust crate trials](python/benchmarks/rust-study/) · [Final Rust fixed-loop challenge](python/benchmarks/rust-study/literal-stream-challenge/) · [Python and Ruby bindings](python/benchmarks/bindings/)
 
 ### Hardware and workload transfer
 
-The same Rust crate also won all 16 green-taxi dates in both workers on M1 Pro. With 4,096 pickups per date and the additional hand-unrolled controls, median time fell 16.4% to 19.5%. C++ lost all 32 green-taxi comparisons. On Linux x86-64, C++ won 11 of 32 yellow-taxi comparisons and Rust won 24 of 32. Both missed the rule on AMD EPYC and Intel Xeon. Each architecture measured the same package source.
+Rust saved 16.4–19.5% on the lower-density green-taxi samples. On x86-64 Linux, C++ won 11/32 yellow-taxi comparisons and Rust 24/32 across AMD EPYC and Intel Xeon. Both missed the release rule.
 
 [![Median elapsed-time changes by processor and input](python/paper/transfer-comparison.png)](python/paper/transfer-comparison.png)
 
@@ -53,6 +49,11 @@ The original two-date PyPy result was tested on 16 new yellow-taxi dates at a fi
 
 ## Source and package usage
 
+Runnable examples and installation instructions by language. [Python](python/README.md) · [Java](java/README.md) · [Rust](rust/README.md) · [Ruby](ruby/README.md) · [C++](cpp/README.md)
+
+<details>
+<summary>Direct source, local package and pinned GitHub links</summary>
+
 | Language | Direct source | Package | GitHub dependency |
 |---|---|---|---|
 | Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) | [Pinned installation](python/README.md#install-from-github) |
@@ -61,7 +62,14 @@ The original two-date PyPy result was tested on 16 new yellow-taxi dates at a fi
 | Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
 | C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
 
+</details>
+
 ## Version and installation
+
+Published for Apple M1 Pro: [Rust v0.1.0 at 60 seconds](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-rust-v0.1.0) and [C++ v0.1.0 at 300 seconds](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-cpp-v0.1.0). The other ports are research source.
+
+<details>
+<summary>Full release decision and evidence for each language</summary>
 
 | Language | Release | Decision |
 |---|---|---|
@@ -73,13 +81,22 @@ The original two-date PyPy result was tested on 16 new yellow-taxi dates at a fi
 
 Independent algorithms determine the release gate. Timing tables retain same-algorithm implementation variants, including those faster than the selected implementation. Each released language uses its own annotated tag and checked offline ZIP. Unreleased revisions can be pinned by full Git commit. [Machine-readable eligibility](python/paper/eligibility.json)
 
+</details>
+
 ## How it works
+
+Cumulative event counts at integer ticks give the occupancy of a bin by subtraction. The dense route reuses this array across all clock offsets.
+
+<details>
+<summary>Rank array, worked calculation and time bounds</summary>
 
 Translate by the first tick. At site x-first+1, store the one-based index i of each event in input order. The final write at a populated site is its cumulative count. A prefix maximum fills the zeros. Arrange the cumulative counts in rows of width w, with an initial zero row and a tail padded by n. Column p contains the cumulative counts at consecutive boundaries of a grid with phase p. Take adjacent row differences, then the maximum per column, then tally the maxima.
 
 At width 3, events [0, 0, 1, 3] have two observations through time 0, three through 1 and 2, and four through 3. Differences of those cumulative counts give the peak histogram [(2,1),(3,2)], representing three clock origins.
 
 For coordinate span S, the dense route takes O(n+S+w) time and O(S+w+M) scratch space, where M is the largest peak used to size the output histogram. It matches the asymptotic bound of a conventional frequency histogram followed by a prefix sum. The difference is the memory access at duplicate ticks. A rank store has no dependence on an earlier value at that address. The measured narrow-vector implementation handles up to 65,535 keys per 16-bit rank field; larger inputs use wider fields. The C++ compact-cluster shortcut can allocate O(n) counters. Sparse fallbacks avoid storage proportional to enormous time gaps; consult the language guide for the selected route.
+
+</details>
 
 ### Transfer to stable merging
 
@@ -93,11 +110,16 @@ From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true Ra
 
 ## Benchmarks and reproduction
 
+[Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust crate trials](python/benchmarks/rust-study/) · [Final Rust fixed-loop challenge](python/benchmarks/rust-study/literal-stream-challenge/) · [Python and Ruby bindings](python/benchmarks/bindings/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+
+<details>
+<summary>Study design, source splits and runtime panels</summary>
+
 February and October 2019 taxi data informed implementation development. Timed qualification used different dates in April and November. In each month we selected the earliest 32,768 civil-second pickups starting at 07:00 on days 02, 05, 08, 11, 14, 17, 20 and 23. Query widths were 60, 300, 900 and 3,600 seconds. Repeated timestamps were retained. All 64 public answers matched an event sweep, independent capacity-interval union and exhaustive physical-bin evaluation.
 
 The Python and Ruby experiments timed native and managed entry points on ordinary arrays and prepacked buffers. Both primary runtimes ran two workers on every public date. PyPy, Cython, YJIT, ZJIT and JRuby received a smaller diagnostic panel. Only the two full primary panels can support a Python or Ruby release from this study. Real input conversion, return conversion, result allocation and foreign-call overhead are included.
 
-[Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust crate trials](python/benchmarks/rust-study/) · [Final Rust fixed-loop challenge](python/benchmarks/rust-study/literal-stream-challenge/) · [Python and Ruby bindings](python/benchmarks/bindings/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+</details>
 
 ## Related work
 

@@ -4,38 +4,56 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. Established sorts were faster on the public benchmarks.** At CMU PBBS's official small size of 10 million uniform keys, Any-Spacing Pair Sort in C++ took 647.19 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](../exact-slot-sort/python/release/alternatives.md#any-spacing-pair-sort) · [Paired timings](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+> **Research only.** On 10 million uniform PBBS keys, C++ Any-Spacing Pair Sort took **647.19&nbsp;ms**. One-worker CMU radix sort was faster at **50.68&nbsp;ms** on Apple M1 Pro, including writeback. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](../exact-slot-sort/python/release/alternatives.md#any-spacing-pair-sort) · [Paired timings](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
 ## What problem does this solve?
 
-A field team may take one soil sample in each five-metre section of a straight survey line. If several crews submit samples independently, their integer distances from the same starting point can arrive out of order. Sorting those distances gives the order of sample locations along the line. Five metres is an example of a section width that is not a power of two.
+Survey crews take one sample in each five-metre section of a transect. The analyst wants their integer distances in order, although crews submit them at different times.
 
-Suppose five locations arrive as `[15, 8, 22, 0, 11]` metres. The sorter fits 4-metre buckets, sorts the pair 8 and 11, and emits `[0, 8, 11, 15, 22]`. Rounding the fitted width up to 8 would put 8, 11 and 15 together and overflow a two-key bucket. Rounding down makes room for this input at the cost of scanning more buckets.
+For `[15, 8, 22, 0, 11]`, four-metre buckets give just one pair, 8 and 11. Reading the buckets in order gives `[0, 8, 11, 15, 22]`. Eight-metre buckets would put 8, 11 and 15 in a single two-key slot.
 
-The generated `nondyadic_triple` fixture tests this type of overflow. The bounded range also lets a bitmap record which integer positions occur. A direct bitmap won all 18 fresh Java comparisons on this constructed family. [Bitmap comparison](../exact-slot-sort/python/benchmarks/strengthened-controls/) · [Fixture generator](../exact-slot-sort/python/benchmarks/fixtures/generate.py) · [Public PBBS results](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/)
+The generated `nondyadic_triple` inputs exercise this overflow. A bounded bitmap won all 18 fresh Java comparisons on that family. [Bitmap comparison](../exact-slot-sort/python/benchmarks/strengthened-controls/) · [Fixture generator](../exact-slot-sort/python/benchmarks/fixtures/generate.py) · [Public PBBS results](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/)
 
-Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
-
-This is a sorting algorithm for unsigned 64-bit keys in memory. The scalar API reorders the caller’s keys in place and reports which route ran.
-
-[Paper](Any-Spacing-Pair-Sort.pdf) · [Lean proof](AnySpacingPairSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
+[Paper](Any-Spacing-Pair-Sort.pdf) · [Lean proof](AnySpacingPairSort.lean) · [Language guides](#source-and-package-usage) · [Release decisions](#version-and-installation) · [Free reuse (CC0)](../../README.md#reuse)
 
 ## Performance comparisons
+
+<!-- public-workloads:start -->
+
+### Published benchmark workloads
+
+[![C++ performance on NASA, PBBS and Sort Benchmark workloads](python/paper/public-workloads.png)](python/paper/public-workloads.png)
+
+The C++ implementation beat the fastest eligible control in **0 of 11** comparisons on NASA, PBBS and Sort Benchmark. Across 14 paired PBBS cases for this algorithm, no case had a median lead over the fastest eligible external control.
+
+<details>
+<summary>Inputs, timing scope and public data</summary>
+
+We replayed ten official NASA integer-ranking inputs as full sorts in three blocks. PBBS supplied uniform and exponential keys up to ten million. The record tests sorted uniform and skewed 100-byte records at three offsets, checking every output with upstream `valsort`. Timings exclude disk I/O. Each PBBS size used five repetitions of the same fixture.
+
+[Source, protocol and three reproductions](../exact-slot-sort/python/benchmarks/public-workloads/) · [C++ chart values](../exact-slot-sort/python/benchmarks/public-workloads/cpp-summary.csv) · [PBBS comparisons by language](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv) · [Specialized release workloads](../exact-slot-sort/python/benchmarks/strengthened-controls/)
+
+</details>
+
+<!-- public-workloads:end -->
+
+### Original input-family comparisons
 
 <!-- readme-comparison:start -->
 
 [![Any-Spacing Pair Sort against the fastest measured baseline for each language and input family](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
-Each cell names the eligible baseline with the smallest median elapsed time and shows the median of its paired time ratios to Any-Spacing Pair Sort. The candidate was faster in 15 cells, slower in 61. Controls include library sorts, radix and counting methods where measured. NumPy and Numo round trips include conversion to and from the caller’s container. The papers separately report prebuilt typed arrays.
+Each cell compares the fastest eligible baseline with Any-Spacing Pair Sort. The median paired ratio is baseline time divided by candidate time. Above 1 favors Any-Spacing Pair Sort. Any-Spacing Pair Sort was faster in 15 cells and slower in 61.
 
 [Chart values](python/paper/readme-comparison.csv) · [Chart source](../exact-slot-sort/python/paper/build_readme_charts.py) · [Python timings](../exact-slot-sort/python/benchmarks/timings.csv) · [Java timings](../exact-slot-sort/java/benchmarks/timings.csv) · [Rust timings](../exact-slot-sort/rust/benchmarks/timings.csv) · [Ruby timings](../exact-slot-sort/ruby/benchmarks/timings.csv)
 
 <!-- readme-comparison:end -->
 
-The theorem promises acceptance. Allocating and scanning extra buckets can make this implementation slower than a compact grid or radix sort. Independently sampled keys and multiple records per source interval have no general guarantee. Linear time on the promised family, O(n) auxiliary storage, and at most 2n+1 two-record buckets. Accepted inputs can be much broader than the promise. Rejection adds at most linear work to the fallback. The factor of two concerns available buckets, not whole-program memory.
+<details>
+<summary>65,536-key example · median ns/key</summary>
 
-On the `nondyadic_triple` workload with 65,536 keys, the table compares median nanoseconds per key across five runs on an Apple M1 Pro. “Baseline” means the quickest tested competitor with the same input/output representation in that language. See the paper's language pages and the [full comparison table](python/paper/comparison.csv) for the baseline names, timing ranges and typed-array results.
+Median nanoseconds per key across five Apple M1 Pro runs on `nondyadic_triple`. Each baseline used the same input and output representation. [Full table and baseline names](python/paper/comparison.csv)
 
 | Language | This algorithm | Fastest baseline |
 | --- | ---: | ---: |
@@ -45,6 +63,8 @@ On the `nondyadic_triple` workload with 65,536 keys, the table compares median n
 | Ruby | 272.69 | 106.66 |
 | C++ | 5.77 | 7.06 |
 
+</details>
+
 ### Go performance
 
 On 4,096 jittered width-five keys an initial 24% saving disappeared against a bounded presence bitmap. The bitmap won on all 24 fresh inputs with duplicate detection and general fallback included.
@@ -53,23 +73,14 @@ On 4,096 jittered width-five keys an initial 24% saving disappeared against a bo
 
 [Study and raw trials](../exact-slot-sort/go/study/) · [Independent bitmap challenge](go/challenge/)
 
-<!-- public-workloads:start -->
-
-### Published benchmark workloads
-
-[![C++ performance on NASA, PBBS and Sort Benchmark workloads](python/paper/public-workloads.png)](python/paper/public-workloads.png)
-
-Across eleven C++ workload and size combinations, the candidate beat the fastest named external control on median paired time in **0 of 11**. The NASA rows use ten successive official integer-ranking inputs replayed as full sorts in three blocks. PBBS supplies fixed uniform and exponential inputs up to ten million keys. The record rows use three offsets of uniform or skewed 100-byte records and validate every output with upstream valsort. Disk I/O is outside the comparison.
-
-PBBS also tested the same inputs in every language that implements this algorithm, including any available checked native wrappers. Mean-Width additionally has Swift and JavaScript measurements. Across this algorithm’s 14 paired PBBS cases, 0 had a median lead over the fastest external method on each repetition. The five passes at each size reuse the same fixture. The linked data identify the baseline, input representation and runtime.
-
-[Source, protocol and three reproductions](../exact-slot-sort/python/benchmarks/public-workloads/) · [C++ chart values](../exact-slot-sort/python/benchmarks/public-workloads/cpp-summary.csv) · [PBBS comparisons by language](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv) · [Specialized release workloads](../exact-slot-sort/python/benchmarks/strengthened-controls/)
-
-<!-- public-workloads:end -->
-
 ## Source and package usage
 
-Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
+The scalar API sorts unsigned 64-bit keys in place and reports the route taken.
+
+[Python](python/README.md) · [Java](java/README.md) · [Rust](rust/README.md) · [Ruby](ruby/README.md) · [C++](cpp/README.md) · [Go](go/README.md)
+
+<details>
+<summary>Jump directly to source, local packages or pinned GitHub installs</summary>
 
 | Language | Source | Local package | GitHub dependency |
 |---|---|---|---|
@@ -80,9 +91,16 @@ Each guide includes a direct-source example, a local package build and runnable 
 | C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
 | Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
+</details>
+
 ## Version and installation
 
-A language release requires a repeatable **10% reduction in elapsed time** against the strongest applicable alternatives on a relevant public workload, with full-output checks and independent confirmation. The tables above retain earlier gains on specialized inputs. A ratio below 1.0x in the decision table favors the control.
+All implementations are research-only. Releasing one requires at least 10% less elapsed time against the strongest applicable controls on a relevant public workload, with correct output and independent confirmation.
+
+<details>
+<summary>Decision and evidence for each language</summary>
+
+A control-time/candidate-time ratio below 1 favors the control.
 
 | Language | Decision | Public workload evidence |
 |---|---|---|
@@ -93,32 +111,50 @@ A language release requires a repeatable **10% reduction in elapsed time** again
 | C++ | Research only | On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.142x. |
 | Go | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.092x. The public benchmark missed the 10% saving. |
 
-Use the language guides for direct imports, local package builds and tests. To reproduce a research revision, pin its exact Git commit.
-
 [Public benchmark results](../exact-slot-sort/python/benchmarks/public-workloads/) · [Earlier specialized-input results](../exact-slot-sort/python/benchmarks/strengthened-controls/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../exact-slot-sort/python/release/language-roster/) · [Python and Ruby runtime modes](../exact-slot-sort/python/benchmarks/runtime-modes/)
 
+</details>
+
 ## How it works
+
+Round the fitted width down to a power of two. Keep up to two keys per bucket. Up to 2n + 1 buckets may be needed, so accepting more inputs can cost extra scanning time.
+
+<details>
+<summary>Bucket calculation, acceptance guarantee and cost</summary>
 
 Set A = floor((max-min)/n) + 1 and take W to be the largest power of two at most A. Use q(x) = floor(x/W) - floor(min/W), implemented with two shifts. Give each of B = q(max)+1 cells two slots. A third record triggers fallback; otherwise emit singleton keys and sorted pairs.
 
 Assume x_i = b + i D + u_i, with integer D > 0, b >= 0 and 0 <= u_i < D, in any permutation. The span is below nD, so W <= A <= D. For j >= i+2, x_j-x_i >= D+1, too far for one width-W cell. No cell can receive three records. The executable Lean model checks the actual fitted minimum and maximum. For arbitrary inputs B <= 2n+1.
 
+The theorem promises acceptance. Allocating and scanning extra buckets can make this implementation slower than a compact grid or radix sort. Independently sampled keys and multiple records per source interval have no general guarantee. Linear time on the promised family, O(n) auxiliary storage, and at most 2n+1 two-record buckets. Accepted inputs can be much broader than the promise. Rejection adds at most linear work to the fallback. The factor of two concerns available buckets, not whole-program memory.
+
+</details>
+
 ## Verification and tests
 
-Verify the proof from this directory with `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true AnySpacingPairSort.lean`. It imports only the standard library. The [recorded audit](python/paper/lean-audit.txt) identifies the foundational axioms. The native ports are tested against independent sorted outputs and checked for consistent fast-path decisions.
+Run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true AnySpacingPairSort.lean` here to check the mathematical model. The ports were tested against independently sorted output. [Lean audit](python/paper/lean-audit.txt) · [Full-output correctness corpus, commands and per-port results](../exact-slot-sort/python/benchmarks/correctness-corpus/)
 
-[Full-output correctness corpus, commands and per-port results](../exact-slot-sort/python/benchmarks/correctness-corpus/).
+<details>
+<summary>Behavior suites and coverage</summary>
 
 [Ruby behavior suite](../exact-slot-sort/ruby/acceptance/) · [Minitest and RSpec coverage](../exact-slot-sort/ruby/test_support/) · [unittest and pytest coverage](../exact-slot-sort/python/benchmarks/python-coverage/) · [Compiled-language coverage](../exact-slot-sort/python/benchmarks/correctness-corpus/compiled-coverage.csv)
 
+</details>
+
 ## Benchmarks and reproduction
 
-- Benchmark and build instructions are available for [Python](../exact-slot-sort/python/benchmarks/README.md), [Java](../exact-slot-sort/java/benchmarks/README.md), [Rust](../exact-slot-sort/rust/benchmarks/README.md), [Ruby](../exact-slot-sort/ruby/benchmarks/README.md), and [C++](../exact-slot-sort/cpp/benchmarks/README.md). Each benchmark directory retains the original per-trial CSV.
-- The [shared fixture generator](../exact-slot-sort/python/benchmarks/fixtures/generate.py) rebuilds the common inputs. The [paper generator](../exact-slot-sort/python/paper/build_sort_papers.py) uses the recorded trials and the [editable study text](python/paper/study.json).
+[Python](../exact-slot-sort/python/benchmarks/README.md) · [Java](../exact-slot-sort/java/benchmarks/README.md) · [Rust](../exact-slot-sort/rust/benchmarks/README.md) · [Ruby](../exact-slot-sort/ruby/benchmarks/README.md) · [C++](../exact-slot-sort/cpp/benchmarks/README.md)
+
+[Generate inputs](../exact-slot-sort/python/benchmarks/fixtures/generate.py) · [Build the paper](../exact-slot-sort/python/paper/build_sort_papers.py) · [Edit the study text](python/paper/study.json)
 
 ### Million-key workloads
 
+<details>
+<summary>Families, key encodings and measured times</summary>
+
 The [large-input study](../exact-slot-sort/python/benchmarks/large-inputs/) covers 1,048,576 keys per input in Python, Java, Rust and Ruby. The seven families include real meter voltages, timestamps with jitter, full-width random words, duplicate-heavy unsigned extremes, and order-preserving encodings of signed integers, finite binary64 values and eight-byte ASCII identifiers. The encoded-key timings exclude encoding and decoding. The study checks the native value order independently. The [comparison table](../exact-slot-sort/python/benchmarks/large-inputs/comparison.csv) identifies the fastest measured compatible baseline for every family and language.
+
+</details>
 
 ## Related work
 

@@ -16,6 +16,9 @@ Each value is the median of candidate time divided by the fastest eligible indep
 
 Times below are microseconds per full profile, as the median of the two worker-specific batch means. The Rust columns use the stronger 41-method followup. For exact per-worker times and the winning method on every date, see the [original comparisons](results/paired.csv) and [Rust followup comparisons](explicit-rust/results/paired.csv).
 
+<details>
+<summary>Absolute timings for all 16 dates</summary>
+
 | Green-taxi date | C++ 300 s | Best independent C++ | Rust 60 s | Best independent Rust |
 |---|---:|---:|---:|---:|
 | 2018-03-02 | 9.902 | 6.662 | 4.241 | 5.226 |
@@ -34,6 +37,8 @@ Times below are microseconds per full profile, as the median of the two worker-s
 | 2018-09-17 | 10.579 | 7.077 | 4.599 | 5.645 |
 | 2018-09-20 | 10.744 | 7.171 | 4.571 | 5.451 |
 | 2018-09-23 | 17.259 | 10.722 | 6.995 | 8.279 |
+
+</details>
 
 ## Data and checks
 

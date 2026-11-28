@@ -11,13 +11,11 @@
 
 For a meter report with a per-bin cap, this function counts how many clock offsets work across all recorded readings. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf)
+[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf) · [Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
-Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64.
+Supply sorted uint64 keys, a positive uint64 width and a positive capacity. The return value counts valid offsets. Signed coordinates can be translated together if the result fits uint64.
 
 Run these commands from this language directory with Ruby 2.7 or newer.
 
@@ -83,9 +81,14 @@ The coverage command reports line and branch counts for this implementation. Pas
 
 ## Version and registry
 
-This port is available for source use and local packaging. Its public workload results did not qualify for a language release. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
+Research source. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
 
 ## Benchmarks
+
+[Public household-meter and earthquake results](../python/benchmarks/public-workloads/README.md).
+
+<details>
+<summary>Original benchmark commands, controls and workload</summary>
 
 `PhaseWindowCounter.count(keys, w, c)` takes presorted unsigned 64-bit integer keys, a positive uint64 width, and a positive capacity, returning the exact number of phases. The function reads its input without mutation. Ruby Integer supplies exact endpoint arithmetic. The first scan intersects the nonwrapping allowed intervals. The second stores clipped forbidden intervals from wrapping windows, then sorts and merges them.
 
@@ -100,6 +103,8 @@ python3 sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py ruby inter
 The recorded run used arm64 CRuby 4.0.6 with YJIT disabled and CSV 3.3.5. The tests compare four methods to direct floor-division binning on 22,876 cases, plus seven large-width cases with known answers and three rejected parameter cases. The benchmark checks fixture hashes, lengths, sortedness and per-method agreement with an independent full event sweep. It measures the counting call on a frozen Array, including algorithm scratch storage, after preparation. Input loading and comparing the returned integer are outside the timing window. Each family-size cell has one discarded warm-up and four measured repetitions. Both block and method order are randomized.
 
 The comparison methods include a sorted signed-endpoint event sweep, a dense phase difference array, a bitset implemented with Ruby Integers, and direct per-phase binning. The bitset uses binary string digit count for the final population count. The dense array runs when width ≤262,144, the bitset when width ≤262,144 and width × max(1,n−c) ≤2³¹, and direct binning when width ≤16,384 and width × max(1,n) ≤4,000,000. The event sweep and candidate always run. These cutoffs keep dense allocations and enumeration bounded for billion- and trillion-scale widths.
+
+</details>
 
 ### Recorded result
 

@@ -11,7 +11,7 @@
 
 For a meter report with a per-bin cap, this function counts how many clock offsets work across all recorded readings. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+[Free reuse under CC0](../../../README.md#reuse)
 
 Intersects phase restrictions and sorts the surviving exclusions. The public function `Count(keys []uint64, width uint64, capacity int) uint64` reads an ascending slice and counts offsets in [0, width) for which each width-sized bin holds at most capacity keys. The caller supplies sorted input. Zero width and nonpositive capacity panic. Empty input returns width. The input is never mutated.
 
@@ -53,6 +53,11 @@ func main() {
 
 ## Local package usage
 
+For a dependency from a local checkout, use a Go module replacement.
+
+<details>
+<summary>go.mod replacement and local consumer example</summary>
+
 For a local consumer with its own `go.mod`, replace the absolute path with the path to a local checkout of this repository.
 
 ```sh
@@ -66,6 +71,8 @@ Import `"github.com/xdlbx/algorithms/intervals/phase-window-counter/go"` and `"f
 phases := phasewindow.Count([]uint64{98, 102, 300, 399}, 100, 1)
 fmt.Println(phases) // 3
 ```
+
+</details>
 
 ## Tests
 
@@ -83,4 +90,4 @@ The tests and executable example passed. The deterministic suite covered **100.0
 
 ## Version and registry
 
-This port is available for source use and local packaging. Its public workload results did not qualify for a language release. Across eight public event queries, 0 met the paired rule in discovery and 1 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
+Research source. Across eight public event queries, 0 met the paired rule in discovery and 1 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)

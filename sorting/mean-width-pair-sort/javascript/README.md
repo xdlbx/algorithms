@@ -4,18 +4,16 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Mean-Width Pair Sort took **58.79 ms**. The fastest method tested was counting sort with the known key bound at **9.86 ms**. [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/js_port.mjs) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+> **Research only.** On one million uniform PBBS keys on Apple M1 Pro, Mean-Width Pair Sort was slower than counting sort with the known key bound (**58.79&nbsp;ms** versus **9.86&nbsp;ms**). [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/js_port.mjs) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
 When a meter reports once a minute at varying seconds, `sort(keys)` can reconstruct the timestamp order from the batch. The times `[180, 61, 297, 58, 165]` use five fitted 48-second buckets and sort to `[58, 61, 165, 180, 297]`. [How meter times fit into five buckets](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Mean-Width-Pair-Sort.pdf)
+[Source example](#source-usage) · [Install from GitHub](#install-from-github) · [Study](../README.md) · [Paper](../Mean-Width-Pair-Sort.pdf) · [Free reuse (CC0)](../../../README.md#reuse)
 
 ## Overview and API
 
-`sort(keys)` sorts a `BigUint64Array` in place and returns `trivial`, `placed`, `pairs`, or `collision_fallback`. Use BigInt literals for exact 64-bit keys. The implementation works on subarrays, including views with a nonzero byte offset. A second source export, `sortBigIntReference`, provides an independent implementation of the same mapping. This research port missed the held-out qualification rule at both real timestamp sizes.
+`sort(keys)` sorts a `BigUint64Array` in place, including subarray views. Use BigInt literals for exact unsigned keys. The returned route is `trivial`, `placed`, `pairs` or `collision_fallback`. The module also exports `sortBigIntReference` for an independent check.
 
 ## Source usage
 
@@ -32,6 +30,9 @@ assert.deepEqual([...keys], [0n, 8n, 8n, 2n**64n-1n]);'
 
 ### Install from GitHub
 
+<details>
+<summary>npm dependency and checked consumer example</summary>
+
 From an npm project, install the Git commit that has this package at its root. npm records the pinned revision in the project manifest and lockfile.
 
 ```sh
@@ -46,6 +47,8 @@ console.log(route);'
 ```
 
 The example prints `collision_fallback`. This Git package contains the exact JavaScript directory from catalog revision `7d0fbc0`. [Pinned package tree](https://github.com/xdlbx/algorithms/tree/886c15524303ebfb2098e10849bb79419c48ded4) · [Catalog source](https://github.com/xdlbx/algorithms/tree/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/mean-width-pair-sort/javascript)
+
+</details>
 
 ## Local package usage
 
@@ -68,7 +71,7 @@ The Node test runner measured 122/122 production lines, 61/62 branch sites and 2
 
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Across 4 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.173x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+Research source and local packages are available. [Qualification by language](../README.md#version-and-installation) · [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

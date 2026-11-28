@@ -11,7 +11,7 @@
 
 For a periodic event log, this counter measures how many reporting-grid offsets keep every bin within a chosen capacity. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+[Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
@@ -34,6 +34,9 @@ int main() {
 
 Save the example above as `app.cpp` in your consumer project. This `CMakeLists.txt` fetches an immutable, experiment-only source revision, verifies the source archive and links the public C++20 interface target.
 
+<details>
+<summary>CMakeLists.txt for the pinned dependency</summary>
+
 ```cmake
 cmake_minimum_required(VERSION 3.28)
 project(consumer LANGUAGES CXX)
@@ -49,6 +52,8 @@ FetchContent_MakeAvailable(cadence_fold_counter_source)
 add_executable(app app.cpp)
 target_link_libraries(app PRIVATE algorithms::cadence_fold_counter)
 ```
+
+</details>
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release

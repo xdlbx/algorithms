@@ -4,20 +4,23 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Mean-Width Pair Sort took **116.28 ms**. The fastest method tested was Ruby Array#sort! at **110.71 ms**. The compiled binding took 118.19 ms on the same input. [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/ruby_port.rb) · [Ruby Array#sort!](https://docs.ruby-lang.org/en/master/Array.html#method-i-sort-21) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+> **Research only.** On one million uniform PBBS keys on Apple M1 Pro, Mean-Width Pair Sort was slower than Ruby Array#sort! (**116.28&nbsp;ms** versus **110.71&nbsp;ms**). The compiled binding took 118.19 ms on the same input. [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/ruby_port.rb) · [Ruby Array#sort!](https://docs.ruby-lang.org/en/master/Array.html#method-i-sort-21) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
 When a meter reports once a minute at varying seconds, `MeanWidthPairSort.sort!(keys)` can reconstruct the timestamp order from the batch. The times `[180, 61, 297, 58, 165]` use five fitted 48-second buckets and sort to `[58, 61, 165, 180, 297]`. [How meter times fit into five buckets](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Mean-Width-Pair-Sort.pdf)
+[Source example](#source-usage) · [Install from GitHub](#install-from-github) · [Study](../README.md) · [Paper](../Mean-Width-Pair-Sort.pdf) · [Free reuse (CC0)](../../../README.md#reuse)
 
 ## Overview and API
 
-Pass a mutable Array of Integer keys in the inclusive range 0 through 2⁶⁴−1. The method sorts that array in place and returns the selected route. Signed 64-bit integer keys can be encoded by adding 2⁶³ to each mathematical value. Subtract 2⁶³ after sorting to recover the signed keys. The scalar API returns only sorted keys. Keep record identities with a separate, explicitly defined tie policy if you need to recover payload order. 
+With Ruby 2.7+, pass a mutable Ruby `Array` of integers from 0 through 2⁶⁴−1. `MeanWidthPairSort.sort!(keys)` sorts it in place, preserves duplicates and returns the route taken. Run the examples from this directory.
 
-Run these commands from this language directory with Ruby 2.7 or newer.
+<details>
+<summary>Signed keys and record order</summary>
+
+For signed 64-bit order, add 2⁶³ to each key before sorting and subtract it afterward. To retain associated records, carry their identities separately and define how to order ties.
+
+</details>
 
 ## Source usage
 
@@ -40,12 +43,17 @@ gem "mean-width-pair-sort", git: "https://github.com/xdlbx/algorithms.git",
   ref: "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb", glob: "*/*/ruby/*.gemspec"
 ```
 
+<details>
+<summary>Install and check the pinned gem</summary>
+
 Run Bundler and call the gem from your application directory. Commit its `Gemfile.lock` to keep the resolved revision.
 
 ```sh
 bundle install
 bundle exec ruby -rmean_width_pair_sort -e 'keys = [7, 1, 7, 0]; MeanWidthPairSort.sort!(keys); raise unless keys == [0, 1, 7, 7]'
 ```
+
+</details>
 
 ## Local package usage
 
@@ -67,6 +75,9 @@ Run the checks from this directory.
 ```sh
 ruby test_sorter.rb
 ```
+
+<details>
+<summary>Minitest, RSpec and coverage</summary>
 
 Minitest and RSpec each exercise the public API against shared behavior cases. Install the pinned developer dependencies into a local directory, then run either framework from this Ruby directory.
 
@@ -91,14 +102,20 @@ bundle exec rspec spec
 
 Use the platform's shared-library filename on Linux or Windows.
 
+</details>
 
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Across 4 PBBS comparisons including the native wrapper, the best median fastest-control/candidate time ratio was 0.952x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+Research source and local packages are available. [Qualification by language](../README.md#version-and-installation) · [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Optional compiled Mean-Width sort
 
-The 0.1.1 package also includes an explicit loader for the version-1 native library. From this language directory, build with CMake and a C++20 compiler. The default API above continues to use the pure-language implementation.
+Use the optional C++20 library when you want to test the native binding. The default call uses the pure-language implementation.
+
+<details>
+<summary>Build, load and test the optional native library</summary>
+
+The 0.1.1 package also includes an explicit loader for the version-1 native library. From this language directory, build with CMake and a C++20 compiler.
 
 ~~~sh
 cmake -S ../cpp/native -B build/mwps-native -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/build/mwps-install"
@@ -117,6 +134,8 @@ raise unless keys == [0, 8, 8, (1 << 64) - 1]
 ~~~
 
 Use the [.so or .dll path and pinned-checkout instructions](../cpp/native/README.md) for other platforms or a reader installing from a standalone language package. The [shared-library source](https://github.com/xdlbx/algorithms/tree/main/sorting/mean-width-pair-sort/cpp/native) lives in the repository. Pass a trusted, locally built library of the same process architecture. Time measurements of the earlier instrumented bindings are available in the [FFI diagnostic](../python/benchmarks/native-binding/).
+
+</details>
 
 ## Benchmarks
 

@@ -4,12 +4,12 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only. This implementation was slower on the public benchmark.** For one million uniform PBBS keys on .NET 10 JIT, discovery worker A, Exact Slot Sort took **61.51 ms**. The fastest method tested was 11-bit LSD radix sort at **4.39 ms**. The three .NET modes won 11 of 12 comparisons on constructed jittered slots and 0 of 72 on public inputs. [Tested implementation](benchmarks/Controls.cs) · [Measured times](benchmarks/results/primary.csv)
+> **Research only.** On one million uniform PBBS keys (.NET 10 JIT, discovery worker A), Exact Slot Sort was slower than 11-bit LSD radix sort (**61.51&nbsp;ms** versus **4.39&nbsp;ms**). The three .NET modes won 11 of 12 comparisons on constructed jittered slots and 0 of 72 on public inputs. [Tested implementation](benchmarks/Controls.cs) · [Measured times](benchmarks/results/primary.csv)
 <!-- /performance-verdict -->
 
 For a parallel file comparison, `ExactSlotSort.SortWithRoute(keys)` can put the first differing byte of each consecutive aligned block back in file order. The offsets `[27, 3, 17, 12]` occupy four different 8-byte blocks and sort to `[3, 12, 17, 27]` by direct placement. [Why one offset per block helps](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+[Source example](#source-usage) · [Install from GitHub](#install-from-github) · [Study](../README.md) · [Paper](../Exact-Slot-Sort.pdf) · [Free reuse (CC0)](../../../README.md#reuse)
 
 ## Overview and API
 
@@ -28,7 +28,10 @@ Console.WriteLine(route);                    // Placed
 
 ## Source usage
 
-Copy [ExactSlotSort.cs](src/ExactSlotSort.cs) into a .NET 10 project and use the example above. To run a standalone example directly from this directory, use these commands.
+Copy [ExactSlotSort.cs](src/ExactSlotSort.cs) into a .NET 10 project and use the example above.
+
+<details>
+<summary>Build a standalone console example</summary>
 
 ~~~sh
 app=$(mktemp -d)
@@ -44,7 +47,12 @@ CS
 dotnet run --project "$app"
 ~~~
 
+</details>
+
 ### Install from GitHub
+
+<details>
+<summary>MSBuild targets and consumer example</summary>
 
 To compile the pinned GitHub source into a .NET 10 console app, put this `Directory.Build.targets` beside its `.csproj`. If the app already has this file, add the elements inside its existing `<Project>`. MSBuild downloads the file once per build directory and checks its SHA-256 before compilation.
 
@@ -81,7 +89,12 @@ Console.WriteLine(route);
 
 The GitHub dependency uses MSBuild source inclusion. For projects that require a NuGet `PackageReference`, the local-feed procedure below builds the package. [Pinned C# source](https://github.com/xdlbx/algorithms/blob/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/exact-slot-sort/csharp/src/ExactSlotSort.cs)
 
+</details>
+
 ## Local package usage
+
+<details>
+<summary>Pack and install through a local NuGet feed</summary>
 
 Build the local NuGet package, then install it into the example consumer. The consumer's project file requests exactly `0.1.0-research.1`.
 
@@ -94,6 +107,8 @@ cp tests/consumer/Consumer.csproj tests/consumer/Program.cs "$scratch/app/"
 NUGET_PACKAGES="$scratch/cache" dotnet restore "$scratch/app/Consumer.csproj" --source "$scratch/feed"
 NUGET_PACKAGES="$scratch/cache" dotnet run --no-restore -c Release --project "$scratch/app/Consumer.csproj"
 ~~~
+
+</details>
 
 ## Tests
 

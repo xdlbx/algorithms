@@ -202,16 +202,14 @@ def write_readme(leaf, phase, rows, sources):
     kept = [r["paired_median"] for r in rows if r["paired_median"] is not None]
     wins, losses = sum(x>1 for x in kept), sum(x<1 for x in kept)
     ties, masked = len(kept)-wins-losses, len(rows)-len(kept)
-    counts = f"The candidate was faster in {wins} cells, slower in {losses}"
+    counts = f"{title} was faster in {wins} cells and slower in {losses}"
     counts += f" and tied in {ties}." if ties else "."
     if masked:
-        counts += f" One timer-limited cell is shaded gray."
-    scope = ("Each fixture used the panel of baselines recorded for its size and grid width. The Rust supplement separately measures short calls in warm batches."
-             if phase else "Controls include library sorts, radix and counting methods where measured. NumPy and Numo round trips include conversion to and from the caller’s container. The papers separately report prebuilt typed arrays.")
+        counts += f" Gray cells ({masked}) hit the timer limit."
     text = [
         "<!-- readme-comparison:start -->",
         f"[![{title} against the fastest measured baseline for each language and input family]({link(paper/'readme-comparison.png')})]({link(paper/'readme-comparison.png')})",
-        f"Each cell names the eligible baseline with the smallest median elapsed time and shows the median of its paired time ratios to {title}. {counts} {scope}",
+        f"Each cell compares the fastest eligible baseline with {title}. The median paired ratio is baseline time divided by candidate time. Above 1 favors {title}. {counts}",
         " · ".join([f"[Chart values]({link(paper/'readme-comparison.csv')})", f"[Chart source]({link(SCRIPT)})"] +
                    [f"[{TITLES[lang]} timings]({link(path)})" for lang,path in sources.items()] +
                    ([f"[Rust short-call batches]({link(leaf/'rust/short-call-batches.csv')})"] if phase else [])),

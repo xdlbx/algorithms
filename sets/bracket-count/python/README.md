@@ -7,7 +7,7 @@
 
 A search interface can use the scalar result as the exact number of documents common to two already sorted filter lists. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-The experiment counts shared IDs in two sorted, duplicate-free buffers of unsigned 32-bit integers. Python passes the buffers to native C++ code. The study driver validates the full count on every call. For reproducibility, it includes the exact CPython, NumPy and PyRoaring versions used.
+Python passes two sorted buffers of distinct uint32 keys to C++. The driver verifies the returned count on every call and records the CPython, NumPy and PyRoaring versions.
 
 ## Run the source experiment
 

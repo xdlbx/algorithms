@@ -156,31 +156,14 @@ def source_link(index: int, url: str) -> str:
     return f"[{index}]({target})"
 
 
-def candidate_label(candidate: Candidate, detail_anchors) -> str:
-    title = markdown_text(candidate.title)
-    return f"[{title}](#{candidate.id})" if candidate.id in detail_anchors else title
-
-
-def render(candidates: list[Candidate], detail_anchors=()) -> str:
-    waiting = ready_order(candidates)
+def legacy_display(candidates: list[Candidate]) -> str:
+    """Keep version 1 pages checkable without rewriting their ledger or display."""
     active = next((c for c in candidates if c.stage == "active"), None)
-    if active:
-        label = candidate_label(active, detail_anchors) if active.application else markdown_text(active.title)
-        status = (f"**Active research** — {label} "
-                  f"(`{active.id}`, score {active.score}).")
-    else:
-        status = "No candidate is active."
+    status = (f"**Active research** — {markdown_text(active.title)} "
+              f"(`{active.id}`, score {active.score}).") if active else "No candidate is active."
     lines = [status, ""]
-    if active and active.application:
-        lines.extend([markdown_text(active.application), ""])
+    waiting = ready_order(candidates)
     if waiting:
-        show_applications = any(candidate.application for candidate in waiting)
-        if show_applications:
-            for rank, candidate in enumerate(waiting, 1):
-                label = candidate_label(candidate, detail_anchors)
-                description = markdown_text(candidate.application or "")
-                lines.append(f"{rank}. **{label}.** {description}".rstrip())
-            lines.extend(["", "<details>", "<summary>Priority scores and primary sources</summary>", ""])
         lines.extend([
             "| Ready rank | Candidate and sources | Category | Reach | Depth | Impact | Likelihood | Effort | Score |",
             "| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -193,20 +176,60 @@ def render(candidates: list[Candidate], detail_anchors=()) -> str:
                 f"| {candidate.depth} | {candidate.impact} | {candidate.likelihood} "
                 f"| {candidate.effort} | {candidate.score} |"
             )
-        if show_applications:
-            lines.extend(["", "</details>"])
     else:
         lines.append("No candidates are ready.")
     blocked = sum(c.stage == "blocked" for c in candidates)
     closed = sum(c.stage == "closed" for c in candidates)
     lines.extend(["", f"The ledger contains {blocked} blocked and {closed} closed."])
-    archived = sorted((c for c in candidates if c.stage in ("closed", "blocked") and c.application),
+    return "\n".join(lines)
+
+
+def use_label(c: Candidate, anchors) -> str:
+    label = markdown_text(c.application or c.title)
+    return f"[{label}](#{c.id})" if c.id in anchors else label
+
+
+def render(candidates: list[Candidate], detail_anchors=()) -> str:
+    if not any(c.application for c in candidates):
+        return legacy_display(candidates)
+    waiting = ready_order(candidates)
+    active = next((c for c in candidates if c.stage == "active"), None)
+    rows = [("Active", active)] if active else []
+    rows.extend((str(i), c) for i, c in enumerate(waiting, 1))
+    lines = []
+    if rows:
+        lines = ["| Rank | Score | Use and test plan |", "| --- | --- | --- |"]
+        for slot, c in rows:
+            marker = "**1 · next**" if slot == "1" and not active else slot
+            lines.append(f"| {marker} | **{c.score}** ({c.impact}×{c.likelihood})<br>"
+                         f"Effort&nbsp;{c.effort} | {use_label(c, detail_anchors)} |")
+        if waiting:
+            reason = markdown_text(" ".join(waiting[0].rationale.split()))
+            lines.extend(["", f"**Why rank 1?** {reason}"])
+        lines.extend(["", "Score multiplies impact by likelihood. Impact is the higher of reach and depth. "
+                      "Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order."])
+        if active:
+            lines.extend(["", "The active experiment keeps its slot. Ranks apply to the ready work behind it."])
+        lines.extend([
+            "", "<details>", "<summary>Compare all ratings, IDs and primary sources</summary>", "",
+            "| Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        ])
+        for slot, c in rows:
+            refs = " · ".join(source_link(i, url) for i, url in enumerate(c.evidence, 1))
+            lines.append(f"| {slot} | {c.reach} | {c.depth} | {c.impact} | {c.likelihood} | {c.effort} | "
+                         f"{c.score} | `{c.id}` · {markdown_text(c.title)} ({markdown_text(c.category)}) · {refs} |")
+        lines.extend(["", "</details>"])
+    if not waiting:
+        lines.extend(["", "No candidates are ready."] if lines else ["No candidates are ready."])
+    archived = sorted((c for c in candidates if c.stage in ("blocked", "closed")),
                       key=lambda c: (c.stage, c.id))
+    counts = " · ".join(f"{sum(c.stage == stage for c in candidates)} {stage}" for stage in STAGES)
+    lines.extend(["", counts + "."])
     if archived:
-        lines.extend(["", "<details>", "<summary>Applications for closed or blocked studies</summary>", ""])
-        for candidate in archived:
-            lines.append(f"- **{candidate_label(candidate, detail_anchors)}** ({candidate.stage}). "
-                         + markdown_text(candidate.application))
+        lines.extend(["", "<details>", "<summary>Blocked and closed studies</summary>", ""])
+        for c in archived:
+            lines.append(f"- **{c.stage.title()}.** {use_label(c, detail_anchors)}")
         lines.extend(["", "</details>"])
     return "\n".join(lines)
 

@@ -11,7 +11,7 @@
 
 For a one-minute burst report, pickups at seconds `[59, 60, 61]` produce `[(2, 2), (3, 58)]` at width 60. Two clock alignments split these observations. The other 58 put all three in one bin. Each pair records the peak and the number of alignments with that peak. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+[Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 

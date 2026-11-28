@@ -4,7 +4,7 @@
     {
       "id": "bracket-count",
       "title": "Count matches in two packed posting lists",
-      "application": "A catalog search needs the number beside a filter. Counting the product IDs shared by two filters tells shoppers how many items satisfy both.",
+      "application": "Show how many products match two catalog filters.",
       "category": "sets",
       "stage": "closed",
       "reach": 4,
@@ -28,7 +28,7 @@
     {
       "id": "indexed-log-windows",
       "title": "Read sparse line ranges from compressed operational logs",
-      "application": "An on-call engineer following an error report needs the original log lines around a known line number. An archive viewer could fetch that excerpt without decompressing the whole file.",
+      "application": "Read the original lines around an error in a compressed log.",
       "category": "compression",
       "stage": "ready",
       "reach": 2,
@@ -40,12 +40,12 @@
         "https://github.com/facebook/zstd/tree/dev/contrib/seekable_format",
         "https://www.htslib.org/doc/bgzip.html"
       ],
-      "rationale": "Loghub records millions of events in each chosen system log; seekable Zstandard and BGZF already support block access, making row-index layout the narrow opportunity."
+      "rationale": "Repeated short reads from logs with millions of events can make decoding expensive (depth 5). Seekable Zstandard and BGZF already skip whole blocks, so the remaining opportunity is to decode fewer bytes within a block (likelihood 2)."
     },
     {
       "id": "asof-clock-repair",
       "title": "Match wind observations to the preceding station record",
-      "application": "A weather analyst needs the latest station conditions available when each wind sample was taken. The matching row supplies those conditions and a missing match flags a gap in the report.",
+      "application": "Attach the latest available station report to each wind sample.",
       "category": "searching",
       "stage": "ready",
       "reach": 4,
@@ -67,7 +67,7 @@
     {
       "id": "capped-exact-quantiles",
       "title": "Select exact pageview quantiles with a bounded histogram",
-      "application": "An audience analyst wants the median and the high-traffic cutoffs for pages observed in one hour. Four exact view counts can summarize that distribution without producing a ranked list of every page.",
+      "application": "Summarize an hour of Wikipedia traffic with four exact percentiles.",
       "category": "selection",
       "stage": "ready",
       "reach": 3,
@@ -86,7 +86,7 @@
     {
       "id": "exon-union-length",
       "title": "Sum covered positions in sorted annotation intervals",
-      "application": "An annotation curator comparing releases wants the total length marked as exon on a chromosome. Counting each reference position once prevents overlapping transcript records from inflating the total.",
+      "application": "Count covered exon bases once across overlapping transcripts.",
       "category": "intervals",
       "stage": "ready",
       "reach": 2,
@@ -103,7 +103,7 @@
     {
       "id": "road-frontier-tiles",
       "title": "Compute complete road-network distances with tiled frontiers",
-      "application": "A map editor checking a road extract wants to find nearby junctions and spot disconnected ones. The minimum number of road segments from one junction to each other junction gives that neighborhood.",
+      "application": "Find disconnected road junctions and count hops to reachable ones.",
       "category": "graphs",
       "stage": "closed",
       "reach": 2,
@@ -127,7 +127,7 @@
     {
       "id": "guarded-json-field",
       "title": "Count an event type directly in a raw JSON-lines buffer",
-      "application": "A maintainer building an activity dashboard wants an hourly count of pull-request events. Reading each record's event type lets the dashboard tally those events even when its payload mentions other types.",
+      "application": "Count pull-request events for an hourly activity dashboard.",
       "category": "parsing",
       "stage": "ready",
       "reach": 4,
@@ -147,7 +147,7 @@
     {
       "id": "threshold-postings",
       "title": "Decide whether two posting lists share at least k IDs",
-      "application": "A catalog might offer a narrower filter only when at least eight products would remain. It needs a yes or no from the two sorted product-ID lists and can stop as soon as the answer is certain.",
+      "application": "Show a catalog filter only if enough products would remain.",
       "category": "sets",
       "stage": "ready",
       "reach": 3,

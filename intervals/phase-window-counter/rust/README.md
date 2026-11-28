@@ -11,13 +11,11 @@
 
 For a meter report with a per-bin cap, this function counts how many clock offsets work across all recorded readings. [What problem does this solve?](../README.md#what-problem-does-this-solve)
 
-You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
-
-[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf)
+[Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf) · [Free reuse under CC0](../../../README.md#reuse)
 
 ## Overview and API
 
-Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64. Use a shared &[u64] slice, u64 width, and usize capacity.
+Supply sorted uint64 keys, a positive uint64 width and a positive capacity. The return value counts valid offsets. Signed coordinates can be translated together if the result fits uint64. Use a shared &[u64] slice, u64 width, and usize capacity.
 
 ## Source usage
 
@@ -68,9 +66,14 @@ cargo test --locked --release --features bench
 
 ## Version and registry
 
-This port is available for source use and local packaging. Its public workload results did not qualify for a language release. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
+Research source. Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. [Evidence and raw measurements](../../phase-window-counter/python/benchmarks/public-workloads/)
 
 ## Benchmarks
+
+[Public household-meter and earthquake results](../python/benchmarks/public-workloads/README.md).
+
+<details>
+<summary>Original benchmark commands, controls and workload</summary>
 
 `phase_window_counter::count(&[u64], width: u64, capacity: usize)` operates on sorted words and returns an exact u64 count. The library has no runtime dependencies. A zero width or zero capacity violates the public precondition and panics. The optional benchmark feature enables SHA-256 fixture checks.
 
@@ -90,6 +93,8 @@ cargo test --release --locked --features bench --manifest-path "$study/rust/Carg
 cargo build --release --locked --features bench --manifest-path "$study/rust/Cargo.toml"
 python3 sorting/exact-slot-sort/python/benchmarks/with_timing_lock.py "$study/rust/target/release/phase-bench" "$study/python/benchmarks/fixtures/generated/manifest.csv" > "${TMPDIR:-/tmp}/replicate-phase-rust.csv"
 ```
+
+</details>
 
 ### Short-call timing supplement
 

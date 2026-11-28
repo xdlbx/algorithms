@@ -4,20 +4,18 @@
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
-> **Research only in all five languages.** None of the eight UCI household-meter and USGS earthquake settings qualified in any port. On the first held-out meter month (256 readings, 61-second bins, capacity one), Python Phase Window took 120.530 µs per query and the fastest tested alternative, the bitset counter, took 43.693 µs.
+> **Research only in all five languages.** No public setting qualified. On the first held-out UCI meter month (256 readings, 61-second bins, capacity one), Python Phase Window took 120.530 µs per query versus 43.693 µs for the bitset counter.
 >
 > [Python bitset counter](python/baselines.py#L50) · [Timings](python/benchmarks/public-workloads/results/paired.csv) · [Five-language results](python/benchmarks/public-workloads/results/summary.csv)
 <!-- /performance-verdict -->
 
-Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+[Original code, proof and paper are free to reuse under CC0.](../../README.md#reuse)
 
 ## What problem does this solve?
 
-A meter-data engineer assembling one-minute reports may need every reporting bin to contain at most one reading. If the report can start at any integer second, how many choices satisfy that cap across the whole sample? Supply sorted timestamps, a bin width and a capacity. The result is one count of eligible clock offsets.
+A meter engineer can ask how many ways to align one-minute reports so that a bin contains at most one reading.
 
-Suppose three readings arrived at seconds `[58, 61, 122]`. For width 60 and capacity one, `count([58, 61, 122], 60, 1) = 3`. Boundaries at seconds 59, 60 or 61 separate the first two readings. Those correspond to offsets 59, 0 and 1 modulo 60. At offset 2, the bin `[2, 62)` contains both readings and exceeds capacity. Every bin includes its left boundary and excludes its right.
-
-The meter benchmark uses actual timestamps from a household electricity dataset sampled once a minute. The reporting cap is a question imposed by this study. [UCI dataset](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption) · [Public benchmark](python/benchmarks/public-workloads/)
+Readings at seconds `[58, 61, 122]` give **3** valid offsets out of 60 (59, 0 and 1). Each puts a boundary between the first two readings. Offset 2 fails because both fall in `[2, 62)`. The UCI benchmark uses observed one-minute household-meter timestamps. [UCI dataset](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption) · [Public benchmark](python/benchmarks/public-workloads/)
 
 [Paper](Phase-Window-Counter.pdf) · [Lean proof](PhaseWindowCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
@@ -27,7 +25,7 @@ The meter benchmark uses actual timestamps from a household electricity dataset 
 
 [![Phase Window Counter against the fastest measured baseline for each language and input family](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
-Each cell names the eligible baseline with the smallest median elapsed time and shows the median of its paired time ratios to Phase Window Counter. The candidate was faster in 13 cells, slower in 26. One timer-limited cell is shaded gray. Each fixture used the panel of baselines recorded for its size and grid width. The Rust supplement separately measures short calls in warm batches.
+Each cell compares the fastest eligible baseline with Phase Window Counter. The median paired ratio is baseline time divided by candidate time. Above 1 favors Phase Window Counter. Phase Window Counter was faster in 13 cells and slower in 26. Gray cells (1) hit the timer limit.
 
 [Chart values](python/paper/readme-comparison.csv) · [Chart source](../../sorting/exact-slot-sort/python/paper/build_readme_charts.py) · [Python timings](python/timings.csv) · [Java timings](java/timings.csv) · [Rust timings](rust/timings.csv) · [Ruby timings](ruby/timings.csv) · [Rust short-call batches](rust/short-call-batches.csv)
 
@@ -57,7 +55,10 @@ The event archives were collected independently. We designed the capacity querie
 
 ## Source and package usage
 
-Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
+Runnable examples and installation instructions by language. [Python](python/README.md) · [Java](java/README.md) · [Rust](rust/README.md) · [Ruby](ruby/README.md) · [Go](go/README.md)
+
+<details>
+<summary>Direct source, local package and pinned GitHub links</summary>
 
 | Language | Source | Local package | GitHub dependency |
 |---|---|---|---|
@@ -67,9 +68,14 @@ Each guide includes a direct-source example, a local package build and runnable 
 | Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
 | Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
+</details>
+
 ## Version and installation
 
-Qualification requires a 10% median reduction against the fastest eligible control on a relevant public workload in both discovery and independent confirmation. Six distinct calendar months per panel must all favor the candidate. The measured studies use a fresh worker to check provisional wins.
+All implementations are available as research source. None qualified for a versioned performance release.
+
+<details>
+<summary>Full release decision and evidence for each language</summary>
 
 | Language | Decision | Public workload evidence |
 |---|---|---|
@@ -79,15 +85,24 @@ Qualification requires a 10% median reduction against the fastest eligible contr
 | Ruby | Research only | Across eight public event queries, 0 met the paired rule in discovery and 0 in confirmation. No query passed both panels. |
 | Go | Research only | Across eight public event queries, 0 met the paired rule in discovery and 1 in confirmation. No query passed both panels. |
 
-Use the language guides for direct source use, local package builds and tests. Pin an exact Git commit to reproduce a research revision.
+Qualification requires a 10% median reduction against the fastest eligible control on a relevant public workload in both discovery and independent confirmation. Six distinct calendar months per panel must all favor the candidate. The measured studies use a fresh worker to check provisional wins.
+
+</details>
 
 [Public application benchmarks](../phase-window-counter/python/benchmarks/public-workloads/) · [Earlier synthetic comparisons](../phase-window-counter/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json)
 
 ## How it works
 
+Each pair of readings separated by the capacity in sorted order rules out some clock offsets. Intersect the allowed offsets and count what remains.
+
+<details>
+<summary>Interval derivation and a second example</summary>
+
 For example, with keys [2, 9, 21, 28], width 8 and cap 1, six offsets work. They are 0, 1, 3, 4, 6 and 7. If the input contains at most c keys, every offset works. The public functions take presorted keys; sorting an unsorted input is a separate cost.
 
 Each pair of keys c positions apart must have a grid boundary strictly after the first and at or before the second. Short gaps constrain the grid origin to a circular interval of residues. The algorithm intersects ordinary intervals, clips exclusions from the wrapping intervals to that window, and counts uncovered offsets. For m = max(0, n−c) windows and h clipped exclusions the native algorithm uses O(1 + m + h log(h+1)) word work and O(1+h) auxiliary words in the Python and Ruby implementations. Java and Rust reserve space for H raw wrapping constraints before clipping, giving O(1+H) allocated space in those ports. This is particularly useful for huge widths and few surviving exclusions. Dense arrays or bitsets can win at modest widths.
+
+</details>
 
 ## Verification and tests
 
