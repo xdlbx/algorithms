@@ -1,0 +1,8 @@
+Apple M1 Pro, arm64 macOS 15.7.7
+Apple clang 17.0.0 (clang-1700.0.13.5); POSIX C++17; one benchmark process, one Ruby caller thread
+CRuby 4.0.6, revision 03b6d3f889; Fiddle 1.1.8
+c++ -O3 -std=c++17 -fPIC -shared -DRR_BENCHMARK ../../../cpp/native/rank_raster.cpp challenge.cpp -o libraster.dylib
+ruby /absolute/path/to/ext/extconf.rb && make (out-of-source build using Ruby mkmf defaults)
+
+6d80d90792c40591f9148a53aaa9028e995e9376b6400263db26d449202ba132  C++ library
+ddd33071abe6d288ae4ed6e4d2138f2f2cdfb3f1e6917926f1f848c1dd5cafc3  Ruby extension
