@@ -2,6 +2,16 @@
 
 A bounded repair for one excess bucket assignment. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
 
+<!-- readme-comparison:start -->
+
+[![One-Spill Sort against the fastest measured baseline for each language and input family](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
+
+Each cell names the eligible baseline with the smallest median elapsed time and shows the median of its paired time ratios to One-Spill Sort. The candidate was faster in 11 cells, slower in 65. Controls include library sorts, radix and counting methods where measured. NumPy and Numo round trips include conversion to and from the caller’s container. The papers separately report prebuilt typed arrays.
+
+[Chart values](python/paper/readme-comparison.csv) · [Chart source](../exact-slot-sort/python/paper/build_readme_charts.py) · [Python timings](../exact-slot-sort/python/benchmarks/timings.csv) · [Java timings](../exact-slot-sort/java/benchmarks/timings.csv) · [Rust timings](../exact-slot-sort/rust/benchmarks/timings.csv) · [Ruby timings](../exact-slot-sort/ruby/benchmarks/timings.csv)
+
+<!-- readme-comparison:end -->
+
 **Read the [academic paper](One-Spill-Sort.pdf) or inspect the [standalone Lean proof](OneSpillSort.lean).** The paper includes a direct comparison to a related placement rule and a separate chart for each of the five measured languages.
 
 ## How it works
@@ -24,6 +34,10 @@ On the `one_late` workload with 65,536 keys, the table compares median nanosecon
 | Python | 93.44 | 63.42 |
 | Ruby | 141.62 | 109.77 |
 
+## Million-key workloads
+
+The [large-input study](../exact-slot-sort/python/benchmarks/large-inputs/) covers 1,048,576 keys per input in Python, Java, Rust and Ruby. The seven families include real meter voltages, timestamps with jitter, full-width random words, duplicate-heavy unsigned extremes, and order-preserving encodings of signed integers, finite binary64 values and eight-byte ASCII identifiers. The encoded-key timings exclude encoding and decoding. The study checks the native value order independently. The [comparison table](../exact-slot-sort/python/benchmarks/large-inputs/comparison.csv) identifies the fastest measured compatible baseline for every family and language.
+
 ## Implementations and tests
 
 - [Python](python/), [Java](java/), [Rust](rust/), [Ruby](ruby/), and [C++](cpp/) contain the implementations and their tests or test entry points.
@@ -36,3 +50,14 @@ On the `one_late` workload with 65,536 keys, the table compares median nanosecon
 Predicted positions and collision handlers are established. This experiment isolates a single-spill policy; it measures its benefit against a matched bucket sorter as well as mature library implementations. It also records the cost when the constructed input exceeds the budget by exactly one. [Address calculation](https://doi.org/10.1145/320831.320834) · [Equal-width bucket sorting](https://cgm.cs.mcgill.ca/~godfried/publications/bucket.sort.pdf) · [Learned sorting](https://doi.org/10.1145/3318464.3389752)
 
 See the [open research questions](../exact-slot-sort/python/paper/FRONTIER.md) and the [original C++ study](../one-spill-sort/cpp/research/original-study/Sorting-one-key-per-dyadic-cell.pdf).
+
+## Source and local package usage
+
+The links below cover direct source use, package builds from this checkout and consumer examples. The package version is 0.1.0. Registry releases have not been made.
+
+| Language | Use the source | Use a local package |
+| --- | --- | --- |
+| Python | [Source usage](python/README.md#source-usage) | [Local package usage](python/README.md#local-package-usage) |
+| Ruby | [Source usage](ruby/README.md#source-usage) | [Local package usage](ruby/README.md#local-package-usage) |
+| Java | [Source usage](java/README.md#source-usage) | [Local package usage](java/README.md#local-package-usage) |
+| Rust | [Source usage](rust/README.md#source-usage) | [Local package usage](rust/README.md#local-package-usage) |

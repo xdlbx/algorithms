@@ -1,3 +1,5 @@
+package research.algorithms.sorting;
+
 import java.util.Arrays;
 
 /** In-place ascending unsigned order on all 64-bit patterns, including duplicates. */

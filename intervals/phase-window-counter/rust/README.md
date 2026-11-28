@@ -1,4 +1,42 @@
-# Rust phase-window counter
+# PhaseWindowCounter in Rust
+
+Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64. Use a shared &[u64] slice, u64 width, and usize capacity.
+
+## Source usage
+
+From this language directory, save the example as `example.rs` in a temporary directory. Compile the standalone source and link that example against it.
+
+```rust
+use phase_window_counter::count;
+
+fn main() {
+    assert_eq!(count(&[0, 1], 4, 1), 1);
+}
+```
+
+```sh
+out=$(mktemp -d)
+rustc --edition=2021 --crate-name phase_window_counter --crate-type rlib src/lib.rs --out-dir "$out"
+rustc --edition=2021 /path/to/example.rs --extern phase_window_counter="$out/libphase_window_counter.rlib" -o "$out/example"
+"$out/example"
+```
+
+## Local package usage
+
+In a consumer project, add this crate by local path and put the same example in `src/main.rs`.
+
+```sh
+cargo add phase-window-counter --path /absolute/path/to/algorithms/intervals/phase-window-counter/rust
+cargo run
+```
+
+The local package version is 0.1.0. Its [Cargo manifest](Cargo.toml) excludes research tables and fixture files from the package.
+
+## Registry releases
+
+Version 0.1.0 is available from this checkout. If a release is published to crates.io, this section will identify its verified crate name and version. The local-package instructions above are available now.
+
+## Benchmark and verification notes
 
 `phase_window_counter::count(&[u64], width: u64, capacity: usize)` operates on sorted words and returns an exact u64 count. The library has no runtime dependencies. A zero width or zero capacity violates the public precondition and panics. The optional benchmark feature enables SHA-256 fixture checks.
 

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twin-bucket-sort"
+version = "0.1.0"
+description = "TwinBucketSort for lists of unsigned 64-bit keys."
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+py-modules = ["twin_bucket_sort"]

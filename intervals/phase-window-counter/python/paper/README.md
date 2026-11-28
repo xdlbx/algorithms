@@ -16,3 +16,5 @@ The four language directories each supply a primary `timings.csv`. They contain 
 - [paper.tex](paper.tex) is the manuscript. [figures.tex](figures.tex) contains the four color heatmaps and two absolute-time tables generated from the primary timing sources.
 
 The primary speed ratio is the median of comparator elapsed time divided by candidate elapsed time on each matched fixture. Two Rust cells contain a zero-duration candidate observation. Their ratio fields are empty and the corresponding heatmap entries read **limit**. The original times contribute to the separately reported elapsed medians. No warm-input batched timing replaces a single-call observation.
+
+The [million-coordinate correctness record](../benchmarks/large-inputs/checks.csv) records six deterministic cases with an analytic answer in each of four languages. The generator checks these 24 results separately from its timing tables.

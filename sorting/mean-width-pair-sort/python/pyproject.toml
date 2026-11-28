@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mean-width-pair-sort"
+version = "0.1.0"
+description = "MeanWidthPairSort for lists of unsigned 64-bit keys."
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+py-modules = ["mean_width_pair_sort"]

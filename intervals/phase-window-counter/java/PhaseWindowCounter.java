@@ -1,3 +1,5 @@
+package research.algorithms.intervals;
+
 import java.util.Arrays;
 
 /** Input must be sorted in ascending unsigned order. Width and return value are unsigned words. */

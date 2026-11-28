@@ -15,7 +15,7 @@ SLUGS = tuple(FOLDERS)
 
 
 def load(slug):
-    path = SORTING_ROOT / FOLDERS[slug] / "python" / "sorter.py"
+    path = SORTING_ROOT / FOLDERS[slug] / "python" / (FOLDERS[slug].replace("-", "_") + ".py")
     spec = importlib.util.spec_from_file_location(slug.replace("-", "_"), path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

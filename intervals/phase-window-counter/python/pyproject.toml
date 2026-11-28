@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phase-window-counter"
+version = "0.1.0"
+description = "Count admissible phases of an integer grid on sorted unsigned 64-bit keys."
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+py-modules = ["phase_window_counter"]

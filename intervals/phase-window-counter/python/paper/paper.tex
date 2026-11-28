@@ -97,6 +97,10 @@ The host was an Apple M1 Pro with 16 GiB of unified memory running macOS 15.7.7.
 
 Within each language and combination, we select the eligible comparator with the lowest median elapsed time. Its four per-input time ratios yield the median in the charts. The accompanying tables report every comparator's median and paired range. The main archive contains 384 measurements apiece for Python and Ruby and 468 apiece for Java and Rust.
 
+\sectionline{Million-coordinate correctness checks}
+Six further inputs contained 1,048,576 coordinates each. Python, Java, Rust and Ruby all returned the analytic counts. Repeated pairs admitted 9 phases, translated pairs ending at the largest unsigned key admitted 13, and a minute clock admitted 60. A final triplicate and two incompatible windows each admitted zero. With capacity equal to the input size and $w=2^{64}-1$, all 18,446,744,073,709,551,615 phases were valid. The \href{https://github.com/xdlbx/algorithms/blob/main/intervals/phase-window-counter/python/benchmarks/large-inputs/checks.csv}{correctness record} includes fixture hashes. Timed comparisons use only the experiments above.
+
+
 \clearpage
 \pagetitle{Python and Ruby}
 \panel{Figure 1.\quad CPython}{python}\hfill\panel{Figure 2.\quad CRuby}{ruby}

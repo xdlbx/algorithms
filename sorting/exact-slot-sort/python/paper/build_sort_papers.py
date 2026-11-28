@@ -130,6 +130,84 @@ def peerpage(c,s):
     assert y>43
     footer(c,s['title'],3)
 
+def missing_page(c, study, folder):
+    y = header(c, 'Missing observations', 'How many empty strata can the fit tolerate?')
+    y = section(c, y, 'A sufficient budget', 'Suppose n > 0 observations occupy distinct strata among n+g consecutive integer strata of a common positive width D. The grid origin is arbitrary and each observed key may lie anywhere in its stratum. If gD <= n, the fitted width W = floor((max-min)/n)+1 is at most D+1. Every permutation completes the two-record scatter.')
+    y = section(c, y, 'Proof and sharpness', 'The observed span is strictly below (n+g)D. Under the budget this is at most n(D+1), giving W <= D+1. Two keys whose source indices differ by at least two are at least D+1 apart. A width-W output bucket can therefore hold at most two observed keys. For every n >= 4, let D=1 and take 0,1,...,n-2,2n. Here g=n+1 and W=3, so 0,1,2 collide in every order. Lean checks both quantified statements. This gives sharpness over the full family. Individual inputs outside the budget can still succeed.')
+    y = section(c, y, 'Timing exactly at the sufficient bound', 'We shuffled 60,000 keys after omitting 1,000 of 61,000 consecutive 60-second UCI meter timestamps. A second family had jitter inside width-60 strata and attained the minimum two-apart distance. Each trial used a fresh seeded permutation. A third family introduced a distant outlier. The table reports the median of five trials in ns/key on the real missing-timestamp family.')
+    with (folder.parent / 'benchmarks/missing-cells/comparison.csv').open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 15
+    for x, title in [(54,'Language'),(160,'Mean-Width'),(258,'Baseline'),(350,'Fastest tested comparator')]:
+        text(c,x,y,title,8.4,'Helvetica-Bold',MUTED)
+    rule(c,y-5)
+    for ln in LANGS:
+        r = next(r for r in rows if r['family']=='uci_seconds_1000_holes' and r['language']==ln)
+        y-=19
+        text(c,54,y,DISPLAY[ln],10)
+        right(c,213,y,format(float(r['median_ns_per_key']),'.2f'),10)
+        right(c,296,y,format(float(r['baseline_median_ns_per_key']),'.2f'),10)
+        text(c,350,y,ABBR.get(r['matching_baseline'],r['matching_baseline']),9)
+    y-=29
+    y = section(c,y,'The same theorem gave different timing results','All five implementations accepted every missing-clock and jittered input and rejected every outlier input. C++ and Rust led their controls on the real clock, Java was within one percent, and Python and Ruby lost. All five lost on the jittered and outlier controls. This separate 900-call experiment does not contribute to the 44-cell counts in the primary study.')
+    source(c,54,y,'Companion fixtures, five-language timings, estimator and source-cell geometry.','https://github.com/xdlbx/algorithms/tree/main/sorting/mean-width-pair-sort/python/benchmarks/missing-cells')
+    assert y > 47
+    footer(c,study['title'],9)
+
+LARGE_FAMILIES = {
+    'timestamp_ns_strata': 'Jittered timestamp strata',
+    'uniform_u64': 'Full-width random words',
+    'unsigned_edges_skew': 'Skewed unsigned edges',
+    'signed_i64_deltas': 'Signed deltas (encoded)',
+    'finite_binary64': 'Finite binary64 (encoded)',
+    'ascii8_identifiers': 'Eight-byte ASCII IDs (encoded)',
+    'uci_voltage_centivolts': 'Real meter voltage',
+}
+PACKAGE_LANGS = ('python', 'java', 'rust', 'ruby')
+
+
+def large_page(c, study, page_number):
+    title = study['title']
+    path = ROOT / 'sorting/exact-slot-sort/python/benchmarks/large-inputs/comparison.csv'
+    with path.open() as handle:
+        data = {(r['family'],r['language']): r for r in csv.DictReader(handle)
+                if r['method'] == study['slug']}
+    assert set(data) == {(f, lang) for f in LARGE_FAMILIES for lang in PACKAGE_LANGS}
+    assert all(int(r['n']) == 1048576 and int(r['measured_count']) == 3 for r in data.values())
+    y = header(c, 'Million-key experiment', 'What changes at 1,048,576 keys?')
+    y = para(c,54,y,504,'Seven workloads each used a warm-up input and three measured seeds. Each language sorted the same 64-bit keys. The figures below use median elapsed time for the fastest comparable baseline divided by this algorithm’s median. A ratio above 1 favors this algorithm. Small margins are sensitive to timing noise.',11,15)-21
+    xx = [271,357,444,532]
+    text(c,54,y,'Workload',9,'Helvetica-Bold',MUTED)
+    for lang,x in zip(PACKAGE_LANGS,xx):
+        right(c,x,y,DISPLAY[lang],9,'Helvetica-Bold',MUTED)
+    rule(c,y-5)
+    for family,label in LARGE_FAMILIES.items():
+        y -= 24
+        text(c,54,y,label,9.5)
+        for lang,x in zip(PACKAGE_LANGS,xx):
+            ratio = float(data[family,lang]['ratio'])
+            shade = TEAL if ratio > 1.05 else ORANGE if ratio < 0.95 else MUTED
+            right(c,x,y,f'{ratio:.2f}x',10,'Helvetica-Bold',shade)
+    y -= 30
+    y = section(c,y,'Representation and order','Signed integers were mapped monotonically into unsigned words. Finite IEEE 754 binary64 keys used a reversible bit mapping, including subnormal extremes and a negative-zero-before-positive-zero tie rule. Exactly eight ASCII bytes were packed big-endian so unsigned and bytewise lexicographic orders agree. An independently sorted native reference checked each transformation. The timer starts with encoded keys. End-to-end costs for raw doubles, strings or records were outside this experiment.')
+    y = section(c,y,'Real measurements','The UCI household meter series contributed the first 1,048,576 nonmissing voltage values, represented as integer centivolts and shuffled. It contains many repeated values. The other six inputs are synthetic controls. All ports were checked against a full reference sort for each timed input.')
+    text(c,54,y,'Real voltage: median ns/key at 1,048,576 keys',12,'Helvetica-Bold')
+    y-=18
+    for x, label in [(54,'Language'),(175,'This algorithm'),(277,'Baseline'),(385,'Fastest matching comparator')]:
+        text(c,x,y,label,8.4,'Helvetica-Bold',MUTED)
+    rule(c,y-5)
+    for lang in PACKAGE_LANGS:
+        r=data['uci_voltage_centivolts',lang]
+        y-=15
+        text(c,54,y,DISPLAY[lang],9)
+        right(c,227,y,format(float(r['candidate_ns']),'.2f'),9)
+        right(c,309,y,format(float(r['baseline_ns']),'.2f'),9)
+        text(c,385,y,ABBR.get(r['baseline'],r['baseline']),8.6)
+    y-=23
+    source(c,54,y,'Full large-input data, controls, paired ranges, type checks and reproduction.','https://github.com/xdlbx/algorithms/tree/main/sorting/exact-slot-sort/python/benchmarks/large-inputs')
+    assert y>45, (title,y)
+    footer(c,title,page_number)
+
 def build(s):
     slug=s['slug'];algo=ROOT/'sorting'/s['folder'];folder=algo/'python/paper'
     output=algo/(s['stem']+'.pdf');c=Canvas(str(output),pagesize=(612,792),invariant=1)
@@ -159,6 +237,9 @@ def build(s):
     footer(c,s['title'],2)
     peerpage(c,s)
     for pg,ln in enumerate(LANGS,4):langpage(c,s,ln,pg)
+    if s['folder']=='mean-width-pair-sort':
+        missing_page(c,s,folder)
+    large_page(c,s,10 if s['folder']=='mean-width-pair-sort' else 9)
     c.save()
     cells=sorted({(lang,f,n) for lang,f,n,m in RAW if m==slug})
     rows=[cell(lang,f,n,slug) for lang,f,n in cells]

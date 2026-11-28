@@ -12,3 +12,4 @@ build/
 .bundle/
 vendor/bundle/
 **/fixtures/generated/
+*.gem

@@ -3,3 +3,6 @@ name = "exact-slot-sort"
 version = "0.1.0"
 edition = "2021"
 publish = false
+description = "ExactSlotSort for lists of unsigned 64-bit keys."
+readme = "README.md"
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md"]

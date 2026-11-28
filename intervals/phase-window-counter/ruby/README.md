@@ -1,4 +1,36 @@
-# Ruby phase counter
+# PhaseWindowCounter in Ruby
+
+Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64.
+
+Run these commands from this language directory with Ruby 2.7 or newer.
+
+## Source usage
+
+Start `irb -Ilib` and run the example. The source file is also loadable with `require_relative 'lib/phase_window_counter'` from a script in this directory.
+
+```ruby
+require 'phase_window_counter'
+raise unless PhaseWindowCounter.count([0, 1], 4, 1) == 1
+```
+
+## Local package usage
+
+Build the gem from this checkout and install it into a temporary gem home. Start `irb` in the same shell and use the example above.
+
+```sh
+export GEM_HOME=$(mktemp -d)
+export GEM_PATH="$GEM_HOME"
+gem build phase-window-counter.gemspec --output "$GEM_HOME/phase-window-counter-0.1.0.gem"
+gem install --local "$GEM_HOME/phase-window-counter-0.1.0.gem" --no-document
+```
+
+The local gem specification is [phase-window-counter.gemspec](phase-window-counter.gemspec).
+
+## Registry releases
+
+Version 0.1.0 is available from this checkout. If a release is published to RubyGems, this section will identify its verified gem name and version. The local-package instructions above are available now.
+
+## Benchmark and verification notes
 
 `PhaseWindowCounter.count(keys, w, c)` takes presorted unsigned 64-bit integer keys, a positive uint64 width, and a positive capacity, returning the exact number of phases. The function reads its input without mutation. Ruby Integer supplies exact endpoint arithmetic. The first scan intersects the nonwrapping allowed intervals. The second stores clipped forbidden intervals from wrapping windows, then sorts and merges them.
 

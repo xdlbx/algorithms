@@ -496,3 +496,246 @@ end MeanWidthPair
 #print axioms MeanWidthPair.correct
 #print axioms MeanWidthPair.space
 #print axioms MeanWidthPair.translated_acceptance
+
+namespace MeanWidthPair
+open PairBuckets
+
+/-- For distinct occupied integer strata, any fitted width up to and including
+`D+1` prevents three observations from sharing a bucket. The stratum indices
+increase in witness order; the input may be any permutation of those values. -/
+theorem accepts_sparse_strata_of_width (base D n : Nat) (slot u : Nat → Nat)
+    (increasing : ∀ i j, i < j → j < n → slot i < slot j)
+    (offset : ∀ i < n, u (slot i) < D) (xs : List Nat)
+    (perm : xs.Perm ((List.range n).map (fun i => key base D u (slot i))))
+    (fit : width xs.length (xs.min?.getD 0) (xs.max?.getD 0) ≤ D+1) :
+    (checkedAttempt predict xs).isSome = true := by
+  let f i := key base D u (slot i)
+  let lo := xs.min?.getD 0
+  let hi := xs.max?.getD 0
+  let w := width xs.length lo hi
+  let q := predict xs.length lo hi
+  have positive : 0 < w := Nat.zero_lt_succ _
+  apply (checkedAttempt_iff predict monotone xs).mpr
+  intro k
+  change (xs.map q).count k ≤ 2
+  rw [(perm.map q).count_eq, List.map_map]
+  apply count_le_two (q ∘ f) n k
+  intro i j hij hj
+  have h₁ := increasing i (i+1) (by omega) (by omega)
+  have h₂ := increasing (i+1) j (by omega) hj
+  have gap : f i + D < f j := key_two_gap base D u (by omega) (offset i (by omega))
+  have member : f i ∈ xs :=
+    perm.mem_iff.mpr (List.mem_map.mpr ⟨i, List.mem_range.mpr (by omega), rfl⟩)
+  have low : lo ≤ f i := by
+    cases he : xs.min? with
+    | none => have := List.min?_eq_none_iff.mp he; subst xs; simp at member
+    | some x => simpa [lo,he] using (List.min?_eq_some_iff.mp he).2 _ member
+  have limit : w ≤ D+1 := fit
+  have bound : (f i-lo)+w ≤ f j-lo := by omega
+  have div_bound := Nat.div_le_div_right (c := w) bound
+  rw [Nat.add_div_right _ positive] at div_bound
+  change (f i-lo)/w ≠ (f j-lo)/w
+  omega
+
+/-- Fit the mean width to the observed input itself. Of the first `n+g`
+strata of width `D`, precisely `n` are occupied. A budget of `g*D ≤ n`
+guarantees the actual fitted width is at most `D+1` and placement succeeds. -/
+theorem missing_strata_acceptance (base D n g : Nat) (hn : 0 < n) (slot u : Nat → Nat)
+    (increasing : ∀ i j, i < j → j < n → slot i < slot j)
+    (inside : ∀ i < n, slot i < n+g) (offset : ∀ i < n, u (slot i) < D)
+    (budget : g*D ≤ n) (xs : List Nat)
+    (perm : xs.Perm ((List.range n).map (fun i => key base D u (slot i)))) :
+    width xs.length (xs.min?.getD 0) (xs.max?.getD 0) ≤ D+1 ∧
+      (checkedAttempt predict xs).isSome = true := by
+  have len : xs.length = n := by simpa using perm.length_eq
+  have nonempty : xs ≠ [] := by intro e; simp [e] at len; omega
+  obtain ⟨low, hl⟩ : ∃ low, xs.min? = some low := by
+    cases h : xs.min? with
+    | none => exact False.elim (nonempty (List.min?_eq_none_iff.mp h))
+    | some x => exact ⟨x, rfl⟩
+  obtain ⟨high, hh⟩ : ∃ high, xs.max? = some high := by
+    cases h : xs.max? with
+    | none => exact False.elim (nonempty (List.max?_eq_none_iff.mp h))
+    | some x => exact ⟨x, rfl⟩
+  have bounds (x : Nat) (hx : x ∈ xs) : base ≤ x ∧ x < base+(n+g)*D := by
+    obtain ⟨i, hmem, rfl⟩ := List.mem_map.mp (perm.mem_iff.mp hx)
+    have hi := List.mem_range.mp hmem
+    have hslot := Nat.mul_le_mul_right D (inside i hi)
+    change (slot i+1)*D ≤ (n+g)*D at hslot
+    rw [Nat.succ_mul] at hslot
+    have hoff := offset i hi
+    unfold key
+    omega
+  have start := (bounds low (List.min?_eq_some_iff.mp hl).1).1
+  have finish := (bounds high (List.max?_eq_some_iff.mp hh).1).2
+  have ordered := (List.min?_eq_some_iff.mp hl).2 high (List.max?_eq_some_iff.mp hh).1
+  have span : high-low < (n+g)*D := by omega
+  have limit : (n+g)*D ≤ (D+1)*n := by
+    rw [Nat.add_mul, Nat.succ_mul, Nat.mul_comm D n]
+    omega
+  have quotient := (Nat.div_lt_iff_lt_mul hn).mpr (Nat.lt_of_lt_of_le span limit)
+  have fit : width xs.length (xs.min?.getD 0) (xs.max?.getD 0) ≤ D+1 := by
+    simp only [len, hl, hh, Option.getD_some, width]
+    omega
+  exact ⟨fit, accepts_sparse_strata_of_width base D n slot u increasing offset xs perm fit⟩
+
+/-- Width-one strata are the keys themselves. With n=4 and g=5, the budget is
+exceeded by one, and the three smallest keys land in bucket zero. -/
+theorem missing_strata_budget_boundary :
+    [0,1,2,8].Nodup ∧ width 4 0 8 = 3 ∧ checkedAttempt predict [0,1,2,8] = none := by
+  decide
+
+example : [0,1,2,100].Nodup ∧ width 4 0 100 = 26 ∧
+    checkedAttempt predict [0,1,2,100] = none := by decide
+
+/-- For every n ≥ 4, choosing D=1 and g=n+1 already permits failure. The n
+distinct keys occupy strata 0 through n−2 and stratum 2n. In every input
+permutation the fit is three and the first three stratum values share a bin. -/
+theorem missing_strata_sharp (n : Nat) (hn : 4 ≤ n) (xs : List Nat)
+    (perm : xs.Perm (List.range (n-1) ++ [2*n])) :
+    xs.length = n ∧ xs.Nodup ∧ (∀ x ∈ xs, x < n+(n+1)) ∧
+      width xs.length (xs.min?.getD 0) (xs.max?.getD 0) = 3 ∧
+      checkedAttempt predict xs = none := by
+  have len : xs.length = n := by
+    have := perm.length_eq
+    simp at this
+    omega
+  have distinct : xs.Nodup := by
+    apply perm.nodup_iff.mpr
+    refine List.nodup_append.mpr ⟨List.nodup_range, by simp, ?_⟩
+    intro a ha b hb
+    simp at hb
+    have := List.mem_range.mp ha
+    omega
+  have bound (x : Nat) (hx : x ∈ xs) : x ≤ 2*n := by
+    have h := perm.mem_iff.mp hx
+    simp at h
+    omega
+  have low : xs.min? = some 0 := List.min?_eq_some_iff.mpr
+    ⟨perm.mem_iff.mpr (by simp; omega), fun _ _ => Nat.zero_le _⟩
+  have high : xs.max? = some (2*n) := List.max?_eq_some_iff.mpr
+    ⟨perm.mem_iff.mpr (by simp), bound⟩
+  have width3 : width n 0 (2*n) = 3 := by
+    simp [width, Nat.mul_div_cancel 2 (by omega : 0 < n)]
+  refine ⟨len, distinct, fun x hx => by have := bound x hx; omega,
+    by simpa [len,low,high] using width3, ?_⟩
+  apply Option.not_isSome_iff_eq_none.mp
+  intro success
+  have cap := ((checkedAttempt_iff predict monotone xs).mp success) 0
+  have predictor : predict n 0 (2*n) = (fun x => x/3) := by
+    funext x
+    simp [predict,width3]
+  simp only [len,low,high,Option.getD_some,predictor] at cap
+  rw [(perm.map (fun x => x/3)).count_eq] at cap
+  have splitRange : List.range (n-1) = List.range 3 ++ (List.range (n-4)).map (3+·) := by
+    rw [← List.range_add]
+    congr 1
+    omega
+  rw [splitRange] at cap
+  simp only [List.map_append,List.count_append] at cap
+  have first : ((List.range 3).map (fun x => x/3)).count 0 = 3 := by decide
+  omega
+
+end MeanWidthPair
+
+#print axioms MeanWidthPair.accepts_sparse_strata_of_width
+#print axioms MeanWidthPair.missing_strata_acceptance
+#print axioms MeanWidthPair.missing_strata_budget_boundary
+#print axioms MeanWidthPair.missing_strata_sharp
+
+namespace MeanWidthPair.Reciprocal
+
+/-- A fixed-width word calculation. B denotes the first integer outside the word. -/
+def corrected (B w x : Nat) : Nat :=
+  let p := x * ((B - 1) / w) / B
+  if w ≤ x - p*w then p+1 else p
+
+theorem corrected_eq_div (B w x : Nat) (hb : 0 < B) (hw : 0 < w)
+    (hx : x < B) : corrected B w x = x / w := by
+  let m := (B-1) / w
+  let p := x*m/B
+  have hm : m*w ≤ B := by
+    have h := Nat.div_mul_le_self (B-1) w
+    dsimp [m]
+    omega
+  have hm' : B ≤ m*w+w := by
+    have h := Nat.lt_div_mul_add (a:=B-1) hw
+    dsimp [m]
+    omega
+  have hp : p*B ≤ x*m := Nat.div_mul_le_self (x*m) B
+  have hp' : x*m < p*B+B := Nat.lt_div_mul_add hb
+  have lo : p*w ≤ x := by
+    apply Nat.le_of_mul_le_mul_right _ hb
+    calc
+      p*w*B = p*B*w := by ac_rfl
+      _ ≤ x*m*w := Nat.mul_le_mul_right _ hp
+      _ = x*(m*w) := Nat.mul_assoc _ _ _
+      _ ≤ x*B := Nat.mul_le_mul_left _ hm
+  have hi : x < (p+2)*w := by
+    apply Nat.lt_of_mul_lt_mul_right (a:=B)
+    calc
+      x*B ≤ x*(m*w+w) := Nat.mul_le_mul_left _ hm'
+      _ = x*m*w + x*w := by simp [Nat.mul_add,Nat.mul_assoc]
+      _ < (p*B+B)*w + B*w :=
+        Nat.add_lt_add (Nat.mul_lt_mul_of_pos_right hp' hw)
+          (Nat.mul_lt_mul_of_pos_right hx hw)
+      _ = (p+2)*w*B := by
+        simp only [Nat.add_mul, Nat.two_mul]
+        ac_rfl
+  change (if w ≤ x-p*w then p+1 else p) = x/w
+  split <;> rename_i choice
+  · symm
+    apply Nat.div_eq_of_lt_le
+    · simp only [Nat.add_mul,Nat.one_mul]
+      omega
+    · exact hi
+  · symm
+    apply Nat.div_eq_of_lt_le lo
+    simp only [Nat.add_mul,Nat.one_mul]
+    omega
+
+/-- An upper reciprocal can skip correction over a certified input range. -/
+theorem upper_eq_div (B w x R M e : Nat) (_hb : 0 < B) (hw : 0 < w)
+    (hx : x ≤ R) (hm : M*w = B+e) (hc : R*e < B) :
+    x*M/B = x/w := by
+  let q := x/w
+  have hq : q*w ≤ x := Nat.div_mul_le_self x w
+  have hq' : x < (q+1)*w := by
+    simpa [Nat.add_mul] using (Nat.lt_div_mul_add (a:=x) hw)
+  apply Nat.div_eq_of_lt_le (k:=q)
+  · apply Nat.le_of_mul_le_mul_right _ hw
+    calc
+      q*B*w = q*w*B := by ac_rfl
+      _ ≤ x*B := Nat.mul_le_mul_right _ hq
+      _ ≤ x*(B+e) := Nat.mul_le_mul_left _ (by omega)
+      _ = x*M*w := by rw [←hm,Nat.mul_assoc]
+  · apply Nat.lt_of_mul_lt_mul_right (a:=w)
+    calc
+      x*M*w = x*(B+e) := by rw [Nat.mul_assoc,hm]
+      _ = x*B+x*e := Nat.mul_add _ _ _
+      _ < x*B+B := Nat.add_lt_add_left (Nat.lt_of_le_of_lt (Nat.mul_le_mul_right _ hx) hc) _
+      _ = (x+1)*B := by simp [Nat.add_mul]
+      _ ≤ ((q+1)*w)*B := Nat.mul_le_mul_right _ (by omega)
+      _ = (q+1)*B*w := by ac_rfl
+
+theorem upper_setup (B w : Nat) (hb : 0 < B) (hw : 0 < w) :
+    let M := (B-1)/w+1
+    B ≤ M*w ∧ M*w-B < w := by
+  dsimp only
+  have hi := Nat.lt_div_mul_add (a:=B-1) hw
+  have lo := Nat.div_mul_le_self (B-1) w
+  simp only [Nat.add_mul,Nat.one_mul]
+  omega
+
+/-- Use the ordinary high half of x*M whenever the single range check passes. -/
+theorem certified_eq_div (B w x R : Nat) (hb : 0 < B) (hw : 0 < w) (hx : x ≤ R)
+    (certificate : R*(((B-1)/w+1)*w-B) < B) :
+    x*((B-1)/w+1)/B = x/w := by
+  have setup := (upper_setup B w hb hw).1
+  apply upper_eq_div B w x R ((B-1)/w+1) (((B-1)/w+1)*w-B) hb hw hx _ certificate
+  omega
+
+end MeanWidthPair.Reciprocal
+
+#print axioms MeanWidthPair.Reciprocal.corrected_eq_div
+#print axioms MeanWidthPair.Reciprocal.certified_eq_div

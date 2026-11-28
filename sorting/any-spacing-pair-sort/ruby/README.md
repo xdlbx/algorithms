@@ -1,0 +1,33 @@
+# AnySpacingPairSort in Ruby
+
+Pass a mutable Array of Integer keys in the inclusive range 0 through 2⁶⁴−1. The method sorts that array in place and returns the selected route. Signed 64-bit integer keys can be encoded by adding 2⁶³ to each mathematical value. Subtract 2⁶³ after sorting to recover the signed keys. Keep the payload separately if reconstructing associated records. 
+
+Run these commands from this language directory with Ruby 2.7 or newer.
+
+## Source usage
+
+Start `irb -Ilib` and run the example. The source file is also loadable with `require_relative 'lib/any_spacing_pair_sort'` from a script in this directory.
+
+```ruby
+require 'any_spacing_pair_sort'
+keys = [(1 << 64) - 1, 8, 0, 8]
+route = AnySpacingPairSort.sort!(keys)
+raise unless keys == [0, 8, 8, (1 << 64) - 1]
+```
+
+## Local package usage
+
+Build the gem from this checkout and install it into a temporary gem home. Start `irb` in the same shell and use the example above.
+
+```sh
+export GEM_HOME=$(mktemp -d)
+export GEM_PATH="$GEM_HOME"
+gem build any-spacing-pair-sort.gemspec --output "$GEM_HOME/any-spacing-pair-sort-0.1.0.gem"
+gem install --local "$GEM_HOME/any-spacing-pair-sort-0.1.0.gem" --no-document
+```
+
+The local gem specification is [any-spacing-pair-sort.gemspec](any-spacing-pair-sort.gemspec).
+
+## Registry releases
+
+Version 0.1.0 is available from this checkout. If a release is published to RubyGems, this section will identify its verified gem name and version. The local-package instructions above are available now.

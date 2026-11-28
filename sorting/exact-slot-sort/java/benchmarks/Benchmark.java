@@ -1,3 +1,8 @@
+import research.algorithms.sorting.AnySpacingPairSort;
+import research.algorithms.sorting.ExactSlotSort;
+import research.algorithms.sorting.MeanWidthPairSort;
+import research.algorithms.sorting.OneSpillSort;
+import research.algorithms.sorting.TwinBucketSort;
 import it.unimi.dsi.fastutil.longs.LongArrays;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;

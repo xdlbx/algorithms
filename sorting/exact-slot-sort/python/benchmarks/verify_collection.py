@@ -12,18 +12,22 @@ ROOT=Path(__file__).resolve().parents[4]
 def audit(proofs):
     tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
     tracked={Path(f) for f in tracked if f}
-    assert {p.parts[0] for p in tracked}=={'sorting','intervals'}
-    sort_names={'exact-slot-sort','one-spill-sort','twin-bucket-sort','any-spacing-pair-sort','mean-width-pair-sort'}
-    expected={'sorting':sort_names,'intervals':{'phase-window-counter'}}
-    for category,names in expected.items():
-        assert names.issubset({p.parts[1] for p in tracked if p.parts[0]==category})
-        for name in names:
-            prefix=Path(category,name)
-            files=[p for p in tracked if p.parent==prefix]
-            assert sorted(p.suffix for p in files)==['.lean','.md','.pdf'],prefix
-            assert prefix/'README.md' in files
-            leaf=next(p for p in files if p.suffix=='.lean')
-            if proofs:subprocess.run(['lean','+leanprover/lean4:v4.36.0','-DwarningAsError=true',str(leaf)],cwd=ROOT,check=True)
+    assert all(len(path.parts) >= 3 for path in tracked), 'Expected class/algorithm/file'
+    leaves = {Path(*path.parts[:2]) for path in tracked}
+    initial_sorts = ('exact-slot-sort','one-spill-sort','twin-bucket-sort',
+                     'any-spacing-pair-sort','mean-width-pair-sort')
+    assert all(Path('sorting', name) in leaves for name in initial_sorts)
+    assert Path('intervals/phase-window-counter') in leaves
+    for prefix in sorted(leaves):
+        files = [path for path in tracked if path.parent == prefix]
+        assert sorted(path.suffix for path in files) == ['.lean', '.md', '.pdf'], prefix
+        assert prefix/'README.md' in files
+        language_dirs = {p.parts[2] for p in tracked if len(p.parts)>3 and Path(*p.parts[:2])==prefix}
+        assert {'python','java','rust','ruby'}.issubset(language_dirs), prefix
+        if proofs:
+            proof = next(path for path in files if path.suffix == '.lean')
+            subprocess.run(['lean','+leanprover/lean4:v4.36.0','-DwarningAsError=true',str(proof)],
+                           cwd=ROOT,check=True)
     methods={'dyadic-strict','dyadic-one-spill','dyadic-pair-buckets','spacing-pair-sort','mean-width-pair-sort'}
     master=None
     for lang in ('cpp','java','rust','python','ruby'):

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exact-slot-sort"
+version = "0.1.0"
+description = "ExactSlotSort for lists of unsigned 64-bit keys."
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+py-modules = ["exact_slot_sort"]

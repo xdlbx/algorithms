@@ -3,6 +3,9 @@ name = "phase-window-counter"
 version = "0.1.0"
 edition = "2021"
 publish = false
+description = "Count admissible phases of an integer grid on sorted unsigned 64-bit keys."
+readme = "README.md"
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md"]
 
 [features]
 bench = ["dep:sha2"]

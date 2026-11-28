@@ -1,3 +1,4 @@
+import research.algorithms.intervals.PhaseWindowCounter;
 import java.nio.*;
 import java.nio.file.*;
 import java.security.MessageDigest;
@@ -5,7 +6,8 @@ import java.util.*;
 
 public final class PhaseBench {
   static long after(long x, long w) {
-    return PhaseWindowCounter.after(x, w);
+    long residue = Long.remainderUnsigned(x, w);
+    return residue == w - 1 ? 0 : residue + 1;
   }
 
   static int cmp(long a, long b) {

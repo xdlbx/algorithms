@@ -1,4 +1,35 @@
-# Python phase counter
+# PhaseWindowCounter in Python
+
+Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64.
+
+Run the commands from this language directory with Python 3.9 or newer.
+
+## Source usage
+
+Run the example in this directory with the source module on the import path.
+
+```python
+from phase_window_counter import count
+assert count([0, 1], 4, 1) == 1
+```
+
+## Local package usage
+
+Install this checkout in an isolated environment, then use the same import from any working directory.
+
+```sh
+env_dir=$(mktemp -d)
+python3 -m venv "$env_dir"
+"$env_dir/bin/python" -m pip install .
+```
+
+The local distribution is `phase-window-counter`, version 0.1.0. The manifest is [pyproject.toml](pyproject.toml).
+
+## Registry releases
+
+Version 0.1.0 is available from this checkout. If a release is published to PyPI, this section will identify its verified distribution name and version. The local-package instructions above are available now.
+
+## Benchmark and verification notes
 
 `counter.count(keys, w, c)` accepts a sorted ascending sequence of unsigned 64-bit keys, a positive uint64 width, and a positive capacity. The function returns an exact Python integer and leaves the input untouched. Keys and endpoints use integer arithmetic, including when translated phases would place a key in a negative-numbered bin. The first scan intersects the nonwrapping allowed intervals. The second stores only clipped forbidden intervals from wrapping windows, then sorts and merges those intervals.
 

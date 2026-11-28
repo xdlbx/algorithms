@@ -157,7 +157,26 @@ def summarize():
     (HERE/"figures.tex").write_text("\n".join(tex)+"\n")
     return strongest,comparisons
 
+def check_large_cases():
+    expected = {
+        "nonwrapping-pairs": (37, 1, 9),
+        "translated-pairs-near-uint64-max": (37, 1, 13),
+        "minute-clock-in-seconds": (60, 1, 60),
+        "duplicate-triplet-at-tail": (257, 2, 0),
+        "capacity-covers-all-full-width": (2**64 - 1, 2**20, 2**64 - 1),
+        "two-incompatible-windows": (37, 1, 0),
+    }
+    with (STUDY / "python/benchmarks/large-inputs/checks.csv").open(newline="") as f:
+        cases = list(csv.DictReader(f))
+    assert len(cases) == len(expected) and {r["family"] for r in cases} == set(expected)
+    for case in cases:
+        assert int(case["n"]) == 2**20
+        assert tuple(int(case[k]) for k in ("width", "capacity", "expected")) == expected[case["family"]]
+        assert all(case[lang] == case["expected"] for lang in LANGUAGES)
+        assert len(bytes.fromhex(case["input_sha256"])) == 32
+
 if __name__=="__main__":
+    check_large_cases()
     strongest,comparisons=summarize()
     for lang in LANGUAGES:
         rec=[r for r in strongest.values() if r["language"]==lang]

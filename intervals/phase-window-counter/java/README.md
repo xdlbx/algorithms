@@ -1,4 +1,48 @@
-# Java phase-window counter
+# PhaseWindowCounter in Java
+
+Supply keys in ascending unsigned order. The function reads the input and returns the number of valid integer phases. Width must be positive and fit in an unsigned 64-bit word. Capacity must be a positive integer. A spacing-preserving integer translation can represent signed positions when translated endpoints fit in uint64. The width and result use unsigned long bit patterns. The capacity is a positive Java int. Use Long.toUnsignedString to print the result.
+
+The examples use JDK 17 or newer. Run commands from this language directory.
+
+## Source usage
+
+Compile the single source file and open JShell with the compiled package on its class path.
+
+```sh
+classes=$(mktemp -d)
+javac --release 17 -d "$classes" PhaseWindowCounter.java
+jshell --class-path "$classes"
+```
+
+```java
+import research.algorithms.intervals.PhaseWindowCounter;
+long valid = PhaseWindowCounter.count(new long[] {0, 1}, 4, 1);
+if (valid != 1) throw new AssertionError();
+```
+
+## Local package usage
+
+Install the JAR into your local Maven repository, then use the dependency declaration in a Maven consumer project. The same Java import and method calls apply.
+
+```sh
+mvn install
+```
+
+```xml
+<dependency>
+  <groupId>research.algorithms</groupId>
+  <artifactId>phase-window-counter</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+To try the packaged JAR directly, run `jshell --class-path target/phase-window-counter-0.1.0.jar` and use the example above. The [Maven manifest](pom.xml) packages the dependency-free public class.
+
+## Registry releases
+
+Version 0.1.0 is available from this checkout. If a release is published to a Maven repository, this section will identify its verified group ID, artifact ID and version. The local-package instructions above are available now.
+
+## Benchmark and verification notes
 
 `PhaseWindowCounter.count(long[] sorted, long width, int capacity)` accepts unsigned words encoded as Java longs. Print the result with `Long.toUnsignedString`. Width zero and nonpositive capacity are rejected. The implementation uses unsigned comparisons, unsigned remainders and subtraction over word bit patterns. Interval lengths fit an unsigned long.
 
