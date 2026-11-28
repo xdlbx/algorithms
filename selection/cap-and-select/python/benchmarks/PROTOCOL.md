@@ -1,0 +1,15 @@
+# Cap and Select discovery protocol
+
+An analyst asks how many views a typical observed Wikipedia page receives and where the upper tail begins. Accept a contiguous, aligned one-dimensional uint32 NumPy array and four zero-based ranks. Return four exact uint32 values in rank order without modifying the input. A repeated rank returns the same value. Empty input or an out-of-range rank raises ValueError. The public benchmark uses floor(p(n-1)) for p equal to 1/2, 9/10, 99/100 and 999/1000 with exact integer arithmetic.
+
+## Candidate and controls
+
+The cap is 255 inclusive. The primary candidate stripes counts over four independent 257-bin histograms and reduces them. A spill bin counts values above the cap. If all requested ranks fit in the ordinary bins, return without materializing the tail. Otherwise collect the exact tail and resolve its adjusted ranks using C++ nth_element. A single-histogram control uses identical repair and marshalling, isolating the cost of striping. Also compare full sort, one multi-kth NumPy partition, matched C++ nth_element, a full independent MSD radix selector and a fitted bincount when the common auxiliary-memory limit permits. Pure Python and NumPy capped variants may be tracked as diagnostics. A prepared index and an input copy are different contracts. Count the temporary arrays, binding work and output required by each timed call. Cap auxiliary memory at 128 MiB, report observed peak separately, and make excluded controls explicit.
+
+## Inputs and decision
+
+Use every row with exact project code en from the public Wikimedia hourly pageview dumps at 00:00 UTC on January 1–8, 2025. Read the third space-delimited column as a uint32 integer. Keep repetitions, never group by title, and exclude en.m and other codes. Record the original gzip hashes and extracted-array hashes before timing. Hold back July 1–8, 2025 at the same hour as a completely separate confirmation set.
+
+Full numeric sort is the independent oracle. Check duplicates, all-overflow cases, the cap boundary, uint32 extremes, unsorted/repeated ranks and million-element arrays. Run two fresh serial discovery workers on the same machine. Warm every method once and perform nine randomized paired rounds per hour, varying method order by fixed seeds 48109 and 95113. Time the mean of five fully materialized calls per method per round. The striped candidate must use no more than 0.90 of elapsed time versus the fastest eligible independent method at the median of the 72 paired ratios in each worker. It also must win every fixture median. A first miss leads to inspection of the striping ablation, spills and fitted/radix controls before closing. A new hypothesis inferred from discovery needs a fresh plan and independent confirmation.
+
+[Wikimedia workload and CC0 dedication](https://dumps.wikimedia.org/other/pageviews/readme.html) · [Wikimedia project codes and format](https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/Pageviews) · [NumPy partition](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [Exact multiselection prior art](https://icl.utk.edu/files/publications/2019/icl-utk-1310-2019.pdf)

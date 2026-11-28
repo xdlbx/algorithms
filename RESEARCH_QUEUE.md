@@ -4,28 +4,30 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| **1 · next** | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
-| 2 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
-| 3 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
-| 4 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
+| Active | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
+| 1 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
+| 2 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
+| 3 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
 
-**Why rank 1?** Wikimedia publishes large hourly count files, while NumPy already supports multi-rank selection and integer histograms, leaving a possible saving from avoiding tail work.
+**Why rank 1?** GH Archive exposes hourly JSON events; a guarded common prefix could skip large payloads, but simdjson, Sparser and Mison already exploit selective parsing.
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
+
+The active experiment keeps its slot. Ranks apply to the ready work behind it.
 
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 3 | 4 | 4 | 2 | 2 | 8 | `capped-exact-quantiles` · Select exact pageview quantiles with a bounded histogram (selection) · [1](https://dumps.wikimedia.org/other/pageviews/readme.html) · [2](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [3](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/) · [4](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [5](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) |
-| 2 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) |
-| 3 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) |
-| 4 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
+| Active | 3 | 4 | 4 | 2 | 2 | 8 | `capped-exact-quantiles` · Select exact pageview quantiles with a bounded histogram (selection) · [1](https://dumps.wikimedia.org/other/pageviews/readme.html) · [2](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [3](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/) · [4](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [5](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) |
+| 1 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) |
+| 2 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) |
+| 3 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
 
 </details>
 
-0 active · 4 ready · 0 blocked · 4 closed.
+1 active · 3 ready · 0 blocked · 4 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
