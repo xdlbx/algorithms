@@ -1,0 +1,30 @@
+name: Verified private language releases
+on:
+  push:
+    branches: [release-operations]
+    paths: ['.github/workflows/language-releases.yml', 'release-queue/**']
+concurrency:
+  group: private-language-publication
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Inspect the private repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REPOSITORY" = xdlbx/algorithms
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+          gh release list --limit 100 --json tagName,isDraft
+      - name: Publish the verified queue
+        if: ${{ hashFiles('release-queue/manifest.json') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 release-queue/publish.py
