@@ -1,0 +1,8 @@
+[package]
+name="rank-raster-profile"
+version="0.1.0"
+edition="2021"
+publish=false
+description="Exact sparse phase-occupancy histograms for sorted integer timestamps"
+readme="README.md"
+repository="https://github.com/xdlbx/algorithms"
