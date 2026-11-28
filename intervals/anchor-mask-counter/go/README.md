@@ -9,6 +9,8 @@
 > [Dense difference array code](study/controls.go#L228) · [Timings](../../phase-window-counter/python/benchmarks/public-workloads/results/paired.csv) · [All eight settings](../../phase-window-counter/python/benchmarks/public-workloads/results/summary.csv)
 <!-- /performance-verdict -->
 
+For a batch processor with bursty arrivals, this function counts clock offsets that keep every fixed-width batch within capacity. [What problem does this solve?](../README.md#what-problem-does-this-solve)
+
 You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
 
 Discovers a short witness, then intersects its possible phases in a 64-bit word. Broad windows use scalar intersection and exclusion merging. The public function `Count(keys []uint64, width uint64, capacity int) uint64` reads an ascending slice and counts offsets in [0, width) for which each width-sized bin holds at most capacity keys. The caller supplies sorted input. Zero width and nonpositive capacity panic. Empty input returns width. The input is never mutated.

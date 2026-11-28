@@ -120,7 +120,8 @@ def sorting_guides(write):
                 + link(alg_page, "Fastest measured alternatives by language", f"{INDEX}#{leaf.name}") + " · "
                 + link(alg_page, "Paired timings", summary))
         apply(alg_page, with_verdict(alg_page.read_text(), body), write)
-        table = [f"## {name}", "", example + " " + link(INDEX, "CMU implementation", UPSTREAM), "",
+        table = [f"## {name}", "", example + " " + link(INDEX, "CMU implementation", UPSTREAM) + " · "
+                 + link(INDEX, "Practical problem and worked example", f"{alg_page}#what-problem-does-this-solve"), "",
                  "| Language and guide | Research sort | Fastest tested method | Fastest median |", "|---|---:|---|---:|"]
         for lang in LANG:
             if lang not in audit["entries"]:
@@ -182,7 +183,8 @@ def interval_sections():
         overview = re.sub(r"\]\(([^)]+)\)", lambda m: relocate(m, guide), "\n\n".join(paragraphs))
         ports = json.loads(path.read_text())["entries"]
         guides = " · ".join(link(INDEX, LANG[l], leaf / l / "README.md") for l in LANG if l in ports)
-        sections.append(f"## {guide.read_text().splitlines()[0][2:]}\n\n{overview}\n\nLanguage comparisons and tested alternatives · {guides}")
+        application = link(INDEX, "Practical problem and worked example", f"{guide}#what-problem-does-this-solve")
+        sections.append(f"## {guide.read_text().splitlines()[0][2:]}\n\n{overview}\n\n{application} · {guides}")
     return sections
 
 
@@ -195,7 +197,9 @@ def intersection_section():
     wins = [json.loads(r["fastest_counts"]) for r in results]
     if any(max(w, key=w.get) != "vector4" for w in wins):
         raise ValueError("The most frequent intersection winner has changed")
-    return (f"## Bracket Count\n\n**Research only.** On {results[0]['pairs']} pairs of sorted, distinct census posting lists, "
+    return (f"## Bracket Count\n\nA search interface displaying the number of items that pass two filters needs the exact "
+            "count of shared IDs. " + link(INDEX, "Filter example", str(ROOT / "sets/bracket-count/README.md") + "#what-problem-does-this-solve") +
+            f"\n\n**Research only.** On {results[0]['pairs']} pairs of sorted, distinct census posting lists, "
             f"Bracket Count took {ratios[0]:.2f}× and {ratios[1]:.2f}× the time of the fastest one-shot comparator at "
             f"the paired medians in two CPython workers on M1 Pro. Four-lane SIMD was fastest on {wins[0]['vector4']} "
             f"and {wins[1]['vector4']} pairs. With already-built Roaring bitmaps, use the separately measured "
@@ -214,7 +218,9 @@ def road_section():
     if any(set(c) != {"frontier", "fifo"} for c in leaders):
         raise ValueError("A new graph traversal led one or more source queries")
     ratios = [(Decimal(r["median_ratio"]) - 1) * 100 for r in rows]
-    return ("## Road Frontier Tiles\n\n**Research only.** For complete single-source hop distances on the "
+    return ("## Road Frontier Tiles\n\nA map editor can find the two-segment neighborhood of a junction by asking for the "
+            "minimum hop count to every vertex. " + link(INDEX, "Junction example", str(ROOT / "graphs/road-frontier-tiles/README.md") + "#what-problem-does-this-solve") +
+            "\n\n**Research only.** For complete single-source hop distances on the "
             f"Pennsylvania SNAP road network, tiling the level frontier took {ratios[0]:.1f}% and {ratios[1]:.1f}% "
             "more time at the paired medians. The ordinary level frontier or FIFO queue led every source in both "
             "workers. The experiment included the dense distance-vector output from GAPBS and SuiteSparse/LAGraph. "
@@ -230,16 +236,16 @@ def main():
     sorts = sorting_guides(args.write)
     preface = f"""# Which algorithm was fastest?
 
-The only qualified releases are Rust Rank Raster Profile for 60-second taxi bins and C++ Rank Raster Profile for 300-second yellow-taxi bins, both measured on Apple M1 Pro. Each study below names the fastest implementation measured for a specific input, caller representation and machine. A passing test or a published paper establishes a different fact from a measured speed advantage. [Released implementations and transfer results](../../../../README.md#released-implementations)
+An event dashboard can give a different busiest-minute count when the minute starts a few seconds later. Rank Raster Profile counts how many clock alignments give each peak. The only qualified releases are Rust for 60-second bins and C++ for 300-second bins on the documented Apple M1 Pro taxi samples. Those samples supply recorded event times to test the computation. The comparisons below name the fastest implementation for each measured input, representation and machine. [Released implementations, worked example and transfer results](../../../../README.md#released-implementations)
 
 ### Sorting integers
 
-All five research sorters lost to established methods on the measured public benchmarks. The tables give median milliseconds for **one million unsigned keys** drawn uniformly from 0 to 999,999. We timed each ordinary public entry point, including any conversion and result writeback. The common PBBS study used five rounds per method on the same Apple M1 Pro. C# comes from a separate .NET 10 JIT study with three rounds on discovery worker A. Compare implementations within a row. The C++ paragraphs also give the official small benchmark of **ten million** keys. [CMU workload definition]({PBBS_SPEC}) · {link(INDEX, "Raw PBBS tables and method order", PBBS / "results")} · {link(INDEX, "All .NET inputs and workers", NET / "results")}
+The structured cases ask whether an application can order keys cheaply when their source already spaces them out, such as readings taken on a schedule or offsets from consecutive file blocks. All five research sorters lost to established methods on the measured public benchmarks. The tables give median milliseconds for **one million unsigned keys** drawn uniformly from 0 to 999,999. We timed each ordinary public entry point, including any conversion and result writeback. The common PBBS study used five rounds per method on the same Apple M1 Pro. C# comes from a separate .NET 10 JIT study with three rounds on discovery worker A. Compare implementations within a row. The C++ paragraphs also give the official small benchmark of **ten million** keys. [CMU workload definition]({PBBS_SPEC}) · {link(INDEX, "Raw PBBS tables and method order", PBBS / "results")} · {link(INDEX, "All .NET inputs and workers", NET / "results")}
 
 For the Ruby Array used here, the fastest call was the built-in `sort!`. For a Python list of these same bounded integers, the fastest method counted occurrences with NumPy and wrote the sorted values back to the list. The Java, Rust, Go, JavaScript and Swift counting controls allocate a counter for each possible key and use the generator's known bound. Applying them to sparse 64-bit keys would require a different space budget or a fallback. [Ruby Array#sort!]({RUBY}) · [NumPy bincount]({NUMPY}) · [Counting sort]({COUNTING}) · [CMU radix implementation]({UPSTREAM})
 """
     sections = [preface.rstrip(), *sorts.values(),
-                "### Counting and profiling time intervals\n\nInterval methods return different results from sorting. The controls linked below compute the same output as the research port on the stated data. Several are short implementations in the benchmark harness, available to inspect alongside the measured results.",
+                "### Counting and profiling time intervals\n\nA capacity audit can ask how many clock alignments kept every batch within a fixed limit. A dashboard comparing several possible limits can use the full distribution of peaks. Each alternative below computes the same answer as the study it accompanies.",
                 *interval_sections(), intersection_section(), road_section()]
     apply(INDEX, "\n\n".join(sections) + "\n", args.write)
     print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and two discovery pilots.")

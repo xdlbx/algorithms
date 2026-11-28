@@ -9,6 +9,8 @@
 > [Bitset counter code](baselines.py#L50) · [Timings](benchmarks/public-workloads/results/paired.csv) · [All eight settings](benchmarks/public-workloads/results/summary.csv)
 <!-- /performance-verdict -->
 
+For a meter report with a per-bin cap, this function counts how many clock offsets work across all recorded readings. [What problem does this solve?](../README.md#what-problem-does-this-solve)
+
 You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
 
 [Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf)

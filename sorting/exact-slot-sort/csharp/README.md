@@ -7,6 +7,8 @@
 > **Research only. This implementation was slower on the public benchmark.** For one million uniform PBBS keys on .NET 10 JIT, discovery worker A, Exact Slot Sort took **61.51 ms**. The fastest method tested was 11-bit LSD radix sort at **4.39 ms**. The three .NET modes won 11 of 12 comparisons on constructed jittered slots and 0 of 72 on public inputs. [Tested implementation](benchmarks/Controls.cs) · [Measured times](benchmarks/results/primary.csv)
 <!-- /performance-verdict -->
 
+For a parallel file comparison, `ExactSlotSort.SortWithRoute(keys)` can put the first differing byte of each consecutive aligned block back in file order. The offsets `[27, 3, 17, 12]` occupy four different 8-byte blocks and sort to `[3, 12, 17, 27]` by direct placement. [Why one offset per block helps](../README.md#what-problem-does-this-solve)
+
 You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
 
 ## Overview and API

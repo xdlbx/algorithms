@@ -1,5 +1,7 @@
 # Rank Raster native benchmark
 
+For a report built from pickup times, the complete result counts all clock origins giving each peak. With 300-second bins, pickups at 299, 300 and 301 seconds give peak two at two origins and peak three at 298 origins. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 The safety-checked public C++ entry point met the elapsed-time criterion on the 300-second NYC taxi workload. The 60-, 900- and 3,600-second widths each missed at least one required comparison across three studies. The Java version lost those claims after the histogram controls were strengthened. These measurements concern exact peak-load profiles on compact, sorted integer clocks on an Apple M1 Pro.
 
 Each call starts with a plain array of 32,768 taxi pickup timestamps on one date. It returns the number of integer clock origins attaining each maximum reporting-bin occupancy. Times include constructing the work arrays, returning the entire sparse profile and checking that result. No index is reused between calls. All 64 dated queries exercised the dense rank route. [Clock spans and route checks](real-routes.csv) · [Public input derivation and independent profile checks](../corpus/)

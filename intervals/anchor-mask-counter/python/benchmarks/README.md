@@ -1,5 +1,7 @@
 # Anchor Mask Counter benchmarks
 
+Think of a one-second batch with a limit on admitted events. The returned integer counts the clock offsets that satisfy the limit for the entire trace. [Worked example and interpretation](../../README.md#what-problem-does-this-solve)
+
 Four language implementations count valid phases of the same integer grid on pre-sorted input. Each measured fixture supplies the same coordinates, width and capacity to the candidate and every eligible comparison method. The primary suite contains 28 workload cells and 112 language/cell combinations. A held-out suite isolates a short witness with 32 surviving positions. [Primary comparisons](comparison.csv) · [Every primary baseline](summary.csv) · [Head-to-head with Phase Window Counter](versus-phase-window.csv) · [Interior-hole experiment](interior-holes/README.md) · [Exploratory discovery pilot](discovery-pilot/README.md)
 
 ## Measured outcomes

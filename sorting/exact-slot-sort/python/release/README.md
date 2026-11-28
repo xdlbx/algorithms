@@ -18,6 +18,8 @@ During private research, language releases could be withdrawn and later requalif
 
 ## Release evidence
 
+Describe the decision the measured call supports. For example, a monitoring engineer can check whether the same burst of events crosses a threshold under different choices of minute boundary. Recorded pickup times exercise that computation at two densities. The published measurements cover the time to produce the peak distribution for the stated inputs and hardware. [Clock-boundary example](../../../../intervals/rank-raster-profile/#what-problem-does-this-solve)
+
 An external public benchmark is required for every release, including previously published packages. A qualifying algorithm must demonstrate at least a 10% median elapsed-time reduction against the fastest applicable same-contract control on a named public workload, with every paired confirmation favoring the candidate in the claimed mode. Record the upstream version and workload, verify the complete output, and distinguish independent inputs from repeated timings on a fixed public input. Published benchmark rules govern official scores. A port replay reports its own API timings. Controlled experiments, proofs and correctness tests remain available as research evidence.
 
 When a new control or public benchmark overturns an earlier qualification, the current manifest and decision guide record the outcome. With zero eligible entries the unfiltered verifier, builder, and consumer check select zero packages for a new release. Previously published versions remain available. Language-only filters may also return zero. An explicitly requested algorithm-language pair must qualify. An exact-asset verification rejects any stale ZIP in an otherwise empty build directory.

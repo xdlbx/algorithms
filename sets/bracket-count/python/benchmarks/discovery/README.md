@@ -1,5 +1,7 @@
 # Census-income discovery results
 
+A posting list holds sorted document IDs satisfying one filter. The scalar answer is the exact number of IDs satisfying both filters. Prepared and one-shot callers start with different input representations in this study. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 **Bracket Count missed the preregistered screen.** Against the fastest of ten one-shot alternatives on each pair, its median time ratio was 1.539 in worker A and 1.597 in worker B. Neither worker won any of the eight filename groups. Across 199 adjacent pairs, only two triggered the density certificate, four clipped to an empty input and 193 used the fallback. The pilot closed after this census panel. The weather confirmation archive was never fetched or inspected. [Frozen plan](PLAN.md) · [Per-pair answers and routes](results/fixtures.csv)
 
 | Fresh CPython worker | Median candidate time | Median fastest-control time | Median paired ratio | Strict pair wins | Strict group wins | Oracle-checked calls |

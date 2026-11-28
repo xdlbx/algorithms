@@ -1,6 +1,6 @@
 # Research queue ranking
 
-This program decides which research question to try next. It keeps an active experiment in place until someone records its outcome or explicitly changes its stage. When there is no active experiment, it selects the highest-ranked ready candidate. The live queue shows the current selection, primary sources, proposed experiments and completed studies. [Research queue](../../RESEARCH_QUEUE.md) · [Candidate ledger](candidates.json) · [Python implementation](python/rank.py)
+This program helps a research team choose which experiment to run when it has time for one. For example, retrieving a few lines from a compressed archive could save an on-call engineer a long wait during an incident. Selecting exact percentiles could help a traffic analyst summarize a large hourly file. The team writes down each application, estimates impact and likelihood, and chooses a test. An active experiment keeps its place across runs. [Research queue](../../RESEARCH_QUEUE.md) · [Candidate ledger](candidates.json) · [Python implementation](python/rank.py)
 
 ## Run it
 
@@ -30,18 +30,19 @@ Sort ready candidates by higher score, then lower effort, then higher likelihood
 
 ## Updating and claiming work
 
-1. Review demand, competing implementations, available data and effort when adding a candidate or when new evidence changes an estimate. Cite the primary sources and explain the ratings in the rationale. Record the review date and reason in the Git commit or an optional ledger field such as `reviewed_on`.
+1. Write the `application` in ordinary language. Name the person doing the work, the input they have, the answer they need and what they can do with it. In the experiment write-up, give a small input with an exact expected answer and explain what the proposed benchmark represents. Put an anchor such as `<a name="indexed-log-windows"></a>` above the write-up, using the candidate ID, so the ranked entry links directly to it. Review demand, competitors, available data and effort. Cite primary sources, explain the ratings and record the review date and reason in Git or the ledger.
 2. To claim work, start from the current shared Git revision and run `--next`. An `active` result identifies the existing work. For a `ready` result, change that candidate to `active` and record the claimant and date in the same change. Refresh the display, run `--check` and commit both files. Begin the experiment once the claim is on the shared branch. Concurrent claimants use a normal fast-forward update. If another claim lands first, read the new shared ledger and rerun `--next`.
 3. Record the experiment’s result, including a loss, with its dated evidence. Change it to `closed` when complete or `blocked` when a dependency prevents work. Restore a blocked item to `ready` through an explicit review. Keep closed records and their IDs. Give a materially revised experiment a new ID and a link to the prior decision. Refresh the display after every edit. [Completed studies](../../RESEARCH_QUEUE.md#completed-studies) · [Versioned ledger history](https://github.com/xdlbx/algorithms/commits/main/prioritization/research-queue/candidates.json)
 
 ## Ledger format
 
-The root JSON object contains a `candidates` array. Each candidate supplies these fields. Additional metadata can record ownership, dates, outcome links and follow-up relationships.
+The repository ledger has `schema_version: 2` and a `candidates` array. Each candidate supplies these fields. Additional metadata can record ownership, dates, outcome links and follow-up relationships. Older ledgers without a version or application field still work with the original ranking and display.
 
 | Field | Meaning |
 | --- | --- |
 | `id` | Unique, permanent lowercase ASCII slug, with letters, digits and single hyphens between words. |
 | `title`, `category` | Nonempty, printable single-line strings. Any research category is eligible. |
+| `application` | A short, plain-language account of who needs the result and why. Version 2 requires it at every stage and shows it alongside the ranked proposal. |
 | `stage` | `active`, `ready`, `blocked` or `closed`. At most one candidate may be active. Only ready candidates appear in the ranked table. |
 | `reach`, `depth`, `likelihood`, `effort` | Four integer ratings, each from 1 through 5. |
 | `evidence` | A nonempty list of distinct, absolute HTTP or HTTPS URLs for primary evidence. Use percent-encoded URLs and internationalized domain names in their ASCII form. |

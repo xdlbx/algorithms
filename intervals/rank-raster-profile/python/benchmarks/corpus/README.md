@@ -1,5 +1,7 @@
 # Rank Raster independent taxi fixtures
 
+These records supply observed pickup seconds for a report whose clock origin can shift. A profile counts the origins giving each busiest-bin count on that date’s selected trips. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 The April and November 2019 yellow taxi trip archives provide disjoint examples of recorded pickup times. The study defines its own grid-alignment reporting question. The corpus contains 16 complete 32,768-event days and 64 checked queries. The same daily input is used for four widths, preserving simultaneous pickups. [Frozen plan and split](PLAN.md) · [Input digests](fixtures/manifest.csv) · [All exact profiles](fixtures/answers.csv) · [Source digests](sources.csv)
 
 ## Provenance and reuse

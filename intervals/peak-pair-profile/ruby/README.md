@@ -9,6 +9,8 @@
 > [Compiled controls and Ruby boundary](benchmarks/native-challenge/bridge.cpp) · [Timings](benchmarks/native-challenge/worker-1.csv) · [All four medians](benchmarks/native-challenge/README.md)
 <!-- /performance-verdict -->
 
+For a reporting dashboard, each returned pair gives a busiest-bin count and the number of clock offsets that produced it in the observed data. [What problem does this solve?](../README.md#what-problem-does-this-solve)
+
 You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
 
 [Algorithm guide](../README.md) · [Paper](../Peak-Pair-Profile.pdf)

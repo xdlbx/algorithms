@@ -7,9 +7,17 @@
 > **Research only. Established sorts were faster on the public benchmarks.** At CMU PBBS's official small size of 10 million uniform keys, Twin-Bucket Sort in C++ took 636.22 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](../exact-slot-sort/python/release/alternatives.md#twin-bucket-sort) · [Paired timings](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
+## What problem does this solve?
+
+An audio analyst might keep the sample position of the loudest point in each frame of a clip. A trimmed clip can start partway through a power-of-two frame on the recording’s original timeline. If parallel workers return peak positions in completion order, sorting the positions puts the selected peaks back into playback order.
+
+Take six 8-sample frames starting at sample 4. Each has one peak. The shuffled positions `[42, 14, 30, 10, 46, 24]` form three pairs on the sorter’s unshifted 8-sample grid. The pairs are 10 and 14, 24 and 30, and 42 and 46. Sorting each pair gives `[10, 14, 24, 30, 42, 46]`. Any number of buckets may hold pairs. A third key in one bucket triggers fallback.
+
+The generated `half_shift` fixture shifts a synthetic power-of-two grid by half a frame. The public PBBS distributions exercise general integer keys without that frame structure. [Fixture generator](../exact-slot-sort/python/benchmarks/fixtures/generate.py) · [Public PBBS results](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/)
+
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-Removing the global collision budget on a compact binary grid. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
+This is a sorting algorithm for unsigned 64-bit keys in memory. The scalar API reorders the caller’s keys in place and reports which route ran.
 
 [Paper](Twin-Bucket-Sort.pdf) · [Lean proof](TwinBucketSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

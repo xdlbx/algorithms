@@ -9,6 +9,8 @@
 > [Dense difference array code](../../phase-window-counter/rust/src/bin/bench.rs#L56) · [Timings](../../phase-window-counter/python/benchmarks/public-workloads/results/paired.csv) · [All eight settings](../../phase-window-counter/python/benchmarks/public-workloads/results/summary.csv)
 <!-- /performance-verdict -->
 
+For a batch processor with bursty arrivals, this function counts clock offsets that keep every fixed-width batch within capacity. [What problem does this solve?](../README.md#what-problem-does-this-solve)
+
 You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
 
 [Algorithm guide](../README.md) · [Research paper](../Anchor-Mask-Counter.pdf)

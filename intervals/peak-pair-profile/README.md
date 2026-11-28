@@ -11,7 +11,13 @@
 
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-A time-grid report depends on where the clock starts. Given sorted events and a positive integer width, what is the distribution of the busiest bin as the origin visits every residue? A single profile answers all capacity thresholds.
+## What problem does this solve?
+
+A reporting analyst wants to know whether a burst looks large because of where a clock boundary falls. For a width of `w` ticks and each offset from 0 through `w−1`, shift all boundaries together. Partition the observed events into consecutive, nonoverlapping bins and find the largest count. Return pairs `(peak count, number of offsets)`. One profile lets the analyst check several capacity limits.
+
+For pickups at seconds `[59, 60, 61]` and 60-second bins, the profile is `[(2, 2), (3, 58)]`. Offsets 0 and 1 split the pickups across two minutes, whose busiest minute has two pickups. Each of the other 58 offsets puts all three together. A report tied to wall-clock minutes uses only offset 0. A rolling-window maximum gives the largest count of three but omits how often a reporting grid produces it.
+
+The benchmark reuses recorded pickup times and Google cluster job submissions to measure this historical calculation. For taxis the inputs are timestamps from sampled trips, with simultaneous pickups retained. Forecasting future demand would require additional data and a predictive model. [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Workload definitions](python/benchmarks/corpus/)
 
 [Paper](Peak-Pair-Profile.pdf) · [Lean proof](PeakPairProfile.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

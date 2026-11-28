@@ -11,7 +11,13 @@
 
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-When many sorted events share integer timestamps, can we compute the busiest-bin distribution for every possible clock alignment faster than a tuned frequency histogram?
+## What problem does this solve?
+
+A dashboard analyst comparing traffic bursts across days can ask how much a reported peak changes when the reporting minute starts a second earlier or later. Give the algorithm sorted integer event timestamps and a bin width. For a width of `w` ticks, it tries offsets 0 through `w−1`. At each offset it shifts every boundary together, finds the busiest nonoverlapping bin, and counts that offset toward the corresponding peak. A timestamp on a boundary belongs to the bin starting there.
+
+With pickups at seconds `[59, 60, 61]` and width 60, the output is `[(2, 2), (3, 58)]`. At offset 0, second 59 falls in `[0, 60)` and the other two in `[60, 120)`. Offset 1 also splits the three. The other 58 offsets keep them together. Thus a capacity of two works for exactly two alignments. A fixed wall-clock report uses just offset 0. Scanning rolling 60-second windows gives a maximum of three but omits the alignment counts.
+
+The NYC study applies this calculation to recorded pickup times. It measures completed samples of 32,768 yellow-taxi pickups per date and separately tests 4,096 green-taxi pickups per date at lower event density. Pickup timestamps may repeat within the same second. Those details affect the cost of scanning a dense timeline. The returned counts describe the recorded sample. Forecasting future ridership is a separate task. [TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Yellow-taxi samples](python/benchmarks/corpus/) · [Green-taxi samples](python/benchmarks/green-taxi-transfer/)
 
 [Paper](Rank-Raster-Profile.pdf) · [Lean proof](RankRasterProfile.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

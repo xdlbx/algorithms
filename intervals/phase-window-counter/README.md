@@ -11,7 +11,13 @@
 
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-Given sorted unsigned 64-bit keys, a width w ≥ 1 and a cap c ≥ 1, count the offsets p in 0 through w−1 for which every width-w bucket holds at most c keys. This can be used to test whether an existing time grid or spatial partition can be shifted to meet a capacity limit.
+## What problem does this solve?
+
+A meter-data engineer assembling one-minute reports may need every reporting bin to contain at most one reading. If the report can start at any integer second, how many choices satisfy that cap across the whole sample? Supply sorted timestamps, a bin width and a capacity. The result is one count of eligible clock offsets.
+
+Suppose three readings arrived at seconds `[58, 61, 122]`. For width 60 and capacity one, `count([58, 61, 122], 60, 1) = 3`. Boundaries at seconds 59, 60 or 61 separate the first two readings. Those correspond to offsets 59, 0 and 1 modulo 60. At offset 2, the bin `[2, 62)` contains both readings and exceeds capacity. Every bin includes its left boundary and excludes its right.
+
+The meter benchmark uses actual timestamps from a household electricity dataset sampled once a minute. The reporting cap is a question imposed by this study. [UCI dataset](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption) · [Public benchmark](python/benchmarks/public-workloads/)
 
 [Paper](Phase-Window-Counter.pdf) · [Lean proof](PhaseWindowCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

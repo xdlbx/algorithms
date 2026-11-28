@@ -6,7 +6,11 @@ Use these benchmarks to choose how to sort bounded integers, find peak event cou
 
 ## Released implementations
 
-**Rank Raster Profile** shifts a time grid across sorted events and counts how often each peak occurs. We compared it with the fastest independent implementation for each date on Apple M1 Pro. The New York City workloads used 32,768 yellow-taxi pickups or 4,096 green-taxi pickups per date.
+**Would a burst alert fire if the reporting minute started a few seconds later?** Suppose three pickups occur at 12:00:59, 12:01:00 and 12:01:01. A dashboard using ordinary clock minutes reports a busiest minute of two pickups. Start each minute at 30 seconds past the minute and all three land together. An alert set to fire above two would give a different answer for the same events.
+
+**Rank Raster Profile** tells you how sensitive that peak is to the clock boundary. In this example, 2 of the 60 possible whole-second alignments give a peak of two and the other 58 give a peak of three. A monitoring engineer could run the same check on recorded server requests before choosing an alert threshold. [Worked example and algorithm](intervals/rank-raster-profile/#what-problem-does-this-solve)
+
+**Why yellow and green taxis?** The New York City Taxi and Limousine Commission publishes pickup times for both services. We used just the timestamps, taking 32,768 pickups per date from the yellow records and 4,096 from the green records to see how the implementations handled a sparser sample. The table reports time to compute the profile against the fastest independent implementation we measured for each date on Apple M1 Pro. [NYC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Yellow-taxi sampling](intervals/rank-raster-profile/python/benchmarks/corpus/) · [Green-taxi sampling](intervals/rank-raster-profile/python/benchmarks/green-taxi-transfer/)
 
 | Release and bin width | Change in median time |
 |:---|:---|
@@ -30,13 +34,13 @@ For sorted timestamps, the position of the last event at a given second gives th
 
 ## Research by problem
 
-The queue ranks new problems and follow-up experiments by reach, cost of the bottleneck, and evidence of a possible win. The public ledger records the candidate, its strongest known alternative, the proposed independent workload, and why the next test ranks first. [Research queue and ranking](RESEARCH_QUEUE.md)
+The research queue starts with the job someone needs to do. An on-call engineer might need 32 lines around an error in a compressed log. A weather analyst might need the last station reading available when a wind sample was taken. Each proposal describes who needs the answer, what they receive, and which existing method an improvement would have to beat. [Explore the proposed applications in priority order](RESEARCH_QUEUE.md)
 
 As of November 28, 2026, **ten full studies cover 60 algorithm–language implementations, with two independently versioned releases from one algorithm**. Two additional discovery studies tested sorted sets and graph traversal. Each study includes a paper, a Lean correctness proof, runnable implementations, tests, and performance results.
 
 ### How do I find peak event counts when time-window boundaries shift?
 
-For a stream of sorted timestamps, use a peak profile to see how the busiest bin changes as the clock alignment moves. For a yes-or-no capacity limit, an interval counter counts how many alignments fit. The fastest code depends on the bin width and the caller’s representation.
+An engineer sizing a batch processor may need the full range of peak loads or may already know the processor can accept two events per batch. A peak profile gives the distribution of busiest-batch sizes. A capacity counter answers the narrower question “How many choices of the clock boundary would have kept every batch at or below two?” In the three-pickup example above, that count is two.
 
 A direct Ruby C extension reduced the cost of calling Rank Raster on packed timestamps. With YJIT, the extension used **16.9–21.2% less median time** than Fiddle calling the same kernel. An eight-stream frequency histogram brought the algorithm’s advantage down to **1.9–6.2%**. Rank Raster won 25 of 32 comparisons and missed the Ruby release rule. [Ruby study, chart and local research gem](intervals/rank-raster-profile/ruby/benchmarks/packed-60/)
 
@@ -51,6 +55,8 @@ In the latest Python study, PyPy's JIT let pure-Python Rank Raster beat the orig
 | [Cadence Fold Counter](intervals/cadence-fold-counter/) | The number of feasible alignments after compressing overlapping capacity constraints. |
 
 ### Which sort is fastest for an array of unsigned integers?
+
+A meter can take readings on a schedule even when its files arrive out of order. Sorting the timestamp keys recovers their chronology. A file comparison tool faces a similar ordering problem when workers report byte offsets in different blocks. The five studies explore regular spacing, two keys landing in one slot and missing observations. Public integer benchmarks also test what happens when keys have no such pattern. [Meter example](sorting/mean-width-pair-sort/#what-problem-does-this-solve) · [File-offset example](sorting/exact-slot-sort/#what-problem-does-this-solve)
 
 For ten million uniform 64-bit keys restricted to the known PBBS range, the one-worker CMU radix sort took **50.68 ms** including result writeback. The five C++ research sorts took **633.64–647.19 ms**. The same benchmark identifies when a counting sort, a NumPy histogram, or Ruby’s in-place sort was faster in its own language. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Integer sorting benchmark and measurements](sorting/exact-slot-sort/python/benchmarks/public-workloads/pbbs/)
 
@@ -68,9 +74,13 @@ The five sorting studies prove guarantees for structured unsigned integer inputs
 
 ### How do I count IDs shared by two sorted lists?
 
+A catalog can show how many products satisfy both “in stock” and “blue.” Each filter supplies a sorted list of product IDs. The overlap is the number the shopper sees. A related queue proposal asks only whether at least eight products remain, which could let the search stop sooner. [Threshold-query proposal](RESEARCH_QUEUE.md#threshold-postings)
+
 For a one-time intersection of two packed arrays of distinct 32-bit IDs on Apple M1 Pro, native four-lane SIMD was the fastest tested method on 119 of 199 census posting-list pairs in one Python worker and 120 in another. Bracket Count took **54–60% more time** at the median paired comparison. When the inputs were already Roaring bitmaps, PyRoaring's `intersection_cardinality` beat Bracket Count on 198 of 199 pairs in both workers. The study stopped after discovery. [Bracket Count results](sets/bracket-count/python/benchmarks/discovery/) · [Tested native intersection algorithms](sets/bracket-count/python/benchmarks/discovery/counts.cpp) · [PyRoaring cardinality API](https://pyroaringbitmap.readthedocs.io/en/latest/)
 
 ### Which breadth-first search is fastest for road-network hop distances?
+
+A map editor checking a road extract can start at one junction, inspect all junctions within two road segments and flag any disconnected ones. Breadth-first search gives the minimum number of segments to each junction. Estimating a driver's arrival time would also require travel-time information. [Road graph and worked example](graphs/road-frontier-tiles/#what-problem-does-this-solve)
 
 On the complete Pennsylvania road graph from Stanford SNAP, a simple level frontier or FIFO queue produced the fastest single-threaded C++ distance vector at every tested source. Grouping vertices into tiles took **35.9–37.5% more time** at the paired median in two workers. GAPBS and SuiteSparse/LAGraph were also measured. All 384 results matched an independently checked distance vector. [C++ BFS methods and timings](graphs/road-frontier-tiles/cpp/discovery/) · [Tested queue and frontier implementations](graphs/road-frontier-tiles/cpp/discovery/traversal.hpp) · [Stanford road-network dataset](https://snap.stanford.edu/data/roadNet-PA.html)
 

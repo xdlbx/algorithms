@@ -1,5 +1,7 @@
 # Pennsylvania BFS discovery
 
+The output assigns a minimum road-segment count to every vertex from one source, including zero for the source and −1 for each unreachable vertex. Each road segment costs one hop. [Worked example and interpretation](../../README.md#what-problem-does-this-solve)
+
 **Road Frontier Tiles missed the speed criterion on every source.** On eight preregistered roots from the Pennsylvania road network, 256-ID tiling took 35.9% and 37.5% longer than the fastest single-threaded alternative by median paired elapsed time in two fresh processes. The ordinary two-vector frontier won 13 of the 16 worker–root comparisons; FIFO won the other three. No California graph data were downloaded or measured. [Frozen plan](PLAN.md) · [Individual source results](results/pairs.csv)
 
 | Single-thread outcome | Worker A | Worker B |

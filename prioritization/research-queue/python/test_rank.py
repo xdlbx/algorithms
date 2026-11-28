@@ -89,6 +89,22 @@ class RankingTests(unittest.TestCase):
         self.assertTrue(rank.valid_url(url))
         self.assertEqual(rank.source_link(1, url), "[1](https://[2001:db8::1]/one%28two%29?topic=a%7Cb)")
 
+    def test_applications_follow_priority_and_stage_and_escape_prose(self):
+        rows = [
+            candidate("later", title="Second", depth=1, application="Later use."),
+            candidate("first", title="First", application="Read <raw> lines | preserve spaces."),
+            candidate("active", stage="active", application="Current use."),
+            candidate("hold", stage="blocked", application="Blocked use."),
+            candidate("done", stage="closed", application="Completed use."),
+        ]
+        display = rank.render(rows, {"first", "active"})
+        self.assertLess(display.index("Current use."), display.index("1. **[First](#first)"))
+        self.assertLess(display.index("Read &lt;raw&gt; lines \\| preserve spaces."), display.index("2. **Second"))
+        self.assertLess(display.index("Later use."), display.index("| Ready rank"))
+        self.assertIn("(closed). Completed use.", display)
+        self.assertIn("(blocked). Blocked use.", display)
+        self.assertNotIn("(#later)", display)
+
     def test_invalid_or_ambiguous_marker_spans(self):
         for page in ("", rank.START, rank.END, rank.END + "\n" + rank.START,
                      rank.START + "\n" + rank.START + "\n" + rank.END,
@@ -184,6 +200,30 @@ class LedgerAndCliTests(unittest.TestCase):
         with self.assertRaises(rank.QueueError):
             rank.write_display(self.page, b"outdated content", b"derived content")
         self.assertEqual(self.page.read_bytes(), b"outside edit")
+
+    def test_version_two_requires_an_application_and_old_ledgers_still_rank(self):
+        for stage in rank.STAGES:
+            row = record(stage=stage)
+            for value in (None, "", "  ", "two\nlines", 1):
+                with self.subTest(stage=stage, value=value):
+                    data = dict(row) if value is None else dict(row, application=value)
+                    self.ledger.write_text(json.dumps({"schema_version": 2, "candidates": [data]}))
+                    self.assertEqual(self.cli("--next")[0], 2)
+        for version in (0, 3, True, "2", 2.0):
+            self.ledger.write_text(json.dumps({"schema_version": version, "candidates": []}))
+            self.assertEqual(self.cli("--next")[0], 2)
+        # An unversioned ledger may already use this name for unrelated extra metadata.
+        self.store(record(application={"project": 7}))
+        self.assertEqual(self.cli("--next")[0], 0)
+        self.assertNotIn("<details>", rank.render(rank.read_ledger(self.ledger)))
+
+    def test_version_two_links_to_existing_details_and_preserves_crlf(self):
+        ledger = {"schema_version": 2, "candidates": [record(application="A reader needs a count.")]}
+        self.ledger.write_text(json.dumps(ledger))
+        self.page.write_bytes((rank.START + "\r\n" + rank.END + '\r\n<a name="base"></a>\r\n').encode())
+        self.assertEqual(self.cli("--write")[0], 0)
+        self.assertIn(b"[Count posting-list matches](#base)", self.page.read_bytes())
+        self.assertEqual(self.cli("--check")[0], 0)
 
     def test_no_items_and_unwritable_display_inputs(self):
         self.store()

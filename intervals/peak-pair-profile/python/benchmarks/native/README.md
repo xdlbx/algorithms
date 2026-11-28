@@ -1,5 +1,7 @@
 # Peak pair profiles in C++ and Java
 
+The compared functions answer a reporting question for a fixed trace. Each result gives the peak events per bin and how many clock placements yield that peak. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 The native study computes the complete distribution of maximum bin occupancy as integer phase varies across one period. For input [0,1] and width 4, it returns (1,1) and (2,3): one phase separates the keys and three phases place them together. Every timed invocation returned its entire sparse profile in peak order.
 
 Rank Hit and the full aligned-bin pruning variant missed the material speed threshold on all six published-source settings in both languages. The strongest public result belonged to a control: a width-sized array of within-bin prefix counts directly evaluated every neighboring-bin profile on the New York City taxi dates. At 60 seconds, worker A's median candidate/fastest-other fractions were 0.514 and 0.478 in C++, and 0.385 and 0.353 in Java. Java's static histogram passed both workers at all three taxi widths; C++ passed at 60 and 300 seconds. Google cluster blocks changed the fastest method across groups. None of the native implementations passed the gate on any Google width.

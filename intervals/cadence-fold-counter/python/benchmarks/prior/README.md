@@ -1,5 +1,7 @@
 # Held-out event windows
 
+The ECG annotations, job submissions and meter readings supply real event times. Each query asks how many ways a fixed reporting clock can be aligned while keeping every bin within a given capacity. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 The plan identifies the source files, calendar splits, ECG subjects and cluster trace shards. The source and fixture manifests pin their SHA-256 digests. Regenerate the per-group coordinates with Python 3.11+, WFDB 4.3.0 and the documented source archives. The original raw event archives and extracted binary payloads are generated locally.
 
 ```sh

@@ -1,5 +1,7 @@
 # Interval capacity on recorded meter and earthquake events
 
+These recorded timestamps model a report with a flexible clock alignment and a fixed limit on events per bin. Each result counts how many uniform grids meet that limit over the sample. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 Neither Phase Window Counter nor Anchor Mask Counter passed the external performance rule on these recordings. The five languages, two algorithms and eight source/width/capacity settings give 80 decisions. Every measured method returned the correct answer. Java Anchor, the entry supported by a previously confirmed synthetic warm-JVM workload, missed one discovery month on its most promising recorded workload. [Full decisions](results/summary.csv) · [Per-month comparisons](results/paired.csv) · [Pre-timing protocol](PLAN.md)
 
 ## Recorded inputs

@@ -7,9 +7,17 @@
 > **Research only. Established sorts were faster on the public benchmarks.** At CMU PBBS's official small size of 10 million uniform keys, Any-Spacing Pair Sort in C++ took 647.19 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](../exact-slot-sort/python/release/alternatives.md#any-spacing-pair-sort) · [Paired timings](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
+## What problem does this solve?
+
+A field team may take one soil sample in each five-metre section of a straight survey line. If several crews submit samples independently, their integer distances from the same starting point can arrive out of order. Sorting those distances gives the order of sample locations along the line. Five metres is an example of a section width that is not a power of two.
+
+Suppose five locations arrive as `[15, 8, 22, 0, 11]` metres. The sorter fits 4-metre buckets, sorts the pair 8 and 11, and emits `[0, 8, 11, 15, 22]`. Rounding the fitted width up to 8 would put 8, 11 and 15 together and overflow a two-key bucket. Rounding down makes room for this input at the cost of scanning more buckets.
+
+The generated `nondyadic_triple` fixture tests this type of overflow. The bounded range also lets a bitmap record which integer positions occur. A direct bitmap won all 18 fresh Java comparisons on this constructed family. [Bitmap comparison](../exact-slot-sort/python/benchmarks/strengthened-controls/) · [Fixture generator](../exact-slot-sort/python/benchmarks/fixtures/generate.py) · [Public PBBS results](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/)
+
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-A shift-only scatter guarantee for unknown integer spacing. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
+This is a sorting algorithm for unsigned 64-bit keys in memory. The scalar API reorders the caller’s keys in place and reports which route ran.
 
 [Paper](Any-Spacing-Pair-Sort.pdf) · [Lean proof](AnySpacingPairSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

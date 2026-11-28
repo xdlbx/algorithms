@@ -1,5 +1,7 @@
 # Rust performance on public New York taxi pickups
 
+For pickups at seconds 59, 60 and 61, shifting nonoverlapping 60-second bins produces a peak of two at two origins and three at the other 58. The measured Rust code computes the same distribution on recorded pickup samples. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 On 16 April and November 2019 dates, the frozen rank-overwrite implementation and its independently packaged replay both beat the fastest eligible independent method on **every measured 60-second worker/date**. In the frozen result the four worker/month medians of paired candidate-to-fastest time were 0.690–0.702. The packaged replay's largest such median was 0.697. Each subject returned the complete sparse distribution of peak bin occupancy across all integer phases. A 0.70 ratio indicates 30% lower elapsed time.
 
 | Width, seconds | Frozen wins / 32 | Packaged wins / 32 | Largest median ratio, frozen | Largest median ratio, packaged |

@@ -1,5 +1,7 @@
 # Green-taxi workload transfer on Apple M1 Pro
 
+The question is the same on green and yellow trips. For a completed sample of pickup seconds, how often does each busiest-bin count occur as every boundary shifts? Sampling 4,096 green pickups per date tests the cost on a lower-density timeline. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 The checked C++ 300-second function lost every one of 32 worker/date races on this lower-density corpus. The Rust 60-second function won all 32 against its independent rivals and won all 32 again after six more tuned histogram implementations were added. The methods process different widths in different languages, so these times do not compare C++ with Rust directly.
 
 | Port and width | Independent rivals | Wins | March A / B median ratio | September A / B median ratio |

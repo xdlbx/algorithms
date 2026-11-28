@@ -34,90 +34,97 @@ endobj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://snap.stanford.edu/data/roadNet-PA.html)
->> /Border [ 0 0 0 ] /Rect [ 54 570 142.825 581 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 54 504.4 142.825 515.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/results/pairs.csv)
->> /Border [ 0 0 0 ] /Rect [ 159.825 570 247.6895 581 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 159.825 504.4 247.6895 515.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 9 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/sbeamer/gapbs/blob/941462c7c42e786e4e006a9211b0576ef78d23f7/src/bfs.cc)
->> /Border [ 0 0 0 ] /Rect [ 54 414 193 425 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 54 355.4 193 366.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 10 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/sbeamer/gapbs/blob/941462c7c42e786e4e006a9211b0576ef78d23f7/src/bfs.cc)
->> /Border [ 0 0 0 ] /Rect [ 54 393 193 404 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 54 334.4 193 345.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 11 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/GraphBLAS/LAGraph/blob/7543de1f310371c540c23ff5da82705aa4e94ea0/src/algorithm/LAGr_BreadthFirstSearch.c)
->> /Border [ 0 0 0 ] /Rect [ 54 351 193 362 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 54 292.4 193 303.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 12 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/sbeamer/gapbs/blob/941462c7c42e786e4e006a9211b0576ef78d23f7/src/bfs.cc)
->> /Border [ 0 0 0 ] /Rect [ 54 331 157.9295 342 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 54 272.4 157.9295 283.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 13 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/GraphBLAS/LAGraph/blob/7543de1f310371c540c23ff5da82705aa4e94ea0/src/algorithm/LAGr_BreadthFirstSearch.c)
->> /Border [ 0 0 0 ] /Rect [ 174.9295 331 227.842 342 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 174.9295 272.4 227.842 283.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 14 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/results/methods.csv)
->> /Border [ 0 0 0 ] /Rect [ 244.842 331 319.4805 342 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 244.842 272.4 319.4805 283.4 ] /Subtype /Link /Type /Annot
 >>
 endobj
 15 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/PLAN.md)
->> /Border [ 0 0 0 ] /Rect [ 54 140.9 123.921 151.9 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 54 91.3 123.921 102.3 ] /Subtype /Link /Type /Annot
 >>
 endobj
 16 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/results/summary.csv)
->> /Border [ 0 0 0 ] /Rect [ 140.921 140.9 226.89 151.9 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 140.921 91.3 226.89 102.3 ] /Subtype /Link /Type /Annot
 >>
 endobj
 17 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://creativecommons.org/publicdomain/zero/1.0/)
->> /Border [ 0 0 0 ] /Rect [ 54 114.9 143.284 125.9 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 54 73.3 143.284 84.3 ] /Subtype /Link /Type /Annot
 >>
 endobj
 18 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://snap.stanford.edu/data/roadNet-PA.html)
->> /Border [ 0 0 0 ] /Rect [ 160.284 114.9 345.9325 125.9 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 160.284 73.3 345.9325 84.3 ] /Subtype /Link /Type /Annot
 >>
 endobj
 19 0 obj
 <<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms#reuse)
+>> /Border [ 0 0 0 ] /Rect [ 418.976 23 535 35 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
 /Annots [ 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 
-  17 0 R 18 0 R ] /Contents 33 0 R /MediaBox [ 0 0 612 792 ] /Parent 32 0 R /Resources <<
+  17 0 R 18 0 R 19 0 R ] /Contents 34 0 R /MediaBox [ 0 0 612 792 ] /Parent 33 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -125,72 +132,72 @@ endobj
 >> /Type /Page
 >>
 endobj
-20 0 obj
+21 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/traversal.hpp)
 >> /Border [ 0 0 0 ] /Rect [ 54 552 154.6145 563 ] /Subtype /Link /Type /Annot
 >>
 endobj
-21 0 obj
+22 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/blob/research/road-frontier-tiles/graphs/road-frontier-tiles/RoadFrontierTiles.lean)
 >> /Border [ 0 0 0 ] /Rect [ 54 404 139.969 415 ] /Subtype /Link /Type /Annot
 >>
 endobj
-22 0 obj
+23 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/verify_graph.py)
 >> /Border [ 0 0 0 ] /Rect [ 54 301 126.7685 312 ] /Subtype /Link /Type /Annot
 >>
 endobj
-23 0 obj
+24 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/results/independent-oracle.csv)
 >> /Border [ 0 0 0 ] /Rect [ 143.7685 301 196.1965 312 ] /Subtype /Link /Type /Annot
 >>
 endobj
-24 0 obj
+25 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/sbeamer/gapbs/blob/941462c7c42e786e4e006a9211b0576ef78d23f7/src/bfs.cc)
 >> /Border [ 0 0 0 ] /Rect [ 54 197.5 140.445 208.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-25 0 obj
+26 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/gap_source.py)
 >> /Border [ 0 0 0 ] /Rect [ 157.445 197.5 257.6175 208.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-26 0 obj
+27 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/lagraph.md)
 >> /Border [ 0 0 0 ] /Rect [ 274.6175 197.5 367.684 208.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-27 0 obj
+28 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery/README.md)
 >> /Border [ 0 0 0 ] /Rect [ 54 76.5 148.962 87.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-28 0 obj
+29 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery)
 >> /Border [ 0 0 0 ] /Rect [ 165.962 76.5 270.852 87.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-29 0 obj
+30 0 obj
 <<
-/Annots [ 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R ] /Contents 34 0 R /MediaBox [ 0 0 612 792 ] /Parent 32 0 R /Resources <<
+/Annots [ 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R ] /Contents 35 0 R /MediaBox [ 0 0 612 792 ] /Parent 33 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -198,30 +205,30 @@ endobj
 >> /Type /Page
 >>
 endobj
-30 0 obj
+31 0 obj
 <<
-/PageMode /UseNone /Pages 32 0 R /Type /Catalog
+/PageMode /UseNone /Pages 33 0 R /Type /Catalog
 >>
 endobj
-31 0 obj
+32 0 obj
 <<
 /Author (Algorithms research collection) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (unspecified) /Title (Road Frontier Tiles: a Pennsylvania road-network discovery study) /Trapped /False
 >>
 endobj
-32 0 obj
-<<
-/Count 2 /Kids [ 19 0 R 29 0 R ] /Type /Pages
->>
-endobj
 33 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3482
+/Count 2 /Kids [ 20 0 R 30 0 R ] /Type /Pages
 >>
-stream
-Gau0FgN)(-&q/A5i$DB07tQR:8`XGUZ7W8\S@)j@G:SaH&CN8pAP@+i.pp'I\.Ke8N[>[2W['GeS3Gcm`gr5#I[L)Il3KD^,gXaR@@US/&LOJ&QZ'sgb9L6:8VmUIOjU9&2)Gt?'S9.aA?%3>YER"BCrAHMP,+0>g6!bdhOhOZf*-FhT)\^Er-n24iq_@/^3orB\[_R`Mr4P#0)m&\:D*EO;:7KY$Qo^d1t*>k3MEN*\PRs"?:`%YoOUFbZ=i?Pn.I/XNdRJ3+0(d"O$c,jAgE^;CSjM[Dt*@pesq)h!fc5n$CthK\#bNl-2>bHb'N<oMnr*JH5sA_VS=HFDod^]<;!mf\SB,u-EXg5/bs?UDTk)0cfFa,dWCsu\1qLs_C*$bDhmj-RE#ZKR&]kPh]o8sFd4@(GJ"[_4LP/tKk:7l-hH&RGGai,]Cr,eS'"VQT$f?]Rhh!PLZ'HiMX$g)e^m2'<;f5=Tt^djcg/`i>ZK6hVE'`f1-s+7SBPd@L8i9%qILXMn<!U]1N`dOa'k?,"%B[$\Ji`"-K(>XR3j^enf#/"J.'2Gj'DTT__A8C3UNT=@B>s4JhI,bjMn:`@0A,'#.L7d#r7%]3H41?e_!P_&*TqPr:TkinnDmJ`dWZL!8ADL)FJ`F_5C(#Ptr(-DjI?=A]]@]f@=+Pl5lp^.8<I<U:q"6[Eo!p1S.\rc:nP71[Q[Qcu9;-X6h&bL5(Q%.f+"?*S"2skuW)]e#'Z^cd"oes(5j1Bk9\2@F[+??0!k--m__Hc`H89>rZt$gGY7H=K<gVfCjH)Aj]g.;"A5.L#Q]bnHoI"K1Lc\;d0IN9c_F&Y\_sZ4q.[!W_<Mi;O<funaH?V7l2U&7m5f>Z;0PXZi<Vd?V<"\Q_L=FmUmp*:o--ZBkqOn(S(VZ6,Hae3<epq`!R=q<44L@HVkFh'P]6_[4!)JRZNCB3Z!pIgl%V3ROV/a:G%HZTI-)$\`>5<bHq)Fpm'Wa(q;%DB>joniqm[E+QpJ=ip:H[XaFm,IE*%)3:OCcF:U`bg5Xu,%\Xu4$iX%%TfBMp&H&B!,1cg$$JUQt),L,S?KO)*N>&Q"qhn-M\=@Vn@oO_rXLNit!nL7Ca*LLe*Iprf)Y!VP(:<#2+:CMudipXS7;NPQq"i&k![K\*Nint*A+7MX=O91?UJ"#npd&\O"Xm5IV!_1<5RICg=f_k:3rlN23lHk+n;@R?2'?YT]Rc2rX,dr>5[qXrkj7PD6VeJVEku5_E=hdD,?r5pGZ>eCEE$Y7Qds?0)5CTB@1K0@maX<K(id]C5fOKlZA-AuW0`#a\V84S5WNCVF90?RfV*tE62;!U/1H!4GqiY-arr1p"3R+.@R)pX^-5H=Q[gP%%6GH&+`i8t\l9Ap*tT1.?X!HVHd^XRiN0/tdbCD_[#ZLqjEL%j[3W-Q/h%DB<l>cFJ?)u^LA%SM#L+&,FqE$2p]:1'i&MPMr`o/aI.<+rY4<7YSBX.m7e!k(&NPNW`Ij8=9?%6:Wdu2m_((0Gb*[d7LL`#I^&_UD$GS3&j&@R85R?#L'bCFCK'VJcRC3\RE;Be(Tg$qiI0m-B@!j5oEY4EV86Vf-UlD=+JZFhG,=#_UDT2ram)\+F/erXc&2KqYYaUZj)Aq9X]R^J,X@m\*bFS@3KR&&,&cCVPGl[>)Ol0FU)[-,R4qLuQ-Pe6NoCl`IAkWIm%?ocP6TSc%!j<*%OH;3,:W(YQds#F@Ui&ZS>Ieg8BqMBEH<s0TnN,uKQ"*>"T'e80)SpB$',mcX&`NkY7M<:lPuOR%8fq-EZk?rOa0jNc!3mgDC#DFj`4\YP2KGMri?Kj.E:o?&"A!@=T/\M8"a>'fa9"Snab58.*66"IIG>bIEM.=+kj)Z7f`?mTR<OH#_',CW5QKn7U;;_fUP49&%hoh1`.in>2Eh0c[`_%@SjM^eGQB&L@8f[0Q))^&)GNHVd23r'2+,,[qS3@B]2j]D]4VC6QBr`Z#G_lHO'-:hMRa6-JBJ9:6A-sFH5:(GM_5;D<ri\g:nLUm!t\+irB?+U#KMG30mXTEgdTi3^str4&Kn@;?M[46Xl,4W&S773ILsb8!M,c9.Mhb=&_06lb<1jYOT%<A^'$=OpJEIC5EC=Y.FJ^K]n)b@W/ll^5[qVSdjIO,b]qeO=K<b;o%q=Y\F_5G44,%fg!kN;8-&NYCL12Gc39?]#[KVFD0TleMJ>^%Stcg(6S;8JGta]Zo/tT:Gi\N$5V/$]D7mrV[.+FGViB<D@bQ&2bbkp-!D%%:T/HkSrk(>(<7HJ+%\3rT--D1(`-l24dmeE2d"cqgl5bCW;Ymcj@_SXt6RYpTHhW*^"pP:G5#R=>M%'\a)]sKq2EtU#8`0u"fX-4[.jD_gI5P&p[D.n\T/Vj$qrA5\j&E$F>JL_:(uUd95(tl0?fhhN6]0MU(&_PQ/kcW)]0cmr-7-giBbMQ)ZEhP=4fgEkQN0[8q`]o:YUDfQe"fBa4)IS,\GA`N!2MO>k)SLf/%D?I`A/9dB+lsY$DjkUd=#mcB@TWqX+A/`qcMk17Ss>8!C0ib&RTkUU4-/c$-)[q"UE9l++Q?m55]rT$1NmcpWh2/F_)qR#jX?gB):&hX2^4]@b]+]S=O",nBS1u39mKA1$%Uc[;_KQ9$*ike$^QnRFagn04_h@.HkZ]F1V+RTZEM4+';T#\ZI3kGVo*&?3,"rf@0W1"3>0t0=Nb8h`bifp3QUVD90,-iOZ#q4,/aGEN)U:mG3d;ednXl2Nti'B#gS8=Mm%.(n9igY?JT;TA!_F.!]NF0rJGAY2JnU1E(;aI"q?&ehiH<]^:;J-Q/^bBt)s.j@RtQS"]'uL:tLu^)kP3*I@e%k5r?-D=:$G[_o+3;Xch#MX+lCX+"XH/LL$JL5K!CXmnaWKTW<D"A;3_Xk)$Xec8oN@O!3raXi.jBOI0(c*4`$nGgYh?+dcLVXVF8>Bd`f796=U%A<^CaLcF7W!0\4drr[\GWSYiE8/_sImUt2D#Jct]T]i!bii/I0mF%&h.qPEhQ/pgd-uXooV$G`Y$2@dh:"K&2W'NSVK/^2Hqo5sl#0#G3V8/N<ODbVhM`K0VZeS!BPQa?Rg(bmlK4t[rqLH!5,!LeY0Fu%YC:ZP<i^5--8IHN__VY`Cl%QDmdQYHqq4IfCg*'HYt]576r*%e%&aY58+UHL?scs;%DInEW5e%V`PLVUU;Gi+<fjmeNu`KF)+N-Eli^54X1!T+`.nf;oVrcj(O?Y:GG&iZ0+faZ145J5G_:_;E*Ej^TEAZ+JIn=VE(;^plobQY&@`D#G#1_H4\YJ+he+WJ9=kuY,Im6S_&!/<n/=@TJ0R3.kr!+12KsZ9S6h[bK-p\,Gpi,!b?.NWFfHP?2AP<=0BDqMpk0]-dUY>XQ`8+DeQbg\-7eRs1]Kco?snU(WQDpRe#-.&F#QC?_cZL8N6DgEW)q-E8aUdK/4L?q5dNsfcJrTt%Y)4mSEs*6Pd'U:]V9MM:QGDb>p]8O~>endstream
 endobj
 34 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3774
+>>
+stream
+Gau0F>BAQ-&q9SY^e8<\=rSafJgC3@Z'.5n9R;lAmcjA+TjW^/0.KOrEI[r?`Jorn2cd&@B4P^BmXDeF/HCCG8-4:bHr_gB=1@8FCIT-g[s*M%1aTVLaUbjn7a=SV!Z4IA;Rd=-#UXRXBUU<S.,_l=4Y6+Mk4Hi]j=)Koac"am0&Q\R6bXj"^\J't?bO!qq<i_sI/&]Vh#?m0\,VQEhoY9;W;4cGkjGOn!?fHsU(X=Y6<R0)+UR6m:F4c%Q]Mo@I=!OO0+bGIM"elD^0HccU$nj^&*10:oGCa/)?+f]B&$N(kStsLW%?%4o.jEB+a,2/-;#ptom.n,U#2s;DFs\"PE1>K(Xq[/XrbT>2#:N;jPp?Qf>FCKOZ0I7h6)P4?BYBi?Z^VJp;7t_)G7MK/=Z,&5eHYJUD]Vdo9<XVUS9Haq/o\4">#%=FA!ATHWnrE)>iQ&J,`VgA:[-/.Q`5ZAO@c+9t@$g:"&.+f4A#A%hPS;lq#ZF\r!Nb/SWDr_-BK"]khgM!D:$XLN:h=,h8n:F[po<FOa@b*P!-cQ9^[i#LZBu8A-**pJ/E#];jO80L=Gn?*,eT,:Njl2B='D>*TX48o@_!][pFJ4uE"F=-nGI9cucA8Rk85]j+:-+6mFn=U"ZN=q<K"/0"0C#/9DcOrsRDY\i/68\OKe_<)^sd4M9H3Tg8-Y-&lS$_.0N9V@=C*Gm*87jk+*4=#SY;_os`l$1e\$22"i&7'kfA)1PJVS<(_#YEQJ#-GtGr/*=Z[tK!%X4"#Y/&t5B;fI/<3u`T&Xfs#A!]&P*6f10(c/l'6e8XTtpCjMl[-]$'H<_Ub.m8n0aZ!$^4V5Qof3e@d&l$JZ(G,4]A@I4B5fq!YY,6Y5?J)5b$hfr14dHUdBRrbJfQX"eP$Gc4IYW4'BQG'.Z6Vc`#FTO0BL/Ja.f$>*V+`XZ-B]1#0jg/D)&[h!0d[Ve\;Vuq!08925hHGX8DkC3B\YNQF,c\;\79->1bYAuT/W.?"q%f>*\cK[Ef?JI&_<42Yfhis_AHl!''3poBlZ\t)0<69ZF"B4VQ!&pS6Ls9ZcRTi@1':;T]Bt)"Yg_$i@P=a"ic2Ud`C?i]a1noPkAhJ`K[$L9GCka<07G$rdT0@7Ph>5lNh,0XALtXCX)TQi:hu]K]JlBMB:q4BVJCFP,=(W3B7FG%`CnHoaAjRi'd'TQmQ>Vj5WW1'IfDK>QfRCE#O6NPr)R1L]F;B!DJoU;A:kd%"cq.9UV\Z$FMqtb`]k!rQNLT2"`W%SE7#%chu60OZ[p-aOTG\?b4*MO.LF&=9$RL!Ij$h;u4S"#ruS*-t&Yl,j.oE'La1Ea:oO`>tY-/hX/U5OjP^X&.9?"njF=[)<[r]_mUsKM*EN#6bqQJWA)V3ZDSg9cj&@c"[G>m(#J"oY_'1%LA?[MGRSKFK:E\CpedU<I17@:5NcWRZT0RR/<Co!BE2q#,Vs=k5\A<d'XFcA(^J!+$A'OGD?b[]."`"Ig^#gJF#.4.irN[eYiA5rG4kNLadD4LEkrqh6Jf45+koG3BL!=\/LR6Vdlm/YNiOB2CD6;s=qbS7_0.V/`7+!"L\Z-p0FQ;SR0co5UQRWh8UCIG"QKYJkPB0aq47X8Yr4/LS=l5UAon<D4+]K%nj"m]_2eiN`D!K[[]rn($Dtj(/8Zq/4\>nB7P?%3j#BZo,u@ha\"npK[Wd4_#j5b1n>P!)$QY.B0^#9f@"r<Mrr-1V:0C"A&TRLXVlui9!2kDjY'eQpU9G6l1:r',rb:gX!hsQiM%#9WBS7R#k;j5h<lr4XJisZtR>XW;:NP=Cd3D6l_=7:`;@j5#-&@),_&N^].e,6A2JIV@E!Kni*:Vtp/.oK$Ak?FZ*slu2OBG)F!JM`,1;g=6K,Y=DK7Y+.p?P8b<[jTWd`)@Ih1RYiO:iffc/V'dc:nMthg%2T`SUPZ_QB02J9d5_7H0hV()#e@5[_V7`,Pa:(NUVqEu'KkR]35n&Nq;^I3$92j=(HOl:C&4pZp#s=#XYe&+Jptcd]sEQ6h^qR51\F2%c/mVSkSUIW8L'%(A[3JlkioT&A0LKeMrVS]<(Biu)aZ6kRFYn$]8>89.5-+NW\[E&se';Qq;bdfK_8*^Bo54+808'<GAY=P?lm4\AiPi,4V^R`Bsnc;!5NK#^eS%SQ,ZJfnLIbofP>9!8=``?H8`B6?+BE8pt0:pB!#8Je8>8`4r8b2&C;W*hm+gj.n2'%p#GXij"S'->BViH*h!7ho%H.6JJpXn\CrFCZ8ndld5M\Z"FPS4*co612eq.[++&7R_lERS=Q`D(0:P"`.'6GXCM`Jfr/dgLc"YA=7S9aJRW[C=tLTYi>ap:pB!#5uFITF)tI;=MR$k@!If<j*;V8mbEK,:U;U2_o/dW+@m..VABO";0j7W0Q)+SU2Y!r$uXjQS/(DcERLQg]EI!2^TlOO%AX6Pi:Dg5=)WH&g(0BRr1a?"ba25?E8"Jg.]#tTH>52)83nfJk$m><YS1UiS'45Sjd]sl4MbO:*<e_Q6SUSe3Z""/+^?`^)^5u[_]W2=nN@%;IN0+:b`6aHg.9!mNtQK(608;_1lh^[=XYW9'as%ums>DSKW.dA:/K0RA9G-3cO';sgpuZ(\FG)1.+n(MUr=&CLrK")XAH0QS=R$S\4W=[\!O:REkQL3;"^_D'\>&SAWB>mY+3Yc*<#pDGVW==;_#p0_aOoAJNKmKUUcm2phYn%=cl:&en'llMELLjR/L:oZc&G&707[4($WN?XN6,Zl\[CKnGpuff_&ahU@?r4b[G3qJb!^<Bo%B.<0A(W>p/N1#9d)U(d@]^%heaN(C>*md]1)JYrGaOF4)6$irNW!J&dIGf$d=7%$*JF?Vcdb7[&Igrb&o`"M=8cO'LqP>.*J]#J&O;P9sA_2^a"5#c;!)P`\[I_^Dk0@0nA\*gsQT)UdnbeM#]Njj1Wir5T6\>l%N[VM/J`Noi4tij#']L8TkuG-kfTMCA*jA?KQ3R$[HtH*B,6>a5]6cJe<\]MJdbFS9tsFrYh5`/]Q^LV`&^ie_GL-lZt_)4Q'n.J^fmKcU'8:r26t4_Sk;ItIR6X`59%C"%C+/eTSJ,)'=km?YCulc$H=4/9^+M0I>goX#Js:k4NYS_c78UhlL6.M3A"&"DiQ4\fQiC%DfMEL`6'*TMa6]7,Rj0E<[A0s'nA&d)Q*fG5$7q1.q!`f:,t$Cem9#JC67eeq=jY1K?>-Uur'4[CTK]c8s5hMq"!aT,c8g\NQ7%/n2Z/In<Tk"Ri?ep.[d6ER\oiNrI`c_280$%P+;4^dKRhLp6GqXs]'(mj=!Q/e<"33qi^`a(r,9W3R;>P%:Ngb_Q$+K-+/N.Y\Ll=!QIf9hV[%rig",^Q09)EtaS?<^Gt5E99U5P\oQd<*rmE;Q4<bd1e-U[XLd\P5LF.Ci^=,GD@+"pk"eVT)l,p)`Sk8>nlK_o?,l2,PR.lO$7nmP'3Ibp:->ob0U(/=RQVM9QogoWB6=90FEhK>tp,d^06eD>#&A4kug:l*lS"$T<NV2)\S0[`?Niml>n%if;YAA5j_Z<Bj6VmkTHZ?e?]h!@#%TZ+U2-/KnaSSF0hSY;i#2g%W*:j9o8DGb4Dm/rsZ?"ka^[?*BaPeg2$rGN@jY\:U;kj^bmN(Ql[<j]%7d+r(6dT"ZF.0W>(;(?E65Q0m#,Z9bd)T(sC=jejsM887dtp`c3D(0/KY^HAuV!#I5nSp[4\ndug:M@aZ)(%+]#h2G_q6:/aH?#A=7^MNRWSk3@:?_#[Afn5gn*u@u,U]~>endstream
+endobj
+35 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2299
 >>
@@ -229,7 +236,7 @@ stream
 Gau0DgN)%.&q0LUo\4]#,_gN*O1$F]VCLnVD/JZM$792<',"7Ed#S-T:P0c9BC)XCU9UaE??,g^:3T&;L%p_aB@RTbYNakS6r?YDH]$5oV=c3^^HQYh@k.6TDM1;XpcCd/7*-pP+C0\(;;cd`f,K/fo'9p;X\p_(dHQFUZg3+sdQ>&8HunoY@X[qKp6O",I](qYce%W8U\,_9r[4oImH!3m]NE!8>RSD(N67ZBW$pXNUEGRuBbpYt(K/C`mk,92$T:#%g"t3XD4eme-2"j8ROY#0g'Y6M#I+6Es)[Bdp<X+m(fQN\H+81FeJUD:!*us:W(trJ4@j<WlbONORMqJ?8`uGLeB/$L;IdehS^>5G]%;AnN3+%/KrUrbRBZZ^@8+")-MYDtT.#bj#Q$@V9\A"PUi:$O2m'/QbFOqg.P#>aX4NMuj_mjg3JJrW-ut&S/js>_JP&qgJYG-IEN"ht#2;72_F5uie&U>T4Z7IVp\ga6:R?9bV,!D]-D35jKr!9oblQ>"6E'GH[]-]QBgY3[ZMdU:ANb<[MAJg`Tp$I>:4OXl3MJ?fUu8`&GMFYKS`-Q^=%EAnr4^Ru@YJ`Q*#M#i!3;q?-(E0QY1F&1WYK``*E+p@0;5-p:6L:]O*'[cF1uYJQ2GO_glK1cSONqa`8"1t!K.0BBHbKR%NZ,d+1pR=VB9d'Rl-Cilsl)Q<jpV,nq>;=.h4jD_)6'K[A!Sk5W,3oN-g5eU,>)V;OBbnqF0g@-k_q$'(K1A7$]k#SGq7fOI\gMOR;=0Vn^IJ/.P0(jL8!,M>UC]*Tt\og=Nj+7ciC7^3Z45T-SZE#"]khaB%b-`C+2_K2J9`EqS=Nb3%s*VdW>H-bDHf+[cjcK?q;2NWJqlNW;f*agqMFgS^J&S^:_(Y7iM4T!Jo1ai?t`]qa@oY=[)1Mqs[W5Z2^u7&'ZJ<)Q_h"h87^%_;Qodeet#p15H4N9f:e[=e8iEp;G"B$Q)'l4E\*NfEJlISf]JK^O31&OFcU"-usA)_=t_S\Qi(onlGt_kn=J^/9lT?f^s`(^ub8.FoKE3M*1\ZJ4%[G0cl1<BrJ_'6/f+HJ:C\A@<&)1j6FsG6`g>^<DssddsNb*&,MQ\;ULc#lA=Fg)*s?G]!VhhY=)mU>Bkf>>X37eqqdgghFP?8_:GA,;\nTfRK:9k&IY^(BaBYeXD6''@9H,l:W3lDAsp961/5T2-GpF_r]7RbC6\-_2^f<YK8VXo!c^t8RI]2=5Co'J)uDaoc73lns0uh4)(OV;_9<KapnPe%f+!GR@R03Z^4/#U5Y7(>_FnKTK]Cq-;UIb1OF/b8K8+fUFPSsO4JKO5lY$UUgb4hoon3`c27@YS[u"[MM9Th1bN6F)%0tAjH2`1<*%U$62Th24Cs\\@nrXu%g;8.1!UR5"9p"<^<O7cKk7B-Q%K/=m@H]T_^@X<fXnj%'5M;3h;#8XG7`^&ad@a<UWCK.+SAo;m@S^E?\aKd,Zs.s2M6F$!5;s1@kp6n?/%@;eD+c@O!FB;K6bNQ::irWWHhP'lL:e^@a+>p)heh.X'#d<;#$Ts?4KGF-SU'fjjMo28^Oa)SlN0cc&EYQIQ4s:Etmmk2]fON:l1#4V!LuPYg=hOBAZuVR(]0JZnYJl]OHVjFJH,2P39=<!+Il^UuOjJ2]24(qa=`lAmE64Xmjfm#?PQo[:QQ2*.ti.$^uUto(rns*?(DEk97M$_#T'jm\F1#-3Qp3pt`CW,Q)YCZh6oLY$K4t!A`RO.Q@)I/!\H3bJX00Ys'X1Ib@T'fq=V=5"$f$C*1D>:d8.fBpp%B?8kJ"!'b)VG`\S2O@Q?=b\*nCg/.dKQU+9Z;iQD(c.\(VWQ,sK)`^Q<-GBU!Got6)9lN[i"Ar?g#G=pRWQK3o6#Mj<ma&+O4t$=[YqqG[(54IbFFPc'^DML&Hkq60?X?]%FhS.@YfmRWJ&;"*&(%E8;4.RKlM/)kkpp<))Y(9rT=uK?Go3>#cLNs1[dfdW6'6jI`)MsiR$@4:c%hK*bNSIa3VS[>?laDoKg0J>p3Ft4_ms@Vj:<;FE66Tb9(!aV8)jBa"c>?5.+El4990_MpQ":X^t"ispf7o#`],\rgnTc4dBmeET(g.nJTh[S<nQ$WI02N8=79e]EU_WN0*pTr45G!`X>aD@#Mq]7locu-i%[j`7SVMPNPcWM'YL%Z7mAr<+2<i>$;Z52_f.:fO)SQLbTS=ZJhiD]OM6fPiH;)<[hV\W,o;mla"/2aXX6]oc8*Hg1Ok9^D?cQ=(GtM4aDEV;LrNf=5k3+)GQNa5QDKfF"+sq.nG~>endstream
 endobj
 xref
-0 35
+0 36
 0000000000 65535 f 
 0000000061 00000 n 
 0000000132 00000 n 
@@ -238,43 +245,44 @@ xref
 0000000459 00000 n 
 0000000569 00000 n 
 0000000678 00000 n 
-0000000859 00000 n 
-0000001140 00000 n 
-0000001360 00000 n 
-0000001581 00000 n 
-0000001835 00000 n 
-0000002061 00000 n 
-0000002325 00000 n 
-0000002609 00000 n 
-0000002879 00000 n 
-0000003165 00000 n 
-0000003355 00000 n 
-0000003547 00000 n 
-0000003839 00000 n 
-0000004112 00000 n 
-0000004367 00000 n 
-0000004642 00000 n 
-0000004938 00000 n 
-0000005167 00000 n 
-0000005449 00000 n 
-0000005728 00000 n 
-0000005998 00000 n 
-0000006263 00000 n 
-0000006534 00000 n 
-0000006604 00000 n 
-0000006943 00000 n 
-0000007011 00000 n 
-0000010585 00000 n 
+0000000863 00000 n 
+0000001148 00000 n 
+0000001372 00000 n 
+0000001597 00000 n 
+0000001855 00000 n 
+0000002085 00000 n 
+0000002353 00000 n 
+0000002641 00000 n 
+0000002910 00000 n 
+0000003195 00000 n 
+0000003383 00000 n 
+0000003573 00000 n 
+0000003749 00000 n 
+0000004048 00000 n 
+0000004321 00000 n 
+0000004576 00000 n 
+0000004851 00000 n 
+0000005147 00000 n 
+0000005376 00000 n 
+0000005658 00000 n 
+0000005937 00000 n 
+0000006207 00000 n 
+0000006472 00000 n 
+0000006743 00000 n 
+0000006813 00000 n 
+0000007152 00000 n 
+0000007220 00000 n 
+0000011086 00000 n 
 trailer
 <<
 /ID 
 [<4f3a71654435a603eea0c00e1a290460><4f3a71654435a603eea0c00e1a290460>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 31 0 R
-/Root 30 0 R
-/Size 35
+/Info 32 0 R
+/Root 31 0 R
+/Size 36
 >>
 startxref
-12976
+13477
 %%EOF

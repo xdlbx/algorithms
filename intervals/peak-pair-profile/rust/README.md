@@ -9,6 +9,8 @@
 > [Static bin table code](src/lib.rs#L275) · [Timings](../python/benchmarks/rust-study/results/summary.csv)
 <!-- /performance-verdict -->
 
+For a reporting dashboard, each returned pair gives a busiest-bin count and the number of clock offsets that produced it in the observed data. [What problem does this solve?](../README.md#what-problem-does-this-solve)
+
 You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
 
 ## Overview and API

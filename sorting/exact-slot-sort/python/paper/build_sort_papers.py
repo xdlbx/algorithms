@@ -252,12 +252,13 @@ def build(s):
     output=algo/(s['stem']+'.pdf');c=Canvas(str(output),pagesize=(612,792),invariant=1)
     c.setTitle(s['title']+' — '+s['subtitle']);c.setAuthor('Codex')
     y=header(c,'Sorting / research preprint / 27 November 2026',s['title'],s['subtitle'])
+    y=section(c,y,'What problem does this solve?',s['use_case'])
     y=section(c,y,'Research question',s['problem'])
     y=section(c,y,'Algorithm',s['algorithm'])
     y=section(c,y,'Verified result',s['theorem'])
     y=section(c,y,'Worked example',s['example'])
     text(c,54,y,'One workload across five implementations',13,'Helvetica-Bold');y-=16
-    y=para(c,54,y,500,'Median ns/key on '+SCENARIOS[s['focus']].lower()+', n = 65,536. Competitors receive the same container contract as the candidate.',9.8,12.3)-12
+    y=para(c,54,y,500,('Recorded timestamps, shuffled. ' if s['focus']=='trace_seconds' else 'Constructed input. ')+'Median ns/key on '+SCENARIOS[s['focus']].lower()+', n = 65,536. Competitors receive the same container contract as the candidate.',9.8,12.3)-12
     text(c,54,y,'Language',8.5,'Helvetica-Bold',MUTED);right(c,244,y,'Candidate',8.5,'Helvetica-Bold',MUTED);right(c,348,y,'Best baseline',8.5,'Helvetica-Bold',MUTED);text(c,380,y,'Baseline method',8.5,'Helvetica-Bold',MUTED);rule(c,y-5)
     for ln in LANGS:
         v=cell(ln,s['focus'],65536,slug);y-=15;text(c,54,y,DISPLAY[ln],9.3);right(c,244,y,f"{v['candidate_ns']:.2f}",9.3);right(c,348,y,f"{v['baseline_ns']:.2f}",9.3);text(c,380,y,ABBR.get(v['baseline'],v['baseline']),8.8)

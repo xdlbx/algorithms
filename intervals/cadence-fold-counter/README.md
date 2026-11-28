@@ -11,7 +11,11 @@
 
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-How many integer origins of a fixed-width grid keep every bin within a prescribed event capacity? A direct solution checks a long list of overlapping constraints on a circle. We ask whether a run of those constraints can be represented by one interval.
+## What problem does this solve?
+
+A data engineer auditing a periodic event recorder can ask whether a reporting grid can be shifted to avoid putting successive events in the same bin. Supply the observed event times, a fixed bin width and the maximum allowed count per bin. Cadence Fold counts the integer offsets that satisfy every bin. Runs of similar event gaps let it combine several restrictions in one calculation.
+
+For events at ticks `[0, 9, 18, 27]`, a width of 10 and capacity one, the answer is `7`. Offsets 1 through 7 separate all four events. Offset 0 puts 0 and 9 together, offset 8 puts 18 and 27 together, and offset 9 puts 9 and 18 together. The same calculation applies to recorded beat timestamps in the ECG benchmark. It uses their timing to study bin occupancy. [PhysioNet beat records](https://physionet.org/content/nsrdb/1.0.0/) · [Held-out workload](python/benchmarks/prior/)
 
 [Paper](Cadence-Fold-Counter.pdf) · [Lean proof](CadenceFoldCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

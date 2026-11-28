@@ -1,16 +1,16 @@
 # Which algorithm was fastest?
 
-The only qualified releases are Rust Rank Raster Profile for 60-second taxi bins and C++ Rank Raster Profile for 300-second yellow-taxi bins, both measured on Apple M1 Pro. Each study below names the fastest implementation measured for a specific input, caller representation and machine. A passing test or a published paper establishes a different fact from a measured speed advantage. [Released implementations and transfer results](../../../../README.md#released-implementations)
+An event dashboard can give a different busiest-minute count when the minute starts a few seconds later. Rank Raster Profile counts how many clock alignments give each peak. The only qualified releases are Rust for 60-second bins and C++ for 300-second bins on the documented Apple M1 Pro taxi samples. Those samples supply recorded event times to test the computation. The comparisons below name the fastest implementation for each measured input, representation and machine. [Released implementations, worked example and transfer results](../../../../README.md#released-implementations)
 
 ### Sorting integers
 
-All five research sorters lost to established methods on the measured public benchmarks. The tables give median milliseconds for **one million unsigned keys** drawn uniformly from 0 to 999,999. We timed each ordinary public entry point, including any conversion and result writeback. The common PBBS study used five rounds per method on the same Apple M1 Pro. C# comes from a separate .NET 10 JIT study with three rounds on discovery worker A. Compare implementations within a row. The C++ paragraphs also give the official small benchmark of **ten million** keys. [CMU workload definition](https://cmuparlay.github.io/pbbsbench/benchmarks/integerSort.html) · [Raw PBBS tables and method order](../benchmarks/public-workloads/pbbs/results) · [All .NET inputs and workers](../../csharp/benchmarks/results)
+The structured cases ask whether an application can order keys cheaply when their source already spaces them out, such as readings taken on a schedule or offsets from consecutive file blocks. All five research sorters lost to established methods on the measured public benchmarks. The tables give median milliseconds for **one million unsigned keys** drawn uniformly from 0 to 999,999. We timed each ordinary public entry point, including any conversion and result writeback. The common PBBS study used five rounds per method on the same Apple M1 Pro. C# comes from a separate .NET 10 JIT study with three rounds on discovery worker A. Compare implementations within a row. The C++ paragraphs also give the official small benchmark of **ten million** keys. [CMU workload definition](https://cmuparlay.github.io/pbbsbench/benchmarks/integerSort.html) · [Raw PBBS tables and method order](../benchmarks/public-workloads/pbbs/results) · [All .NET inputs and workers](../../csharp/benchmarks/results)
 
 For the Ruby Array used here, the fastest call was the built-in `sort!`. For a Python list of these same bounded integers, the fastest method counted occurrences with NumPy and wrote the sorted values back to the list. The Java, Rust, Go, JavaScript and Swift counting controls allocate a counter for each possible key and use the generator's known bound. Applying them to sparse 64-bit keys would require a different space budget or a fallback. [Ruby Array#sort!](https://docs.ruby-lang.org/en/master/Array.html#method-i-sort-21) · [NumPy bincount](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) · [Counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h)
 
 ## Any-Spacing Pair Sort
 
-At CMU PBBS's official small size of 10 million uniform keys, Any-Spacing Pair Sort in C++ took 647.19 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h)
+At CMU PBBS's official small size of 10 million uniform keys, Any-Spacing Pair Sort in C++ took 647.19 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Practical problem and worked example](../../../any-spacing-pair-sort/README.md#what-problem-does-this-solve)
 
 | Language and guide | Research sort | Fastest tested method | Fastest median |
 |---|---:|---|---:|
@@ -23,7 +23,7 @@ At CMU PBBS's official small size of 10 million uniform keys, Any-Spacing Pair S
 
 ## Exact Slot Sort
 
-At CMU PBBS's official small size of 10 million uniform keys, Exact Slot Sort in C++ took 633.64 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h)
+At CMU PBBS's official small size of 10 million uniform keys, Exact Slot Sort in C++ took 633.64 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Practical problem and worked example](../../README.md#what-problem-does-this-solve)
 
 | Language and guide | Research sort | Fastest tested method | Fastest median |
 |---|---:|---|---:|
@@ -37,7 +37,7 @@ At CMU PBBS's official small size of 10 million uniform keys, Exact Slot Sort in
 
 ## Mean-Width Pair Sort
 
-At CMU PBBS's official small size of 10 million uniform keys, Mean-Width Pair Sort in C++ took 634.36 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h)
+At CMU PBBS's official small size of 10 million uniform keys, Mean-Width Pair Sort in C++ took 634.36 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Practical problem and worked example](../../../mean-width-pair-sort/README.md#what-problem-does-this-solve)
 
 | Language and guide | Research sort | Fastest tested method | Fastest median |
 |---|---:|---|---:|
@@ -52,7 +52,7 @@ At CMU PBBS's official small size of 10 million uniform keys, Mean-Width Pair So
 
 ## One-Spill Sort
 
-At CMU PBBS's official small size of 10 million uniform keys, One-Spill Sort in C++ took 638.67 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h)
+At CMU PBBS's official small size of 10 million uniform keys, One-Spill Sort in C++ took 638.67 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Practical problem and worked example](../../../one-spill-sort/README.md#what-problem-does-this-solve)
 
 | Language and guide | Research sort | Fastest tested method | Fastest median |
 |---|---:|---|---:|
@@ -65,7 +65,7 @@ At CMU PBBS's official small size of 10 million uniform keys, One-Spill Sort in 
 
 ## Twin-Bucket Sort
 
-At CMU PBBS's official small size of 10 million uniform keys, Twin-Bucket Sort in C++ took 636.22 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h)
+At CMU PBBS's official small size of 10 million uniform keys, Twin-Bucket Sort in C++ took 636.22 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Practical problem and worked example](../../../twin-bucket-sort/README.md#what-problem-does-this-solve)
 
 | Language and guide | Research sort | Fastest tested method | Fastest median |
 |---|---:|---|---:|
@@ -78,7 +78,7 @@ At CMU PBBS's official small size of 10 million uniform keys, Twin-Bucket Sort i
 
 ### Counting and profiling time intervals
 
-Interval methods return different results from sorting. The controls linked below compute the same output as the research port on the stated data. Several are short implementations in the benchmark harness, available to inspect alongside the measured results.
+A capacity audit can ask how many clock alignments kept every batch within a fixed limit. A dashboard comparing several possible limits can use the full distribution of peaks. Each alternative below computes the same answer as the study it accompanies.
 
 ## Rank Raster Profile
 
@@ -86,7 +86,7 @@ Interval methods return different results from sorting. The controls linked belo
 
 [C++ histogram](../../../../intervals/rank-raster-profile/python/benchmarks/native/refined.hpp#L31) · [C++ timings](../../../../intervals/rank-raster-profile/python/benchmarks/native/packaged-reattest/results/summary.csv) · [Rust histogram](../../../../intervals/rank-raster-profile/python/benchmarks/rust-study/literal-stream-challenge/control.rs#L31) · [Rust timings](../../../../intervals/rank-raster-profile/python/benchmarks/rust-study/literal-stream-challenge/results/summary.csv) · [C++ green taxi](../../../../intervals/rank-raster-profile/python/benchmarks/green-taxi-transfer/results/summary.csv) · [Rust green taxi](../../../../intervals/rank-raster-profile/python/benchmarks/green-taxi-transfer/explicit-rust/results/summary.csv) · [Linux x86-64](../../../../intervals/rank-raster-profile/python/benchmarks/linux-x86/summary.csv)
 
-Language comparisons and tested alternatives · [C++](../../../../intervals/rank-raster-profile/cpp/README.md) · [Java](../../../../intervals/rank-raster-profile/java/README.md) · [Python](../../../../intervals/rank-raster-profile/python/README.md) · [Ruby](../../../../intervals/rank-raster-profile/ruby/README.md) · [Rust](../../../../intervals/rank-raster-profile/rust/README.md)
+[Practical problem and worked example](../../../../intervals/rank-raster-profile/README.md#what-problem-does-this-solve) · [C++](../../../../intervals/rank-raster-profile/cpp/README.md) · [Java](../../../../intervals/rank-raster-profile/java/README.md) · [Python](../../../../intervals/rank-raster-profile/python/README.md) · [Ruby](../../../../intervals/rank-raster-profile/ruby/README.md) · [Rust](../../../../intervals/rank-raster-profile/rust/README.md)
 
 ## Anchor Mask Counter
 
@@ -94,7 +94,7 @@ Language comparisons and tested alternatives · [C++](../../../../intervals/rank
 
 [Java dense difference array](../../../../intervals/phase-window-counter/java/PhaseBench.java#L65) · [Timings](../../../../intervals/phase-window-counter/python/benchmarks/public-workloads/results/summary.csv) · [Monthly timings](../../../../intervals/phase-window-counter/python/benchmarks/public-workloads/results/paired.csv) · [Fresh JVMs and months](../../../../intervals/phase-window-counter/python/benchmarks/public-workloads/near-wins/README.md)
 
-Language comparisons and tested alternatives · [Go](../../../../intervals/anchor-mask-counter/go/README.md) · [Java](../../../../intervals/anchor-mask-counter/java/README.md) · [Python](../../../../intervals/anchor-mask-counter/python/README.md) · [Ruby](../../../../intervals/anchor-mask-counter/ruby/README.md) · [Rust](../../../../intervals/anchor-mask-counter/rust/README.md)
+[Practical problem and worked example](../../../../intervals/anchor-mask-counter/README.md#what-problem-does-this-solve) · [Go](../../../../intervals/anchor-mask-counter/go/README.md) · [Java](../../../../intervals/anchor-mask-counter/java/README.md) · [Python](../../../../intervals/anchor-mask-counter/python/README.md) · [Ruby](../../../../intervals/anchor-mask-counter/ruby/README.md) · [Rust](../../../../intervals/anchor-mask-counter/rust/README.md)
 
 ## Cadence Fold Counter
 
@@ -102,7 +102,7 @@ Language comparisons and tested alternatives · [Go](../../../../intervals/ancho
 
 [Python span check](../../../../intervals/cadence-fold-counter/python/benchmarks/recorded-holdout/cadence_controls.py#L64) · [Timings](../../../../intervals/cadence-fold-counter/python/benchmarks/recorded-holdout/summary.csv)
 
-Language comparisons and tested alternatives · [C++](../../../../intervals/cadence-fold-counter/cpp/README.md) · [Go](../../../../intervals/cadence-fold-counter/go/README.md) · [Java](../../../../intervals/cadence-fold-counter/java/README.md) · [Python](../../../../intervals/cadence-fold-counter/python/README.md) · [Ruby](../../../../intervals/cadence-fold-counter/ruby/README.md) · [Rust](../../../../intervals/cadence-fold-counter/rust/README.md)
+[Practical problem and worked example](../../../../intervals/cadence-fold-counter/README.md#what-problem-does-this-solve) · [C++](../../../../intervals/cadence-fold-counter/cpp/README.md) · [Go](../../../../intervals/cadence-fold-counter/go/README.md) · [Java](../../../../intervals/cadence-fold-counter/java/README.md) · [Python](../../../../intervals/cadence-fold-counter/python/README.md) · [Ruby](../../../../intervals/cadence-fold-counter/ruby/README.md) · [Rust](../../../../intervals/cadence-fold-counter/rust/README.md)
 
 ## Peak Pair Profile
 
@@ -110,7 +110,7 @@ Language comparisons and tested alternatives · [C++](../../../../intervals/cade
 
 [Compiled controls and Ruby boundary](../../../../intervals/peak-pair-profile/ruby/benchmarks/native-challenge/bridge.cpp) · [Timings](../../../../intervals/peak-pair-profile/ruby/benchmarks/native-challenge/worker-1.csv) · [All four medians](../../../../intervals/peak-pair-profile/ruby/benchmarks/native-challenge/README.md)
 
-Language comparisons and tested alternatives · [C++](../../../../intervals/peak-pair-profile/cpp/README.md) · [Go](../../../../intervals/peak-pair-profile/go/README.md) · [Java](../../../../intervals/peak-pair-profile/java/README.md) · [Python](../../../../intervals/peak-pair-profile/python/README.md) · [Ruby](../../../../intervals/peak-pair-profile/ruby/README.md) · [Rust](../../../../intervals/peak-pair-profile/rust/README.md)
+[Practical problem and worked example](../../../../intervals/peak-pair-profile/README.md#what-problem-does-this-solve) · [C++](../../../../intervals/peak-pair-profile/cpp/README.md) · [Go](../../../../intervals/peak-pair-profile/go/README.md) · [Java](../../../../intervals/peak-pair-profile/java/README.md) · [Python](../../../../intervals/peak-pair-profile/python/README.md) · [Ruby](../../../../intervals/peak-pair-profile/ruby/README.md) · [Rust](../../../../intervals/peak-pair-profile/rust/README.md)
 
 ## Phase Window Counter
 
@@ -118,12 +118,16 @@ Language comparisons and tested alternatives · [C++](../../../../intervals/peak
 
 [Python bitset counter](../../../../intervals/phase-window-counter/python/baselines.py#L50) · [Timings](../../../../intervals/phase-window-counter/python/benchmarks/public-workloads/results/paired.csv) · [Five-language results](../../../../intervals/phase-window-counter/python/benchmarks/public-workloads/results/summary.csv)
 
-Language comparisons and tested alternatives · [Go](../../../../intervals/phase-window-counter/go/README.md) · [Java](../../../../intervals/phase-window-counter/java/README.md) · [Python](../../../../intervals/phase-window-counter/python/README.md) · [Ruby](../../../../intervals/phase-window-counter/ruby/README.md) · [Rust](../../../../intervals/phase-window-counter/rust/README.md)
+[Practical problem and worked example](../../../../intervals/phase-window-counter/README.md#what-problem-does-this-solve) · [Go](../../../../intervals/phase-window-counter/go/README.md) · [Java](../../../../intervals/phase-window-counter/java/README.md) · [Python](../../../../intervals/phase-window-counter/python/README.md) · [Ruby](../../../../intervals/phase-window-counter/ruby/README.md) · [Rust](../../../../intervals/phase-window-counter/rust/README.md)
 
 ## Bracket Count
+
+A search interface displaying the number of items that pass two filters needs the exact count of shared IDs. [Filter example](../../../../sets/bracket-count/README.md#what-problem-does-this-solve)
 
 **Research only.** On 199 pairs of sorted, distinct census posting lists, Bracket Count took 1.54× and 1.60× the time of the fastest one-shot comparator at the paired medians in two CPython workers on M1 Pro. Four-lane SIMD was fastest on 119 and 120 pairs. With already-built Roaring bitmaps, use the separately measured intersection_cardinality API. The weather confirmation stayed sealed. [Tested SIMD intersection](../../../../sets/bracket-count/python/benchmarks/discovery/counts.cpp#L100) · [One-shot and prepared timings](../../../../sets/bracket-count/python/benchmarks/discovery/results/methods.csv) · [PyRoaring API](https://pyroaringbitmap.readthedocs.io/en/latest/)
 
 ## Road Frontier Tiles
+
+A map editor can find the two-segment neighborhood of a junction by asking for the minimum hop count to every vertex. [Junction example](../../../../graphs/road-frontier-tiles/README.md#what-problem-does-this-solve)
 
 **Research only.** For complete single-source hop distances on the Pennsylvania SNAP road network, tiling the level frontier took 35.9% and 37.5% more time at the paired medians. The ordinary level frontier or FIFO queue led every source in both workers. The experiment included the dense distance-vector output from GAPBS and SuiteSparse/LAGraph. [Fastest tested C++ queue and frontier](../../../../graphs/road-frontier-tiles/cpp/discovery/traversal.hpp) · [Source-by-source timing](../../../../graphs/road-frontier-tiles/cpp/discovery/results/pairs.csv) · [Stanford SNAP road network](https://snap.stanford.edu/data/roadNet-PA.html)

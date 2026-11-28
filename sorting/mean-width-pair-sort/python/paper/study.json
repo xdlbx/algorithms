@@ -2,6 +2,7 @@
   "slug": "mean-width-pair-sort",
   "title": "Mean-Width Pair Sort",
   "subtitle": "A one-pass scatter certificate with at most n buckets",
+  "use_case": "An engineer restoring meter timestamps to chronological order can use the observed time span to size a temporary array. Does saving space repay integer division on every reading? The meter-clock row below uses recorded timestamps from the UCI household series, deliberately shuffled for a sorting experiment. It measures the key sort. It does not measure an operating meter service or order complete reading records.",
   "problem": "Is the extra address space of a shift-only grid necessary? Integer division by an endpoint-derived width gives the same all-spacing acceptance guarantee in at most n buckets. This is a test of arithmetic cost against table size.",
   "algorithm": "For n >= 2 let W = floor((max-min)/n) + 1. Compute q(x) = floor((x-min)/W) with unsigned integer arithmetic. Allocate B = q(max)+1 two-record buckets. Emit occupied buckets in order unless a third item hits the same bucket, in which case sort the original by the language fallback.",
   "theorem": "By construction max-min < nW, so B <= n. When x_i = b+iD+u_i with 0 <= u_i < D and D an unknown positive integer, the span is less than nD and W <= D. Two source indices separated by at least two have keys more than D apart. Thus every permutation succeeds under all offsets, and the complete model sorts arbitrary inputs correctly.",

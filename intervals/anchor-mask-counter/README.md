@@ -11,7 +11,11 @@
 
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-Count the grid offsets that keep every bin at or below a chosen capacity. The input is a sorted sequence of unsigned 64-bit coordinates. A close pair can restrict a grid with billions of offsets to at most 64 candidates, which the algorithm tracks in a single word.
+## What problem does this solve?
+
+An engineer processing timestamped arrivals may need a fixed-size batch to contain at most two events. The start of every batch can move by the same integer offset. Anchor Mask counts how many offsets satisfy the cap over the full recorded trace. A short burst can narrow the search even when a batch spans thousands of clock ticks.
+
+With arrivals at millisecond ticks `[1000, 1002, 1005]`, width 1000 and capacity two, the answer is `5`. Any boundary from 1001 through 1005 ms splits the three arrivals across two batches, so offsets 1 through 5 work. With offset 0 all three land in `[1000, 2000)`. The result counts usable alignments. Choosing one specific alignment would require recovering its offset. [Worked benchmark inputs and controls](python/benchmarks/)
 
 [Paper](Anchor-Mask-Counter.pdf) · [Lean proof](AnchorMaskCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

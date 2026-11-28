@@ -9,6 +9,8 @@
 > [Unrolled histogram code](../python/benchmarks/rust-study/literal-stream-challenge/control.rs#L31) · [Timings](../python/benchmarks/rust-study/literal-stream-challenge/results/summary.csv) · [Green-taxi timings](../python/benchmarks/green-taxi-transfer/explicit-rust/results/summary.csv) · [Linux x86-64 timings](../python/benchmarks/linux-x86/summary.csv)
 <!-- /performance-verdict -->
 
+For a one-minute burst report, pickups at seconds `[59, 60, 61]` produce `[(2, 2), (3, 58)]` at width 60. Two clock alignments split these observations. The other 58 put all three in one bin. Each pair records the peak and the number of alignments with that peak. [What problem does this solve?](../README.md#what-problem-does-this-solve)
+
 You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
 
 ## Overview and API
@@ -16,6 +18,8 @@ You can copy every line of our original implementation, modify it, and use or se
 Return a histogram of peak load versus the number of clock origins, in increasing peak order. Supply sorted unsigned 64-bit event ticks and a positive unsigned width. Equal coordinates are distinct events.
 
 ## Source usage
+
+The runnable [reporting-boundary example](examples/reporting_boundary.rs) checks the one-minute Rust case above.
 
 ```rust
 use rank_raster_profile::profile;

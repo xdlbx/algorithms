@@ -5,6 +5,8 @@
 > [!IMPORTANT]
 > **Research only. Bracket Count took 54–60% more time than the quickest measured one-shot control** at the paired median across two workers on 199 census list pairs. Four-lane SIMD was the most frequent winner. For callers with two existing Roaring bitmaps, PyRoaring’s `intersection_cardinality` beat Bracket Count on 198 of 199 inputs in each worker. [Native comparisons](benchmarks/discovery/counts.cpp#L100) · [PyRoaring cardinality](https://pyroaringbitmap.readthedocs.io/en/latest/) · [All measured methods](benchmarks/discovery/results/methods.csv)
 
+A search interface can use the scalar result as the exact number of documents common to two already sorted filter lists. [What problem does this solve?](../README.md#what-problem-does-this-solve)
+
 The experiment counts shared IDs in two sorted, duplicate-free buffers of unsigned 32-bit integers. Python passes the buffers to native C++ code. The study driver validates the full count on every call. For reproducibility, it includes the exact CPython, NumPy and PyRoaring versions used.
 
 ## Run the source experiment

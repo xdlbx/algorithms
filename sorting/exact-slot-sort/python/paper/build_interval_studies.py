@@ -10,6 +10,7 @@ from statistics import median
 
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib.pagesizes import letter
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 from interval_study_notes import STUDIES
 from interval_study_data import read, write_measurements
@@ -187,6 +188,7 @@ def build(leaf):
     def end():footer(pdf,title,pg)
     def prose(y,label_,body): return section(pdf,y,label_,body,504)
     y=new("Intervals · research paper",title,info["sub"])
+    y=prose(y,"What problem does this solve?",info["use_case"])
     y=prose(y,"Research question",info["question"])
     y=prose(y,"Verified result",info["result"])
     y=prose(y,"Worked example",info["example"])
@@ -206,7 +208,7 @@ def build(leaf):
     y=para(pdf,54,y,504,dataset_text(slug))-12
     figure=Image.open(paper/"readme-comparison.png")
     h=504*figure.height/figure.width
-    pdf.drawImage(str(paper/"readme-comparison.png"),54,y-h,width=504,height=h)
+    pdf.drawImage(ImageReader(figure),54,y-h,width=504,height=h)
     y-=h+23
     y=prose(y,"Reading the figure","For each independent input, divide the candidate time by the fastest eligible competing time on that same input. The figure takes the reciprocal of the median ratio. A 10% elapsed-time reduction corresponds to at least 1.111 times as fast. Repeat timing workers use the same physical inputs.")
     end()
@@ -273,7 +275,7 @@ def build(leaf):
         y = prose(y, "New event stream", info["green_result"])
         transfer_image = build_transfer_figure(leaf, font)
         h = 504 * 685 / 1210
-        pdf.drawImage(str(transfer_image),54,y-h,width=504,height=h)
+        pdf.drawImage(ImageReader(str(transfer_image)),54,y-h,width=504,height=h)
         y -= h + 18
         y = prose(y, "Reading the transfer", "Each pair compares methods on the same date in one worker. Repeated workers reuse dates. Different taxi services, years, sample sizes and time spans changed together. This study does not isolate a causal effect of density. The timing differences on the virtual machines include processor, operating-system and compiler effects.")
         source(pdf,54,y,"Archived Linux run, system descriptions and independent collector","https://github.com/xdlbx/algorithms/actions/runs/46102963551")

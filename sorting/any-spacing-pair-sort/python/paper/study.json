@@ -2,6 +2,7 @@
   "slug": "spacing-pair-sort",
   "title": "Any-Spacing Pair Sort",
   "subtitle": "A shift-only scatter guarantee for unknown integer spacing",
+  "use_case": "A survey team could record one position per five-metre section along a transect, then combine out-of-order batches. It needs positions in distance order, even when a reporting interval spans five integer ticks rather than a power of two. The forced-triple benchmark below was constructed to test this distinction. The survey is an illustrative use of the key API, and no field deployment was timed.",
   "problem": "An input can contain exactly one record per sampling interval even if its interval length is not a power of two. Rounding the width down makes a shift-only scatter accept every such input, while the compact upper-rounded grid can reject it.",
   "algorithm": "Set A = floor((max-min)/n) + 1 and take W to be the largest power of two at most A. Use q(x) = floor(x/W) - floor(min/W), implemented with two shifts. Give each of B = q(max)+1 cells two slots. A third record triggers fallback; otherwise emit singleton keys and sorted pairs.",
   "theorem": "Assume x_i = b + i D + u_i, with integer D > 0, b >= 0 and 0 <= u_i < D, in any permutation. The span is below nD, so W <= A <= D. For j >= i+2, x_j-x_i >= D+1, too far for one width-W cell. No cell can receive three records. The executable Lean model checks the actual fitted minimum and maximum. For arbitrary inputs B <= 2n+1.",

@@ -9,6 +9,8 @@
 > [Interleaved histogram code](../python/benchmarks/native/refined.hpp#L31) · [Timings](../python/benchmarks/native/packaged-reattest/results/summary.csv) · [Green-taxi timings](../python/benchmarks/green-taxi-transfer/results/summary.csv) · [Linux x86-64 timings](../python/benchmarks/linux-x86/summary.csv)
 <!-- /performance-verdict -->
 
+For a five-minute burst report, pickups at seconds `[299, 300, 301]` produce `[(2, 2), (3, 298)]` at width 300. Two clock alignments split these observations. The other 298 put all three in one bin. Each pair records the peak and the number of alignments with that peak. [What problem does this solve?](../README.md#what-problem-does-this-solve)
+
 You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
 
 ## Overview and API
@@ -16,6 +18,8 @@ You can copy every line of our original implementation, modify it, and use or se
 Return a histogram of peak load versus the number of clock origins, in increasing peak order. Supply sorted unsigned 64-bit event ticks and a positive unsigned width. Equal coordinates are distinct events.
 
 ## Source usage
+
+The runnable [reporting-boundary example](examples/reporting_boundary.cpp) checks the five-minute C++ case above.
 
 ```cpp
 #include "rank_raster_profile.hpp"

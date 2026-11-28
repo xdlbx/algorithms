@@ -2,6 +2,7 @@
   "slug": "dyadic-pair-buckets",
   "title": "Twin-Bucket Sort",
   "subtitle": "Removing the global collision budget on a compact binary grid",
+  "use_case": "An audio editor can extract one peak position from each fixed-length analysis frame, then sort the sample indices returned by parallel workers. Trimming the track shifts the frame boundaries. Several pairs of peaks can now land in the same predicted slots. Is ordering each local pair worthwhile? The half-frame shift below is constructed. The study times integer positions and includes no audio-processing deployment.",
   "problem": "One-Spill Sort accepts one doubled bucket anywhere. Twin-Bucket Sort instead permits a pair in every bucket. It tests whether many local errors can be accommodated without building a full histogram.",
   "algorithm": "For n >= 2 use s = bit_length((max-min) // n). Address q(x) = (x >> s) - (min >> s). Allocate B = q(max) + 1 buckets. Each bucket can hold two keys. A third insertion into the same bucket triggers native sorting of the original; otherwise scan the buckets and order each pair.",
   "theorem": "Every permutation of one jittered key per consecutive cell of power-of-two width D is accepted for n >= 4, with any common translation that keeps keys in range. The span recovers D. Two keys whose source indices differ by at least two are more than D units apart, so they cannot collide in the same width-D cell. At most n + 1 physical buckets are required.",

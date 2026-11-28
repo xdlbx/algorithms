@@ -107,6 +107,11 @@ def performance(c, summary, methods, graph):
         TITLE,
         "Does grouping one breadth-first level by vertex ID improve road-network traversal?",
     )
+    y = para(c, 54, heading(c, y, "What problem does this solve?"), 504,
+             "A road-network analyst can count how many road segments separate a chosen junction from every "
+             "other junction, including which ones are unreachable. The Pennsylvania map is real. The eight "
+             "origins are experimental queries. Hop counts ignore road length, traffic and travel time.",
+             10.7, 14.2) - 12
     a, b = (summary[w] for w in "AB")
     result = (
         f"On the Pennsylvania road network, tiling took {100 * (float(a['median_ratio']) - 1):.1f}% and "
@@ -123,7 +128,7 @@ def performance(c, summary, methods, graph):
             ("Sealed per-root timings", FROZEN + "/results/pairs.csv"),
         ],
     )
-    y -= 35
+    y -= 28
     text(c, 54, y, "Query latency on eight road vertices", 15, "Helvetica-Bold")
     text(
         c,
@@ -143,7 +148,7 @@ def performance(c, summary, methods, graph):
             ("All method medians", FROZEN + "/results/methods.csv"),
         ],
     )
-    y = end - 32
+    y = end - 23
     y = (
         para(
             c,
@@ -182,7 +187,7 @@ def performance(c, summary, methods, graph):
             ("Workers and decisions", FROZEN + "/results/summary.csv"),
         ],
     )
-    y -= 26
+    y -= 18
     links(
         c,
         y,

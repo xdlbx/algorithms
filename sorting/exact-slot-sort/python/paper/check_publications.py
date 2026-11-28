@@ -5,7 +5,9 @@ from pathlib import Path
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[4]
-SECTIONS = ('Performance comparisons', 'Source and package usage', 'Version and installation',
+APPLICATION = 'What problem does this solve?'
+APPLICATION_LINK = '](../README.md#what-problem-does-this-solve)'
+SECTIONS = (APPLICATION, 'Performance comparisons', 'Source and package usage', 'Version and installation',
             'How it works', 'Verification and tests', 'Benchmarks and reproduction', 'Related work')
 GUIDE_SECTIONS = ('Overview and API', 'Source usage', 'Local package usage', 'Tests', 'Version and registry')
 LANGUAGES = {'python': 'Python', 'java':'Java', 'rust':'Rust', 'ruby':'Ruby', 'cpp':'C++'}
@@ -13,6 +15,21 @@ LANGUAGES = {'python': 'Python', 'java':'Java', 'rust':'Rust', 'ruby':'Ruby', 'c
 
 def check():
     total = 0
+    # Readers may enter through the paper, the study or a language package.
+    # Check those entry points for discovery notes as well as full studies.
+    for pdf in sorted(ROOT.glob('*/*/*.pdf')):
+        leaf = pdf.parent
+        readme = (leaf / 'README.md').read_text()
+        headings = re.findall(r'^## (.+)$', readme, re.M)
+        assert headings and headings[0] == APPLICATION, leaf
+        paper = PdfReader(pdf)
+        assert APPLICATION in paper.pages[0].extract_text(), pdf
+        total += len(paper.pages)
+        pilot = leaf / 'pilot.json'
+        if pilot.is_file():
+            port = Path(json.loads(pilot.read_text())['evidence']).parts[0]
+            guide = leaf / port / 'README.md'
+            assert APPLICATION_LINK in guide.read_text(), guide
     # Discovery notes have their own protocol. This format applies to the full, multi-port studies.
     for manifest in sorted(ROOT.glob('*/*/python/paper/eligibility.json')):
         leaf = manifest.parents[2]
@@ -53,6 +70,7 @@ def check():
         assert set(audit['qualified'])==set(audit['versions']), leaf
         for language,item in audit['entries'].items():
             guide = (leaf/language/'README.md').read_text()
+            assert APPLICATION_LINK in guide, (leaf, language)
             assert [h for h in re.findall(r'^## (.+)$',guide,re.M) if h in GUIDE_SECTIONS] == list(GUIDE_SECTIONS),(leaf,language)
             marker = '<!-- performance-verdict -->'
             end = '<!-- /performance-verdict -->'
@@ -80,8 +98,7 @@ def check():
         if 'swift' in audit['entries']:
             assert any('Swift and JavaScript on meter timestamps' in page for page in pages),pdf
         print(f'{leaf.relative_to(ROOT)}: {len(pages)} pages, {len(audit['entries'])} language guides')
-        total += len(pages)
-    print(f'Checked {total} pages of canonical papers.')
+    print(f'Checked {total} pages across the full studies and discovery papers.')
 
 
 if __name__ == '__main__':

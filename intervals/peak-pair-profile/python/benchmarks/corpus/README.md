@@ -1,5 +1,7 @@
 # Public translated-peak workloads
 
+Each query uses one completed trace to answer how its busiest fixed-width bin changes as every boundary shifts together. Each output pair records a peak event count and how many different clock offsets produce it. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 The independent corpus contains 32 recorded event arrays, each queried at three fixed widths. Sixteen Google cluster job-submission blocks preserve microseconds, and sixteen New York City taxi pickup dates preserve civil seconds. Adjacent widths share the same array. The stages use disjoint blocks or dates and both retain all planned source groups. These are retrospective workload measurements on two archives. The choice of reporting windows belongs to this study.
 
 [Selection fixed before measurement](PLAN.md) · [Source URLs and digests](sources.csv) · [96 independent answers](fixtures/answers.csv) · [Input hashes](fixtures/manifest.csv) · [Group availability](fixtures/availability.csv) · [Related work and independent controls](RELATED-WORK.md)

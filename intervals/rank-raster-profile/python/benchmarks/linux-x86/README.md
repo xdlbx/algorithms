@@ -1,5 +1,7 @@
 # Linux x86-64 portability challenge
 
+The same recorded yellow-taxi timestamps support a sensitivity check for reporting-bin boundaries. Changing CPUs in this study tests the time required to compute the identical profile. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 This independent hardware replay measured the original C++ 300-second and Rust 60-second Rank Raster package entry points, on the same 16 NYC taxi days as the Apple M1 Pro study. Each language ran against conventional counting methods with the same input and output contract, including explicitly unrolled and x86 SSE2 histogram controls. The two Ubuntu 24.04 GitHub-hosted VMs ran three randomized timing rounds, checking every complete result on unsigned 64-bit keys.
 
 | Language and bin width | VM | April median time fraction | April wins | November median time fraction | November wins |

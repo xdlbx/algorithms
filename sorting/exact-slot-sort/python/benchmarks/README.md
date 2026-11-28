@@ -6,6 +6,10 @@
 
 Five standalone Python implementations sort an existing list of unsigned 64-bit integers. Their public function, `sort_in_place(keys)`, mutates the supplied list and returns the route taken. Keys in the documented domain are a precondition. Python's arbitrary-precision integer arithmetic preserves all 64 bits. The candidates call CPython's `list.sort` on fallback.
 
+To see a placement or repair, start with a generated case. `aligned_jitter` puts one random key in every aligned interval, `one_late` creates one collision, `half_shift` moves the interval boundaries, and `nondyadic_triple` tests a five-unit interval. These inputs isolate how each route works. [Fixture definitions](fixtures/generate.py) · [Input sizes and seeds](fixtures/)
+
+To compare on recorded measurements, use `trace_seconds` and `trace_voltage`. Both use values from the UCI household electricity dataset, shuffled for this sorting experiment. The timestamps in this excerpt form an exact one-minute progression. The voltage keys can repeat. For workloads defined by independent benchmark authors, use the PBBS, NASA and Sort Benchmark runs. [UCI sample and extraction](fixtures/source/) · [Controls for regular timestamps](strengthened-controls/) · [Public benchmark runs and timing boundaries](public-workloads/)
+
 ## Reproduce
 
 The recorded run used arm64 CPython 3.12.13 and the NumPy 2.5.5 macOS arm64 wheel on an Apple M1 Pro. From the repository root, with Python 3.12 available.

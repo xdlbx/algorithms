@@ -1,5 +1,7 @@
 # Native cadence-fold experiments
 
+The returned integer is the number of eligible clock alignments across a recorded event trace. A beat or meter timestamp supplies an event coordinate for this reporting calculation. [Worked example and interpretation](../../../README.md#what-problem-does-this-solve)
+
 Cadence Fold and Record Peak are exact counters for the number of grid offsets that obey a capacity bound on sorted unsigned 64-bit timestamps. Neither method met the two-arm performance criterion on any public source setting in C++ or warmed Java. Two apparent synthetic wins from the first panel disappeared against additional exact controls. All rates below divide candidate elapsed time by the fastest other measured method on the same input, including the other folding method. Lower is better.
 
 ## Methods and checks

@@ -37,6 +37,7 @@ class Candidate:
     effort: int
     evidence: tuple[str, ...]
     rationale: str
+    application: str | None = None
 
     @property
     def impact(self) -> int:
@@ -82,6 +83,9 @@ def read_ledger(path: Path) -> list[Candidate]:
     document = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
     if not isinstance(document, dict) or not isinstance(document.get("candidates"), list):
         raise QueueError("the ledger requires a candidates array")
+    version = document.get("schema_version", 1)
+    if type(version) is not int or version not in (1, 2):
+        raise QueueError("schema_version must be 1 or 2")
     candidates = []
     ids = set()
     for index, row in enumerate(document["candidates"]):
@@ -94,7 +98,8 @@ def read_ledger(path: Path) -> list[Candidate]:
         if ident in ids:
             raise QueueError(f"duplicate candidate ID {ident!r}")
         ids.add(ident)
-        for field in ("title", "category"):
+        text_fields = ("title", "category", "application") if version == 2 else ("title", "category")
+        for field in text_fields:
             value = row.get(field)
             if not isinstance(value, str) or not value.strip() or not value.isprintable():
                 raise QueueError(f"{ident}.{field} must contain printable, single-line text")
@@ -115,6 +120,7 @@ def read_ledger(path: Path) -> list[Candidate]:
             id=ident, title=row["title"], category=row["category"], stage=row["stage"],
             reach=row["reach"], depth=row["depth"], likelihood=row["likelihood"],
             effort=row["effort"], evidence=tuple(evidence), rationale=row["rationale"],
+            application=row["application"] if version == 2 else None,
         ))
     if sum(candidate.stage == "active" for candidate in candidates) > 1:
         raise QueueError("only one candidate can be active")
@@ -150,16 +156,31 @@ def source_link(index: int, url: str) -> str:
     return f"[{index}]({target})"
 
 
-def render(candidates: list[Candidate]) -> str:
+def candidate_label(candidate: Candidate, detail_anchors) -> str:
+    title = markdown_text(candidate.title)
+    return f"[{title}](#{candidate.id})" if candidate.id in detail_anchors else title
+
+
+def render(candidates: list[Candidate], detail_anchors=()) -> str:
     waiting = ready_order(candidates)
     active = next((c for c in candidates if c.stage == "active"), None)
     if active:
-        status = (f"**Active research** — {markdown_text(active.title)} "
+        label = candidate_label(active, detail_anchors) if active.application else markdown_text(active.title)
+        status = (f"**Active research** — {label} "
                   f"(`{active.id}`, score {active.score}).")
     else:
         status = "No candidate is active."
     lines = [status, ""]
+    if active and active.application:
+        lines.extend([markdown_text(active.application), ""])
     if waiting:
+        show_applications = any(candidate.application for candidate in waiting)
+        if show_applications:
+            for rank, candidate in enumerate(waiting, 1):
+                label = candidate_label(candidate, detail_anchors)
+                description = markdown_text(candidate.application or "")
+                lines.append(f"{rank}. **{label}.** {description}".rstrip())
+            lines.extend(["", "<details>", "<summary>Priority scores and primary sources</summary>", ""])
         lines.extend([
             "| Ready rank | Candidate and sources | Category | Reach | Depth | Impact | Likelihood | Effort | Score |",
             "| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -172,11 +193,21 @@ def render(candidates: list[Candidate]) -> str:
                 f"| {candidate.depth} | {candidate.impact} | {candidate.likelihood} "
                 f"| {candidate.effort} | {candidate.score} |"
             )
+        if show_applications:
+            lines.extend(["", "</details>"])
     else:
         lines.append("No candidates are ready.")
     blocked = sum(c.stage == "blocked" for c in candidates)
     closed = sum(c.stage == "closed" for c in candidates)
     lines.extend(["", f"The ledger contains {blocked} blocked and {closed} closed."])
+    archived = sorted((c for c in candidates if c.stage in ("closed", "blocked") and c.application),
+                      key=lambda c: (c.stage, c.id))
+    if archived:
+        lines.extend(["", "<details>", "<summary>Applications for closed or blocked studies</summary>", ""])
+        for candidate in archived:
+            lines.append(f"- **{candidate_label(candidate, detail_anchors)}** ({candidate.stage}). "
+                         + markdown_text(candidate.application))
+        lines.extend(["", "</details>"])
     return "\n".join(lines)
 
 
@@ -226,7 +257,9 @@ def main(argv=None) -> int:
                 print("No active or ready candidates.")
             return 0
         original = args.page.read_bytes()
-        updated = replace_display(original.decode("utf-8"), render(candidates)).encode("utf-8")
+        page = original.decode("utf-8")
+        anchors = set(re.findall(r'^<a name="([a-z0-9-]+)"></a>\r?$', page, re.M))
+        updated = replace_display(page, render(candidates, anchors)).encode("utf-8")
         if original == updated:
             print("Queue display is current.")
             return 0

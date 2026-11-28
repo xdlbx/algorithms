@@ -7,9 +7,17 @@
 > **Research only. Established sorts were faster on the public benchmarks.** At CMU PBBS's official small size of 10 million uniform keys, Exact Slot Sort in C++ took 633.64 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](python/release/alternatives.md#exact-slot-sort) · [Paired timings](python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
+## What problem does this solve?
+
+A file comparison tool can split two binary files into aligned blocks and report the first differing byte offset in each changed block. Parallel workers can finish out of order. To print those offsets in file order, the favorable batch is a run of consecutive, power-of-two-sized blocks with one offset from every block.
+
+For four 8-byte blocks, suppose the workers return `[27, 3, 17, 12]`. Dividing each offset by 8 and rounding down gives slot numbers `[3, 0, 2, 1]`. Each slot receives one offset, so reading the slots from left to right produces `[3, 12, 17, 27]` with no key comparisons during placement. If some blocks have no differences, the fitted slots can have holes or collisions and the sorter can fall back.
+
+The generated `aligned_jitter` fixture exercises this layout. The independently specified PBBS workloads show how the same code performs on uniform or skewed keys without the one-offset-per-block promise. [Fixture generator](python/benchmarks/fixtures/generate.py) · [Public PBBS results](python/benchmarks/public-workloads/pbbs/)
+
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-Seven languages implement this checked rank prediction. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
+This is a sorting algorithm for unsigned 64-bit keys in memory. The scalar API reorders the caller’s keys in place and reports which route ran.
 
 [Paper](Exact-Slot-Sort.pdf) · [Lean proof](ExactSlotSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

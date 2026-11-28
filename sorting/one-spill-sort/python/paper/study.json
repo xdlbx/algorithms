@@ -2,6 +2,7 @@
   "slug": "dyadic-one-spill",
   "title": "One-Spill Sort",
   "subtitle": "A bounded repair for one excess bucket assignment",
+  "use_case": "A logger may receive timestamps out of order. If one delayed sample shares a time slot with the next sample, an engineer must decide whether to repair that pair or sort the entire batch. This method orders unsigned time keys and preserves duplicate values. The late-collision benchmark below deliberately creates one such fault. It measures the sorting call on those keys, outside a logging system.",
   "problem": "What does one recoverable collision buy? Exact placement loses all of its work if the last key hits an occupied slot. This variant tests a strict limit of one saved key, with a predetermined correction at output.",
   "algorithm": "For n >= 2, set s = bit_length((max-min) // n) and q(x) = (x >> s) - (min >> s). Require q(max) = n - 1. Record the first key in each slot and one overflow key with its slot. A second overflow triggers fallback on the untouched original. With one overflow, skip the sole empty slot and emit the two keys of the double slot in sorted order.",
   "theorem": "After the endpoint guard passes, the fast path succeeds exactly when all ranks are in bounds and at least n - 1 different ranks occur. A single doubled bucket can contain equal keys. The Lean reference returns a sorted permutation for arbitrary inputs. Two bulk-copy decompositions in the original native design are equivalent to the cell scan.",

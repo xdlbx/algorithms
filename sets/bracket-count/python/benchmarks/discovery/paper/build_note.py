@@ -108,13 +108,18 @@ def build(output):
     y = header(c, "Set intersections  /  discovery note", "Bracket Count",
                "Can contiguous runs speed up one-shot posting-list intersection counts?")
     right(c, 558, 742, "CLOSED PILOT", 8.4, "Helvetica-Bold", ORANGE)
+    text(c, 54, y, "What problem does this solve?", 13, "Helvetica-Bold")
+    y = para(c, 54, y - 10, 504, "A catalog search can show how many products are both in stock and available for delivery. "
+             "Each filter supplies sorted, distinct IDs. Counting their shared IDs avoids building the result list. "
+             "The study pairs recorded census index sets to simulate such queries. They are not customer searches.",
+             10.8, 14.0) - 14
     y = para(c, 54, y, 504, f"Among {len(fixtures)} adjacent census-income posting-list pairs, the density "
              f"certificate fired on {len(dense)} pairs. Both hits were singletons. The candidate took "
              f"{float(summary[0]['median_ratio']):.2f}× and {float(summary[1]['median_ratio']):.2f}× "
              "the fastest one-shot alternative’s time at the paired medians. The planned weather "
-             "confirmation remained unopened.", 12.3, 16.2) - 27
+             "confirmation remained unopened.", 11.7, 14.8) - 18
     text(c, 54, y, "Two fresh Python workers on one Apple M1 Pro", 13, "Helvetica-Bold")
-    y = table(c, y - 30, [61, 98, 102, 79, 84, 80],
+    y = table(c, y - 24, [61, 98, 102, 79, 84, 80],
               ["Worker", "Candidate (µs)", "Fastest rival (µs)", "Paired ratio", "Pairs won", "Groups won"],
               [[r["worker"], f"{float(r['median_candidate_ns'])/1000:.2f}", f"{float(r['median_fastest_ns'])/1000:.2f}",
                 f"{float(r['median_ratio']):.3f}×", f"{r['wins']}/{r['pairs']}", f"{r['groups_won']}/8"] for r in summary])
@@ -129,10 +134,7 @@ def build(output):
     y = para(c, 54, y, 504, f"A four-lane NEON intersection was the fastest of ten one-shot controls on "
              f"{measured[0]} and {measured[1]} pairs. Against scalar merge alone, Bracket Count’s paired "
              f"time ratios were {ratios('merge')}. For this one-shot workload, use the vector kernel as a starting point.")
-    y = para(c, 54, y - 12, 504, "A posting list here is a sorted array of distinct document identifiers. "
-             "The study took every adjacent pair of the 200 numbered input sets. Parsing and checking "
-             "the already sorted keys were outside the timer. Each one-shot control paid "
-             "for any index or conversion it needed from the packed arrays.")
+    y = para(c, 54, y - 8, 504, "The study paired all 200 numbered inputs with their next neighbor where present. Timings include any index construction or conversion from packed arrays. Input parsing and sortedness checks precede the query.", 9.4, 12.5)
     assert y > 69, y
     source(c, 54, 56, "Preregistration", PLAN)
     source(c, 154, 56, "Group results", STUDY + "results/groups.csv")

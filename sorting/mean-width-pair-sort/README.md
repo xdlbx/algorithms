@@ -7,9 +7,17 @@
 > **Research only. Established sorts were faster on the public benchmarks.** At CMU PBBS's official small size of 10 million uniform keys, Mean-Width Pair Sort in C++ took 634.36 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](../exact-slot-sort/python/release/alternatives.md#mean-width-pair-sort) · [Paired timings](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
+## What problem does this solve?
+
+A utility analyst combining meter batches may want the observation times in chronological order. If the logger records once in each minute but the second varies, there is one timestamp per 60-second source interval. The sorter can use the observed span and count to choose its own bucket width, even when the meter’s start time and reporting period are absent from the batch.
+
+For `[180, 61, 297, 58, 165]` seconds, the span is 239 seconds. Five timestamps give a fitted width of `(239 // 5) + 1 = 48` seconds anchored at 58. Of five allocated buckets, the first contains 58 and 61, the third contains 165 and 180, and the last contains 297. Reading them in order gives `[58, 61, 165, 180, 297]`. A burst that places three observations in one fitted bucket triggers fallback.
+
+The jitter above is illustrative. The first 65,536 timestamps used from the UCI household electricity data were exactly 60 seconds apart before the benchmark shuffled them. A control that verifies and reconstructs an arithmetic progression can exploit that stronger condition. [UCI source and extraction](../exact-slot-sort/python/benchmarks/fixtures/source/) · [Verified-progression comparisons](../exact-slot-sort/python/benchmarks/strengthened-controls/)
+
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-A one-pass scatter certificate with at most n buckets. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
+This is a sorting algorithm for unsigned 64-bit keys in memory. The scalar API reorders the caller’s keys in place and reports which route ran.
 
 [Paper](Mean-Width-Pair-Sort.pdf) · [Lean proof](MeanWidthPairSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

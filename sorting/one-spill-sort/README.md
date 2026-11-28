@@ -7,9 +7,17 @@
 > **Research only. Established sorts were faster on the public benchmarks.** At CMU PBBS's official small size of 10 million uniform keys, One-Spill Sort in C++ took 638.67 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](../exact-slot-sort/python/release/alternatives.md#one-spill-sort) · [Paired timings](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
 <!-- /performance-verdict -->
 
+## What problem does this solve?
+
+A data logger can schedule one capture per fixed-length interval and buffer the resulting timestamps on different workers. Suppose one capture runs late and lands in the following interval. An analyst combining those buffers wants the actual capture times in ascending order, including both times in the crowded interval.
+
+With an 8-tick schedule, `[27, 3, 18, 17]` leaves the interval from 8 through 15 empty and puts 18 and 17 in the interval from 16 through 23. The fitted grid still spans four slots. The sorter keeps the extra key, skips the empty slot, compares the pair, and writes `[3, 17, 18, 27]`. Another crowded interval or a third key in the same interval exhausts the one-spill allowance.
+
+The generated `one_late` and `two_late` fixtures exercise the difference between one repair and fallback. The public PBBS inputs make no promise about the number of collisions. [Fixture generator](../exact-slot-sort/python/benchmarks/fixtures/generate.py) · [Public PBBS results](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/)
+
 Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
 
-A bounded repair for one excess bucket assignment. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
+This is a sorting algorithm for unsigned 64-bit keys in memory. The scalar API reorders the caller’s keys in place and reports which route ran.
 
 [Paper](One-Spill-Sort.pdf) · [Lean proof](OneSpillSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 

@@ -1,5 +1,7 @@
 # CC0 algorithm source download
 
+The source collection covers two kinds of work. An example for sorting is putting byte offsets from parallel file comparisons back into file order. An example for interval analysis is checking whether a busiest-minute alert would change if you shifted the clock boundary over the same event times. The research guides walk through the inputs and the answers. [File-offset example](../../../../../sorting/exact-slot-sort/#what-problem-does-this-solve) · [Clock-boundary example](../../../../../intervals/rank-raster-profile/#what-problem-does-this-solve)
+
 **Before adopting a port for speed.** Only Rank Raster Profile in C++ and Rust qualified on the measured Apple M1 Pro taxi workloads. With 32,768 yellow-taxi pickups per date, C++ qualified for 300-second bins and Rust for 60-second bins. All other algorithm–language ports in this archive are experimental. Use the measured alternatives for your workload as the starting point. [Speed results and competing implementations](https://github.com/xdlbx/algorithms/blob/main/sorting/exact-slot-sort/python/release/alternatives.md)
 
 [Download the source ZIP](algorithms-cc0-source.zip) · [SHA-256](algorithms-cc0-source.zip.sha256) · [Reviewed source list](files.txt) · [CC0 1.0 Universal](../../../../../LICENSE)
