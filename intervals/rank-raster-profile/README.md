@@ -22,6 +22,12 @@ The same Rust crate also won all 16 green-taxi dates in both workers on M1 Pro. 
 
 [Green-taxi recipes and results](python/benchmarks/green-taxi-transfer/) · [Linux hardware and all timing data](python/benchmarks/linux-x86/) · [Chart values](python/paper/transfer-comparison.csv)
 
+### Python lists with and without a JIT
+
+The original two-date PyPy result was tested on 16 new yellow-taxi dates at a fixed 900-second width. With its JIT enabled, PyPy beat the previously used frequency histogram in 30 of 32 comparisons. Two simpler Python counters were faster on every date in both workers. Rank Raster took 11.7–18.2% more median time than the fastest independent method, even though the JIT made the same source about 28–30 times as fast as running with the JIT disabled. The Python release remains withheld. [Methods, independent competitors and raw measurements](python/benchmarks/pypy-900/)
+
+[![Rank Raster compared with the fastest Python-source and full-panel implementations under three runtime modes](python/benchmarks/pypy-900/comparison.png)](python/benchmarks/pypy-900/)
+
 ## Source and package usage
 
 | Language | Direct source | Package |

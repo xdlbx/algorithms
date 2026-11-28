@@ -48,3 +48,5 @@ python -m unittest discover -p "test_rank_raster_profile.py"
 ## Version and registry
 
 Source package version 0.1.0. [Language-specific release status and installation](../README.md#version-and-installation). A full Git commit can pin a research revision.
+
+The 900-second PyPy follow-up used ordinary Python lists and 16 fresh yellow-taxi dates. The warmed Python function beat all nine compiled entry points on all dates in both workers when list conversion was charged. A rolling or fused Python frequency counter still won every comparison, so the Python implementation remains research-only. [PyPy results and chart](benchmarks/pypy-900/)

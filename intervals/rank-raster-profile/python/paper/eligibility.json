@@ -14,7 +14,19 @@
   "entries": {
     "python": {
       "status": "Unreleased",
-      "reason": "Neither the pure Python function nor its native binding passed a width and representation across both workers. Packed native won 84 of 128 measured date/width races."
+      "reason": "Neither the pure Python function nor its native binding passed a width and representation across both workers. Packed native won 84 of 128 measured date/width races.",
+      "pypy_900_replication": {
+        "runtime": "PyPy 8.0.1, JIT enabled",
+        "input": "Ordinary list, 32768 NYC yellow-taxi pickup seconds per date",
+        "width": 900,
+        "dates": 16,
+        "workers_per_month": 2,
+        "original_histogram_wins": 30,
+        "fastest_independent_wins": 0,
+        "date_worker_pairs": 32,
+        "decision": "Withheld",
+        "evidence": "../benchmarks/pypy-900/decisions.csv"
+      }
     },
     "java": {
       "status": "Unreleased",

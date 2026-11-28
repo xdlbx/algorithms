@@ -33,6 +33,8 @@ PyPy, Cython, YJIT, ZJIT and JRuby each ran all four widths on a single date per
 
 At 900 seconds the pure PyPy ordinary-list routine took 0.841 and 0.832 of the independent pure histogram comparator's time on the April and November dates. These two days suggest a runtime-specific hypothesis. The independent eight-date arms and fresh-worker replication required for a release were not part of this supplementary panel. All 18 raw files and the three output tables are pinned in the [evidence checksums](RESULTS.sha256).
 
+A subsequent preregistered test of that hypothesis used 16 other dates. PyPy won 30 of 32 comparisons with the original histogram and zero against the expanded independent panel. [900-second PyPy replication](../pypy-900/)
+
 ## Controls
 
 The independent pure controls include cumulative occupancy counts with aligned row maxima, a previous pruned bin-pair implementation, a folded chronological sliding-window scan, and a residue-event sweep. CPython/Cython also use NumPy. The dense kernels compare a count and cumulative sum in either 64- or 32-bit storage, sorted array boundary searches, and a scatter of ranks at the unique run ends followed by maximum accumulation. The 32-bit count path has a range guard. Ordinary lists receive an extra explicit list-to-array-then-bincount conversion contender. Already-packed input can supply NumPy directly with a buffer view. [NumPy counts](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) · [Sorted search](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) · [Accumulation](https://numpy.org/doc/stable/reference/generated/numpy.ufunc.accumulate.html)

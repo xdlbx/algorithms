@@ -1,0 +1,5 @@
+mode,scope,coverage_version,covered_lines,num_statements,covered_branches,num_branches
+cpython,controls.py,7.17.5,148,148,70,70
+cpython,five new controls,7.17.5,106,106,56,56
+pypy,controls.py,7.17.5,148,148,70,70
+pypy,five new controls,7.17.5,106,106,56,56

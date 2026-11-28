@@ -5,6 +5,7 @@ import csv
 import json
 import math
 from pathlib import Path
+import runpy
 from statistics import median
 
 from PIL import Image, ImageDraw, ImageFont
@@ -295,6 +296,9 @@ def build(leaf):
     y=prose(y,"Reproducing the evidence","The language directories contain runnable code, correctness tests and installation examples. The python/benchmarks directory includes input assignments, workload recipes, oracle checks, raw timings and drivers. The comparisons.csv table contains figure values. Each Python and Ruby source module reached 100% of its measured lines and branches. The shared INTERVAL-TESTS.md guide reproduces these counts with pytest, Minitest and RSpec. Native instructions are outside that coverage denominator.")
     y=prose(y,"Releases and versions","A private release requires a specific language and public workload, paired reductions of at least 10% in discovery and confirmation, and strict wins across all named independent groups in two workers. The release record names its source revision and ships checked package bytes. Unreleased implementations remain available for research.")
     end()
+    if slug == "rank-raster-profile":
+        study = leaf / "python/benchmarks/pypy-900/figure.py"
+        runpy.run_path(str(study))["paper_page"](pdf, leaf, new, end)
     pdf.save()
 
 

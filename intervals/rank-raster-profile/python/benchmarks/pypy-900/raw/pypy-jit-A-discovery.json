@@ -1,0 +1,17 @@
+{
+  "runtime": "3.12.15 (d90944c94ad6, Oct 13 2026, 21:21:03) [PyPy 8.0.1 with GCC Apple LLVM 16.0.0 (clang-1600.0.26.6)]",
+  "machine": "arm64",
+  "system": "Darwin",
+  "macos": "15.7.7",
+  "numpy": null,
+  "mode": "pypy-jit",
+  "worker": "A",
+  "stage": "discovery",
+  "timer": "perf_counter_ns",
+  "startup_ns": 26566792,
+  "imports_and_library_ns": 136234042,
+  "synthetic_warmup_ns": 135866791,
+  "input_setup_ns": 13833125,
+  "warmup_jit_traces": 136,
+  "library_sha256": "e5cced7fa4c60c6b4b05903d24a3d9a4c9e99c52160ceb674cb645656cf8bad0"
+}

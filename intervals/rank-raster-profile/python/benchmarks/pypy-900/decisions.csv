@@ -1,0 +1,13 @@
+mode,scope,wins,date_worker_pairs,arms_passing,arms,all_arms_pass
+pypy-jit,legacy-histogram,30,32,2,4,0
+pypy-jit,python-source,0,32,0,4,0
+pypy-jit,independent,0,32,0,4,0
+pypy-jit,all,0,32,0,4,0
+pypy-nojit,legacy-histogram,0,32,0,4,0
+pypy-nojit,python-source,0,32,0,4,0
+pypy-nojit,independent,0,32,0,4,0
+pypy-nojit,all,0,32,0,4,0
+cpython,legacy-histogram,0,32,0,4,0
+cpython,python-source,0,32,0,4,0
+cpython,independent,0,32,0,4,0
+cpython,all,0,32,0,4,0

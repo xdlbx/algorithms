@@ -17,7 +17,9 @@ For sorted timestamps, the position of the last event at a given second gives th
 
 ## Research by problem
 
-As of November 27, 2026, the collection has **10 studies, 59 algorithm–language implementations, and two independently versioned releases**. Each study includes a paper, a Lean correctness proof, runnable implementations, tests, and performance results.
+As of November 28, 2026, the collection has **10 studies, 59 algorithm–language implementations, and two independently versioned releases**. Each study includes a paper, a Lean correctness proof, runnable implementations, tests, and performance results.
+
+In the latest Python study, PyPy's JIT let pure-Python Rank Raster beat the original histogram in 30 of 32 comparisons on ordinary taxi timestamp lists. A rolling or fused frequency counter finished first in all 32. Rank Raster took 11.7–18.2% more median time than the fastest independent method, so the Python port remains research-only. [PyPy study and comparison chart](intervals/rank-raster-profile/python/benchmarks/pypy-900/)
 
 | Interval study | What it computes |
 |---|---|

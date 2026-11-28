@@ -31,7 +31,12 @@ def check():
             assert [h for h in headings if h in GUIDE_SECTIONS] == list(GUIDE_SECTIONS),(leaf,language,headings)
         audit=json.loads((leaf/'python/paper/eligibility.json').read_text())
         assert 'Which implementations qualify?' in '\n'.join(pages), pdf
-        assert 'Python and Ruby runtime sensitivity' in pages[-1], pdf
+        if leaf.name == 'rank-raster-profile':
+            assert 'Python and Ruby runtime sensitivity' in pages[-2], pdf
+            assert 'PyPy on a 15-minute taxi grid' in pages[-1], pdf
+            assert 'Original comparison and qualification test' in pages[-1], pdf
+        else:
+            assert 'Python and Ruby runtime sensitivity' in pages[-1], pdf
         assert set(audit['qualified'])==set(audit['versions']), leaf
         for language,item in audit['entries'].items():
             guide = (leaf/language/'README.md').read_text()
