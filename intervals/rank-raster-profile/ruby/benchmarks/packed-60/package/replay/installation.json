@@ -1,0 +1,20 @@
+{
+  "arch": "arm64-darwin24",
+  "cc": "clang",
+  "csv": "3.3.5",
+  "cxx": "clang++",
+  "fiddle": "1.1.8",
+  "name": "rank-raster-packed-research-0.1.0.pre.1",
+  "object_basename": "packed_rank_ext.bundle",
+  "ruby": "ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin24]",
+  "sha256": {
+    "facade": "5b19bdb0846b0bb171df89f97312a0e96352ad4dfe6bf46e2365a3b337772e3d",
+    "fiddle_gem": "7fa8ee3627271497f3add5503acdbc3f40b32f610fc1cf49634f083ef3f32eee",
+    "fiddle_object": "3d01454353f4daf5f79e549d98f4a40566ae01f9850c5fa539c7f4c574920ac7",
+    "installed_fallback": "20d3db8cb9565cabcf8aa6e05708c5a6fb23987eeeb3473a525110a0cabeef03",
+    "native_object": "44a172e9e62952f8a03d16d415926701e1f346ad66937675185e838a5c1f777d",
+    "ruby_executable": "3ffd0a3b8a706c6a00e40508661b18f74b018c3d2ddc4e9bba9e4a9fdf8d7b6e",
+    "source_gem": "fdaf7e0775170e2eda043bcfa96b4633a068db71f2f8ae4962f1a722f6c10616"
+  },
+  "yjit": true
+}

@@ -1,0 +1,23 @@
+{
+  "os": "Darwin",
+  "system_version": "15.7.7",
+  "machine": "arm64",
+  "cpu": "Apple M1 Pro",
+  "mode": "yjit",
+  "worker": "B",
+  "stage": "discovery",
+  "runtime": "ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin24]",
+  "fiddle": "1.1.8",
+  "yjit": true,
+  "zjit": false,
+  "clock_resolution_ns": 1000,
+  "startup_wall_ns": 56480000,
+  "imports_and_library_ns": 80864000,
+  "synthetic_warmup_ns": 345113000,
+  "fixture_setup_ns": 42216000,
+  "compiled_iseqs_at_entry": 91,
+  "compiled_iseqs_after_warmup": 149,
+  "compiled_iseqs_at_exit": 165,
+  "library_sha256": "6d80d90792c40591f9148a53aaa9028e995e9376b6400263db26d449202ba132",
+  "extension_sha256": "ddd33071abe6d288ae4ed6e4d2138f2f2cdfb3f1e6917926f1f848c1dd5cafc3"
+}

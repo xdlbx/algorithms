@@ -31,6 +31,10 @@ solver = RankRasterProfile::Native.new('/absolute/path/to/librank_raster_profile
 p solver.profile([0,0,1,3].pack('Q*'), 3)
 ```
 
+### Packed-input research extension
+
+A local prerelease compiles a CRuby extension for callers that already hold packed native-endian timestamps. The measured YJIT extension saved 16.9–21.2% against the same kernel through Fiddle. Its lead over the fastest independent counter was 1.9–6.2%, so the port remains research-only. The package guide includes both raw-source and fresh local-install examples. [Local research package](benchmarks/packed-60/package/) · [Complete comparison](benchmarks/packed-60/)
+
 ## Local package usage
 
 ```sh
@@ -45,6 +49,8 @@ ruby -rrank_raster_profile -e 'p RankRasterProfile.profile([0,0,1,3],3)'
 ruby test/test_rank_raster_profile.rb
 rspec spec
 ```
+
+The packed-input study adds a 37-method Minitest differential suite, an independent C++ oracle, RSpec cases for native error handling, and evidence-integrity tests. [Commands and coverage](benchmarks/packed-60/#correctness-and-reproduction)
 
 ## Version and registry
 

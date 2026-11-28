@@ -32,9 +32,10 @@ def check():
         audit=json.loads((leaf/'python/paper/eligibility.json').read_text())
         assert 'Which implementations qualify?' in '\n'.join(pages), pdf
         if leaf.name == 'rank-raster-profile':
-            assert 'Python and Ruby runtime sensitivity' in pages[-2], pdf
-            assert 'PyPy on a 15-minute taxi grid' in pages[-1], pdf
-            assert 'Original comparison and qualification test' in pages[-1], pdf
+            assert 'Python and Ruby runtime sensitivity' in pages[-3], pdf
+            assert 'PyPy on a 15-minute taxi grid' in pages[-2], pdf
+            assert 'Original comparison and qualification test' in pages[-2], pdf
+            assert 'Ruby bindings on a one-minute taxi grid' in pages[-1], pdf
         else:
             assert 'Python and Ruby runtime sensitivity' in pages[-1], pdf
         assert set(audit['qualified'])==set(audit['versions']), leaf

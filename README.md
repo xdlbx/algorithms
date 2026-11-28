@@ -19,6 +19,8 @@ For sorted timestamps, the position of the last event at a given second gives th
 
 As of November 28, 2026, the collection has **10 studies, 59 algorithm–language implementations, and two independently versioned releases**. Each study includes a paper, a Lean correctness proof, runnable implementations, tests, and performance results.
 
+A direct Ruby C extension reduced the cost of calling Rank Raster on packed timestamps. With YJIT, the extension used **16.9–21.2% less median time** than Fiddle calling the same kernel. An eight-stream frequency histogram brought the algorithm’s advantage down to **1.9–6.2%**. Rank Raster won 25 of 32 comparisons and missed the Ruby release rule. [Ruby study, chart and local research gem](intervals/rank-raster-profile/ruby/benchmarks/packed-60/)
+
 In the latest Python study, PyPy's JIT let pure-Python Rank Raster beat the original histogram in 30 of 32 comparisons on ordinary taxi timestamp lists. A rolling or fused frequency counter finished first in all 32. Rank Raster took 11.7–18.2% more median time than the fastest independent method, so the Python port remains research-only. [PyPy study and comparison chart](intervals/rank-raster-profile/python/benchmarks/pypy-900/)
 
 | Interval study | What it computes |

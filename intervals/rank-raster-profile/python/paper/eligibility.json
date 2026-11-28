@@ -47,7 +47,41 @@
     },
     "ruby": {
       "status": "Unreleased",
-      "reason": "Neither the pure Ruby method nor its native binding passed a width and representation across both workers. Packed native won 60 of 128 measured date/width races."
+      "reason": "Neither the pure Ruby method nor its native binding passed a width and representation across both workers. Packed native won 60 of 128 measured date/width races.",
+      "packed_60_replication": {
+        "status": "Measured without a qualifying win",
+        "candidate": "CRuby C extension using the original rank kernel",
+        "runtime": "CRuby 4.0.6 with YJIT, arm64 Apple M1 Pro, macOS 15.7.7",
+        "input": "Frozen preexisting native-endian String containing 32768 sorted NYC yellow-taxi pickup seconds",
+        "width_seconds": 60,
+        "physical_dates": 16,
+        "workers_per_month": 2,
+        "date_worker_pairs": 32,
+        "wins": 25,
+        "ties": 0,
+        "losses": 7,
+        "range_of_paired_median_time_ratios": [
+          0.9381948129968162,
+          0.9807886084608836
+        ],
+        "arms_qualifying": 0,
+        "arms": 4,
+        "decision": "Withheld",
+        "evidence": "../../ruby/benchmarks/packed-60/decisions.csv",
+        "installed_package_sensitivity": {
+          "sample": "Same 16 dates, four fresh YJIT workers",
+          "endpoint": "RankRasterPackedResearch.profile",
+          "date_worker_pairs": 32,
+          "wins": 24,
+          "ties": 0,
+          "losses": 8,
+          "range_of_paired_median_time_ratios": [
+            0.9480638380413008,
+            1.021937384506469
+          ],
+          "evidence": "../../ruby/benchmarks/packed-60/package/replay/summary.csv"
+        }
+      }
     },
     "cpp": {
       "status": "Qualified",

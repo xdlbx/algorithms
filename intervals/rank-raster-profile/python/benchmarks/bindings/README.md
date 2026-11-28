@@ -35,6 +35,8 @@ At 900 seconds the pure PyPy ordinary-list routine took 0.841 and 0.832 of the i
 
 A subsequent preregistered test of that hypothesis used 16 other dates. PyPy won 30 of 32 comparisons with the original histogram and zero against the expanded independent panel. [900-second PyPy replication](../pypy-900/)
 
+The packed Ruby/Fiddle lead at 60 seconds was also followed up on 16 other dates. Fiddle Rank Raster won 31 of 32 YJIT comparisons with the original panel. Via a direct C extension the candidate won 25 of 32 against the expanded independent panel. [Ruby extension study](../../../ruby/benchmarks/packed-60/)
+
 ## Controls
 
 The independent pure controls include cumulative occupancy counts with aligned row maxima, a previous pruned bin-pair implementation, a folded chronological sliding-window scan, and a residue-event sweep. CPython/Cython also use NumPy. The dense kernels compare a count and cumulative sum in either 64- or 32-bit storage, sorted array boundary searches, and a scatter of ranks at the unique run ends followed by maximum accumulation. The 32-bit count path has a range guard. Ordinary lists receive an extra explicit list-to-array-then-bincount conversion contender. Already-packed input can supply NumPy directly with a buffer view. [NumPy counts](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) · [Sorted search](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) · [Accumulation](https://numpy.org/doc/stable/reference/generated/numpy.ufunc.accumulate.html)

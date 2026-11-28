@@ -297,8 +297,8 @@ def build(leaf):
     y=prose(y,"Releases and versions","A private release requires a specific language and public workload, paired reductions of at least 10% in discovery and confirmation, and strict wins across all named independent groups in two workers. The release record names its source revision and ships checked package bytes. Unreleased implementations remain available for research.")
     end()
     if slug == "rank-raster-profile":
-        study = leaf / "python/benchmarks/pypy-900/figure.py"
-        runpy.run_path(str(study))["paper_page"](pdf, leaf, new, end)
+        for appendix in ("python/benchmarks/pypy-900/figure.py", "ruby/benchmarks/packed-60/figure.py"):
+            runpy.run_path(str(leaf / appendix))["paper_page"](pdf, leaf, new, end)
     pdf.save()
 
 
