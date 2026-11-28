@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "algorithm": "peak-pair-profile",
+  "qualified": [],
+  "versions": {},
+  "minimum_median_time_reduction": 0.1,
+  "release_evidence": "public-workloads",
+  "entries": {
+    "python": {
+      "status": "Unreleased",
+      "reason": "CPython missed the four-arm gate on all six settings, including the NumPy competitors."
+    },
+    "java": {
+      "status": "Unreleased",
+      "reason": "No public cell passed. A two-burst synthetic family passed both workers at 8,192 keys."
+    },
+    "rust": {
+      "status": "Unreleased",
+      "reason": "The rank-sector package failed all six settings. Its best worst-arm median was 1.087 times its fastest rival."
+    },
+    "ruby": {
+      "status": "Unreleased",
+      "reason": "ZJIT passed the all-Ruby five-second job-stream comparison. The compiled challenger beat it on every one of the 16 inputs in each worker."
+    },
+    "cpp": {
+      "status": "Unreleased",
+      "reason": "The packaged rank method failed the public gate at all six settings. A residue histogram led the compact taxi cells."
+    },
+    "go": {
+      "status": "Unreleased",
+      "reason": "Go won 4 of 192 paired measurements. None of six settings qualified. Removing the two later dense-raster controls gave the same result."
+    }
+  },
+  "headline": "The rank-witness reduction is exact. Ruby ZJIT passed the managed-language panel on five-second job bins; compiled competitors called from the same Ruby array beat it on all 16 dates in both workers. All implementations remain research-only.",
+  "runtime": "CPython, PyPy, Cython, the CRuby interpreter, YJIT and ZJIT each ran two fresh workers over all 96 public queries. ZJIT recorded a managed-Ruby win at five-second job bins. In the compiled follow-up, its candidate/fastest ratios ranged from 6.44 to 8.69 across the four arm/worker medians. Cython compiled the candidate module and shared helpers. Unrelated Python control code remained interpreted; NumPy used compiled code."
+}

@@ -1,0 +1,67 @@
+# Rank Raster Profile
+
+When many sorted events share integer timestamps, can we compute the busiest-bin distribution for every possible clock alignment faster than a tuned frequency histogram?
+
+[Paper](Rank-Raster-Profile.pdf) · [Lean proof](RankRasterProfile.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
+
+## Performance comparisons
+
+C++ qualified at 300 seconds. The shipped C++ header used 12.5% to 16.8% less median elapsed time across its four worker/month groups. Rust qualified at 60 seconds with at least 29.8% lower median time in both studies. Python, Ruby and Java remain research-only.
+
+[![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
+
+Each cell is the lower confirmation-worker median of fastest competing time divided by candidate time on the same inputs. Above 1.00× favors the candidate. The chart conservatively includes the original and subsequent package or competitor checks. A release also requires every paired date to favor the candidate and median elapsed time to fall by at least 10% in both arms. [Chart values and all runtime rows](python/paper/comparisons.csv)
+
+[Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust and standalone-crate rerun](python/benchmarks/rust-study/) · [Python and Ruby bindings](python/benchmarks/bindings/)
+
+## Source and package usage
+
+| Language | Direct source | Package |
+|---|---|---|
+| Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) |
+| Java | [Source and tests](java/README.md#source-usage) | [Local installation](java/README.md#local-package-usage) |
+| Rust | [Source and tests](rust/README.md#source-usage) | [Local installation](rust/README.md#local-package-usage) |
+| Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) |
+| C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) |
+
+## Version and installation
+
+| Language | Release | Decision |
+|---|---|---|
+| Python | Research only | Neither the pure Python function nor its native binding passed a width and representation across both workers. Packed native won 84 of 128 measured date/width races. |
+| Java | Research only | The first panel favored Java at three widths. Hand-unrolled four- and eight-stream histograms erased the advantage at every width. |
+| Rust | [v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-rust-v0.1.0) | Qualified only at 60 seconds against independent methods. The standalone crate lost one date at 300 seconds. The original study excluded 900 seconds, and both excluded 3,600. |
+| Ruby | Research only | Neither the pure Ruby method nor its native binding passed a width and representation across both workers. Packed native won 60 of 128 measured date/width races. |
+| C++ | [v0.1.0](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-cpp-v0.1.0) | Qualified only at 300 seconds. The bounds-checked package missed the rule at 60 and 3,600 seconds. A prior fixed-loop comparison excluded 900 seconds. |
+
+Independent algorithms determine the release gate. Timing tables retain same-algorithm implementation variants, including those faster than the selected implementation. Each released language uses its own annotated tag and checked offline ZIP. Unreleased revisions can be pinned by full Git commit. [Machine-readable eligibility](python/paper/eligibility.json)
+
+## How it works
+
+Translate by the first tick. At site x-first+1, store the one-based index i of each event in input order. The final write at a populated site is its cumulative count. A prefix maximum fills the zeros. Arrange the cumulative counts in rows of width w, with an initial zero row and a tail padded by n. Column p contains the cumulative counts at consecutive boundaries of a grid with phase p. Take adjacent row differences, then the maximum per column, then tally the maxima.
+
+At width 3, events [0, 0, 1, 3] have two observations through time 0, three through 1 and 2, and four through 3. Differences of those cumulative counts give the peak histogram [(2,1),(3,2)], representing three clock origins.
+
+For coordinate span S, the dense route takes O(n+S+w) time and O(S+w+M) scratch space, where M is the largest peak used to size the output histogram. It matches the asymptotic bound of a conventional frequency histogram followed by a prefix sum. The difference is the memory access at duplicate ticks. A rank store has no dependence on an earlier value at that address. The measured narrow-vector implementation handles up to 65,535 keys per 16-bit rank field; larger inputs use wider fields. The C++ compact-cluster shortcut can allocate O(n) counters. Sparse fallbacks avoid storage proportional to enormous time gaps; consult the language guide for the selected route.
+
+### Transfer to stable merging
+
+A second study used opposing ranks to stably merge two sorted streams of keys and payloads. It compared three rank methods with seven independent rivals, including libc++ std::merge and galloping. Rank scatter won 13 of 32 taxi comparisons and took 1.013 times the fastest control at the median. On million-key random and exponential inputs from the PBBS generators, split into two sorted halves, it took 1.180 and 1.994 times the control time. This transfer produced no sorting release. [Inputs, stable-merge controls and raw measurements](python/benchmarks/stable-merge-transfer/)
+
+## Verification and tests
+
+From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true RankRasterProfile.lean`. The language guides contain runnable tests. [Measured Python and Ruby code coverage](python/paper/test-coverage.csv). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
+
+## Benchmarks and reproduction
+
+February and October 2019 taxi data informed implementation development. Timed qualification used different dates in April and November. In each month we selected the earliest 32,768 civil-second pickups starting at 07:00 on days 02, 05, 08, 11, 14, 17, 20 and 23. Query widths were 60, 300, 900 and 3,600 seconds. Repeated timestamps were retained. All 64 public answers matched an event sweep, independent capacity-interval union and exhaustive physical-bin evaluation.
+
+The Python and Ruby experiments timed native and managed entry points on ordinary arrays and prepacked buffers. Both primary runtimes ran two workers on every public date. PyPy, Cython, YJIT, ZJIT and JRuby received a smaller diagnostic panel. Only the two full primary panels can support a Python or Ruby release from this study. Real input conversion, return conversion, result allocation and foreign-call overhead are included.
+
+[Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust and standalone-crate rerun](python/benchmarks/rust-study/) · [Python and Ruby bindings](python/benchmarks/bindings/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+
+## Related work
+
+Prefix scans, empirical cumulative distributions, direct-address tables and SIMD scans are established techniques. We claim an exact application and measured implementation result for dense repeated integer times. Neither these experiments nor the prior-art search establishes a first discovery or a speed advantage for all event streams.
+
+[NYC TLC, provider-submitted trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [Blelloch (1990), Prefix Sums and Their Applications](https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf) · [Arm ACLE, Advanced SIMD intrinsics](https://arm-software.github.io/acle/neon_intrinsics/advsimd.html) · [Scott (1985), Averaged Shifted Histograms](https://doi.org/10.1214/aos/1176349654) · [Naus (1965), the largest cluster of points on a line](https://doi.org/10.1080/01621459.1965.10480810)

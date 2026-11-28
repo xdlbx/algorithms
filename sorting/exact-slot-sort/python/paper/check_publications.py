@@ -47,7 +47,11 @@ def check():
             assert (leaf/'python/paper/public-workloads.png').stat().st_size > 1000
         if leaf.parent.name == 'intervals':
             assert any('Capacity queries on recorded events' in page for page in pages), pdf
-            assert '](python/paper/public-workloads.png)' in readme, leaf
+            older = leaf.name in {'phase-window-counter', 'anchor-mask-counter'}
+            if older:
+                assert '](python/paper/public-workloads.png)' in readme, leaf
+            else:
+                assert (leaf/'python/paper/comparisons.csv').is_file(), leaf
         if 'swift' in audit['entries']:
             assert any('Swift and JavaScript on meter timestamps' in page for page in pages),pdf
         print(f'{leaf.relative_to(ROOT)}: {len(pages)} pages, {len(audit['entries'])} language guides')

@@ -10,6 +10,13 @@ from math import isclose
 from pathlib import Path
 from statistics import median
 import struct
+import sys
+
+# The release workflow uses python -I in a detached clone. Import only from
+# the verifier's own checkout, independently of the caller's working directory.
+if sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rank_raster_evidence import validate_rank_raster
 
 
 def checked(condition, message):
@@ -143,7 +150,7 @@ def recorded_events(root, leaf, language, spec):
 
 
 # Adding a public protocol requires its audited adapter and validation tests.
-PROTOCOLS = {"recorded-events-v1": recorded_events}
+PROTOCOLS = {"recorded-events-v1": recorded_events, "rank-raster-tlc-v1": validate_rank_raster}
 
 
 def validate(leaf, manifest):

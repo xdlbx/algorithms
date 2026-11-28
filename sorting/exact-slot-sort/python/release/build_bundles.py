@@ -31,6 +31,10 @@ def run(args, cwd=None, env=None):
         raise RuntimeError(f"{args[0]} failed ({proc.returncode}):\n{proc.stdout[-4000:]}")
 
 
+def cpp_header(leaf):
+    return "sort.hpp" if leaf.parent.name == "sorting" else leaf.name.replace("-", "_") + ".hpp"
+
+
 def sources(port):
     leaf, lang = port.leaf, port.language
     folder = leaf / lang
@@ -64,7 +68,7 @@ def sources(port):
         paths += list(java)
     else:
         paths += [folder / "README.md", *folder.glob("*.hpp")]
-        if folder / "sort.hpp" not in paths:
+        if folder / cpp_header(leaf) not in paths:
             raise ValueError(f"missing C++ interface in {folder}")
     return checked_files(folder, paths)
 
@@ -274,7 +278,7 @@ def readme(port):
     module = slug.replace("-", "_")
     cls = "".join(part.title() for part in slug.split("-"))
     commands = {
-        "cpp": f"Unzip `packages/{name}` and add its `include/` directory to your C++20 include path. Include `sort.hpp`. The header package contains its API guide.",
+        "cpp": f"Unzip `packages/{name}` and add its `include/` directory to your C++20 include path. Include `{cpp_header(port.leaf)}`. The header package contains its API guide.",
         "java": f"Run `jshell --class-path packages/{name}` on JDK 17+ and import `research.algorithms.{port.leaf.parent.name}.{cls}`.",
         "python": f"Run `python -m pip install --no-index --no-deps packages/{name}`, then `import {module}`.",
         "ruby": f"Run `gem install --local --no-document packages/{name}`, then `require '{module}'`.",

@@ -1,0 +1,15 @@
+  static int repair16(char[] f,int begin,int end,boolean sum){
+    var species=ShortVector.SPECIES_128;int lanes=species.length(),i=begin;var zero=ShortVector.zero(species);
+    for(;i+lanes<=end;i+=lanes){var v=ShortVector.fromCharArray(species,f,i);
+      if(!sum && !v.compare(VectorOperators.EQ,(short)0).anyTrue())continue;
+      if(sum){v=v.add(v.unslice(1));v=v.add(v.unslice(2));v=v.add(v.unslice(4));v=v.add((short)f[i-1]);}
+      else{v=v.lanewise(VectorOperators.UMAX,v.unslice(1));v=v.lanewise(VectorOperators.UMAX,v.unslice(2));v=v.lanewise(VectorOperators.UMAX,v.unslice(4));v=v.lanewise(VectorOperators.UMAX,(short)f[i-1]);}v.intoCharArray(f,i);}
+    return i;
+  }
+  static int repair32(int[] f,int begin,int end,boolean sum){
+    var species=IntVector.SPECIES_128;int lanes=species.length(),i=begin;
+    for(;i+lanes<=end;i+=lanes){var v=IntVector.fromArray(species,f,i);if(!sum && !v.compare(VectorOperators.EQ,0).anyTrue())continue;
+      if(sum){v=v.add(v.unslice(1));v=v.add(v.unslice(2));v=v.add(f[i-1]);}
+      else{v=v.max(v.unslice(1));v=v.max(v.unslice(2));v=v.max(f[i-1]);}v.intoArray(f,i);}
+    return i;
+  }

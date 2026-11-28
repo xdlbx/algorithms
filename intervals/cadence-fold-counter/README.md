@@ -1,0 +1,65 @@
+# Cadence Fold Counter
+
+How many integer origins of a fixed-width grid keep every bin within a prescribed event capacity? A direct solution checks a long list of overlapping constraints on a circle. We ask whether a run of those constraints can be represented by one interval.
+
+[Paper](Cadence-Fold-Counter.pdf) · [Lean proof](CadenceFoldCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
+
+## Performance comparisons
+
+All six language implementations remain research-only. The exact record-peak reduction did not pass the complete public workload rule in any primary runtime.
+
+[![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
+
+Each cell is the lower confirmation-worker median of fastest competing time divided by candidate time on the same inputs. Above 1.00× favors the candidate. A release also requires every paired date to favor the candidate and median elapsed time to fall by at least 10% in both arms. [Chart values and all runtime rows](python/paper/comparisons.csv)
+
+[Source groups and oracles](python/benchmarks/prior/) · [Python and Ruby timings](python/benchmarks/recorded-holdout/) · [C++ and Java study](python/benchmarks/native/) · [Rust and Go study](python/benchmarks/rust-go/)
+
+## Source and package usage
+
+| Language | Direct source | Package |
+|---|---|---|
+| Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) |
+| Java | [Source and tests](java/README.md#source-usage) | [Local installation](java/README.md#local-package-usage) |
+| Rust | [Source and tests](rust/README.md#source-usage) | [Local installation](rust/README.md#local-package-usage) |
+| Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) |
+| C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) |
+| Go | [Source and tests](go/README.md#source-usage) | [Local installation](go/README.md#local-package-usage) |
+
+## Version and installation
+
+| Language | Release | Decision |
+|---|---|---|
+| Python | Research only | CPython won 24 of 344 repeated held-out group comparisons. No complete setting passed in both processes. |
+| Java | Research only | The warmed JVM failed the public rule in every complete held-out setting. Additional progression and drawdown controls overturned the initial synthetic leads. |
+| Rust | Research only | No complete public setting passed. At ECG 640/6 the worst arm/worker median was 1.006 times the fastest competing time. |
+| Ruby | Research only | CRuby won 15 of 344 repeated held-out group comparisons. No complete setting passed in both processes. |
+| C++ | Research only | Neither fold passed a complete ECG or job-stream setting. Two synthetic leads disappeared under stronger controls. |
+| Go | Research only | No complete public setting passed. At ECG 640/6 the worst arm/worker median was 1.005 times the fastest competing time. |
+
+Independent algorithms determine the release gate. Timing tables retain same-algorithm implementation variants, including those faster than the selected implementation. Each released language uses its own annotated tag and checked offline ZIP. Unreleased revisions can be pinned by full Git commit. [Machine-readable eligibility](python/paper/eligibility.json)
+
+## How it works
+
+Sorted keys x[i] satisfy the capacity limit at origin p exactly when the bins of x[i] and x[i+c] differ for all legal i. For one residue i modulo c, let z[k] = x[i+kc] - kw. The requirement is that floor((z[k]-p)/w) never decreases. During an excursion every rounded value must equal the rounded record until the next higher record. Its minimum is sufficient to check this condition. Splitting modular arcs where they wrap gives an ordinary interval-union problem.
+
+With width 4, capacity 1 and events [0, 1, 5, 6], the pair [0, 1] requires phase 1 and [5, 6] requires phase 2. Their requirements are incompatible. A single maximum drawdown cannot distinguish these two phase locations.
+
+For n input events and e nontrivial excursions, the sparse algorithm visits O(n) events and sorts O(e) endpoints, using O(e) scratch space and O(n + e log(e+1)) time. A bounded-width bitmap replaces endpoint sorting on small grids. The number of excursions can be linear. A high repetition rate alone does not guarantee compression or a speed advantage.
+
+## Verification and tests
+
+From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true CadenceFoldCounter.lean`. The language guides contain runnable tests. [Measured Python and Ruby code coverage](python/paper/test-coverage.csv). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
+
+## Benchmarks and reproduction
+
+Source subjects and calendar records were split before native holdout timing. ECG uses 2,048 annotated beat ticks from each of 16 subjects. Google uses 256 selected job events from each of 16 disjoint shards. The later UCI panel contained six full discovery months and five full confirmation months. August supplied 236 of the required 256 readings and could only be used diagnostically. Synthetic progression challenges and older meter/earthquake results are retained separately.
+
+Primary CPython and CRuby trials covered the entire held-out panel twice. The additional PyPy, Cython, YJIT, ZJIT and JRuby runs each covered three fixed settings in each arm. All eighteen methods were checked. None of these reduced panels passed an arm at the chosen settings. Distinct VM executions of the same timestamps supply a sensitivity check.
+
+[Source groups and oracles](python/benchmarks/prior/) · [Python and Ruby timings](python/benchmarks/recorded-holdout/) · [C++ and Java study](python/benchmarks/native/) · [Rust and Go study](python/benchmarks/rust-go/) · [Paper and figure builder](../../sorting/exact-slot-sort/python/paper/build_interval_studies.py)
+
+## Related work
+
+The reflected waiting-time recurrence has classical predecessors in queueing and traffic shaping. The contribution here is its reduction to the union of all circular phase constraints, with a checked correctness model and failed performance predictions. Ordinary endpoint and early impossibility checks often finish first.
+
+[Lindley (1952), single-server waiting times](https://doi.org/10.1017/S0305004100027638) · [ITU-T I.371, traffic control and congestion control](https://www.itu.int/rec/T-REC-I.371/en) · [PhysioNet, MIT-BIH Normal Sinus Rhythm Database](https://physionet.org/content/nsrdb/1.0.0/) · [Google cluster trace](https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md) · [UCI household electricity archive](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption)

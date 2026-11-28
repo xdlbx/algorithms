@@ -1,0 +1,43 @@
+{
+  "candidate": "rank16-special-skip",
+  "roles": {
+    "chronological-dense": "independent",
+    "folded-envelope": "independent",
+    "freq-banks4": "independent",
+    "freq-banks8": "independent",
+    "freq-lanes4": "independent",
+    "freq-lanes8": "independent",
+    "freq16-special4": "independent",
+    "freq16-special8": "independent",
+    "freq16-vector-banks4": "independent",
+    "freq16-vector1": "independent",
+    "freq16-vector16": "independent",
+    "freq16-vector4": "independent",
+    "freq16-vector8": "independent",
+    "freq16banks4": "independent",
+    "freq16x16": "independent",
+    "freq16x8": "independent",
+    "frequency-prefix": "independent",
+    "physical": "independent",
+    "point-sweep": "independent",
+    "rank-branch": "same-rank-overwrite-family",
+    "rank-lanes4": "same-rank-overwrite-family",
+    "rank-lanes8": "same-rank-overwrite-family",
+    "rank-max": "same-rank-overwrite-family",
+    "rank-run-ends": "same-rank-overwrite-family",
+    "rank-sectors": "independent",
+    "rank-tile": "same-rank-overwrite-family",
+    "rank16": "same-rank-overwrite-family",
+    "rank16-skip": "same-rank-overwrite-family",
+    "rank16-special": "same-rank-overwrite-family",
+    "rank16-special-skip": "candidate",
+    "rank16-vector": "same-rank-overwrite-family",
+    "rank16x16": "same-rank-overwrite-family",
+    "rank16x8": "same-rank-overwrite-family",
+    "sorted-fill": "independent",
+    "static-bin-table": "independent"
+  },
+  "eligibility_exception": {
+    "physical": "only w*n <= 4000000"
+  }
+}

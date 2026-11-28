@@ -1,0 +1,5 @@
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+Target: arm64-apple-darwin24.6.0
+clang++ -O3 -std=c++17 -fPIC -shared -DRR_BENCHMARK rank_raster.cpp -o librank.dylib
+e5cced7fa4c60c6b4b05903d24a3d9a4c9e99c52160ceb674cb645656cf8bad0  study-library
+sealed before first April/November measurement 2026-11-28T03:00:12Z

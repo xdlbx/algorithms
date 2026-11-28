@@ -7,7 +7,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from build_bundles import package_name, run, tar_members, verify_archive, zip_members
+from build_bundles import cpp_header, package_name, run, tar_members, verify_archive, zip_members
 from verify_release import local_ports, module_path, options, ports
 
 
@@ -51,6 +51,7 @@ def consume(port, assets, root):
         module = slug.replace("-", "_")
         cls = "".join(part.title() for part in slug.split("-"))
         sort = port.leaf.parent.name == "sorting"
+        profile = slug.endswith("-profile")
         native = (work / "cpp/native").exists()
         if port.language == "python":
             target = work / "installed"
@@ -59,6 +60,8 @@ def consume(port, assets, root):
             prefix = f"import sys;sys.path.insert(0,{str(target)!r});import {module} as m;"
             check = ("a=[2**64-1,2,0,2];m.sort_in_place(a);assert a==[0,2,2,2**64-1]"
                      if sort else "assert m.count([4,6],5,1)==2 and m.count([6,6],5,1)==0")
+            if profile:
+                check = "assert m.profile([0,0,1,3],3)==[(2,1),(3,2)] and m.profile([],7)==[(0,7)]"
             run([sys.executable, "-I", "-c", prefix + check], work)
             if native:
                 lib = native_library(work)
@@ -72,6 +75,8 @@ def consume(port, assets, root):
             prefix = f"gem({slug!r}, '={port.version}');require {module!r};"
             check = (f"a=[2**64-1,2,0,2];{cls}.sort!(a);raise unless a==[0,2,2,2**64-1]"
                      if sort else f"raise unless {cls}.count([4,6],5,1)==2 && {cls}.count([6,6],5,1)==0")
+            if profile:
+                check = f"raise unless {cls}.profile([0,0,1,3],3)==[[2,1],[3,2]] && {cls}.profile([],7)==[[0,7]]"
             run([env.get("RUBY", "ruby"), "-e", prefix + check], work, env)
             if native:
                 lib = native_library(work)
@@ -80,6 +85,9 @@ def consume(port, assets, root):
         elif port.language == "java":
             check = (f"long[] a={{-1L,2,0,2}}; {cls}.sort(a); if (!java.util.Arrays.equals(a,new long[]{{0,2,2,-1L}})) throw new AssertionError();"
                      if sort else f"if ({cls}.count(new long[]{{4,6}},5,1)!=2 || {cls}.count(new long[]{{6,6}},5,1)!=0) throw new AssertionError();")
+            if profile:
+                check = (f"long[] h = {cls}.profile(new long[]{{0,0,1,3}},3); "
+                         "if (!java.util.Arrays.equals(h,new long[]{2,1,3,2})) throw new AssertionError();")
             program = work / "Use.java"
             program.write_text(f"import research.algorithms.{port.leaf.parent.name}.{cls};\n" +
                                "class Use { public static void main(String[] args) { " + check + " } }")
@@ -113,6 +121,8 @@ def consume(port, assets, root):
             (work / "src").mkdir()
             check = (f"let mut a=[u64::MAX,2,0,2]; {module}::sort(&mut a); assert_eq!(a,[0,2,2,u64::MAX]);"
                      if sort else f"assert_eq!({module}::count(&[4,6],5,1),2); assert_eq!({module}::count(&[6,6],5,1),0);")
+            if profile:
+                check = f"assert_eq!({module}::profile(&[0,0,1,3],3),vec![(2,1),(3,2)]);"
             (work / "src/main.rs").write_text("fn main() { " + check + " }\n")
             run([os.environ.get("CARGO", "cargo"), "run", "--offline", "--quiet"], work,
                 dict(os.environ, CARGO_HOME=str(work / "empty-cargo-home")))
@@ -123,6 +133,12 @@ def consume(port, assets, root):
             source.write_text('#include "sort.hpp"\n#include <limits>\nint main() { using namespace sorting_research; '
                               'Key hi=std::numeric_limits<Key>::max(); Keys a{hi,2,0,2}; ' +
                               f'{fn}(a); return a != Keys{{0,2,2,hi}}; }}\n')
+            if profile:
+                source.write_text(f'#include "{cpp_header(port.leaf)}"\n#include <array>\n'
+                                  'int main() { std::array<std::uint64_t,4> xs{0,0,1,3}; '
+                                  f'auto h = research::algorithms::intervals::{module}(xs,3); '
+                                  'return h.size()!=2 || h[0].first!=2 || h[0].second!=1 || '
+                                  'h[1].first!=3 || h[1].second!=2; }\n')
             app = work / "consumer"
             run([os.environ.get("CXX", "c++"), "-std=c++20", "-I", work / "headers/include", source, "-o", app], work)
             run([app], work)

@@ -1,0 +1,22 @@
+   Compiling peak-pair-profile v0.1.0 (work/peak-pair/rust-work/rust)
+    Finished `release` profile [optimized] target(s) in 1.04s
+     Running unittests src/lib.rs (work/peak-pair/rust-work/rust/target/release/deps/peak_pair_profile-e571c3f773046b8e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/occupancy.rs (work/peak-pair/rust-work/rust/target/release/deps/occupancy-06ba6d6d5f254b2d)
+
+running 3 tests
+test invalid - should panic ... ok
+test extreme_and_sector_paths ... ok
+test exhaustive ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+   Doc-tests peak_pair_profile
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

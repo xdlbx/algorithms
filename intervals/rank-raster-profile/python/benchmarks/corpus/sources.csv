@@ -1,0 +1,3 @@
+name,url,sha256,bytes
+yellow_tripdata_2019-04.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-04.parquet,0903fb6c20ef49f1bc1238ac5e7ea00d963477b14cf62f2440c090ac920d8013,110139137
+yellow_tripdata_2019-11.parquet,https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-11.parquet,2187309e5b5f73aad224facf1e1f97b3120039a3cffceaf569b49b81ae30b004,100872983

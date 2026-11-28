@@ -1,0 +1,132 @@
+{
+  "candidate": "package-rank",
+  "selected_training_defaults": {
+    "cpp": "rank-repair16",
+    "java": "rank-max"
+  },
+  "independent_controls": [
+    "aligned-prune",
+    "bank4",
+    "bank8",
+    "certified-profile",
+    "component-prune",
+    "cursor-merge",
+    "direct",
+    "event-sweep",
+    "hist-prefix",
+    "hist-tile",
+    "narrow-bank4",
+    "narrow-bank8",
+    "rank-hit",
+    "rolling-bank4",
+    "rolling-hist",
+    "run-block8",
+    "run-hist",
+    "sliding-envelope",
+    "sorted-block8",
+    "sorted-fill",
+    "static-hist",
+    "stream16-u16",
+    "stream16-u16-simd",
+    "stream16-u32",
+    "stream16-u32-simd",
+    "stream4-u16",
+    "stream4-u16-simd",
+    "stream4-u32",
+    "stream4-u32-simd",
+    "stream8-u16",
+    "stream8-u16-simd",
+    "stream8-u32",
+    "stream8-u32-simd",
+    "threshold-windows",
+    "unpruned"
+  ],
+  "same_algorithm_sensitivities": [
+    "rank-block16",
+    "rank-branch",
+    "rank-compact",
+    "rank-islands",
+    "rank-max",
+    "rank-portable-islands",
+    "rank-portable-stream8",
+    "rank-repair16",
+    "rank-repair32",
+    "rank-slide",
+    "rank-stream8",
+    "rank-tile"
+  ],
+  "limits": {
+    "direct": "n * w <= 12000000"
+  },
+  "workers": [
+    "A",
+    "B"
+  ],
+  "arms": [
+    "discovery",
+    "confirmation"
+  ],
+  "source": "taxi",
+  "widths": [
+    60,
+    300,
+    900,
+    3600
+  ],
+  "groups_per_arm": 8,
+  "maximum_fraction": "9/10",
+  "source_group_identity": "calendar_date",
+  "timing_repeats_are_new_inputs": false,
+  "raw_files": [
+    "A-cpp-discovery.csv",
+    "A-cpp-confirmation.csv",
+    "A-java-discovery.csv",
+    "A-java-confirmation.csv",
+    "B-cpp-discovery.csv",
+    "B-cpp-confirmation.csv",
+    "B-java-discovery.csv",
+    "B-java-confirmation.csv"
+  ],
+  "additional_independent_controls": [
+    "explicit4-u16",
+    "explicit4-u32",
+    "explicit8-u16",
+    "explicit8-u16-simd",
+    "explicit8-u16-simd-rows",
+    "explicit8-u32",
+    "explicit8-u32-simd",
+    "explicit8-u32-simd-rows",
+    "explicit16-u16",
+    "explicit16-u32"
+  ],
+  "additional_raw_files": [
+    "explicit-streams/results/A-cpp-discovery.csv",
+    "explicit-streams/results/A-cpp-confirmation.csv",
+    "explicit-streams/results/A-java-discovery.csv",
+    "explicit-streams/results/A-java-confirmation.csv",
+    "explicit-streams/results/B-cpp-discovery.csv",
+    "explicit-streams/results/B-cpp-confirmation.csv",
+    "explicit-streams/results/B-java-discovery.csv",
+    "explicit-streams/results/B-java-confirmation.csv"
+  ],
+  "official_sources": {
+    "intervals/rank-raster-profile/cpp/rank_raster_profile.hpp": "aa0ab737f52647eb51c7922d6ac98e16fb6b0f3ea63e6698e940b73da75f1b07",
+    "intervals/rank-raster-profile/java/RankRasterProfile.java": "2951ba4a7628e4fd0f683307560bdb382777e84d4d591ca1925aa6e5c51cdbf8"
+  },
+  "required_panels": [
+    "results",
+    "explicit-streams/results"
+  ],
+  "source_inputs": {
+    "manifest_sha256": "20a6f40fe8934f9b26d3f774b7a9aa90d80e74b40424c1dc6e095b22fac58080",
+    "answers_sha256": "6a694a840bc2b7853bb62269d2558ae50548f77925462d5e409e3f8644749c89"
+  },
+  "published_widths": {
+    "cpp": [
+      60,
+      300,
+      3600
+    ],
+    "java": []
+  }
+}

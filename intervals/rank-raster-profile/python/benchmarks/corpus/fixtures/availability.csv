@@ -1,0 +1,17 @@
+source,stage,id,planned_n,n,status
+taxi,discovery,2019-04-02,32768,32768,complete
+taxi,discovery,2019-04-05,32768,32768,complete
+taxi,discovery,2019-04-08,32768,32768,complete
+taxi,discovery,2019-04-11,32768,32768,complete
+taxi,discovery,2019-04-14,32768,32768,complete
+taxi,discovery,2019-04-17,32768,32768,complete
+taxi,discovery,2019-04-20,32768,32768,complete
+taxi,discovery,2019-04-23,32768,32768,complete
+taxi,confirmation,2019-11-02,32768,32768,complete
+taxi,confirmation,2019-11-05,32768,32768,complete
+taxi,confirmation,2019-11-08,32768,32768,complete
+taxi,confirmation,2019-11-11,32768,32768,complete
+taxi,confirmation,2019-11-14,32768,32768,complete
+taxi,confirmation,2019-11-17,32768,32768,complete
+taxi,confirmation,2019-11-20,32768,32768,complete
+taxi,confirmation,2019-11-23,32768,32768,complete

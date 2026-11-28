@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rank-raster-profile"
+version = "0.1.0"
+description = "Exact peak-load distribution over every integer grid alignment."
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools]
+py-modules = ["rank_raster_profile"]

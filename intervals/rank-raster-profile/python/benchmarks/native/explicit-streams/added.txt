@@ -1,0 +1,10 @@
+explicit4-u16
+explicit4-u32
+explicit8-u16
+explicit8-u16-simd
+explicit8-u16-simd-rows
+explicit8-u32
+explicit8-u32-simd
+explicit8-u32-simd-rows
+explicit16-u16
+explicit16-u32

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "algorithm": "cadence-fold-counter",
+  "qualified": [],
+  "versions": {},
+  "minimum_median_time_reduction": 0.1,
+  "release_evidence": "public-workloads",
+  "entries": {
+    "python": {
+      "status": "Unreleased",
+      "reason": "CPython won 24 of 344 repeated held-out group comparisons. No complete setting passed in both processes."
+    },
+    "java": {
+      "status": "Unreleased",
+      "reason": "The warmed JVM failed the public rule in every complete held-out setting. Additional progression and drawdown controls overturned the initial synthetic leads."
+    },
+    "rust": {
+      "status": "Unreleased",
+      "reason": "No complete public setting passed. At ECG 640/6 the worst arm/worker median was 1.006 times the fastest competing time."
+    },
+    "ruby": {
+      "status": "Unreleased",
+      "reason": "CRuby won 15 of 344 repeated held-out group comparisons. No complete setting passed in both processes."
+    },
+    "cpp": {
+      "status": "Unreleased",
+      "reason": "Neither fold passed a complete ECG or job-stream setting. Two synthetic leads disappeared under stronger controls."
+    },
+    "go": {
+      "status": "Unreleased",
+      "reason": "No complete public setting passed. At ECG 640/6 the worst arm/worker median was 1.005 times the fastest competing time."
+    }
+  },
+  "headline": "All six language implementations remain research-only. The exact record-peak reduction did not pass the complete public workload rule in any primary runtime.",
+  "runtime": "Primary CPython and CRuby trials covered the entire held-out panel twice. The additional PyPy, Cython, YJIT, ZJIT and JRuby runs each covered three fixed settings in each arm. All eighteen methods were checked. None of these reduced panels passed an arm at the chosen settings. Distinct VM executions of the same timestamps supply a sensitivity check."
+}

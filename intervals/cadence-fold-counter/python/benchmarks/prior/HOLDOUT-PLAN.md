@@ -1,0 +1,14 @@
+# Frozen external event fixtures for blind confirmation
+
+Frozen before fetching event coordinates, comparing counter outputs, or running any performance timing. Use all listed settings and all successfully decoded fixtures. No data-dependent replacements. Missing or short groups make the associated panel incomplete.
+
+| Source | Discovery groups | Confirmation groups | Integer coordinates and retained events | (width in native ticks, maximum events per bin) |
+|---|---|---|---|---|
+| PhysioNet MIT–BIH Normal Sinus Rhythm Database 1.0.0 | sorted official RECORDS positions 1–8 | positions 11–18 | First 2,048 beat annotations at or after one hour from start, in original 128 Hz sample ticks; retain all WFDB beat types (including ectopic), exclude administrative markers; no NN-only or artifact subtraction | (128,2), (640,6), (640,8), (1280,15) |
+| Google ClusterData2011_2 v2.1 | job-event shard IDs 24,48,72,96,120,144,168,192 | 280,304,328,352,376,400,424,448 | First 256 nonzero-time, complete-information SUBMIT events, in chronological order; floor source microseconds to 100-millisecond ticks, retain simultaneous submissions | (10,1), (50,4), (600,24), (3000,120) |
+
+The other two PhysioNet records and unused Google shards are not benchmark cases. Capacity windows model event-count limits reported per physical clock bin in ECG telemetry or monitoring scheduler admission load; these numerical thresholds are engineering test settings, not medical reference limits, Google SLOs or clinical recommendations. Within a source, widths and capacities share the same event vector. Per-source group medians, ratio ranges, number of wins, exact output verification and both panel outcomes should be published with every setting. The groups hold out subjects and temporal shards, not independent machines.
+
+Work under this plan fetches, validates and decodes the inputs without computing phase answers, candidate routes, period statistics or timings. File hashes and group schemas can be shared before the counter implementation and benchmark schedule are frozen. Any later exploration of the held-out data must be identified as such. Cite and retain upstream licensing and derivation, including input quantization.
+
+Before extracting these additional UCI intervals, add a third, explicitly same-source temporal holdout: July–December **2007** (discovery) and July–December **2008** (confirmation), one 256-record high-power meter window in each month, using the original ≥3 kW rule and unadjusted civil seconds. Use exactly (60,1), (61,1), (300,5) and (900,6). Unseen months from a previously tested meter are a temporal extension; the PhysioNet and Google archives are independent new source populations. Exact counts will be computed by the independent data custodian into a separate answer file with two oracles. No result, location of an interior outcome, or method timing will guide port, kernel or parameter changes.

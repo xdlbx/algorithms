@@ -1,0 +1,52 @@
+{
+  "language": "Rust",
+  "candidate": "rank16-special-skip",
+  "dataset": "NYC TLC yellow-taxi, 2019-04 and 2019-11",
+  "standardized_research_suite": false,
+  "n": 32768,
+  "width_seconds": [
+    60,
+    300,
+    900,
+    3600
+  ],
+  "worker_ids": [
+    "A",
+    "B"
+  ],
+  "discovery_month": "2019-04",
+  "confirmation_month": "2019-11",
+  "days": [
+    2,
+    5,
+    8,
+    11,
+    14,
+    17,
+    20,
+    23
+  ],
+  "input_representation": "sorted in-memory &[u64]",
+  "output": "complete sparse Vec<(usize,u64)>; histograms represent all phases",
+  "native_optimization": "AArch64 NEON u16 for compact span and n<=65535; compiler opt-level 3 and target-cpu native",
+  "threshold": {
+    "wins_required_per_worker_and_arm": 8,
+    "max_median_candidate_over_fastest_independent": 0.9
+  },
+  "frozen_primary_passing_widths_seconds": [
+    60,
+    300
+  ],
+  "frozen_all_variants_passing_widths_seconds": [],
+  "freeze_manifest_sha256": "4e8e5e017a08ef552c850a6a549ef9ed85ecd6a2b0027fdae0ca02221b09fc09",
+  "packaged_retest_passing_widths_seconds": [
+    60,
+    900
+  ],
+  "recommended_intersection_seconds": [
+    60
+  ],
+  "packaged_retest_all_variants_passing_widths_seconds": [],
+  "hardware": "Apple M-series arm64; see environment.txt",
+  "notes": "The packaged rerun repeats the same public dates after embedding the unchanged sparse fallback. Do not count these as new independent dates."
+}

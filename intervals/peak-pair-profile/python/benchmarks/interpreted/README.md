@@ -1,0 +1,5 @@
+# Python and Ruby worker trials
+
+Each CSV named after a runtime contains three timed batches for every measured method and public input in that worker. Python source, PyPy, compiled Cython, CRuby interpreter, YJIT and ZJIT each ran two fresh workers on all 96 queries. The Cython diagnostic compiles the candidate module and shared candidate helpers; standalone Python benchmark controls remain interpreted, and NumPy uses its compiled code. Use the CPython primary for the default Python package. Phase counts and fixture fingerprints are preserved in every batch.
+
+Generate the fixtures using [the corpus instructions](../corpus/README.md). From the parent benchmarks directory run `python measure.py /path/to/fixtures trial.csv 1` or `ruby ../../ruby/benchmarks/measure.rb /path/to/fixtures trial.csv 1 cruby`. Set the appropriate interpreter flags and repeat with worker 2. Use `python rollup.py /path/to/trials /path/to/summary` for paired ratios. [Protocol](../PLAN.md) · [Native challenger for the managed ZJIT result](../../../ruby/benchmarks/native-challenge/).

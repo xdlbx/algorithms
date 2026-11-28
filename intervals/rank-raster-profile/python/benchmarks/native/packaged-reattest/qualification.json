@@ -1,0 +1,30 @@
+{
+  "candidate": "package-rank",
+  "prior_panel_metadata": "../qualification.json",
+  "source": "intervals/rank-raster-profile/cpp/rank_raster_profile.hpp",
+  "source_sha256": "b66a27a5df348527385b710d10819ee8d8fa28931a2bfb97e10c964238f93d15",
+  "historical_source": "pre-guard.hpp.txt",
+  "historical_source_sha256": "aa0ab737f52647eb51c7922d6ac98e16fb6b0f3ea63e6698e940b73da75f1b07",
+  "requires_cpp": [
+    "results",
+    "explicit-streams/results",
+    "packaged-reattest/results"
+  ],
+  "requires_java": [
+    "results",
+    "explicit-streams/results"
+  ],
+  "source_inputs": {
+    "manifest_sha256": "20a6f40fe8934f9b26d3f774b7a9aa90d80e74b40424c1dc6e095b22fac58080",
+    "answers_sha256": "6a694a840bc2b7853bb62269d2558ae50548f77925462d5e409e3f8644749c89"
+  },
+  "raw_manifest": "raw-sha256.csv",
+  "raw_manifest_sha256": "d49960a85c1871dbbd9b6bf56133059a3549f97bebc64c400a23497d4ab8330c",
+  "eligible_by_language": {
+    "cpp": [
+      300
+    ],
+    "java": []
+  },
+  "complete_order_validation": true
+}

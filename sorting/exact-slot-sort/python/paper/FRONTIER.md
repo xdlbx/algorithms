@@ -13,3 +13,9 @@ The first series established exact acceptance for two bounded-collision policies
 The experimental baselines already defeated the five pure-Python candidates when NumPy round trips were included. On many families the bounded bucket policies also lost to ordinary compiled radix and counting sort. Preserve these findings when extending the work.
 
 The public benchmark audit found zero median wins in 80 PBBS language and workload comparisons. Direct counting or established radix kernels dominated the integer cases; full records required a lossless adapter. Test a new sorting mechanism first on independent public data, then confirm any lead on fresh inputs before releasing a port. [Public workload evidence](../benchmarks/public-workloads/)
+
+## Results from the translated-grid studies
+
+The record-excursion reduction and the sampled-rank certificate both give exact results. Neither qualified against its complete public control panel. A third construction overwrites repeated timestamps with their final input ranks. On the NYC pickup workload it qualified in Rust at 60 seconds and in C++ at 300 seconds. The same idea lost to tuned stable-merge controls on two million-key PBBS-derived inputs. [Cadence Fold Counter](../../../../intervals/cadence-fold-counter/) · [Peak Pair Profile](../../../../intervals/peak-pair-profile/) · [Rank Raster Profile](../../../../intervals/rank-raster-profile/) · [Stable-merge study](../../../../intervals/rank-raster-profile/python/benchmarks/stable-merge-transfer/)
+
+For the next replication, fix the existing C++ and Rust packages and their strongest interleaved histogram competitors before measuring on a second CPU family. A separate question is whether a caller that already owns a packed buffer can benefit in Python or Ruby on new traces. Time the full public call and retain ordinary Python lists and Ruby arrays as distinct input contracts.
