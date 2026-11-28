@@ -4,12 +4,12 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| **1 · next** | **10** (5×2)<br>Effort&nbsp;4 | [Read the lines around a log error without unpacking the whole file.](#indexed-log-windows) |
-| 2 | **8** (4×2)<br>Effort&nbsp;2 | [Attach the latest available station report to each wind sample.](#asof-clock-repair) |
-| 3 | **8** (4×2)<br>Effort&nbsp;2 | [Find the median and other cutoffs for an hour of Wikipedia page views.](#capped-exact-quantiles) |
-| 4 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events for an hourly activity report.](#guarded-json-field) |
-| 5 | **8** (4×2)<br>Effort&nbsp;3 | [Count each exon base once, even where two records overlap.](#exon-union-length) |
-| 6 | **6** (3×2)<br>Effort&nbsp;2 | [Show a catalog filter only if enough products would remain.](#threshold-postings) |
+| **1 · next** | **10** (5×2)<br>Effort&nbsp;4 | [Read lines around an error in archived logs.](#indexed-log-windows) |
+| 2 | **8** (4×2)<br>Effort&nbsp;2 | [Match each wind sample to its latest station report.](#asof-clock-repair) |
+| 3 | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
+| 4 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
+| 5 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
+| 6 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
 
 **Why rank 1?** Repeated short reads from logs with millions of events can make decoding expensive (depth 5). Seekable Zstandard and BGZF already skip whole blocks, so the remaining opportunity is to decode fewer bytes within a block (likelihood 2).
 

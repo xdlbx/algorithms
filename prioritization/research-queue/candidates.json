@@ -28,7 +28,7 @@
     {
       "id": "indexed-log-windows",
       "title": "Read sparse line ranges from compressed operational logs",
-      "application": "Read the lines around a log error without unpacking the whole file.",
+      "application": "Read lines around an error in archived logs.",
       "category": "compression",
       "stage": "ready",
       "reach": 2,
@@ -45,7 +45,7 @@
     {
       "id": "asof-clock-repair",
       "title": "Match wind observations to the preceding station record",
-      "application": "Attach the latest available station report to each wind sample.",
+      "application": "Match each wind sample to its latest station report.",
       "category": "searching",
       "stage": "ready",
       "reach": 4,
@@ -67,7 +67,7 @@
     {
       "id": "capped-exact-quantiles",
       "title": "Select exact pageview quantiles with a bounded histogram",
-      "application": "Find the median and other cutoffs for an hour of Wikipedia page views.",
+      "application": "Find percentiles of hourly Wikipedia page views.",
       "category": "selection",
       "stage": "ready",
       "reach": 3,
@@ -86,7 +86,7 @@
     {
       "id": "exon-union-length",
       "title": "Sum covered positions in sorted annotation intervals",
-      "application": "Count each exon base once, even where two records overlap.",
+      "application": "Count each covered exon base once.",
       "category": "intervals",
       "stage": "ready",
       "reach": 2,
@@ -127,7 +127,7 @@
     {
       "id": "guarded-json-field",
       "title": "Count an event type directly in a raw JSON-lines buffer",
-      "application": "Count pull-request events for an hourly activity report.",
+      "application": "Count pull-request events per hour.",
       "category": "parsing",
       "stage": "ready",
       "reach": 4,
@@ -147,7 +147,7 @@
     {
       "id": "threshold-postings",
       "title": "Decide whether two posting lists share at least k IDs",
-      "application": "Show a catalog filter only if enough products would remain.",
+      "application": "Show a filter if enough products match.",
       "category": "sets",
       "stage": "ready",
       "reach": 3,
