@@ -1,5 +1,5 @@
 # Road Frontier Tiles
 
-A C++ research pilot checks whether grouping BFS frontiers into 256-vertex tiles helps return the complete hop-distance vector on a prepared road graph. Pennsylvania is the discovery input. [Frozen discovery plan](cpp/discovery/PLAN.md)
+Road Frontier Tiles groups the active vertices of each breadth-first search level by 256 consecutive vertex IDs and visits only the touched tiles. Its public research contract returns a complete vector of hop distances from one source in an already prepared graph.
 
-The pilot is awaiting measurement. It has no qualified release. [Research queue](https://github.com/xdlbx/algorithms/blob/main/RESEARCH_QUEUE.md)
+**The discovery screen closed after a loss at all eight Pennsylvania roots in both workers.** The candidate took 35.9% and 37.5% longer than the fastest one-thread control by paired median. Ordinary FIFO and unsorted two-vector frontiers won every worker–root comparison. Actual GAPBS and SuiteSparse/LAGraph implementations were included, with their complete outputs checked. The California confirmation graph remained unopened. This research pilot has no qualified release. [Results, data and reproduction](cpp/discovery/) · [Preregistration](cpp/discovery/PLAN.md) · [Research queue](https://github.com/xdlbx/algorithms/blob/main/RESEARCH_QUEUE.md)

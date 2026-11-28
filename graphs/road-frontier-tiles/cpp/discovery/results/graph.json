@@ -1,0 +1,25 @@
+{
+  "url": "https://snap.stanford.edu/data/roadNet-PA.txt.gz",
+  "archive_sha256": "450b8733635d887466a2b96b26411f6e62caf7006f8a264f59cf9b5d75cdf549",
+  "csr_sha256": "2f2d5c91bb0da0addc169d1142432e28fb00bafccb1c10526d2b122dad597361",
+  "raw_rows": 3083796,
+  "output_id_slots": 1090920,
+  "nonisolated": 1088092,
+  "empty_id_slots": 2828,
+  "self_loops": 0,
+  "unique_arcs": 3083796,
+  "roots": [
+    68059,
+    204314,
+    340635,
+    477166,
+    613504,
+    749984,
+    886348,
+    1022798
+  ],
+  "csr_payload_bytes": 16698868,
+  "parse_ns": 510442125,
+  "normalize_ns": 1687815334,
+  "numpy": "2.5.5"
+}

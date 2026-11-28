@@ -1,0 +1,42 @@
+{
+  "commit": "b4db363503624d187b455da53f7da24b2e183ebf",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "cpp_flags": "-std=c++20 -O3 -DNDEBUG -mcpu=native -Xpreprocessor -fopenmp",
+  "cpu": "Apple M1 Pro",
+  "executable_sha256": "20e6ae9059839e4e7d20935d8aee2a947fc47f069f63cfa09f9a06faa454b5ce",
+  "gap_adaptation_sha256": "077be80c51042f6af43f2c923e6aecf81540ff2c76cd9b92633d1c743e61981c",
+  "gap_bfs_sha256": "7c32c3c8dc43bf7be417fc5c530b4578bfe3697d8eb47a161cdb142487823f73",
+  "library_sha256": {
+    "libgraphblas.dylib": "c2e64e4faf8334db9a7c2fcba78dd5e685ff25fd250393cb4216899e0ec20c50",
+    "liblagraph.a": "cc2b77cd53ce76a66035300c5b71f2692abe99ee556383c731eff0c2befcdb57",
+    "libomp.dylib": "f7b7e4bf8feb7d16bfc0dbe42a07cac53b2f48d12b1f28168ed700d35201c81c"
+  },
+  "machine": "macOS-15.7.7-arm64-arm-64bit",
+  "power": "Now drawing from 'Battery Power'",
+  "selftest": "70 complete graph/root/method answers passed",
+  "source_sha256": {
+    "PLAN.md": "18e35df419a5b8b91d03080c7949d9395d5f0c58eabfd6e5fe96a53053e49351",
+    "build-worker.sh": "ec3d262a6f624395f832f92deb2b5902dae6460e03a3f559f83563000542455d",
+    "gap_source.py": "344a65e545cfe8c11533ccba87c45bb1a9cf59ab0fd0f06b8b5fcc7fc0bba495",
+    "lagraph_adapter.cpp": "72678629a81f123545c2601a393e777fef8c45279076fcc7974c2cc7d97515e6",
+    "lagraph_adapter.hpp": "a8ee8d6e9846f8c2deb0375f66d33bf157cccbee49fa3557eeb0533baa7cdc03",
+    "prepare.py": "3fb11f85aa8ce80106f1b3e0076a621964eb79fe2f670bd6c30048f5405f0062",
+    "run.py": "694bfa0c7f9c216bc04c83889fcecdaf19eef74c6d105ae34580f3b3f45884d5",
+    "traversal.hpp": "5f098f1b7b1f488df1fe9d66313528be63e70ff363e7af742bc1beab3048f64e",
+    "worker.cpp": "f905bd5e94c79bce911aa99f2537bdc3b661dfe0b169bd86d8cceff21e56883d"
+  },
+  "workers": {
+    "A": {
+      "end_utc": "2026-11-28T19:01:13.912896+00:00",
+      "exit": 0,
+      "pid": 37971,
+      "start_utc": "2026-11-28T19:01:06.009575+00:00"
+    },
+    "B": {
+      "end_utc": "2026-11-28T19:01:22.122444+00:00",
+      "exit": 0,
+      "pid": 37993,
+      "start_utc": "2026-11-28T19:01:13.913478+00:00"
+    }
+  }
+}
