@@ -1,42 +1,22 @@
-name: Verified private language releases
+name: Verify the prelaunch release archive
 on:
   push:
     branches: [release-operations]
-    paths: ['.github/workflows/language-releases.yml', 'release-queue/**']
-concurrency:
-  group: private-language-publication
-  cancel-in-progress: false
+    paths: ['.github/workflows/language-releases.yml', 'release-queue/**', 'release-receipts/**']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  release:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: Check publication and reconciliation behavior
+          persist-credentials: false
+      - name: Check closure and receipt identity
+        run: |
+          test -f release-queue/PUBLIC-LAUNCH-CLOSED
+          test ! -e release-queue/manifest.json
+          test "$(git hash-object release-receipts/8aef98de9e5f396d6568c4cc1c8ae87d23045a05.json)" = 4880f1bc62c6fa5a7215e97f75d4a1c948b80350
+      - name: Test archived release behavior
         run: python3 release-queue/test_operations.py -v
-      - name: Inspect the private repository
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          test "$GITHUB_REPOSITORY" = xdlbx/algorithms
-          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
-          gh release list --limit 100 --json tagName,isDraft
-      - name: Publish the verified queue
-        if: ${{ hashFiles('release-queue/manifest.json') != '' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 release-queue/publish.py
-      - name: Record remote verification
-        if: ${{ hashFiles('release-queue/manifest.json') != '' }}
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@users.noreply.github.com
-          git add release-receipts/
-          if ! git diff --cached --quiet; then
-            git commit -m "Record verified GitHub language releases and withdrawn aggregate versions"
-            git push origin HEAD:refs/heads/release-operations
-          fi

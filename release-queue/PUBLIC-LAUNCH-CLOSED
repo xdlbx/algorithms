@@ -1,0 +1,14 @@
+The prelaunch release queue closed on 2026-11-27 (America/Chicago).
+
+Final receipt commit: f8a2f4c661ed2dcb97e49986debd6e787ab8e7dd
+Final receipt: release-receipts/8aef98de9e5f396d6568c4cc1c8ae87d23045a05.json
+Receipt Git blob: 4880f1bc62c6fa5a7215e97f75d4a1c948b80350
+Tagged source for both releases: 8aef98de9e5f396d6568c4cc1c8ae87d23045a05
+Launch README and data notices on main: c7cfcd599839663a04cde423712ce45803550a94
+
+rank-raster-profile-rust-v0.1.0
+rank-raster-profile-cpp-v0.1.0
+
+These two language releases enter public distribution at their original tags
+and asset checksums. All prior withdrawn names are retired. The historical
+queue and receipts document the private research period.

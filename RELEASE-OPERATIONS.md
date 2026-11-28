@@ -1,5 +1,9 @@
 # Private release operations
 
+**Archived on November 27, 2026.** The private release queue is closed. Its last receipt records two Rank Raster releases and the earlier withdrawals. This branch retains the historical ZIPs for reproducibility. The [public release catalog](https://github.com/xdlbx/algorithms/releases) and the [current research index](https://github.com/xdlbx/algorithms#released-implementations) identify the versions available for use. [Final receipt](release-receipts/8aef98de9e5f396d6568c4cc1c8ae87d23045a05.json) · [Closure record](release-queue/PUBLIC-LAUNCH-CLOSED)
+
+The procedure below documents how the private queue operated.
+
 This branch runs GitHub Actions for reviewed changes to private releases. It compares the complete queue with the public-workload evidence verifier at the exact commit on main, checks the live registry and verifies annotated tag identities and ZIP digests. It records a receipt under `release-receipts/<main-sha>.json`.
 
 ## Repeated private research cycles
