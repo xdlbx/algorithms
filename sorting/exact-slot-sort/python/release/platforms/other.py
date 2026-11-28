@@ -202,6 +202,15 @@ def java_tool(target, tmp, fetch):
     return {**info, 'junit':str(jar), 'junit_sha256':JUNIT_SHA}
 
 
+def swift_environment():
+    env = os.environ.copy()
+    if env.get('CATALOG_SWIFT_EXE'):
+        compiler = Path(env['CATALOG_SWIFT_EXE'])
+        env['PATH'] = os.pathsep.join([str(compiler.parent),env['CATALOG_SWIFT_RUNTIME'],env['PATH']])
+        env['SDKROOT'] = env['CATALOG_SWIFT_SDK']
+    return env
+
+
 def tool(lang, target, tmp, fetch):
     if lang == 'ruby':
         return ruby_tool(target)
@@ -228,9 +237,12 @@ def tool(lang, target, tmp, fetch):
         return pick(candidates('node'), node, target)
     if lang == 'swift':
         def swift(binary):
-            triple = json.loads(call([binary, '-print-target-info']))['target']['triple']
-            return dict(version=call([binary, '--version']).splitlines()[0], target=triple)
-        return pick(candidates('swift'), swift, target)
+            env = swift_environment()
+            triple = json.loads(call([binary, '-print-target-info'],env=env))['target']['triple']
+            version = call([binary, '--version'],env=env).splitlines()[0]
+            return dict(version=version, target=triple)
+        installed = os.environ.get('CATALOG_SWIFT_EXE')
+        return pick([installed] if installed else candidates('swift'), swift, target)
     def dotnet(binary):
         desc = call([binary, '--info'])
         version = call([binary, '--version'])
@@ -361,13 +373,15 @@ def run_suite(path, lang, info, tmp, target):
     if lang == 'javascript':
         return call([binary,'--test','test/sort.test.mjs'], path)
     if lang == 'swift':
-        return call([binary,'run','-c','release','--scratch-path',tmp/'build','MeanWidthPairSortChecks'], path)
+        return call([binary,'run','-c','release','--scratch-path',tmp/'build','MeanWidthPairSortChecks'],
+                    path, swift_environment(), timeout=400)
     return csharp(path,tmp,binary,target)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--fetch-junit',action='store_true')
+    ap.add_argument('--require-complete', action='store_true', help='emit every diagnosis but fail the job if any port was skipped')
     ap.add_argument('--expected-arch',default=os.getenv('CATALOG_ARCH'))
     ap.add_argument('--runner-label',default=os.getenv('CATALOG_LABEL','local'))
     ap.add_argument('--languages',nargs='+',choices=LANGUAGES,default=LANGUAGES)
@@ -426,6 +440,8 @@ def main():
         failed = True
         summary['error'] = f'{type(e).__name__}: {e}'
     summary['counts'] = dict(Counter(row['status'] for row in summary['ports'].values()))
+    if args.require_complete and summary['counts'].get('skipped'):
+        failed = True
     summary['exit'] = int(failed)
     emit('OTHER_RECEIPT',summary)
     return int(failed)
