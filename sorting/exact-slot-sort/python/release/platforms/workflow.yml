@@ -1,0 +1,60 @@
+name: Catalog native Rust and Python correctness
+on:
+  push:
+    branches: [research/catalog-portability]
+    paths:
+      - '.github/workflows/catalog-portability.yml'
+      - 'sorting/exact-slot-sort/python/release/platforms/check.py'
+      - '*/*/rust/**'
+      - '*/*/python/*.py'
+      - 'sorting/exact-slot-sort/python/benchmarks/correctness-corpus/**'
+      - 'sorting/exact-slot-sort/python/benchmarks/python-coverage/**'
+permissions:
+  contents: read
+jobs:
+  catalog-native:
+    if: github.event.repository.private == false && github.repository == 'xdlbx/algorithms'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: ubuntu-24.04, arch: X64, python_arch: x64}
+          - {label: ubuntu-24.04-arm, arch: ARM64, python_arch: arm64}
+          - {label: windows-2025, arch: X64, python_arch: x64}
+          - {label: windows-11-arm, arch: ARM64, python_arch: arm64}
+          - {label: macos-15-intel, arch: X64, python_arch: x64}
+          - {label: macos-15, arch: ARM64, python_arch: arm64}
+    name: catalog / ${{ matrix.label }} / ${{ matrix.arch }}
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 25
+    steps:
+      - name: Preserve repository line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*/*/rust/Cargo.toml
+            /*/*/rust/Cargo.lock
+            /*/*/rust/README.md
+            /*/*/rust/src/
+            /*/*/rust/tests/
+            /*/*/rust/build.rs
+            /*/*/python/*.py
+            /*/*/python/pyproject.toml
+            /sorting/exact-slot-sort/python/benchmarks/sorter_behavior.py
+            /sorting/exact-slot-sort/python/benchmarks/check.py
+            /sorting/exact-slot-sort/python/benchmarks/support.py
+            /sorting/exact-slot-sort/python/release/platforms/
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.13.17'
+          architecture: ${{ matrix.python_arch }}
+      - name: Run native shipped suites for ten algorithms
+        env:
+          PLATFORM_LABEL: ${{ matrix.label }}
+          EXPECTED_ARCH: ${{ matrix.arch }}
+          OBSERVED_RUNNER_ARCH: ${{ runner.arch }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python sorting/exact-slot-sort/python/release/platforms/check.py
