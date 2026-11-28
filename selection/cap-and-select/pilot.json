@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "algorithm": "cap-and-select",
+  "stage": "discovery",
+  "qualified": [],
+  "evidence": "python/benchmarks/results/summary.csv"
+}

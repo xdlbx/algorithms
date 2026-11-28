@@ -100,9 +100,16 @@
         "https://dumps.wikimedia.org/other/pageviews/2025/2025-01/",
         "https://dumps.wikimedia.org/other/pageviews/2025/2025-07/",
         "https://numpy.org/doc/stable/reference/generated/numpy.partition.html",
-        "https://numpy.org/doc/stable/reference/generated/numpy.bincount.html"
+        "https://numpy.org/doc/stable/reference/generated/numpy.bincount.html",
+        "https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c",
+        "https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/summary.csv"
       ],
-      "rationale": "Wikimedia publishes large hourly count files, while NumPy already supports multi-rank selection and integer histograms, leaving a possible saving from avoiding tail work."
+      "rationale": "The striped selector passed January discovery. An equivalent Zstandard histogram adapter and the sealed July confirmation are pending.",
+      "refinement": {
+        "strongest_check": "Lean proves exact prefix and tail rank selection. Two workers independently replayed the eight January fixtures with a matched scalar ablation.",
+        "next_question": "Can the frozen candidate retain its lead against the upstream Zstandard histogram with full uint32 conversion, spill correction and tail fallback?",
+        "reopen_when": "If the challenger overturns the lead, resume only with a mechanism that can beat it under the same representation and output contract."
+      }
     },
     {
       "id": "exon-union-length",

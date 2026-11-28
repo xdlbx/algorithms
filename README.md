@@ -2,7 +2,7 @@
 
 [![CC0 1.0 Universal for original work](sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Latest native tests of the released C++ and Rust packages](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=research%2Fplatform-checks)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Aresearch%2Fplatform-checks) [![Native source tests on six platforms](sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](sorting/exact-slot-sort/python/release/platforms/matrix.md)
 
-Runnable code, Lean proofs and performance comparisons for 14 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
+Runnable code, Lean proofs and performance comparisons for 15 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
 
 ## Released implementations
 
@@ -20,7 +20,7 @@ Runnable code, Lean proofs and performance comparisons for 14 studies. [Fastest 
 Both releases missed the speed threshold on the tested AMD and Intel Linux machines. The comparison covers 16 dates per taxi service. Each range spans two months and two runs. [Yellow-taxi measurements](intervals/rank-raster-profile/python/benchmarks/) · [Green-taxi measurements](intervals/rank-raster-profile/python/benchmarks/green-taxi-transfer/) · [Linux replication](intervals/rank-raster-profile/python/benchmarks/linux-x86/)
 
 > [!IMPORTANT]
-> **Only the two releases above qualified for speed.** The other 58 implementations in the ten full studies and all four discovery studies are research only. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
+> **Only the two releases above qualified for speed.** The other 58 implementations in the ten full studies and the five discovery studies are research only. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
 
 ![Elapsed-time changes for C++ and Rust across Apple, AMD, and Intel processors on two taxi workloads](intervals/rank-raster-profile/python/paper/transfer-comparison.png)
 
@@ -60,6 +60,10 @@ An on-call engineer can use a sparse row index to read the lines around an error
 ### How do I match timestamped readings to the latest available record?
 
 A weather analyst can pair each wind sample with an earlier station report while enforcing a freshness limit. On the NOAA workload, a compiled linear merge was usually fastest. [Clock Repair study and alternatives](searching/clock-repair/)
+
+### How do I find exact percentiles of hourly page traffic?
+
+Cap and Select uses a small histogram to answer four exact rank queries on viewed pages. It passed its Wikipedia discovery screen. A stronger histogram challenge and independent confirmation are pending. [Cap and Select discovery](selection/cap-and-select/)
 
 ## Using and verifying a result
 

@@ -244,6 +244,28 @@
       ]
     },
     {
+      "path": "selection/cap-and-select/CapAndSelect.lean",
+      "role": "algorithm",
+      "sha256": "86078887618863187610c3b3068571f0a5d5719da4977df854611f782c5d4c7b",
+      "exit_code": 0,
+      "axiom_queries": 13,
+      "lean_output": [
+        "'CapAndSelect.merge_lanes' depends on axioms: [propext, Quot.sound]",
+        "'CapAndSelect.clipped_exact_bin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.clipped_spill' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.first_tail_from_spill' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.adjusted_rank_valid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.all_four_low_iff' depends on axioms: [propext, Quot.sound]",
+        "'CapAndSelect.select_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.mass_counts_low' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.all_low' depends on axioms: [propext, Quot.sound]",
+        "'CapAndSelect.tail_adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.empty_input' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
       "path": "sets/bracket-count/BracketCount.lean",
       "role": "algorithm",
       "sha256": "56d02bbb51257ed686bb570810309070bfefc5f0477e2810c92feb9b6e449c3c",

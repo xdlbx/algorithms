@@ -277,6 +277,23 @@ def clock_section():
             + link(INDEX, "Worked example", leaf / "README.md"))
 
 
+def quantile_section():
+    leaf = ROOT / "selection/cap-and-select"
+    result = leaf / "python/benchmarks/results/summary.csv"
+    rows = data(result)
+    expected = {(w, str(i)) for w in ("A", "B") for i in range(1, 9)}
+    if len(rows) != 16 or {(row["worker"], row["day"]) for row in rows} != expected:
+        raise ValueError("Incomplete Cap and Select discovery")
+    if any(Decimal(row["median_ratio"]) >= 1 for row in rows):
+        raise ValueError("Review the Cap and Select discovery comparison")
+    return ("## Cap and Select\n\nFor four exact ranks of Wikipedia page counts, the striped C++ kernel "
+            "called from Python led all eight discovery hours in both workers. A matched adaptation of the "
+            "upstream Zstandard histogram and independent confirmation are pending. "
+            + link(INDEX, "Study and example", leaf / "README.md") + " · "
+            + link(INDEX, "Per-hour comparisons", result) + " · "
+            + link(INDEX, "Upstream four-table histogram", "https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="update the index and generated sorting verdicts")
@@ -296,9 +313,9 @@ The counting methods use the known key bound. The PBBS study used five rounds pe
 """
     sections = [preface.rstrip(), *sorts.values(),
                 "## Counting and profiling time intervals\n\nA counter reports how many clock alignments stay within one capacity limit. A profile reports the full distribution of peaks.",
-                *interval_sections(), intersection_section(), road_section(), log_section(), clock_section()]
+                *interval_sections(), intersection_section(), road_section(), log_section(), clock_section(), quantile_section()]
     apply(INDEX, "\n\n".join(sections) + "\n", args.write)
-    print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and four discovery pilots.")
+    print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and five discovery pilots.")
 
 
 if __name__ == "__main__":
