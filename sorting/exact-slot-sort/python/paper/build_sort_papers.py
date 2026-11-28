@@ -271,7 +271,7 @@ def build(s):
     y=section(c,y,'Verification and interpretation','Lean 4.36.0 checks the mathematical reference. Native implementations are separate and receive differential, edge and route tests. Benchmark values are medians across five observations, not confidence bounds. A fast path may be proven to accept every input in a family while still losing on latency to an existing sort.')
     text(c,54,y,'Primary sources and research artifacts',11,'Helvetica-Bold');y-=14
     for label,url in LINKS:source(c,54,y,label,url);y-=13
-    source(c,54,y,'Verified source, full numerical tables and raw trials in the private algorithms repository.','https://github.com/xdlbx/algorithms/tree/main/sorting/'+s['folder'])
+    source(c,54,y,'Verified source, full numerical tables and raw trials in the public algorithms repository.','https://github.com/xdlbx/algorithms/tree/main/sorting/'+s['folder'])
     assert y>44,(slug,y)
     footer(c,s['title'],2)
     peerpage(c,s)
@@ -283,6 +283,11 @@ def build(s):
         compiler_pages(c,s,algo)
     from release_page import release_pages
     release_pages(c,algo)
+    if s['folder'] == 'exact-slot-sort':
+        import runpy
+        runpy.run_path(str(algo / 'csharp/benchmarks/figure.py'))['paper_page'](c, algo)
+    from platform_page import portability_page
+    portability_page(c, algo)
     c.save()
     cells=sorted({(lang,f,n) for lang,f,n,m in RAW if m==slug})
     rows=[cell(lang,f,n,slug) for lang,f,n in cells]

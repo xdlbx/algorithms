@@ -12,6 +12,7 @@ NAMES = {
     "rust": "Rust",
     "ruby": "Ruby",
     "cpp": "C++",
+    "csharp": "C#",
     "swift": "Swift",
     "javascript": "JavaScript",
 }
@@ -22,7 +23,7 @@ def release_pages(canvas, leaf):
     title = (leaf / "README.md").read_text().splitlines()[0].removeprefix("# ")
     y = header(
         canvas,
-        "Release evidence  /  27 November 2026",
+        "Release evidence  /  28 November 2026" if "csharp" in data["entries"] else "Release evidence  /  27 November 2026",
         "Which implementations qualify?",
     )
     y = (

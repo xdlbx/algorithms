@@ -1,0 +1,14 @@
+runtime	.NET 10.0.15
+version	10.0.15
+dynamic_code	True
+arch	Arm64
+os	macOS 15.7.7
+server_gc	False
+clock_hz	1000000000
+startup_ms	109
+registry_ticks	4288333
+warm_ticks	77184667
+fixture_ticks	447992041
+pid	8996
+methods_keys	array-sort|bitmap|count4n|exact|gcd-bitmap|gcd-count|native-pbbs-parallel1|native-pbbs-serial|native-std|native-vqsort|progression|radix11|radix8|sibling-one-spill|span-sort
+methods_records	record-array|record-bcl-index|record-byte-radix|record-exact|record-native-pbbs-serial|record-native-std|record-native-vqsort|record-radix8

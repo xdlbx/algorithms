@@ -1,0 +1,5 @@
+# Exact Slot Sort in C#
+
+**Before adopting a port for speed.** Only Rank Raster Profile in C++ and Rust qualified on the measured Apple M1 Pro taxi workloads. With 32,768 yellow-taxi pickups per date, C++ qualified for 300-second bins and Rust for 60-second bins. All other algorithm–language ports in this archive are experimental. Use the measured alternatives for your workload as the starting point. [Speed results and competing implementations](https://github.com/xdlbx/algorithms/blob/main/sorting/exact-slot-sort/python/release/alternatives.md)
+
+With the .NET 10 SDK, run `dotnet build src/Algorithms.Sorting.ExactSlotSort.csproj -c Release`. The public key type is `ulong`. Inspect `src/ExactSlotSort.cs` for the namespace, in-place sort and route API. Run `dotnet test tests/unit/ExactSlotSort.Tests.csproj -c Release` for the included unit suite. To build a local NuGet package, run `dotnet pack src/Algorithms.Sorting.ExactSlotSort.csproj -c Release -o feed` and restore that exact package from the local feed in a consumer. The SDK may download build and test dependencies from NuGet.

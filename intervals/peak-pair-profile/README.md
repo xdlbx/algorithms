@@ -1,5 +1,16 @@
 # Peak Pair Profile
 
+[![CC0 1.0 Universal for original work](../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](../../sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../../sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Native source tests on six platforms](../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../sorting/exact-slot-sort/python/release/platforms/matrix.md#peak-pair-profile)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only in all six languages.** Ruby ZJIT passed the pure-Ruby comparison on 20,000 Google cluster submissions per block at five-second width. In the follow-up, compiled aligned-bin and threshold-window counters called from Ruby beat it on all 32 block/worker comparisons, including conversion. Ruby Peak Pair took 6.44–8.69× the fastest control’s time across the four paired medians.
+>
+> [Compiled controls and Ruby boundary](ruby/benchmarks/native-challenge/bridge.cpp) · [Timings](ruby/benchmarks/native-challenge/worker-1.csv) · [All four medians](ruby/benchmarks/native-challenge/README.md)
+<!-- /performance-verdict -->
+
+Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+
 A time-grid report depends on where the clock starts. Given sorted events and a positive integer width, what is the distribution of the busiest bin as the origin visits every residue? A single profile answers all capacity thresholds.
 
 [Paper](Peak-Pair-Profile.pdf) · [Lean proof](PeakPairProfile.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
@@ -18,14 +29,14 @@ Google’s cluster trace is available under Creative Commons Attribution 4.0. Th
 
 ## Source and package usage
 
-| Language | Direct source | Package |
-|---|---|---|
-| Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) |
-| Java | [Source and tests](java/README.md#source-usage) | [Local installation](java/README.md#local-package-usage) |
-| Rust | [Source and tests](rust/README.md#source-usage) | [Local installation](rust/README.md#local-package-usage) |
-| Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) |
-| C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) |
-| Go | [Source and tests](go/README.md#source-usage) | [Local installation](go/README.md#local-package-usage) |
+| Language | Direct source | Package | GitHub dependency |
+|---|---|---|---|
+| Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) | [Pinned installation](python/README.md#install-from-github) |
+| Java | [Source and tests](java/README.md#source-usage) | [Local installation](java/README.md#local-package-usage) | [Pinned installation](java/README.md#install-from-github) |
+| Rust | [Source and tests](rust/README.md#source-usage) | [Local installation](rust/README.md#local-package-usage) | [Pinned installation](rust/README.md#install-from-github) |
+| Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
+| C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
+| Go | [Source and tests](go/README.md#source-usage) | [Local installation](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
 ## Version and installation
 

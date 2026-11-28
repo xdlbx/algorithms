@@ -28,6 +28,11 @@
     "go": {
       "status": "Unreleased",
       "reason": "Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.091x. The public benchmark missed the 10% saving."
+    },
+    "csharp": {
+      "status": "Unreleased",
+      "reason": "Exact Slot Sort fell back on both uniform PBBS inputs. The .NET 10 JIT took 10.20 to 14.03 times the fastest independent control in four comparisons.",
+      "study": "csharp/benchmarks/results/decision.json"
     }
   },
   "release_evidence": "public-workloads"

@@ -45,7 +45,7 @@ From a checkout containing 63bc7a93e7c3dac07ce7f686d8ca03a3a8b33bc2, provide an 
 
 ```sh
 FASTUTIL_JAR=/path/to/fastutil-8.5.16.jar PYTHON=/path/to/python RUBY=/path/to/ruby \
-  bash replay.sh /path/to/private-algorithms /path/to/new-audit
+  bash replay.sh /path/to/algorithms /path/to/new-audit
 ```
 
 To recompute the retained summaries, run `python3 audit.py` here. No benchmark dependencies are needed for analysis. The C++ controls passed 37,828 full-output comparisons with undefined-behavior sanitization. The Java control tests passed 45,324 comparisons against an unsigned boxed-JDK reference. Rust tests check 9,331 exhaustive arrays per method plus adversarial stride and boundary cases. Further actual package or publication changes are separate from this audit.

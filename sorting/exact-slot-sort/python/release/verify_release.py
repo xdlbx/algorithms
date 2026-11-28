@@ -22,7 +22,7 @@ def algorithms(root):
     groups = (g for g in root.iterdir() if g.is_dir() and not g.name.startswith("."))
     return sorted(p for group in groups for p in group.iterdir()
                   if p.is_dir() and (any(p.glob("*.lean")) or any(p.glob("*.pdf"))
-                                     or (p / "python/paper/eligibility.json").is_file()))
+                                     or (p / "python/paper/eligibility.json").is_file() or (p / "pilot.json").is_file()))
 
 
 AUDIT = "python/paper/eligibility.json"
@@ -40,6 +40,22 @@ def qualify(physical, audit):
 
 def eligible(leaf):
     audit = leaf / AUDIT
+    # Short discovery studies share the catalog, and can never produce release artifacts.
+    pilot = leaf / "pilot.json"
+    if pilot.exists() or pilot.is_symlink():
+        if pilot.resolve() != pilot or not pilot.is_file() or audit.exists() or audit.is_symlink():
+            raise ValueError(f"conflicting or nonphysical discovery manifest: {pilot}")
+        info = json.loads(pilot.read_text())
+        if (not isinstance(info, dict) or info.get("schema") != 1 or info.get("stage") != "discovery" or
+            info.get("algorithm") != leaf.name or info.get("qualified") != []):
+            raise ValueError(f"invalid discovery decision: {pilot}")
+        reference = info.get("evidence")
+        if not isinstance(reference, str) or not reference or Path(reference).is_absolute() or ".." in Path(reference).parts:
+            raise ValueError(f"invalid discovery evidence path in {leaf.name}")
+        evidence = leaf / reference
+        if not evidence.is_file() or evidence.resolve() != evidence:
+            raise ValueError(f"missing discovery evidence in {leaf.name}")
+        return []
     if not audit.is_file() or audit.resolve() != audit:
         raise ValueError(f"missing physical eligibility manifest: {audit}")
     physical = [name for name in LANGUAGES if (leaf / name).is_dir() and not (leaf / name).is_symlink()]

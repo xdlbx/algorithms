@@ -1,0 +1,111 @@
+name: Catalog source portability (seven languages)
+on:
+  push:
+    branches: [research/catalog-portability]
+    paths:
+      - '.github/workflows/catalog-language-platforms.yml'
+      - 'sorting/exact-slot-sort/python/release/platforms/other*'
+      - 'sorting/*/cpp/**'
+      - 'sorting/*/csharp/**'
+      - 'sorting/*/go/**'
+      - 'sorting/*/java/**'
+      - 'sorting/*/javascript/**'
+      - 'sorting/*/ruby/**'
+      - 'sorting/*/swift/**'
+      - 'intervals/*/cpp/**'
+      - 'intervals/*/go/**'
+      - 'intervals/*/java/**'
+      - 'intervals/*/ruby/**'
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    if: github.event.repository.private == false && github.repository == 'xdlbx/algorithms'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: ubuntu-24.04, arch: X64}
+          - {label: ubuntu-24.04-arm, arch: ARM64}
+          - {label: windows-2025, arch: X64}
+          - {label: windows-11-arm, arch: ARM64}
+          - {label: macos-15-intel, arch: X64}
+          - {label: macos-15, arch: ARM64}
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 35
+    steps:
+      - id: checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*/*/ruby/*.rb
+            /*/*/ruby/lib/
+            /*/*/ruby/test/
+            /sorting/exact-slot-sort/ruby/benchmarks/check.rb
+            /sorting/exact-slot-sort/ruby/benchmarks/support.rb
+            /*/*/cpp/*.hpp
+            /*/*/cpp/test.cpp
+            /*/*/cpp/CMakeLists.txt
+            /*/*/go/*.go
+            /*/*/go/go.mod
+            /*/*/go/go.sum
+            /*/*/java/*.java
+            /*/*/java/src/test/java/
+            /sorting/mean-width-pair-sort/javascript/package.json
+            /sorting/mean-width-pair-sort/javascript/*.mjs
+            /sorting/mean-width-pair-sort/javascript/test/
+            /sorting/mean-width-pair-sort/swift/Package.swift
+            /sorting/mean-width-pair-sort/swift/Sources/
+            /sorting/mean-width-pair-sort/swift/Tests/
+            /sorting/exact-slot-sort/csharp/src/
+            /sorting/exact-slot-sort/csharp/tests/consumer/
+            /sorting/exact-slot-sort/python/release/platforms/other.py
+      - name: Select native Go on macOS
+        if: runner.os == 'macOS'
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version: '1.26.11'
+          architecture: ${{ matrix.arch == 'ARM64' && 'arm64' || 'x64' }}
+          cache: false
+      - name: Install official native Swift 6.4.1 on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          NATIVE_ARCH: ${{ matrix.arch }}
+        run: |
+          # SHA-256s are from microsoft/winget-pkgs, manifests/s/Swift/Toolchain/6.4.1.
+          # SwiftPM's +Asserts build has a known Windows ARM loader issue (swiftlang/swift#92379).
+          $os = 'windows10'
+          $sha = '9382E14919EEAE5E7B5DBFE0575452FE2154178E089A595C8B44D03960D91D59'
+          if ($env:NATIVE_ARCH -eq 'ARM64') {
+            $os = 'windows10-arm64'
+            $sha = 'FAFF6A12CDAE099D76372CA971B0C83B13280AD704E1022FAA599DBE0B146E64'
+          }
+          $url = "https://download.swift.org/swift-6.4.1-release/$os/swift-6.4.1-RELEASE/swift-6.4.1-RELEASE-$os.exe"
+          $installer = Join-Path $env:RUNNER_TEMP 'catalog-swift.exe'
+          curl.exe --fail --location --retry 3 --silent --show-error --output $installer $url
+          if ($LASTEXITCODE -ne 0) { throw "Swift download failed ($LASTEXITCODE)" }
+          if ((Get-FileHash $installer -Algorithm SHA256).Hash -ne $sha) { throw 'Swift installer SHA-256 mismatch' }
+          $options = @('/install','/quiet','/norestart','OptionsInstallAssertsToolchain=0','OptionsInstallNoAssertsToolchain=1',
+                       'OptionsInstallDBG=0','OptionsInstallPy=0','OptionsInstallAndroidPlatform=0')
+          $process = Start-Process -FilePath $installer -ArgumentList $options -Wait -PassThru
+          if ($process.ExitCode -notin 0,3010) { throw "Swift installer exit $($process.ExitCode)" }
+          $base = Join-Path $env:LOCALAPPDATA 'Programs\Swift'
+          $tools = Join-Path $base 'Toolchains\6.4.1+NoAsserts\usr\bin\swift.exe'
+          $runtime = Join-Path $base 'Runtimes\6.4.1\usr\bin'
+          $sdk = Join-Path $base 'Platforms\6.4.1\Windows.platform\Developer\SDKs\Windows.sdk'
+          foreach ($d in @($tools,$runtime,$sdk)) { if (-not (Test-Path $d)) { throw "Swift installation missing $d" } }
+          # Isolate the new compiler and runtime paths from the C++ and other tests.
+          "CATALOG_SWIFT_EXE=$tools","CATALOG_SWIFT_RUNTIME=$runtime","CATALOG_SWIFT_SDK=$sdk" |
+            Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+      - name: Test native language ports and emit diagnostic receipt
+        if: always() && !cancelled() && steps.checkout.outcome == 'success'
+        env:
+          CATALOG_LABEL: ${{ matrix.label }}
+          CATALOG_ARCH: ${{ matrix.arch }}
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} sorting/exact-slot-sort/python/release/platforms/other.py --fetch-junit --require-complete

@@ -1,5 +1,16 @@
 # Rank Raster Profile in Rust
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Released for the documented workload](../../../sorting/exact-slot-sort/python/paper/badges/scoped-release.svg)](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-rust-v0.1.0) [![Latest native tests of the released C++ and Rust packages](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=research%2Fplatform-checks)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Aresearch%2Fplatform-checks) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#rank-raster-profile)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Published for 60-second bins on Apple M1 Pro.** Against a hand-unrolled eight-stream histogram, Rust saved 25.9–29.0% across four paired medians on 32,768 NYC yellow-taxi pickups per date. It won all 32 date/worker comparisons. With 4,096 green-taxi pickups it again won all 32, saving 16.4–19.5%. It won 24 of 32 yellow-taxi comparisons on Linux x86-64 and missed the release threshold there.
+>
+> [Unrolled histogram code](../python/benchmarks/rust-study/literal-stream-challenge/control.rs#L31) · [Timings](../python/benchmarks/rust-study/literal-stream-challenge/results/summary.csv) · [Green-taxi timings](../python/benchmarks/green-taxi-transfer/explicit-rust/results/summary.csv) · [Linux x86-64 timings](../python/benchmarks/linux-x86/summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 ## Overview and API
 
 Return a histogram of peak load versus the number of clock origins, in increasing peak order. Supply sorted unsigned 64-bit event ticks and a positive unsigned width. Equal coordinates are distinct events.
@@ -8,7 +19,19 @@ Return a histogram of peak load versus the number of clock origins, in increasin
 
 ```rust
 use rank_raster_profile::profile;
-assert_eq!(profile(&[0, 0, 1, 3], 3), vec![(2, 1), (3, 2)]);
+
+fn main() {
+    assert_eq!(profile(&[0, 0, 1, 3], 3), vec![(2, 1), (3, 2)]);
+}
+```
+
+### Install from GitHub
+
+Add this Git dependency to your Cargo application. If `[dependencies]` already exists, copy the package line into it. Save the example above as `src/main.rs` and run `cargo run`. This immutable commit places the public Rust package from the v0.1.0 release tag at the repository root. Cargo resolves the canonical package directly. The original monorepo tag also has a frozen study manifest with the same package name. [Original versioned release and downloadable crate](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-rust-v0.1.0)
+
+```toml
+[dependencies]
+rank-raster-profile = { git = "https://github.com/xdlbx/algorithms.git", rev = "f7642b0ed4aa77bf6adc20df90fbb4bb1fc5e6df" }
 ```
 
 ## Local package usage
@@ -29,6 +52,8 @@ rank-raster-profile = { path = "vendor/rank-raster-profile-0.1.0", version = "=0
 For a source checkout, use the `intervals/rank-raster-profile/rust` directory as the dependency path.
 
 ## Tests
+
+An additional tag-bound test compares the published crate with a wide-integer physical-bin oracle on 7,128 small and near-overflow cases, then rejects a one-cell-short layout. [Proof and mutation check](../python/benchmarks/native-layout/)
 
 Run the following command in either the extracted crate or the source checkout. The packaged tests cover exhaustive small inputs, duplicate timestamps, large widths and storage boundaries.
 

@@ -1,5 +1,16 @@
 # Rank Raster Profile in C++
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Released for the documented workload](../../../sorting/exact-slot-sort/python/paper/badges/scoped-release.svg)](https://github.com/xdlbx/algorithms/releases/tag/rank-raster-profile-cpp-v0.1.0) [![Latest native tests of the released C++ and Rust packages](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=research%2Fplatform-checks)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Aresearch%2Fplatform-checks) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#rank-raster-profile)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Published for 300-second bins on Apple M1 Pro.** With 32,768 NYC yellow-taxi pickups per date, C++ beat the fastest tested time on all 16 dates in two workers. It saved 12.5–16.8% across four paired medians against controls including an eight-stream histogram. With 4,096 green-taxi pickups per date it lost all 32 comparisons. On Linux x86-64 it won 11 of 32 yellow-taxi comparisons.
+>
+> [Interleaved histogram code](../python/benchmarks/native/refined.hpp#L31) · [Timings](../python/benchmarks/native/packaged-reattest/results/summary.csv) · [Green-taxi timings](../python/benchmarks/green-taxi-transfer/results/summary.csv) · [Linux x86-64 timings](../python/benchmarks/linux-x86/summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 ## Overview and API
 
 Return a histogram of peak load versus the number of clock origins, in increasing peak order. Supply sorted unsigned 64-bit event ticks and a positive unsigned width. Equal coordinates are distinct events.
@@ -9,11 +20,40 @@ Return a histogram of peak load versus the number of clock origins, in increasin
 ```cpp
 #include "rank_raster_profile.hpp"
 #include <array>
+
 int main() {
+    using namespace research::algorithms::intervals;
     std::array<std::uint64_t, 4> keys{0, 0, 1, 3};
-    auto answer = research::algorithms::intervals::rank_raster_profile(keys, 3);
+    return rank_raster_profile(keys, 3) == RasterProfile{{2, 1}, {3, 2}} ? 0 : 1;
 }
 ```
+
+### Install from GitHub
+
+Save the example above as `app.cpp` in your consumer project. This `CMakeLists.txt` fetches the C++ v0.1.0 release tag, verifies the source archive and links the public C++20 interface target.
+
+```cmake
+cmake_minimum_required(VERSION 3.28)
+project(consumer LANGUAGES CXX)
+include(FetchContent)
+FetchContent_Declare(
+  rank_raster_profile_source
+  URL https://codeload.github.com/xdlbx/algorithms/tar.gz/refs/tags/rank-raster-profile-cpp-v0.1.0
+  URL_HASH SHA256=67024d86f9e02924de49ddccbf6b44d6a907ecf0a7c270ed8f09c07a82b18145
+  SOURCE_SUBDIR intervals/rank-raster-profile/cpp
+  EXCLUDE_FROM_ALL
+)
+FetchContent_MakeAvailable(rank_raster_profile_source)
+add_executable(app app.cpp)
+target_link_libraries(app PRIVATE algorithms::rank_raster_profile)
+```
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target app
+```
+
+Run `build/app` with a single-configuration generator, or `build/Release/app.exe` with Visual Studio. The first configure needs internet access.
 
 ## Local package usage
 

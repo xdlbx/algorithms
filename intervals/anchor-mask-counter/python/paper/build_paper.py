@@ -271,6 +271,8 @@ def build():
     footer(c,TITLE,9)
     from release_page import release_pages
     release_pages(c,LEAF)
+    from platform_page import portability_page
+    portability_page(c, LEAF)
     c.save()
     write_readme(table,old,held)
 

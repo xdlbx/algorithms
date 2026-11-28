@@ -1,5 +1,16 @@
 # Phase Window Counter in Ruby
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../../sorting/exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#phase-window-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only.** On the first held-out month of the UCI household-meter study (256 readings, 61-second bins, capacity one), Phase Window took 364.2 µs per query. The fastest tested alternative on that month, the bitset counter, took 38.825 µs. None of the eight public query settings qualified in Ruby.
+>
+> [Bitset counter code](baselines.rb#L47) · [Timings](../python/benchmarks/public-workloads/results/paired.csv) · [All eight settings](../python/benchmarks/public-workloads/results/summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf)
 
 ## Overview and API
@@ -15,6 +26,23 @@ Start `irb -Ilib` and run the example. The source file is also loadable with `re
 ```ruby
 require 'phase_window_counter'
 raise unless PhaseWindowCounter.count([0, 1], 4, 1) == 1
+```
+
+### Install from GitHub
+
+Add this dependency to your application’s `Gemfile`. Bundler selects `phase-window-counter` from the nested gemspecs at the pinned revision.
+
+```ruby
+source "https://rubygems.org"
+gem "phase-window-counter", git: "https://github.com/xdlbx/algorithms.git",
+  ref: "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb", glob: "*/*/ruby/*.gemspec"
+```
+
+Run Bundler and call the gem from your application directory. Commit its `Gemfile.lock` to keep the resolved revision.
+
+```sh
+bundle install
+bundle exec ruby -rphase_window_counter -e 'raise unless PhaseWindowCounter.count([0, 1], 3, 1) == 1'
 ```
 
 ## Local package usage

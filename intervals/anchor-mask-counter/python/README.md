@@ -1,5 +1,16 @@
 # Anchor Mask Counter in Python
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../../sorting/exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#anchor-mask-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only.** On the first held-out month of the UCI household-meter study (256 readings, 61-second bins, capacity one), Anchor Mask took 77.606 µs per query. The fastest tested alternative on that month, the bitset counter, took 43.693 µs. None of the eight public query settings qualified in Python.
+>
+> [Bitset counter code](../../phase-window-counter/python/baselines.py#L50) · [Timings](../../phase-window-counter/python/benchmarks/public-workloads/results/paired.csv) · [All eight settings](../../phase-window-counter/python/benchmarks/public-workloads/results/summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Anchor-Mask-Counter.pdf)
 
 ## Overview and API
@@ -17,6 +28,21 @@ Run the example in this directory with the source module on the import path.
 ```python
 from anchor_mask_counter import count
 assert count([0, 1], 4, 1) == 1
+```
+
+### Install from GitHub
+
+Add this pinned source dependency to your project’s `requirements.txt`. The subdirectory selects the Python distribution for this algorithm.
+
+```text
+anchor-mask-counter @ git+https://github.com/xdlbx/algorithms.git@7d0fbc028d0c8607f3c45bdff8980532f45ac1fb#subdirectory=intervals/anchor-mask-counter/python
+```
+
+From your project’s Python environment, install the requirement and call the public function.
+
+```sh
+python -m pip install -r requirements.txt
+python -c 'import anchor_mask_counter as m; assert m.count([0, 1], 3, 1) == 1'
 ```
 
 ## Local package usage

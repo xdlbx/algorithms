@@ -77,6 +77,26 @@ class ReleaseGateTest(unittest.TestCase):
                                    "--assets", str(assets), "--exact-assets"], capture_output=True)
         self.assertNotEqual(rejected.returncode, 0)
 
+    def test_discovery_pilot_cannot_produce_a_release(self):
+        audit = self.leaf / "python/paper/eligibility.json"
+        audit.unlink(missing_ok=True)
+        study = self.leaf / "pilot.json"
+        data = {"schema": 1, "algorithm": self.leaf.name, "stage": "discovery",
+                "qualified": [], "evidence": "result.csv"}
+        study.write_text(json.dumps(data))
+        (self.leaf / "result.csv").write_text("worker,ratio\nA,1.2\n")
+        self.assertEqual(eligible(self.leaf), [])
+        for invalid in (dict(data, qualified=["cpp"]), dict(data, evidence="../result.csv"),
+                        dict(data, evidence="missing.csv"), [], dict(data, stage="qualified")):
+            with self.subTest(invalid=invalid):
+                study.write_text(json.dumps(invalid))
+                with self.assertRaises(ValueError):
+                    eligible(self.leaf)
+        study.write_text(json.dumps(data))
+        self.allow("cpp")
+        with self.assertRaises(ValueError):
+            eligible(self.leaf)
+
     def test_independent_versions(self):
         self.assertEqual(identity(self.leaf, "cpp", "0.1.1"), "0.1.1")
         self.assertEqual(identity(self.leaf, "python", '[project]\nname="demo"\nversion="1.2.3"'), "1.2.3")

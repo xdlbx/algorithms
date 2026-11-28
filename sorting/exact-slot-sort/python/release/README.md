@@ -2,6 +2,14 @@
 
 Each qualified algorithm and language has an independent version, annotated source tag and offline ZIP. The usual tag and ZIP stem is `<algorithm>-<language>-v<version>`. Use the exact language folder token from the audit, including `cpp` for C++. A project with an empty qualification list produces zero releases. The tools read existing Git refs and build local files. Go uses the module subdirectory tag described below.
 
+Each algorithm and language guide puts its measured adoption verdict before any installation command. A slower implementation identifies a concrete faster method, its workload, the size of the difference and a link to the tested code. A mixed result records the cells that improved and the reason a release was withheld. These recommendations follow the strongest measured same-contract comparison. [Fastest measured alternatives](alternatives.md) · [Tested GitHub dependency instructions](consumers/)
+
+## Native platform evidence
+
+Apply the same platform review to existing and new studies. For each implementation, record the algorithm, language, API tested, operating system, native CPU architecture, runtime or compiler, source revision, executed tests, and result. Use the algorithm's own input contract and public workloads. A timestamp-interval query and an in-place sorter need different oracles. Record any unavailable toolchain or missing workload cell explicitly. [Catalog platform matrix](platforms/matrix.md) · [Tests of the original released packages](../../../../intervals/rank-raster-profile/python/benchmarks/platforms/)
+
+Run correctness on the standard public Linux, Windows and macOS x64 and Arm64 runners where supported. For a speed claim on a new platform, repeat the applicable public performance benchmark there with its strongest native competitors, including the measured call boundary, fresh workers, discovery and confirmation. Retain hardware-specific results and update the paper, README and evidence tables after each replication. A passing native unit suite supplies portability evidence. Each published performance claim still names the workload, platform and runtime that met its threshold. [GitHub's standard public runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+
 ## Public release lifecycle
 
 Every public release, annotated tag, and downloadable asset keeps its original version. When new evidence limits an earlier performance claim, update the algorithm README, paper, and eligibility record. Ship changed code under a fresh language-specific version. Build and verify the package from its tagged source, attach the checked ZIP to a draft, and publish the completed release. The repository's [release catalog](https://github.com/xdlbx/algorithms/releases) lists the published versions.

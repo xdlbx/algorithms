@@ -1,0 +1,27 @@
+{
+  "environment": {
+    "DOTNET_TieredCompilation": "1",
+    "DOTNET_TieredPGO": "1",
+    "PARLAY_NUM_THREADS": "1"
+  },
+  "machine": "arm64",
+  "os": "macOS-15.7.7-arm64-arm-64bit",
+  "sha256": {
+    "aot": "0b474ede9f179d722a009251de1c17050e0d8609b2efa84575865b45e819f7e6",
+    "assembly": "6207b98393675f5da22083cfd4c2573cf3c683057ba3abf9374452071faa3e35",
+    "dotnet10": "b27f0111c0759100f50577f4f8169ee004d3800d35fb8293a0cc7ac408bef628",
+    "dotnet11": "747662f4b2421b718c8da43775e2ba6e9716f4c3939d201421fe6af591e832ed",
+    "jit_deps": "4e174dee0917c95dc2433a18ef1c17c4de57a2a5b1304e1fd8671507f85503c6",
+    "jit_runtimeconfig": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "library": "a656767083a4ba6987f1ab4b1086ba6761352b9e49b1dbb637bfd68ade61b793",
+    "package": "0545163797d6fe166034f9b9c7992ff25042f1459d0be158ef0b43e4008d7751",
+    "package_il": "8b638d0961cd87195ae0620f911aa35f610716cda4ed3c80d884b1191c6d30a7",
+    "valsort": "8a766cb58283af2514915f4c1c0e744a5ebbe6f42f0116b62b2ecf4021e215b2"
+  },
+  "versions": {
+    "aot10": "10.0.15",
+    "jit10": "10.0.15",
+    "jit11": "11.0.0"
+  },
+  "workers": "fresh processes, A then B in reversed runtime order; benchmark processes serialized"
+}

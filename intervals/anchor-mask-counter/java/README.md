@@ -1,5 +1,16 @@
 # Anchor Mask Counter in Java
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../../sorting/exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#anchor-mask-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only.** On the UCI meter’s 61-second grid at capacity one, Java Anchor Mask saved 41.1% and 30.6% at the two paired medians. It beat the fastest alternative in five of six discovery months and six of six confirmation months. Both follow-up JVMs lost January 2009. On the first confirmation month, Anchor Mask took 0.397 µs and the dense difference array took 0.628 µs.
+>
+> [Dense difference array code](../../phase-window-counter/java/PhaseBench.java#L65) · [Timings](../../phase-window-counter/python/benchmarks/public-workloads/results/paired.csv) · [All eight settings](../../phase-window-counter/python/benchmarks/public-workloads/results/summary.csv) · [Fresh JVMs and months](../../phase-window-counter/python/benchmarks/public-workloads/near-wins/README.md)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Anchor-Mask-Counter.pdf)
 
 ## Overview and API
@@ -25,6 +36,67 @@ import research.algorithms.intervals.AnchorMaskCounter;
 long valid = AnchorMaskCounter.count(new long[] {0, 1}, 4, 1);
 if (valid != 1) throw new AssertionError();
 ```
+
+### Install from GitHub
+
+For an experiment on **JDK 17+**, Maven or Gradle can fetch this single dependency-free Java class at a fixed Git commit during a consumer build. This is a research port. The two configurations below use the public repository directly. The coordinates in the Gradle example are local to its GitHub resolver.
+
+<details><summary>Maven · paste under <code>build/plugins</code> in your application's pom.xml</summary>
+
+~~~xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId><artifactId>maven-antrun-plugin</artifactId><version>3.2.0</version>
+  <executions><execution><id>fetch-anchor-mask-counter</id><phase>generate-sources</phase><goals><goal>run</goal></goals>
+    <configuration><target>
+      <mkdir dir="${project.build.directory}/generated-sources/github/anchor-mask-counter"/>
+      <get src="https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/intervals/anchor-mask-counter/java/AnchorMaskCounter.java" dest="${project.build.directory}/generated-sources/github/anchor-mask-counter/AnchorMaskCounter.java" skipexisting="true"/>
+      <checksum file="${project.build.directory}/generated-sources/github/anchor-mask-counter/AnchorMaskCounter.java" algorithm="SHA-256" property="AnchorMaskCounter.digest"/>
+      <fail message="Unexpected AnchorMaskCounter source">
+        <condition><not><equals arg1="${AnchorMaskCounter.digest}" arg2="57022795ddef2667b478a8799a1ddb18b54aeec0750f8faed7fcca223473dcef"/></not></condition>
+      </fail>
+    </target></configuration>
+  </execution></executions>
+</plugin>
+<plugin>
+  <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.6.1</version>
+  <executions><execution><id>compile-anchor-mask-counter</id><phase>generate-sources</phase><goals><goal>add-source</goal></goals>
+    <configuration><sources><source>${project.build.directory}/generated-sources/github/anchor-mask-counter</source></sources></configuration>
+  </execution></executions>
+</plugin>
+~~~
+
+Run `mvn compile`. The build verifies the source file's SHA-256 before compiling it alongside your application.
+
+</details>
+
+<details><summary>Gradle · paste into build.gradle (Groovy) in a project with the Java plugin</summary>
+
+~~~groovy
+def githubSource = configurations.create("sourceForAnchorMaskCounter") { transitive = false }
+repositories {
+    ivy {
+        url = uri("https://raw.githubusercontent.com/xdlbx/algorithms")
+        patternLayout { artifact("[revision]/intervals/anchor-mask-counter/java/[artifact].[ext]") }
+        metadataSources { artifact() }
+        content { includeModule("github.xdlbx.algorithms", "AnchorMaskCounter") }
+    }
+}
+dependencies {
+    add(githubSource.name, "github.xdlbx.algorithms:AnchorMaskCounter:7d0fbc028d0c8607f3c45bdff8980532f45ac1fb@java")
+}
+def fetchAnchorMaskCounter = tasks.register("fetchAnchorMaskCounter", Copy) {
+    from(githubSource)
+    into(layout.buildDirectory.dir("generated/sources/github/anchor-mask-counter"))
+    rename { "AnchorMaskCounter.java" }
+}
+sourceSets.main.java.srcDir(fetchAnchorMaskCounter)
+~~~
+
+Run `gradle compileJava`. Gradle resolves the pinned Java source as a dependency and adds it to the main source set.
+
+</details>
+
+The import and API in the source example above are the same in both builds. [Pinned Java source](https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/intervals/anchor-mask-counter/java/AnchorMaskCounter.java)
 
 ## Local package usage
 

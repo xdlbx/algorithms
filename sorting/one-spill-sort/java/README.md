@@ -1,5 +1,14 @@
 # One-Spill Sort in Java
 
+[![CC0 1.0 Universal for original work](../../exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../exact-slot-sort/python/paper/badges/native-platforms.svg)](../../exact-slot-sort/python/release/platforms/matrix.md#one-spill-sort)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, One-Spill Sort took **59.02 ms**. The fastest method tested was counting sort with the known key bound at **8.12 ms**. [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/JavaPorts.java) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../One-Spill-Sort.pdf)
 
 ## Overview and API
@@ -24,6 +33,67 @@ long[] keys = {-1L, 8L, 0L, 8L};
 String route = OneSpillSort.sort(keys);
 if (!java.util.Arrays.equals(keys, new long[] {0, 8, 8, -1L})) throw new AssertionError();
 ```
+
+### Install from GitHub
+
+For an experiment on **JDK 17+**, Maven or Gradle can fetch this single dependency-free Java class at a fixed Git commit during a consumer build. This is a research port. The two configurations below use the public repository directly. The coordinates in the Gradle example are local to its GitHub resolver.
+
+<details><summary>Maven · paste under <code>build/plugins</code> in your application's pom.xml</summary>
+
+~~~xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId><artifactId>maven-antrun-plugin</artifactId><version>3.2.0</version>
+  <executions><execution><id>fetch-one-spill-sort</id><phase>generate-sources</phase><goals><goal>run</goal></goals>
+    <configuration><target>
+      <mkdir dir="${project.build.directory}/generated-sources/github/one-spill-sort"/>
+      <get src="https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/one-spill-sort/java/OneSpillSort.java" dest="${project.build.directory}/generated-sources/github/one-spill-sort/OneSpillSort.java" skipexisting="true"/>
+      <checksum file="${project.build.directory}/generated-sources/github/one-spill-sort/OneSpillSort.java" algorithm="SHA-256" property="OneSpillSort.digest"/>
+      <fail message="Unexpected OneSpillSort source">
+        <condition><not><equals arg1="${OneSpillSort.digest}" arg2="ec2896219574ab54d9921a10523f182be97abf3431875bd32268e4cde957858a"/></not></condition>
+      </fail>
+    </target></configuration>
+  </execution></executions>
+</plugin>
+<plugin>
+  <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.6.1</version>
+  <executions><execution><id>compile-one-spill-sort</id><phase>generate-sources</phase><goals><goal>add-source</goal></goals>
+    <configuration><sources><source>${project.build.directory}/generated-sources/github/one-spill-sort</source></sources></configuration>
+  </execution></executions>
+</plugin>
+~~~
+
+Run `mvn compile`. The build verifies the source file's SHA-256 before compiling it alongside your application.
+
+</details>
+
+<details><summary>Gradle · paste into build.gradle (Groovy) in a project with the Java plugin</summary>
+
+~~~groovy
+def githubSource = configurations.create("sourceForOneSpillSort") { transitive = false }
+repositories {
+    ivy {
+        url = uri("https://raw.githubusercontent.com/xdlbx/algorithms")
+        patternLayout { artifact("[revision]/sorting/one-spill-sort/java/[artifact].[ext]") }
+        metadataSources { artifact() }
+        content { includeModule("github.xdlbx.algorithms", "OneSpillSort") }
+    }
+}
+dependencies {
+    add(githubSource.name, "github.xdlbx.algorithms:OneSpillSort:7d0fbc028d0c8607f3c45bdff8980532f45ac1fb@java")
+}
+def fetchOneSpillSort = tasks.register("fetchOneSpillSort", Copy) {
+    from(githubSource)
+    into(layout.buildDirectory.dir("generated/sources/github/one-spill-sort"))
+    rename { "OneSpillSort.java" }
+}
+sourceSets.main.java.srcDir(fetchOneSpillSort)
+~~~
+
+Run `gradle compileJava`. Gradle resolves the pinned Java source as a dependency and adds it to the main source set.
+
+</details>
+
+The import and API in the source example above are the same in both builds. [Pinned Java source](https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/one-spill-sort/java/OneSpillSort.java)
 
 ## Local package usage
 
@@ -63,7 +133,7 @@ java -cp "$classes" research.algorithms.sorting.OneSpillSort
 
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.138x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+This implementation is available from this repository for source use and local packaging. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.138x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

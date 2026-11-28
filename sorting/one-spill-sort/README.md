@@ -1,5 +1,14 @@
 # One-Spill Sort
 
+[![CC0 1.0 Universal for original work](../exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](../exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../exact-slot-sort/python/paper/badges/lean-receipt.json) [![Native source tests on six platforms](../exact-slot-sort/python/paper/badges/native-platforms.svg)](../exact-slot-sort/python/release/platforms/matrix.md#one-spill-sort)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only. Established sorts were faster on the public benchmarks.** At CMU PBBS's official small size of 10 million uniform keys, One-Spill Sort in C++ took 638.67 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](../exact-slot-sort/python/release/alternatives.md#one-spill-sort) · [Paired timings](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+<!-- /performance-verdict -->
+
+Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+
 A bounded repair for one excess bucket assignment. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
 
 [Paper](One-Spill-Sort.pdf) · [Lean proof](OneSpillSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
@@ -54,14 +63,14 @@ PBBS also tested the same inputs in every language that implements this algorith
 
 Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
 
-| Language | Source | Local package |
-|---|---|---|
-| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) |
-| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
-| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
-| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
-| C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) |
-| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) |
+| Language | Source | Local package | GitHub dependency |
+|---|---|---|---|
+| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) | [Pinned installation](python/README.md#install-from-github) |
+| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) | [Pinned installation](java/README.md#install-from-github) |
+| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) | [Pinned installation](rust/README.md#install-from-github) |
+| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
+| C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
+| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
 ## Version and installation
 

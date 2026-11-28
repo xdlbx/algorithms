@@ -1,0 +1,1843 @@
+[
+  {
+    "attempt": "1",
+    "counts": {
+      "passed": 40
+    },
+    "exit": 0,
+    "expected_arch": "X64",
+    "job_id": 141078009687,
+    "job_url": "https://github.com/xdlbx/algorithms/actions/runs/46177048542/job/141078009687",
+    "label": "ubuntu-24.04",
+    "native_arch": "X64",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "ports": {
+      "intervals/anchor-mask-counter/go": {
+        "detail": "6 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/anchor-mask-counter/go\t0.043s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/anchor-mask-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/anchor-mask-counter/ruby": {
+        "detail": "12760 occupancy comparisons passed",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "x86_64"
+      },
+      "intervals/cadence-fold-counter/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/cadence-fold-counter/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/cadence-fold-counter/go\t0.007s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/cadence-fold-counter/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/cadence-fold-counter/ruby": {
+        "detail": "25743 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x86_64"
+      },
+      "intervals/peak-pair-profile/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/peak-pair-profile/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/peak-pair-profile/go\t0.035s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/peak-pair-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/peak-pair-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x86_64"
+      },
+      "intervals/phase-window-counter/go": {
+        "detail": "5 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/phase-window-counter/go\t0.044s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/phase-window-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/phase-window-counter/ruby": {
+        "detail": "22876 direct-binning cases, 7 uint64-width extremes, 3 invalid parameters",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "x86_64"
+      },
+      "intervals/rank-raster-profile/cpp": {
+        "detail": "51151 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/rank-raster-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/rank-raster-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x86_64"
+      },
+      "sorting/any-spacing-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/any-spacing-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/any-spacing-pair-sort/go\t0.013s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/any-spacing-pair-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/any-spacing-pair-sort/ruby": {
+        "detail": "spacing-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      },
+      "sorting/exact-slot-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/exact-slot-sort/csharp": {
+        "detail": "Consumed Algorithms.Sorting.ExactSlotSort 0.1.0-research.1; both public APIs passed.\n9331 exhaustive unsigned-boundary arrays checked through both public entries",
+        "status": "passed",
+        "suite": "offline net10.0 source + tests/consumer/Program.cs and 9,331 exhaustive unsigned arrays",
+        "target": "x64"
+      },
+      "sorting/exact-slot-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/exact-slot-sort/go\t0.010s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/exact-slot-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/exact-slot-sort/ruby": {
+        "detail": "dyadic-strict: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      },
+      "sorting/mean-width-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/mean-width-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/mean-width-pair-sort/go\t0.013s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/mean-width-pair-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/mean-width-pair-sort/javascript": {
+        "detail": "TAP version 13\n# Subtest: full uint64 order, duplicates, and a nonzero byte offset\nok 1 - full uint64 order, duplicates, and a nonzero byte offset\n  ---\n  duration_ms: 105.128042\n  type: 'test'\n  ...\n# Subtest: address cutover, word boundaries and extrema\nok 2 - address cutover, word boundaries and extrema\n  ---\n  duration_ms: 46.973788\n  type: 'test'\n  ...\n# Subtest: both public sorts reject an array with the wrong element representation\nok 3 - both public sorts reject an array with the wrong element representation\n  ---\n  duration_ms: 0.565236\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 224.823773",
+        "status": "passed",
+        "suite": "node --test test/sort.test.mjs",
+        "target": "x64"
+      },
+      "sorting/mean-width-pair-sort/ruby": {
+        "detail": "mean-width-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      },
+      "sorting/mean-width-pair-sort/swift": {
+        "detail": "Building for production...\n[Pre-planning 1\u2009/\u200965]\n[Planning deferred tasks]\n[24\u2009/\u200933] MeanWidthPairSort\n[32\u2009/\u200935] MeanWidthPairSortChecks-product\n[35\u2009/\u200935] MeanWidthPairSortChecks-product\nBuild complete! (5.53 secs)\nwarning: safeExec: signal(32, SIG_DFL) failed: Invalid argument\nwarning: safeExec: signal(33, SIG_DFL) failed: Invalid argument\n9,331 exhaustive input arrays and explicit routes passed",
+        "status": "passed",
+        "suite": "swift run -c release MeanWidthPairSortChecks",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "sorting/one-spill-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/one-spill-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/one-spill-sort/go\t0.010s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/one-spill-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/one-spill-sort/ruby": {
+        "detail": "dyadic-one-spill: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      },
+      "sorting/twin-bucket-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/twin-bucket-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/twin-bucket-sort/go\t0.011s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/twin-bucket-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/twin-bucket-sort/ruby": {
+        "detail": "dyadic-pair-buckets: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      }
+    },
+    "run": "46177048542",
+    "runner_arch": "X64",
+    "schema": 1,
+    "sha": "04653b77c46cab7649125b21c6f45ba98a6ffc3f",
+    "system": "Linux",
+    "tools": {
+      "cpp": {
+        "executable": "/usr/bin/clang++",
+        "flags": [
+          "-std=c++20",
+          "-O2"
+        ],
+        "target": "X64",
+        "version": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+      },
+      "csharp": {
+        "executable": "/usr/bin/dotnet",
+        "target": "x64",
+        "version": "11.0.100"
+      },
+      "go": {
+        "executable": "/usr/bin/go",
+        "host": "amd64",
+        "target": "amd64",
+        "version": "go1.26.11"
+      },
+      "java": {
+        "compiler": "javac 21.0.13.1",
+        "executable": "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+        "javac": "/usr/lib/jvm/temurin-21-jdk-amd64/bin/javac",
+        "junit": "/tmp/catalog-source-uisbz35e/junit-platform-console-standalone-1.12.2.jar",
+        "junit_sha256": "329bd10288875a74d04c9ca6b7c9889c265ddf87b21a9ea42a7f7392f391472a",
+        "target": "amd64",
+        "version": "21.0.13.1"
+      },
+      "javascript": {
+        "executable": "/usr/local/bin/node",
+        "target": "x64",
+        "version": "22.23.5"
+      },
+      "ruby": {
+        "executable": "/opt/hostedtoolcache/Ruby/4.0.10/x64/bin/ruby",
+        "target": "x86_64",
+        "version": "4.0.10"
+      },
+      "swift": {
+        "executable": "/usr/local/bin/swift",
+        "target": "x86_64-unknown-linux-gnu",
+        "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)"
+      }
+    }
+  },
+  {
+    "attempt": "1",
+    "counts": {
+      "passed": 40
+    },
+    "exit": 0,
+    "expected_arch": "ARM64",
+    "job_id": 141078009654,
+    "job_url": "https://github.com/xdlbx/algorithms/actions/runs/46177048542/job/141078009654",
+    "label": "ubuntu-24.04-arm",
+    "native_arch": "ARM64",
+    "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+    "ports": {
+      "intervals/anchor-mask-counter/go": {
+        "detail": "6 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/anchor-mask-counter/go\t0.030s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/anchor-mask-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/anchor-mask-counter/ruby": {
+        "detail": "12760 occupancy comparisons passed",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "aarch64"
+      },
+      "intervals/cadence-fold-counter/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/cadence-fold-counter/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/cadence-fold-counter/go\t0.006s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/cadence-fold-counter/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/cadence-fold-counter/ruby": {
+        "detail": "25743 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "aarch64"
+      },
+      "intervals/peak-pair-profile/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/peak-pair-profile/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/peak-pair-profile/go\t0.032s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/peak-pair-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/peak-pair-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "aarch64"
+      },
+      "intervals/phase-window-counter/go": {
+        "detail": "5 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/phase-window-counter/go\t0.030s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/phase-window-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/phase-window-counter/ruby": {
+        "detail": "22876 direct-binning cases, 7 uint64-width extremes, 3 invalid parameters",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "aarch64"
+      },
+      "intervals/rank-raster-profile/cpp": {
+        "detail": "51151 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/rank-raster-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/rank-raster-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "aarch64"
+      },
+      "sorting/any-spacing-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/any-spacing-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/any-spacing-pair-sort/go\t0.011s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/any-spacing-pair-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/any-spacing-pair-sort/ruby": {
+        "detail": "spacing-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      },
+      "sorting/exact-slot-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/exact-slot-sort/csharp": {
+        "detail": "Consumed Algorithms.Sorting.ExactSlotSort 0.1.0-research.1; both public APIs passed.\n9331 exhaustive unsigned-boundary arrays checked through both public entries",
+        "status": "passed",
+        "suite": "offline net10.0 source + tests/consumer/Program.cs and 9,331 exhaustive unsigned arrays",
+        "target": "arm64"
+      },
+      "sorting/exact-slot-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/exact-slot-sort/go\t0.009s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/exact-slot-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/exact-slot-sort/ruby": {
+        "detail": "dyadic-strict: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      },
+      "sorting/mean-width-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/mean-width-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/mean-width-pair-sort/go\t0.011s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/mean-width-pair-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/mean-width-pair-sort/javascript": {
+        "detail": "TAP version 13\n# Subtest: full uint64 order, duplicates, and a nonzero byte offset\nok 1 - full uint64 order, duplicates, and a nonzero byte offset\n  ---\n  duration_ms: 70.603769\n  type: 'test'\n  ...\n# Subtest: address cutover, word boundaries and extrema\nok 2 - address cutover, word boundaries and extrema\n  ---\n  duration_ms: 47.095991\n  type: 'test'\n  ...\n# Subtest: both public sorts reject an array with the wrong element representation\nok 3 - both public sorts reject an array with the wrong element representation\n  ---\n  duration_ms: 0.562495\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 175.048049",
+        "status": "passed",
+        "suite": "node --test test/sort.test.mjs",
+        "target": "arm64"
+      },
+      "sorting/mean-width-pair-sort/ruby": {
+        "detail": "mean-width-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      },
+      "sorting/mean-width-pair-sort/swift": {
+        "detail": "Building for production...\n[Pre-planning 1\u2009/\u200965]\n[Planning deferred tasks]\n[24\u2009/\u200933] MeanWidthPairSort\n[32\u2009/\u200935] MeanWidthPairSortChecks-product\nBuild complete! (6.68 secs)\nwarning: safeExec: signal(32, SIG_DFL) failed: Invalid argument\nwarning: safeExec: signal(33, SIG_DFL) failed: Invalid argument\n9,331 exhaustive input arrays and explicit routes passed",
+        "status": "passed",
+        "suite": "swift run -c release MeanWidthPairSortChecks",
+        "target": "aarch64-unknown-linux-gnu"
+      },
+      "sorting/one-spill-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/one-spill-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/one-spill-sort/go\t0.009s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/one-spill-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/one-spill-sort/ruby": {
+        "detail": "dyadic-one-spill: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      },
+      "sorting/twin-bucket-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/twin-bucket-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/twin-bucket-sort/go\t0.009s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/twin-bucket-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/twin-bucket-sort/ruby": {
+        "detail": "dyadic-pair-buckets: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      }
+    },
+    "run": "46177048542",
+    "runner_arch": "ARM64",
+    "schema": 1,
+    "sha": "04653b77c46cab7649125b21c6f45ba98a6ffc3f",
+    "system": "Linux",
+    "tools": {
+      "cpp": {
+        "executable": "/usr/bin/clang++",
+        "flags": [
+          "-std=c++20",
+          "-O2"
+        ],
+        "target": "ARM64",
+        "version": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+      },
+      "csharp": {
+        "executable": "/usr/bin/dotnet",
+        "target": "arm64",
+        "version": "11.0.100"
+      },
+      "go": {
+        "executable": "/usr/bin/go",
+        "host": "arm64",
+        "target": "arm64",
+        "version": "go1.26.11"
+      },
+      "java": {
+        "compiler": "javac 17.0.21.1",
+        "executable": "/usr/lib/jvm/temurin-17-jdk-arm64/bin/java",
+        "javac": "/usr/lib/jvm/temurin-17-jdk-arm64/bin/javac",
+        "junit": "/tmp/catalog-source-gi2snnpz/junit-platform-console-standalone-1.12.2.jar",
+        "junit_sha256": "329bd10288875a74d04c9ca6b7c9889c265ddf87b21a9ea42a7f7392f391472a",
+        "target": "aarch64",
+        "version": "17.0.21.1"
+      },
+      "javascript": {
+        "executable": "/usr/local/bin/node",
+        "target": "arm64",
+        "version": "22.23.5"
+      },
+      "ruby": {
+        "executable": "/opt/hostedtoolcache/Ruby/4.0.10/arm64/bin/ruby",
+        "target": "aarch64",
+        "version": "4.0.10"
+      },
+      "swift": {
+        "executable": "/usr/local/bin/swift",
+        "target": "aarch64-unknown-linux-gnu",
+        "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)"
+      }
+    }
+  },
+  {
+    "attempt": "1",
+    "counts": {
+      "passed": 40
+    },
+    "exit": 0,
+    "expected_arch": "X64",
+    "job_id": 141078009616,
+    "job_url": "https://github.com/xdlbx/algorithms/actions/runs/46177048542/job/141078009616",
+    "label": "windows-2025",
+    "native_arch": "X64",
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "ports": {
+      "intervals/anchor-mask-counter/go": {
+        "detail": "6 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/anchor-mask-counter/go\t0.065s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/anchor-mask-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/anchor-mask-counter/ruby": {
+        "detail": "12760 occupancy comparisons passed",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "x64"
+      },
+      "intervals/cadence-fold-counter/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/cadence-fold-counter/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/cadence-fold-counter/go\t0.026s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/cadence-fold-counter/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/cadence-fold-counter/ruby": {
+        "detail": "25743 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x64"
+      },
+      "intervals/peak-pair-profile/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/peak-pair-profile/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/peak-pair-profile/go\t0.057s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/peak-pair-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/peak-pair-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x64"
+      },
+      "intervals/phase-window-counter/go": {
+        "detail": "5 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/phase-window-counter/go\t0.066s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/phase-window-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/phase-window-counter/ruby": {
+        "detail": "22876 direct-binning cases, 7 uint64-width extremes, 3 invalid parameters",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "x64"
+      },
+      "intervals/rank-raster-profile/cpp": {
+        "detail": "51151 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/rank-raster-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "intervals/rank-raster-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x64"
+      },
+      "sorting/any-spacing-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/any-spacing-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/any-spacing-pair-sort/go\t0.031s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/any-spacing-pair-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/any-spacing-pair-sort/ruby": {
+        "detail": "spacing-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x64"
+      },
+      "sorting/exact-slot-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/exact-slot-sort/csharp": {
+        "detail": "Consumed Algorithms.Sorting.ExactSlotSort 0.1.0-research.1; both public APIs passed.\n9331 exhaustive unsigned-boundary arrays checked through both public entries",
+        "status": "passed",
+        "suite": "offline net10.0 source + tests/consumer/Program.cs and 9,331 exhaustive unsigned arrays",
+        "target": "x64"
+      },
+      "sorting/exact-slot-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/exact-slot-sort/go\t0.032s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/exact-slot-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/exact-slot-sort/ruby": {
+        "detail": "dyadic-strict: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x64"
+      },
+      "sorting/mean-width-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/mean-width-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/mean-width-pair-sort/go\t0.034s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/mean-width-pair-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/mean-width-pair-sort/javascript": {
+        "detail": "TAP version 13\n# Subtest: full uint64 order, duplicates, and a nonzero byte offset\nok 1 - full uint64 order, duplicates, and a nonzero byte offset\n  ---\n  duration_ms: 366.2864\n  type: 'test'\n  ...\n# Subtest: address cutover, word boundaries and extrema\nok 2 - address cutover, word boundaries and extrema\n  ---\n  duration_ms: 104.0887\n  type: 'test'\n  ...\n# Subtest: both public sorts reject an array with the wrong element representation\nok 3 - both public sorts reject an array with the wrong element representation\n  ---\n  duration_ms: 0.6538\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 784.9705",
+        "status": "passed",
+        "suite": "node --test test/sort.test.mjs",
+        "target": "x64"
+      },
+      "sorting/mean-width-pair-sort/ruby": {
+        "detail": "mean-width-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x64"
+      },
+      "sorting/mean-width-pair-sort/swift": {
+        "detail": "out\\Products\\Release-windows-x86_64\\MeanWidthPairSortChecks.exe; PE machine 0x8664; 9,331 exhaustive input arrays and explicit routes passed",
+        "status": "passed",
+        "suite": "swift build -c release --product MeanWidthPairSortChecks; native PE executable",
+        "target": "x86_64-unknown-windows-msvc"
+      },
+      "sorting/one-spill-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/one-spill-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/one-spill-sort/go\t0.032s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/one-spill-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/one-spill-sort/ruby": {
+        "detail": "dyadic-one-spill: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x64"
+      },
+      "sorting/twin-bucket-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/twin-bucket-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/twin-bucket-sort/go\t0.031s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/twin-bucket-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "amd64"
+      },
+      "sorting/twin-bucket-sort/ruby": {
+        "detail": "dyadic-pair-buckets: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x64"
+      }
+    },
+    "run": "46177048542",
+    "runner_arch": "X64",
+    "schema": 1,
+    "sha": "04653b77c46cab7649125b21c6f45ba98a6ffc3f",
+    "system": "Windows",
+    "tools": {
+      "cpp": {
+        "executable": "C:\\mingw64\\bin\\g++.EXE",
+        "flags": [
+          "-std=c++20",
+          "-O2"
+        ],
+        "target": "X64",
+        "version": "g++.EXE (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0"
+      },
+      "csharp": {
+        "executable": "C:\\Program Files\\dotnet\\dotnet.EXE",
+        "target": "x64",
+        "version": "11.0.100"
+      },
+      "go": {
+        "executable": "C:\\hostedtoolcache\\windows\\go\\1.26.11\\x64\\bin\\go.EXE",
+        "host": "amd64",
+        "target": "amd64",
+        "version": "go1.26.11"
+      },
+      "java": {
+        "compiler": "javac 21.0.13.1",
+        "executable": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\\bin\\java.exe",
+        "javac": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\\bin\\javac.exe",
+        "junit": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\catalog-source-7w5u12ey\\junit-platform-console-standalone-1.12.2.jar",
+        "junit_sha256": "329bd10288875a74d04c9ca6b7c9889c265ddf87b21a9ea42a7f7392f391472a",
+        "target": "amd64",
+        "version": "21.0.13.1"
+      },
+      "javascript": {
+        "executable": "C:\\Program Files\\nodejs\\node.EXE",
+        "target": "x64",
+        "version": "22.23.5"
+      },
+      "ruby": {
+        "executable": "C:\\hostedtoolcache\\windows\\Ruby\\4.0.10\\x64\\bin\\ruby.exe",
+        "target": "x64",
+        "version": "4.0.10"
+      },
+      "swift": {
+        "executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.4.1+NoAsserts\\usr\\bin\\swift.exe",
+        "target": "x86_64-unknown-windows-msvc",
+        "version": "Swift version 6.4.1 (swift-6.4.1-RELEASE)"
+      }
+    }
+  },
+  {
+    "attempt": "1",
+    "counts": {
+      "passed": 40
+    },
+    "exit": 0,
+    "expected_arch": "ARM64",
+    "job_id": 141078009627,
+    "job_url": "https://github.com/xdlbx/algorithms/actions/runs/46177048542/job/141078009627",
+    "label": "windows-11-arm",
+    "native_arch": "ARM64",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "ports": {
+      "intervals/anchor-mask-counter/go": {
+        "detail": "6 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/anchor-mask-counter/go\t0.055s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/anchor-mask-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/anchor-mask-counter/ruby": {
+        "detail": "12760 occupancy comparisons passed",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "aarch64"
+      },
+      "intervals/cadence-fold-counter/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/cadence-fold-counter/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/cadence-fold-counter/go\t0.031s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/cadence-fold-counter/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/cadence-fold-counter/ruby": {
+        "detail": "25743 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "aarch64"
+      },
+      "intervals/peak-pair-profile/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/peak-pair-profile/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/peak-pair-profile/go\t0.072s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/peak-pair-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/peak-pair-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "aarch64"
+      },
+      "intervals/phase-window-counter/go": {
+        "detail": "5 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/phase-window-counter/go\t0.055s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/phase-window-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/phase-window-counter/ruby": {
+        "detail": "22876 direct-binning cases, 7 uint64-width extremes, 3 invalid parameters",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "aarch64"
+      },
+      "intervals/rank-raster-profile/cpp": {
+        "detail": "51151 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/rank-raster-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/rank-raster-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "aarch64"
+      },
+      "sorting/any-spacing-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/any-spacing-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/any-spacing-pair-sort/go\t0.038s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/any-spacing-pair-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/any-spacing-pair-sort/ruby": {
+        "detail": "spacing-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      },
+      "sorting/exact-slot-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/exact-slot-sort/csharp": {
+        "detail": "Consumed Algorithms.Sorting.ExactSlotSort 0.1.0-research.1; both public APIs passed.\n9331 exhaustive unsigned-boundary arrays checked through both public entries",
+        "status": "passed",
+        "suite": "offline net10.0 source + tests/consumer/Program.cs and 9,331 exhaustive unsigned arrays",
+        "target": "arm64"
+      },
+      "sorting/exact-slot-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/exact-slot-sort/go\t0.035s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/exact-slot-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/exact-slot-sort/ruby": {
+        "detail": "dyadic-strict: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      },
+      "sorting/mean-width-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/mean-width-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/mean-width-pair-sort/go\t0.037s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/mean-width-pair-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/mean-width-pair-sort/javascript": {
+        "detail": "\u2714 full uint64 order, duplicates, and a nonzero byte offset (192.2598ms)\n\u2714 address cutover, word boundaries and extrema (107.9824ms)\n\u2714 both public sorts reject an array with the wrong element representation (0.7272ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 641.2389",
+        "status": "passed",
+        "suite": "node --test test/sort.test.mjs",
+        "target": "arm64"
+      },
+      "sorting/mean-width-pair-sort/ruby": {
+        "detail": "mean-width-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      },
+      "sorting/mean-width-pair-sort/swift": {
+        "detail": "Building for production...\n[Pre-planning 1\u2009/\u200965]\n[Planning deferred tasks]\n[21\u2009/\u200930] MeanWidthPairSort\n[23\u2009/\u200931] MeanWidthPairSort\n[31\u2009/\u200933] MeanWidthPairSortChecks-product\n[33\u2009/\u200933] MeanWidthPairSortChecks-product\nBuild complete! (3.36 secs)\n9,331 exhaustive input arrays and explicit routes passed",
+        "status": "passed",
+        "suite": "swift run -c release MeanWidthPairSortChecks",
+        "target": "aarch64-unknown-windows-msvc"
+      },
+      "sorting/one-spill-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/one-spill-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/one-spill-sort/go\t0.034s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/one-spill-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/one-spill-sort/ruby": {
+        "detail": "dyadic-one-spill: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      },
+      "sorting/twin-bucket-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/twin-bucket-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/twin-bucket-sort/go\t0.037s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/twin-bucket-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/twin-bucket-sort/ruby": {
+        "detail": "dyadic-pair-buckets: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "aarch64"
+      }
+    },
+    "run": "46177048542",
+    "runner_arch": "ARM64",
+    "schema": 1,
+    "sha": "04653b77c46cab7649125b21c6f45ba98a6ffc3f",
+    "system": "Windows",
+    "tools": {
+      "cpp": {
+        "executable": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+        "flags": [
+          "-std=c++20",
+          "-O2",
+          "--target=aarch64-pc-windows-msvc"
+        ],
+        "target": "ARM64",
+        "version": "clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)"
+      },
+      "csharp": {
+        "executable": "C:\\Program Files\\dotnet\\dotnet.EXE",
+        "target": "arm64",
+        "version": "11.0.100"
+      },
+      "go": {
+        "executable": "C:\\hostedtoolcache\\windows\\go\\1.26.11\\arm64\\bin\\go.EXE",
+        "host": "arm64",
+        "target": "arm64",
+        "version": "go1.26.11"
+      },
+      "java": {
+        "compiler": "javac 21.0.12.1",
+        "executable": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.12-101.0\\aarch64\\bin\\java.exe",
+        "javac": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.12-101.0\\aarch64\\bin\\javac.exe",
+        "junit": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\catalog-source-2ux_xwic\\junit-platform-console-standalone-1.12.2.jar",
+        "junit_sha256": "329bd10288875a74d04c9ca6b7c9889c265ddf87b21a9ea42a7f7392f391472a",
+        "target": "aarch64",
+        "version": "21.0.12.1"
+      },
+      "javascript": {
+        "executable": "C:\\Program Files\\nodejs\\node.EXE",
+        "target": "arm64",
+        "version": "24.22.3"
+      },
+      "ruby": {
+        "executable": "C:\\hostedtoolcache\\windows\\Ruby\\3.4.13\\aarch64\\bin\\ruby.exe",
+        "target": "aarch64",
+        "version": "3.4.13"
+      },
+      "swift": {
+        "executable": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.4.1+NoAsserts\\usr\\bin\\swift.exe",
+        "target": "aarch64-unknown-windows-msvc",
+        "version": "Swift version 6.4.1 (swift-6.4.1-RELEASE)"
+      }
+    }
+  },
+  {
+    "attempt": "1",
+    "counts": {
+      "passed": 40
+    },
+    "exit": 0,
+    "expected_arch": "X64",
+    "job_id": 141078009597,
+    "job_url": "https://github.com/xdlbx/algorithms/actions/runs/46177048542/job/141078009597",
+    "label": "macos-15-intel",
+    "native_arch": "X64",
+    "platform": "macOS-15.7.9-x86_64-i386-64bit-Mach-O",
+    "ports": {
+      "intervals/anchor-mask-counter/go": {
+        "detail": "6 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/anchor-mask-counter/go\t0.082s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/anchor-mask-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "intervals/anchor-mask-counter/ruby": {
+        "detail": "12760 occupancy comparisons passed",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "x86_64"
+      },
+      "intervals/cadence-fold-counter/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/cadence-fold-counter/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/cadence-fold-counter/go\t0.030s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/cadence-fold-counter/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "intervals/cadence-fold-counter/ruby": {
+        "detail": "25743 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x86_64"
+      },
+      "intervals/peak-pair-profile/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/peak-pair-profile/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/peak-pair-profile/go\t0.094s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/peak-pair-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "intervals/peak-pair-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x86_64"
+      },
+      "intervals/phase-window-counter/go": {
+        "detail": "5 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/phase-window-counter/go\t0.112s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "intervals/phase-window-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "intervals/phase-window-counter/ruby": {
+        "detail": "22876 direct-binning cases, 7 uint64-width extremes, 3 invalid parameters",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "x86_64"
+      },
+      "intervals/rank-raster-profile/cpp": {
+        "detail": "51151 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "intervals/rank-raster-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "intervals/rank-raster-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "x86_64"
+      },
+      "sorting/any-spacing-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/any-spacing-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/any-spacing-pair-sort/go\t0.028s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/any-spacing-pair-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "sorting/any-spacing-pair-sort/ruby": {
+        "detail": "spacing-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      },
+      "sorting/exact-slot-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/exact-slot-sort/csharp": {
+        "detail": "Consumed Algorithms.Sorting.ExactSlotSort 0.1.0-research.1; both public APIs passed.\n9331 exhaustive unsigned-boundary arrays checked through both public entries",
+        "status": "passed",
+        "suite": "offline net10.0 source + tests/consumer/Program.cs and 9,331 exhaustive unsigned arrays",
+        "target": "x64"
+      },
+      "sorting/exact-slot-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/exact-slot-sort/go\t0.032s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/exact-slot-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "sorting/exact-slot-sort/ruby": {
+        "detail": "dyadic-strict: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      },
+      "sorting/mean-width-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/mean-width-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/mean-width-pair-sort/go\t0.036s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/mean-width-pair-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "sorting/mean-width-pair-sort/javascript": {
+        "detail": "TAP version 13\n# Subtest: full uint64 order, duplicates, and a nonzero byte offset\nok 1 - full uint64 order, duplicates, and a nonzero byte offset\n  ---\n  duration_ms: 142.580809\n  type: 'test'\n  ...\n# Subtest: address cutover, word boundaries and extrema\nok 2 - address cutover, word boundaries and extrema\n  ---\n  duration_ms: 114.475252\n  type: 'test'\n  ...\n# Subtest: both public sorts reject an array with the wrong element representation\nok 3 - both public sorts reject an array with the wrong element representation\n  ---\n  duration_ms: 1.269075\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 570.318799",
+        "status": "passed",
+        "suite": "node --test test/sort.test.mjs",
+        "target": "x64"
+      },
+      "sorting/mean-width-pair-sort/ruby": {
+        "detail": "mean-width-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      },
+      "sorting/mean-width-pair-sort/swift": {
+        "detail": "Building for production...\n[0/5] Write sources\n[2/5] Write swift-version--79AA4F9932D1E87A.txt\n[4/6] Compiling MeanWidthPairSort MeanWidthPairSort.swift\n[5/7] Compiling MeanWidthPairSortChecks MeanWidthPairSortTests.swift\n[5/7] Write Objects.LinkFileList\n[6/7] Linking MeanWidthPairSortChecks\nBuild of product 'MeanWidthPairSortChecks' complete! (4.02s)\n9,331 exhaustive input arrays and explicit routes passed",
+        "status": "passed",
+        "suite": "swift run -c release MeanWidthPairSortChecks",
+        "target": "x86_64-apple-macosx15.0"
+      },
+      "sorting/one-spill-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/one-spill-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/one-spill-sort/go\t0.031s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/one-spill-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "sorting/one-spill-sort/ruby": {
+        "detail": "dyadic-one-spill: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      },
+      "sorting/twin-bucket-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "X64"
+      },
+      "sorting/twin-bucket-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/twin-bucket-sort/go\t0.032s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "amd64"
+      },
+      "sorting/twin-bucket-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "x86_64"
+      },
+      "sorting/twin-bucket-sort/ruby": {
+        "detail": "dyadic-pair-buckets: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "x86_64"
+      }
+    },
+    "run": "46177048542",
+    "runner_arch": "X64",
+    "schema": 1,
+    "sha": "04653b77c46cab7649125b21c6f45ba98a6ffc3f",
+    "system": "Darwin",
+    "tools": {
+      "cpp": {
+        "executable": "/usr/bin/clang++",
+        "flags": [
+          "-std=c++20",
+          "-O2",
+          "-arch",
+          "x86_64"
+        ],
+        "target": "X64",
+        "version": "Apple clang version 17.0.0 (clang-1700.0.13.5)"
+      },
+      "csharp": {
+        "executable": "/usr/local/bin/dotnet",
+        "target": "x64",
+        "version": "10.0.400"
+      },
+      "go": {
+        "executable": "/Users/runner/hostedtoolcache/go/1.26.11/x64/bin/go",
+        "host": "amd64",
+        "target": "amd64",
+        "version": "go1.26.11"
+      },
+      "java": {
+        "compiler": "javac 21.0.12.1",
+        "executable": "/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-101.0/x64/Contents/Home/bin/java",
+        "javac": "/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-101.0/x64/Contents/Home/bin/javac",
+        "junit": "/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/catalog-source-ezfxlj0h/junit-platform-console-standalone-1.12.2.jar",
+        "junit_sha256": "329bd10288875a74d04c9ca6b7c9889c265ddf87b21a9ea42a7f7392f391472a",
+        "target": "x86_64",
+        "version": "21.0.12.1"
+      },
+      "javascript": {
+        "executable": "/usr/local/bin/node",
+        "target": "x64",
+        "version": "22.23.2"
+      },
+      "ruby": {
+        "executable": "/Users/runner/hostedtoolcache/Ruby/4.0.6/x64/bin/ruby",
+        "target": "x86_64",
+        "version": "4.0.6"
+      },
+      "swift": {
+        "executable": "/usr/bin/swift",
+        "target": "x86_64-apple-macosx15.0",
+        "version": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)"
+      }
+    }
+  },
+  {
+    "attempt": "1",
+    "counts": {
+      "passed": 40
+    },
+    "exit": 0,
+    "expected_arch": "ARM64",
+    "job_id": 141078009457,
+    "job_url": "https://github.com/xdlbx/algorithms/actions/runs/46177048542/job/141078009457",
+    "label": "macos-15",
+    "native_arch": "ARM64",
+    "platform": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+    "ports": {
+      "intervals/anchor-mask-counter/go": {
+        "detail": "6 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/anchor-mask-counter/go\t0.034s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/anchor-mask-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/anchor-mask-counter/ruby": {
+        "detail": "12760 occupancy comparisons passed",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "arm64"
+      },
+      "intervals/cadence-fold-counter/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/cadence-fold-counter/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/cadence-fold-counter/go\t0.012s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/cadence-fold-counter/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/cadence-fold-counter/ruby": {
+        "detail": "25743 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "arm64"
+      },
+      "intervals/peak-pair-profile/cpp": {
+        "detail": "51149 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/peak-pair-profile/go": {
+        "detail": "3 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/peak-pair-profile/go\t0.087s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/peak-pair-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/peak-pair-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "arm64"
+      },
+      "intervals/phase-window-counter/go": {
+        "detail": "5 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/intervals/phase-window-counter/go\t0.056s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "intervals/phase-window-counter/java": {
+        "detail": "4 tests found; 0 tests skipped; 4 tests started; 0 tests aborted; 4 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/phase-window-counter/ruby": {
+        "detail": "22876 direct-binning cases, 7 uint64-width extremes, 3 invalid parameters",
+        "status": "passed",
+        "suite": "ruby test_counter.rb",
+        "target": "arm64"
+      },
+      "intervals/rank-raster-profile/cpp": {
+        "detail": "51151 complete small input/width cases plus boundary and million-key checks passed.",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "intervals/rank-raster-profile/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "intervals/rank-raster-profile/ruby": {
+        "detail": "11196 differential inputs plus large and boundary assertions",
+        "status": "passed",
+        "suite": "ruby test/cases.rb differential streams + large cases (source API)",
+        "target": "arm64"
+      },
+      "sorting/any-spacing-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/any-spacing-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/any-spacing-pair-sort/go\t0.034s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/any-spacing-pair-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/any-spacing-pair-sort/ruby": {
+        "detail": "spacing-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "arm64"
+      },
+      "sorting/exact-slot-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/exact-slot-sort/csharp": {
+        "detail": "Consumed Algorithms.Sorting.ExactSlotSort 0.1.0-research.1; both public APIs passed.\n9331 exhaustive unsigned-boundary arrays checked through both public entries",
+        "status": "passed",
+        "suite": "offline net10.0 source + tests/consumer/Program.cs and 9,331 exhaustive unsigned arrays",
+        "target": "arm64"
+      },
+      "sorting/exact-slot-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/exact-slot-sort/go\t0.013s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/exact-slot-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/exact-slot-sort/ruby": {
+        "detail": "dyadic-strict: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "arm64"
+      },
+      "sorting/mean-width-pair-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/mean-width-pair-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/mean-width-pair-sort/go\t0.017s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/mean-width-pair-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/mean-width-pair-sort/javascript": {
+        "detail": "TAP version 13\n# Subtest: full uint64 order, duplicates, and a nonzero byte offset\nok 1 - full uint64 order, duplicates, and a nonzero byte offset\n  ---\n  duration_ms: 77.9775\n  type: 'test'\n  ...\n# Subtest: address cutover, word boundaries and extrema\nok 2 - address cutover, word boundaries and extrema\n  ---\n  duration_ms: 41.488458\n  type: 'test'\n  ...\n# Subtest: both public sorts reject an array with the wrong element representation\nok 3 - both public sorts reject an array with the wrong element representation\n  ---\n  duration_ms: 0.419167\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 278.705875",
+        "status": "passed",
+        "suite": "node --test test/sort.test.mjs",
+        "target": "arm64"
+      },
+      "sorting/mean-width-pair-sort/ruby": {
+        "detail": "mean-width-pair-sort: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "arm64"
+      },
+      "sorting/mean-width-pair-sort/swift": {
+        "detail": "Building for production...\n[0/5] Write sources\n[2/5] Write swift-version--79AA4F9932D1E87A.txt\n[4/6] Compiling MeanWidthPairSort MeanWidthPairSort.swift\n[5/7] Compiling MeanWidthPairSortChecks MeanWidthPairSortTests.swift\n[5/7] Write Objects.LinkFileList\n[6/7] Linking MeanWidthPairSortChecks\nBuild of product 'MeanWidthPairSortChecks' complete! (1.83s)\n9,331 exhaustive input arrays and explicit routes passed",
+        "status": "passed",
+        "suite": "swift run -c release MeanWidthPairSortChecks",
+        "target": "arm64-apple-macosx15.0"
+      },
+      "sorting/one-spill-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/one-spill-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/one-spill-sort/go\t0.014s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/one-spill-sort/java": {
+        "detail": "2 tests found; 0 tests skipped; 2 tests started; 0 tests aborted; 2 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/one-spill-sort/ruby": {
+        "detail": "dyadic-one-spill: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "arm64"
+      },
+      "sorting/twin-bucket-sort/cpp": {
+        "detail": "test.cpp returned exit 0",
+        "status": "passed",
+        "suite": "compile and execute cpp/test.cpp (C++20, assertions enabled)",
+        "target": "ARM64"
+      },
+      "sorting/twin-bucket-sort/go": {
+        "detail": "4 passing tests; skipped=[]; ok  \tgithub.com/xdlbx/algorithms/sorting/twin-bucket-sort/go\t0.012s",
+        "status": "passed",
+        "suite": "go test -count=1 -v . (module root)",
+        "target": "arm64"
+      },
+      "sorting/twin-bucket-sort/java": {
+        "detail": "3 tests found; 0 tests skipped; 3 tests started; 0 tests aborted; 3 tests successful; 0 tests failed",
+        "status": "passed",
+        "suite": "JUnit Jupiter 5.12.2 src/test/java via Console 1.12.2",
+        "target": "aarch64"
+      },
+      "sorting/twin-bucket-sort/ruby": {
+        "detail": "dyadic-pair-buckets: 20168 Ruby inputs, all routes passed",
+        "status": "passed",
+        "suite": "ruby test_sorter.rb",
+        "target": "arm64"
+      }
+    },
+    "run": "46177048542",
+    "runner_arch": "ARM64",
+    "schema": 1,
+    "sha": "04653b77c46cab7649125b21c6f45ba98a6ffc3f",
+    "system": "Darwin",
+    "tools": {
+      "cpp": {
+        "executable": "/usr/bin/clang++",
+        "flags": [
+          "-std=c++20",
+          "-O2",
+          "-arch",
+          "arm64"
+        ],
+        "target": "ARM64",
+        "version": "Apple clang version 17.0.0 (clang-1700.0.13.5)"
+      },
+      "csharp": {
+        "executable": "/usr/local/bin/dotnet",
+        "target": "arm64",
+        "version": "11.0.100"
+      },
+      "go": {
+        "executable": "/Users/runner/hostedtoolcache/go/1.26.11/arm64/bin/go",
+        "host": "arm64",
+        "target": "arm64",
+        "version": "go1.26.11"
+      },
+      "java": {
+        "compiler": "javac 21.0.13.1",
+        "executable": "/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/bin/java",
+        "javac": "/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/bin/javac",
+        "junit": "/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/catalog-source-tztepncr/junit-platform-console-standalone-1.12.2.jar",
+        "junit_sha256": "329bd10288875a74d04c9ca6b7c9889c265ddf87b21a9ea42a7f7392f391472a",
+        "target": "aarch64",
+        "version": "21.0.13.1"
+      },
+      "javascript": {
+        "executable": "/opt/homebrew/bin/node",
+        "target": "arm64",
+        "version": "22.23.5"
+      },
+      "ruby": {
+        "executable": "/Users/runner/hostedtoolcache/Ruby/4.0.10/arm64/bin/ruby",
+        "target": "arm64",
+        "version": "4.0.10"
+      },
+      "swift": {
+        "executable": "/usr/bin/swift",
+        "target": "arm64-apple-macosx15.0",
+        "version": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)"
+      }
+    }
+  }
+]

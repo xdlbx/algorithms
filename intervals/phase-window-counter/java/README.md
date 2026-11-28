@@ -1,5 +1,16 @@
 # Phase Window Counter in Java
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../../sorting/exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#phase-window-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only.** On the first held-out month of the UCI household-meter study (256 readings, 61-second bins, capacity one), Phase Window took 29.13 µs per query. The fastest tested alternative on that month, the Anchor Mask Counter, took 0.397 µs. None of the eight public query settings qualified in Java.
+>
+> [Anchor mask counter code](../../anchor-mask-counter/java/AnchorMaskCounter.java#L33) · [Timings](../python/benchmarks/public-workloads/results/paired.csv) · [All eight settings](../python/benchmarks/public-workloads/results/summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Phase-Window-Counter.pdf)
 
 ## Overview and API
@@ -23,6 +34,67 @@ import research.algorithms.intervals.PhaseWindowCounter;
 long valid = PhaseWindowCounter.count(new long[] {0, 1}, 4, 1);
 if (valid != 1) throw new AssertionError();
 ```
+
+### Install from GitHub
+
+For an experiment on **JDK 17+**, Maven or Gradle can fetch this single dependency-free Java class at a fixed Git commit during a consumer build. This is a research port. The two configurations below use the public repository directly. The coordinates in the Gradle example are local to its GitHub resolver.
+
+<details><summary>Maven · paste under <code>build/plugins</code> in your application's pom.xml</summary>
+
+~~~xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId><artifactId>maven-antrun-plugin</artifactId><version>3.2.0</version>
+  <executions><execution><id>fetch-phase-window-counter</id><phase>generate-sources</phase><goals><goal>run</goal></goals>
+    <configuration><target>
+      <mkdir dir="${project.build.directory}/generated-sources/github/phase-window-counter"/>
+      <get src="https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/intervals/phase-window-counter/java/PhaseWindowCounter.java" dest="${project.build.directory}/generated-sources/github/phase-window-counter/PhaseWindowCounter.java" skipexisting="true"/>
+      <checksum file="${project.build.directory}/generated-sources/github/phase-window-counter/PhaseWindowCounter.java" algorithm="SHA-256" property="PhaseWindowCounter.digest"/>
+      <fail message="Unexpected PhaseWindowCounter source">
+        <condition><not><equals arg1="${PhaseWindowCounter.digest}" arg2="879515f5414e82a30f304fa76b1356475b7060acd9a4da32b7422c0cd036e3c0"/></not></condition>
+      </fail>
+    </target></configuration>
+  </execution></executions>
+</plugin>
+<plugin>
+  <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.6.1</version>
+  <executions><execution><id>compile-phase-window-counter</id><phase>generate-sources</phase><goals><goal>add-source</goal></goals>
+    <configuration><sources><source>${project.build.directory}/generated-sources/github/phase-window-counter</source></sources></configuration>
+  </execution></executions>
+</plugin>
+~~~
+
+Run `mvn compile`. The build verifies the source file's SHA-256 before compiling it alongside your application.
+
+</details>
+
+<details><summary>Gradle · paste into build.gradle (Groovy) in a project with the Java plugin</summary>
+
+~~~groovy
+def githubSource = configurations.create("sourceForPhaseWindowCounter") { transitive = false }
+repositories {
+    ivy {
+        url = uri("https://raw.githubusercontent.com/xdlbx/algorithms")
+        patternLayout { artifact("[revision]/intervals/phase-window-counter/java/[artifact].[ext]") }
+        metadataSources { artifact() }
+        content { includeModule("github.xdlbx.algorithms", "PhaseWindowCounter") }
+    }
+}
+dependencies {
+    add(githubSource.name, "github.xdlbx.algorithms:PhaseWindowCounter:7d0fbc028d0c8607f3c45bdff8980532f45ac1fb@java")
+}
+def fetchPhaseWindowCounter = tasks.register("fetchPhaseWindowCounter", Copy) {
+    from(githubSource)
+    into(layout.buildDirectory.dir("generated/sources/github/phase-window-counter"))
+    rename { "PhaseWindowCounter.java" }
+}
+sourceSets.main.java.srcDir(fetchPhaseWindowCounter)
+~~~
+
+Run `gradle compileJava`. Gradle resolves the pinned Java source as a dependency and adds it to the main source set.
+
+</details>
+
+The import and API in the source example above are the same in both builds. [Pinned Java source](https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/intervals/phase-window-counter/java/PhaseWindowCounter.java)
 
 ## Local package usage
 

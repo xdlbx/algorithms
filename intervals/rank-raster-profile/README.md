@@ -1,5 +1,16 @@
 # Rank Raster Profile
 
+[![CC0 1.0 Universal for original work](../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](../../sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../../sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Latest native tests of the released C++ and Rust packages](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=research%2Fplatform-checks)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Aresearch%2Fplatform-checks) [![Native source tests on six platforms](../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../sorting/exact-slot-sort/python/release/platforms/matrix.md#rank-raster-profile)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Choose the published port by grid width and CPU.** On Apple M1 Pro with 32,768 NYC yellow-taxi pickups per date, C++ at 300 seconds saved 12.5–16.8% and Rust at 60 seconds saved 25.9–29.0% across the four paired medians against the fastest independent controls. With 4,096 green-taxi pickups, Rust won all 32 date/worker comparisons and C++ lost all 32. Neither met the rule on Linux x86-64. Java, Python and Ruby remain research implementations.
+>
+> [C++ histogram](python/benchmarks/native/refined.hpp#L31) · [C++ timings](python/benchmarks/native/packaged-reattest/results/summary.csv) · [Rust histogram](python/benchmarks/rust-study/literal-stream-challenge/control.rs#L31) · [Rust timings](python/benchmarks/rust-study/literal-stream-challenge/results/summary.csv) · [C++ green taxi](python/benchmarks/green-taxi-transfer/results/summary.csv) · [Rust green taxi](python/benchmarks/green-taxi-transfer/explicit-rust/results/summary.csv) · [Linux x86-64](python/benchmarks/linux-x86/summary.csv)
+<!-- /performance-verdict -->
+
+Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+
 When many sorted events share integer timestamps, can we compute the busiest-bin distribution for every possible clock alignment faster than a tuned frequency histogram?
 
 [Paper](Rank-Raster-Profile.pdf) · [Lean proof](RankRasterProfile.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
@@ -36,13 +47,13 @@ The original two-date PyPy result was tested on 16 new yellow-taxi dates at a fi
 
 ## Source and package usage
 
-| Language | Direct source | Package |
-|---|---|---|
-| Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) |
-| Java | [Source and tests](java/README.md#source-usage) | [Local installation](java/README.md#local-package-usage) |
-| Rust | [Source and tests](rust/README.md#source-usage) | [Local installation](rust/README.md#local-package-usage) |
-| Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) |
-| C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) |
+| Language | Direct source | Package | GitHub dependency |
+|---|---|---|---|
+| Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) | [Pinned installation](python/README.md#install-from-github) |
+| Java | [Source and tests](java/README.md#source-usage) | [Local installation](java/README.md#local-package-usage) | [Pinned installation](java/README.md#install-from-github) |
+| Rust | [Source and tests](rust/README.md#source-usage) | [Local installation](rust/README.md#local-package-usage) | [Pinned installation](rust/README.md#install-from-github) |
+| Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
+| C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
 
 ## Version and installation
 
@@ -69,6 +80,8 @@ For coordinate span S, the dense route takes O(n+S+w) time and O(S+w+M) scratch 
 A second study used opposing ranks to stably merge two sorted streams of keys and payloads. It compared three rank methods with seven independent rivals, including libc++ std::merge and galloping. Rank scatter won 13 of 32 taxi comparisons and took 1.013 times the fastest control at the median. On million-key random and exponential inputs from the PBBS generators, split into two sorted halves, it took 1.180 and 1.994 times the control time. This transfer produced no sorting release. [Inputs, stable-merge controls and raw measurements](python/benchmarks/stable-merge-transfer/)
 
 ## Verification and tests
+
+The Rust layout rounds the input span up far enough to include the last strict-prefix address. Five additional Lean theorems connect the native word arithmetic and power-of-two mask to the original peak proof. On the exact tagged code, 7,128 boundary cases matched a wide-integer oracle. Removing one cell of padding in a temporary build produced a wrong peak even for `[0, 1]`. [Rust allocation proof and regression experiment](python/benchmarks/native-layout/)
 
 From this directory run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true RankRasterProfile.lean`. The language guides contain runnable tests. The Python and Ruby modules reached 100% of measured executable lines and branches, with Minitest and RSpec each instrumented independently. The native kernels have separate differential tests. [Coverage counts](python/paper/test-coverage.csv) · [Reproduce the coverage runs](../../sorting/exact-slot-sort/python/paper/INTERVAL-TESTS.md). The exact mathematical result and the empirical performance decision have separate evidence. [Lean dependency audit](python/paper/lean-audit.txt)
 

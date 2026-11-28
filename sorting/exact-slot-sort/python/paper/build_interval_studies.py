@@ -294,11 +294,13 @@ def build(leaf):
             right(pdf,550,y,f'{r["groups"]} / {r["wins"]}',9);y-=16
     y-=7
     y=prose(y,"Reproducing the evidence","The language directories contain runnable code, correctness tests and installation examples. The python/benchmarks directory includes input assignments, workload recipes, oracle checks, raw timings and drivers. The comparisons.csv table contains figure values. Each Python and Ruby source module reached 100% of its measured lines and branches. The shared INTERVAL-TESTS.md guide reproduces these counts with pytest, Minitest and RSpec. Native instructions are outside that coverage denominator.")
-    y=prose(y,"Releases and versions","A private release requires a specific language and public workload, paired reductions of at least 10% in discovery and confirmation, and strict wins across all named independent groups in two workers. The release record names its source revision and ships checked package bytes. Unreleased implementations remain available for research.")
+    y=prose(y,"Releases and versions","A language release requires a specific language and public workload, paired reductions of at least 10% in discovery and confirmation, and strict wins across all named independent groups in two workers. The release record names its source revision and ships checked package bytes. Unreleased implementations remain available for research.")
     end()
     if slug == "rank-raster-profile":
         for appendix in ("python/benchmarks/pypy-900/figure.py", "ruby/benchmarks/packed-60/figure.py"):
             runpy.run_path(str(leaf / appendix))["paper_page"](pdf, leaf, new, end)
+    from platform_page import portability_page
+    portability_page(pdf, leaf)
     pdf.save()
 
 

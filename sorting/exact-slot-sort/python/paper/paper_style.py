@@ -1,5 +1,7 @@
 """Shared typography, page furniture and paired comparison plots for the collection."""
 import math
+import json
+from pathlib import Path
 from xml.sax.saxutils import escape
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
@@ -25,7 +27,24 @@ def header(c,group,title,sub=None):
     if sub:y=para(c,54,y-7,510,sub,14,18,'Times-Italic',MUTED)
     return y-24
 def footer(c,title,pg):
-    rule(c,41);text(c,54,26,title,8,'Helvetica',MUTED);right(c,558,26,str(pg),8,color=MUTED);c.showPage()
+    rule(c,41)
+    text(c,54,26,title,8,'Helvetica',MUTED)
+    if pg == 1:
+        slug = title.lower().replace(' ', '-')
+        repo = Path(__file__).resolve().parents[4]
+        decisions = list(repo.glob(f'*/{slug}/python/paper/eligibility.json'))
+        if decisions:
+            decision, = decisions
+            qualified = json.loads(decision.read_text())['qualified']
+            status = 'SPEED  /  SCOPED LANGUAGE RELEASES' if qualified else 'SPEED  /  RESEARCH ONLY'
+            right(c,558,742,status,8.4,'Helvetica-Bold',TEAL if qualified else ORANGE)
+            c.linkURL('https://github.com/xdlbx/algorithms/blob/main/sorting/exact-slot-sort/python/release/alternatives.md#'+slug,
+                      (558-c.stringWidth(status,'Helvetica-Bold',8.4),739,558,751))
+        label = 'Original work: CC0 1.0 Universal'
+        right(c,535,26,label,8,color=TEAL)
+        c.linkURL('https://github.com/xdlbx/algorithms#reuse', (535-c.stringWidth(label,'Helvetica',8),23,535,35))
+    right(c,558,26,str(pg),8,color=MUTED)
+    c.showPage()
 def source(c,x,y,label,url):
     text(c,x,y,label,8.5,'Helvetica',TEAL);c.linkURL(url,(x,y-2,x+c.stringWidth(label,'Helvetica',8.5),y+9),relative=0)
 

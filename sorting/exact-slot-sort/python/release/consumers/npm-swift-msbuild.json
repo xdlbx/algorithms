@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-28T18:36:14+00:00",
+  "platform": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "release": "15.7.7"
+  },
+  "catalog_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+  "repository": "https://github.com/xdlbx/algorithms.git",
+  "consumers": [
+    {
+      "language": "javascript",
+      "catalog_directory": "sorting/mean-width-pair-sort/javascript",
+      "guide": "sorting/mean-width-pair-sort/javascript/README.md#install-from-github",
+      "npm": "10.9.4",
+      "node": "v24.22.3",
+      "source_commit": "886c15524303ebfb2098e10849bb79419c48ded4",
+      "package_tree": "68afe9133bec436f99640576e7344964d355412e",
+      "public_entry": "sort(BigUint64Array)",
+      "install": "npm install --save-exact --ignore-scripts --no-audit --no-fund with pinned Git dependency",
+      "result": {
+        "fresh_consumer_exit": 0,
+        "duplicate_and_uint64_max_route": "collision_fallback",
+        "fresh_lockfile_consumer_npm_ci_exit": 0,
+        "clean_cache_ssh_disabled": true,
+        "installed_modules_matching_catalog": [
+          "index.mjs",
+          "mean-width-pair-sort.mjs",
+          "number-lane-sort.mjs"
+        ]
+      }
+    },
+    {
+      "language": "swift",
+      "catalog_directory": "sorting/mean-width-pair-sort/swift",
+      "guide": "sorting/mean-width-pair-sort/swift/README.md#install-from-github",
+      "toolchain": "Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)",
+      "source_commit": "a845740c9ebdb1674d12765d3a55662a68993a95",
+      "package_tree": "5d877fbeb15bc00ccbb221884ed41784da411273",
+      "package_identity": "algorithms",
+      "product": "MeanWidthPairSort",
+      "public_entry": "meanWidthPairSort(&keys)",
+      "result": {
+        "fresh_consumer_release_exit": 0,
+        "duplicate_and_uint64_max_route": "collision_fallback",
+        "Package.resolved_matches_public_pin": true
+      }
+    },
+    {
+      "language": "csharp",
+      "catalog_directory": "sorting/exact-slot-sort/csharp",
+      "guide": "sorting/exact-slot-sort/csharp/README.md#install-from-github",
+      "sdk": "10.0.404",
+      "target_framework": "net10.0",
+      "dependency": "MSBuild DownloadFile/VerifyFileHash and Compile Include",
+      "pinned_source": "sorting/exact-slot-sort/csharp/src/ExactSlotSort.cs",
+      "sha256": "3b238ee5f964401f148df7ae0c07d764ee515d31c5fa16ccf96a3fab1e1bc541",
+      "result": {
+        "fresh_consumer_release_exit": 0,
+        "duplicate_and_uint64_max_route": "CollisionFallback",
+        "cached_source_rebuild_exit": 0,
+        "corrupt_source_build_exit": 1,
+        "corrupt_source_diagnostic": "MSB3952"
+      }
+    }
+  ]
+}

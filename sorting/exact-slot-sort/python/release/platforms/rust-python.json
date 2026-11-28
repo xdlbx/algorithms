@@ -1,0 +1,1154 @@
+[
+  {
+    "arch": "X64",
+    "attempt": "1",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "commit": "8386cc3844484399277c91781fd27a71288ec94f",
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "label": "ubuntu-24.04",
+    "linker": null,
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.13.17",
+    "python_arch": "X64",
+    "python_ports": {
+      "intervals/anchor-mask-counter": {
+        "manifest_sha256": "35f70007297218775a2f6e94bf90993e2444e7ac2f8edddedbb612adc7887919",
+        "passed": 3,
+        "skipped": [],
+        "sources_sha256": "eca8b63d2da89036aa844c5cf7b250b2a229de1f49b01b66f065f5739acf016f",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "manifest_sha256": "c65012452a31496de71f2197e20efaa8ae1639ab74efd7b6dbb89041d01ff06e",
+        "passed": 4,
+        "skipped": [],
+        "sources_sha256": "f7bcfdd00e8cac7768f4427c796473ea812f068bf445592f9b338152c362d938",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "manifest_sha256": "8294626de353c875a5929b3f732536a154b96bb389fd0a8542a4ee4a1be4195a",
+        "passed": 5,
+        "skipped": [],
+        "sources_sha256": "27c52299cc8e7f835322d55464ac714404601714b8275796aba5d3ed757b3a91",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "manifest_sha256": "2b2ca1b4acbacb05ac958ae788d73a9198dea373dc3477a4a6bfc3779cdc6111",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "15f865db0e89e3d11a6e1cee94ae4048e402aad198aa0cf351bf61009e0cb837",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "manifest_sha256": "368d6c0269942dd7507100b0b2fe683a0fd15d3f568e4e027e500b4affc2245a",
+        "passed": 4,
+        "skipped": [
+          "test_rank_raster_profile.RankRasterTest.test_native_adapter"
+        ],
+        "sources_sha256": "f37367e9f06be5e7375fdcf5e6dda0742c5ff28c836f4261cca9d43568ea6a14",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "manifest_sha256": "83a60fcfc0c5fedec8723095b3a263ae7176da85317b76465cf78da1b996c7b1",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d6e66cffcb88cbe12aa98bbe14fdc64892abe118c2259e533ce8b59e299917a5",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "manifest_sha256": "a3a4fea7ed81258688c314a3ea49753f2cdf314357891d50109be5ddbf795156",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "e66b63383b64c02dc40bf8a28c8743e75377e0d1611165bed7dd73703df02c1b",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "manifest_sha256": "65a36697ea4cd4fc8fa6cea69a6070166d0eb785d9264fd4aaa8ae874e608c5c",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "c898e997893ca7c351670bf470b253ef81b86218405eeaecf704b21e4d78d268",
+        "version": "0.1.1"
+      },
+      "sorting/one-spill-sort": {
+        "manifest_sha256": "4b33ac8a25f0d1fd210d14d4071278df17f56bdccfa4a895b1137d1a2f454c02",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d1b60faad917563b56dc90e61f9accbc5f0136ac529c0a7073de41eff6902e95",
+        "version": "0.1.0"
+      },
+      "sorting/twin-bucket-sort": {
+        "manifest_sha256": "26c3da17e0c0a97bf04f7d74d284fe9641f7498289ca5c7462b7f139b48d8ff8",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "50ca935dad9665d42baf6aa1ba43e65fb3fca95aea70d2e374a16f88772781ba",
+        "version": "0.1.0"
+      }
+    },
+    "python_probe": "ELF=X64; uname=x86_64",
+    "run": "46175614531",
+    "runner_arch": "X64",
+    "rust_ports": {
+      "intervals/anchor-mask-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "edcf31c87dd9a35a043a3532fa9047a033fd54a986ed8202f6233acef892f366",
+        "native_test_executables": 1,
+        "passed": 3,
+        "sources_sha256": "c400c748eab03eecb78175b34c35c3a32958135aef09cfed3ae9aa3972b18f60",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "b51d81ed5f902700ae0c506a517be07721388882869378bc179337ac1e4c4cda",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "e948f8ad6cd7b6f9530e34f3bd7fcc559ab9dbdb364a3d63d7a45eec21f56cf6",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "74e82d7101b1b10141809890d074fe8e8aab353efe345e1fb84a01095dd7cc8e",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "b0361e640b77f5b2c3d00b73030fae6448efbea7e8bba35f975a1b1e7f7641fc",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "9dd3225b7a76d2f089ed15e1094671d72b926385de79ba62a016456d82b3ac0a",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "98d5be5239a44033347a773b49591fc9a4f7a4a1e8d425565aca3275bdc06a27",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "666dc89239b6051bcc7d7f23a9d2ceb2a912e0bc5932ae31433c877b489b7a21",
+        "native_test_executables": 3,
+        "passed": 3,
+        "sources_sha256": "80e7913d283033da188a9bd134fff95f331399999b2827fbd5c718234569addd",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "51370a150c3318d4376063cee0d78983361f8bcb55671e05b2d412db01a3b2ea",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "01289496d0a210087f608ce53bda2f74edefc42a138c008a96c9c9f9294a7d06",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "5a7d5bff18943896d79f28d33980e5e980391364a8cef899a619177fdd551691",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "f8cef0edb0af0d61d778b5708b2c5c436159c63408e2c8586aad1764cf8bfe27",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "05d4f0f0ecbf7c805922f0917dbcc13088efe3f6943d74216e2d895ce282edf0",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "5d01c3deb6faeeef4cf1132f85d56105d809de33e75601792ab90d8ebff6cb84",
+        "version": "0.1.0"
+      },
+      "sorting/one-spill-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "a00dfdcf58d2f3fd921c6bc2b3d0c468fcbd7ab616b32082c153d3abdf68c503",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "0d089214a9ccbf3ad8b05c7a3130dc3d0c821b9140b96ab1ff5eb2273c0893da",
+        "version": "0.1.1"
+      },
+      "sorting/twin-bucket-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "91fe94d74e243ba360125029142b0b7b1a69e5b1ae4904e10d2f490f451061be",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "b3e409aacef4c80dac0544221d480de6d27542afcbb3027861341c8a299267bb",
+        "version": "0.1.0"
+      }
+    },
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  {
+    "arch": "ARM64",
+    "attempt": "1",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "commit": "8386cc3844484399277c91781fd27a71288ec94f",
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "label": "ubuntu-24.04-arm",
+    "linker": null,
+    "os": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+    "python": "3.13.17",
+    "python_arch": "ARM64",
+    "python_ports": {
+      "intervals/anchor-mask-counter": {
+        "manifest_sha256": "35f70007297218775a2f6e94bf90993e2444e7ac2f8edddedbb612adc7887919",
+        "passed": 3,
+        "skipped": [],
+        "sources_sha256": "eca8b63d2da89036aa844c5cf7b250b2a229de1f49b01b66f065f5739acf016f",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "manifest_sha256": "c65012452a31496de71f2197e20efaa8ae1639ab74efd7b6dbb89041d01ff06e",
+        "passed": 4,
+        "skipped": [],
+        "sources_sha256": "f7bcfdd00e8cac7768f4427c796473ea812f068bf445592f9b338152c362d938",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "manifest_sha256": "8294626de353c875a5929b3f732536a154b96bb389fd0a8542a4ee4a1be4195a",
+        "passed": 5,
+        "skipped": [],
+        "sources_sha256": "27c52299cc8e7f835322d55464ac714404601714b8275796aba5d3ed757b3a91",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "manifest_sha256": "2b2ca1b4acbacb05ac958ae788d73a9198dea373dc3477a4a6bfc3779cdc6111",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "15f865db0e89e3d11a6e1cee94ae4048e402aad198aa0cf351bf61009e0cb837",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "manifest_sha256": "368d6c0269942dd7507100b0b2fe683a0fd15d3f568e4e027e500b4affc2245a",
+        "passed": 4,
+        "skipped": [
+          "test_rank_raster_profile.RankRasterTest.test_native_adapter"
+        ],
+        "sources_sha256": "f37367e9f06be5e7375fdcf5e6dda0742c5ff28c836f4261cca9d43568ea6a14",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "manifest_sha256": "83a60fcfc0c5fedec8723095b3a263ae7176da85317b76465cf78da1b996c7b1",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d6e66cffcb88cbe12aa98bbe14fdc64892abe118c2259e533ce8b59e299917a5",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "manifest_sha256": "a3a4fea7ed81258688c314a3ea49753f2cdf314357891d50109be5ddbf795156",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "e66b63383b64c02dc40bf8a28c8743e75377e0d1611165bed7dd73703df02c1b",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "manifest_sha256": "65a36697ea4cd4fc8fa6cea69a6070166d0eb785d9264fd4aaa8ae874e608c5c",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "c898e997893ca7c351670bf470b253ef81b86218405eeaecf704b21e4d78d268",
+        "version": "0.1.1"
+      },
+      "sorting/one-spill-sort": {
+        "manifest_sha256": "4b33ac8a25f0d1fd210d14d4071278df17f56bdccfa4a895b1137d1a2f454c02",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d1b60faad917563b56dc90e61f9accbc5f0136ac529c0a7073de41eff6902e95",
+        "version": "0.1.0"
+      },
+      "sorting/twin-bucket-sort": {
+        "manifest_sha256": "26c3da17e0c0a97bf04f7d74d284fe9641f7498289ca5c7462b7f139b48d8ff8",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "50ca935dad9665d42baf6aa1ba43e65fb3fca95aea70d2e374a16f88772781ba",
+        "version": "0.1.0"
+      }
+    },
+    "python_probe": "ELF=ARM64; uname=aarch64",
+    "run": "46175614531",
+    "runner_arch": "ARM64",
+    "rust_ports": {
+      "intervals/anchor-mask-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "edcf31c87dd9a35a043a3532fa9047a033fd54a986ed8202f6233acef892f366",
+        "native_test_executables": 1,
+        "passed": 3,
+        "sources_sha256": "c400c748eab03eecb78175b34c35c3a32958135aef09cfed3ae9aa3972b18f60",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "b51d81ed5f902700ae0c506a517be07721388882869378bc179337ac1e4c4cda",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "e948f8ad6cd7b6f9530e34f3bd7fcc559ab9dbdb364a3d63d7a45eec21f56cf6",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "74e82d7101b1b10141809890d074fe8e8aab353efe345e1fb84a01095dd7cc8e",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "b0361e640b77f5b2c3d00b73030fae6448efbea7e8bba35f975a1b1e7f7641fc",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "9dd3225b7a76d2f089ed15e1094671d72b926385de79ba62a016456d82b3ac0a",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "98d5be5239a44033347a773b49591fc9a4f7a4a1e8d425565aca3275bdc06a27",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "666dc89239b6051bcc7d7f23a9d2ceb2a912e0bc5932ae31433c877b489b7a21",
+        "native_test_executables": 3,
+        "passed": 3,
+        "sources_sha256": "80e7913d283033da188a9bd134fff95f331399999b2827fbd5c718234569addd",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "51370a150c3318d4376063cee0d78983361f8bcb55671e05b2d412db01a3b2ea",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "01289496d0a210087f608ce53bda2f74edefc42a138c008a96c9c9f9294a7d06",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "5a7d5bff18943896d79f28d33980e5e980391364a8cef899a619177fdd551691",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "f8cef0edb0af0d61d778b5708b2c5c436159c63408e2c8586aad1764cf8bfe27",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "05d4f0f0ecbf7c805922f0917dbcc13088efe3f6943d74216e2d895ce282edf0",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "5d01c3deb6faeeef4cf1132f85d56105d809de33e75601792ab90d8ebff6cb84",
+        "version": "0.1.0"
+      },
+      "sorting/one-spill-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "a00dfdcf58d2f3fd921c6bc2b3d0c468fcbd7ab616b32082c153d3abdf68c503",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "0d089214a9ccbf3ad8b05c7a3130dc3d0c821b9140b96ab1ff5eb2273c0893da",
+        "version": "0.1.1"
+      },
+      "sorting/twin-bucket-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "91fe94d74e243ba360125029142b0b7b1a69e5b1ae4904e10d2f490f451061be",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "b3e409aacef4c80dac0544221d480de6d27542afcbb3027861341c8a299267bb",
+        "version": "0.1.0"
+      }
+    },
+    "target": "aarch64-unknown-linux-gnu"
+  },
+  {
+    "arch": "X64",
+    "attempt": "1",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "commit": "8386cc3844484399277c91781fd27a71288ec94f",
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "label": "windows-2025",
+    "linker": "14.52.37025",
+    "os": "Windows-2025Server-10.0.26100-SP0",
+    "python": "3.13.17",
+    "python_arch": "X64",
+    "python_ports": {
+      "intervals/anchor-mask-counter": {
+        "manifest_sha256": "35f70007297218775a2f6e94bf90993e2444e7ac2f8edddedbb612adc7887919",
+        "passed": 3,
+        "skipped": [],
+        "sources_sha256": "eca8b63d2da89036aa844c5cf7b250b2a229de1f49b01b66f065f5739acf016f",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "manifest_sha256": "c65012452a31496de71f2197e20efaa8ae1639ab74efd7b6dbb89041d01ff06e",
+        "passed": 4,
+        "skipped": [],
+        "sources_sha256": "f7bcfdd00e8cac7768f4427c796473ea812f068bf445592f9b338152c362d938",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "manifest_sha256": "8294626de353c875a5929b3f732536a154b96bb389fd0a8542a4ee4a1be4195a",
+        "passed": 5,
+        "skipped": [],
+        "sources_sha256": "27c52299cc8e7f835322d55464ac714404601714b8275796aba5d3ed757b3a91",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "manifest_sha256": "2b2ca1b4acbacb05ac958ae788d73a9198dea373dc3477a4a6bfc3779cdc6111",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "15f865db0e89e3d11a6e1cee94ae4048e402aad198aa0cf351bf61009e0cb837",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "manifest_sha256": "368d6c0269942dd7507100b0b2fe683a0fd15d3f568e4e027e500b4affc2245a",
+        "passed": 4,
+        "skipped": [
+          "test_rank_raster_profile.RankRasterTest.test_native_adapter"
+        ],
+        "sources_sha256": "f37367e9f06be5e7375fdcf5e6dda0742c5ff28c836f4261cca9d43568ea6a14",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "manifest_sha256": "83a60fcfc0c5fedec8723095b3a263ae7176da85317b76465cf78da1b996c7b1",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d6e66cffcb88cbe12aa98bbe14fdc64892abe118c2259e533ce8b59e299917a5",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "manifest_sha256": "a3a4fea7ed81258688c314a3ea49753f2cdf314357891d50109be5ddbf795156",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "e66b63383b64c02dc40bf8a28c8743e75377e0d1611165bed7dd73703df02c1b",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "manifest_sha256": "65a36697ea4cd4fc8fa6cea69a6070166d0eb785d9264fd4aaa8ae874e608c5c",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "c898e997893ca7c351670bf470b253ef81b86218405eeaecf704b21e4d78d268",
+        "version": "0.1.1"
+      },
+      "sorting/one-spill-sort": {
+        "manifest_sha256": "4b33ac8a25f0d1fd210d14d4071278df17f56bdccfa4a895b1137d1a2f454c02",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d1b60faad917563b56dc90e61f9accbc5f0136ac529c0a7073de41eff6902e95",
+        "version": "0.1.0"
+      },
+      "sorting/twin-bucket-sort": {
+        "manifest_sha256": "26c3da17e0c0a97bf04f7d74d284fe9641f7498289ca5c7462b7f139b48d8ff8",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "50ca935dad9665d42baf6aa1ba43e65fb3fca95aea70d2e374a16f88772781ba",
+        "version": "0.1.0"
+      }
+    },
+    "python_probe": "IsWow64Process2 native=0x8664, process=0x0; PE=X64",
+    "run": "46175614531",
+    "runner_arch": "X64",
+    "rust_ports": {
+      "intervals/anchor-mask-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "edcf31c87dd9a35a043a3532fa9047a033fd54a986ed8202f6233acef892f366",
+        "native_test_executables": 1,
+        "passed": 3,
+        "sources_sha256": "c400c748eab03eecb78175b34c35c3a32958135aef09cfed3ae9aa3972b18f60",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "b51d81ed5f902700ae0c506a517be07721388882869378bc179337ac1e4c4cda",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "e948f8ad6cd7b6f9530e34f3bd7fcc559ab9dbdb364a3d63d7a45eec21f56cf6",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "74e82d7101b1b10141809890d074fe8e8aab353efe345e1fb84a01095dd7cc8e",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "b0361e640b77f5b2c3d00b73030fae6448efbea7e8bba35f975a1b1e7f7641fc",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "9dd3225b7a76d2f089ed15e1094671d72b926385de79ba62a016456d82b3ac0a",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "98d5be5239a44033347a773b49591fc9a4f7a4a1e8d425565aca3275bdc06a27",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "666dc89239b6051bcc7d7f23a9d2ceb2a912e0bc5932ae31433c877b489b7a21",
+        "native_test_executables": 3,
+        "passed": 3,
+        "sources_sha256": "80e7913d283033da188a9bd134fff95f331399999b2827fbd5c718234569addd",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "51370a150c3318d4376063cee0d78983361f8bcb55671e05b2d412db01a3b2ea",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "01289496d0a210087f608ce53bda2f74edefc42a138c008a96c9c9f9294a7d06",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "5a7d5bff18943896d79f28d33980e5e980391364a8cef899a619177fdd551691",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "f8cef0edb0af0d61d778b5708b2c5c436159c63408e2c8586aad1764cf8bfe27",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "05d4f0f0ecbf7c805922f0917dbcc13088efe3f6943d74216e2d895ce282edf0",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "5d01c3deb6faeeef4cf1132f85d56105d809de33e75601792ab90d8ebff6cb84",
+        "version": "0.1.0"
+      },
+      "sorting/one-spill-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "a00dfdcf58d2f3fd921c6bc2b3d0c468fcbd7ab616b32082c153d3abdf68c503",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "0d089214a9ccbf3ad8b05c7a3130dc3d0c821b9140b96ab1ff5eb2273c0893da",
+        "version": "0.1.1"
+      },
+      "sorting/twin-bucket-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "91fe94d74e243ba360125029142b0b7b1a69e5b1ae4904e10d2f490f451061be",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "b3e409aacef4c80dac0544221d480de6d27542afcbb3027861341c8a299267bb",
+        "version": "0.1.0"
+      }
+    },
+    "target": "x86_64-pc-windows-msvc"
+  },
+  {
+    "arch": "ARM64",
+    "attempt": "1",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "commit": "8386cc3844484399277c91781fd27a71288ec94f",
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "label": "windows-11-arm",
+    "linker": "14.52.37025",
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.17",
+    "python_arch": "ARM64",
+    "python_ports": {
+      "intervals/anchor-mask-counter": {
+        "manifest_sha256": "35f70007297218775a2f6e94bf90993e2444e7ac2f8edddedbb612adc7887919",
+        "passed": 3,
+        "skipped": [],
+        "sources_sha256": "eca8b63d2da89036aa844c5cf7b250b2a229de1f49b01b66f065f5739acf016f",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "manifest_sha256": "c65012452a31496de71f2197e20efaa8ae1639ab74efd7b6dbb89041d01ff06e",
+        "passed": 4,
+        "skipped": [],
+        "sources_sha256": "f7bcfdd00e8cac7768f4427c796473ea812f068bf445592f9b338152c362d938",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "manifest_sha256": "8294626de353c875a5929b3f732536a154b96bb389fd0a8542a4ee4a1be4195a",
+        "passed": 5,
+        "skipped": [],
+        "sources_sha256": "27c52299cc8e7f835322d55464ac714404601714b8275796aba5d3ed757b3a91",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "manifest_sha256": "2b2ca1b4acbacb05ac958ae788d73a9198dea373dc3477a4a6bfc3779cdc6111",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "15f865db0e89e3d11a6e1cee94ae4048e402aad198aa0cf351bf61009e0cb837",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "manifest_sha256": "368d6c0269942dd7507100b0b2fe683a0fd15d3f568e4e027e500b4affc2245a",
+        "passed": 4,
+        "skipped": [
+          "test_rank_raster_profile.RankRasterTest.test_native_adapter"
+        ],
+        "sources_sha256": "f37367e9f06be5e7375fdcf5e6dda0742c5ff28c836f4261cca9d43568ea6a14",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "manifest_sha256": "83a60fcfc0c5fedec8723095b3a263ae7176da85317b76465cf78da1b996c7b1",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d6e66cffcb88cbe12aa98bbe14fdc64892abe118c2259e533ce8b59e299917a5",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "manifest_sha256": "a3a4fea7ed81258688c314a3ea49753f2cdf314357891d50109be5ddbf795156",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "e66b63383b64c02dc40bf8a28c8743e75377e0d1611165bed7dd73703df02c1b",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "manifest_sha256": "65a36697ea4cd4fc8fa6cea69a6070166d0eb785d9264fd4aaa8ae874e608c5c",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "c898e997893ca7c351670bf470b253ef81b86218405eeaecf704b21e4d78d268",
+        "version": "0.1.1"
+      },
+      "sorting/one-spill-sort": {
+        "manifest_sha256": "4b33ac8a25f0d1fd210d14d4071278df17f56bdccfa4a895b1137d1a2f454c02",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d1b60faad917563b56dc90e61f9accbc5f0136ac529c0a7073de41eff6902e95",
+        "version": "0.1.0"
+      },
+      "sorting/twin-bucket-sort": {
+        "manifest_sha256": "26c3da17e0c0a97bf04f7d74d284fe9641f7498289ca5c7462b7f139b48d8ff8",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "50ca935dad9665d42baf6aa1ba43e65fb3fca95aea70d2e374a16f88772781ba",
+        "version": "0.1.0"
+      }
+    },
+    "python_probe": "IsWow64Process2 native=0xaa64, process=0x0; PE=ARM64",
+    "run": "46175614531",
+    "runner_arch": "ARM64",
+    "rust_ports": {
+      "intervals/anchor-mask-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "edcf31c87dd9a35a043a3532fa9047a033fd54a986ed8202f6233acef892f366",
+        "native_test_executables": 1,
+        "passed": 3,
+        "sources_sha256": "c400c748eab03eecb78175b34c35c3a32958135aef09cfed3ae9aa3972b18f60",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "b51d81ed5f902700ae0c506a517be07721388882869378bc179337ac1e4c4cda",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "e948f8ad6cd7b6f9530e34f3bd7fcc559ab9dbdb364a3d63d7a45eec21f56cf6",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "74e82d7101b1b10141809890d074fe8e8aab353efe345e1fb84a01095dd7cc8e",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "b0361e640b77f5b2c3d00b73030fae6448efbea7e8bba35f975a1b1e7f7641fc",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "9dd3225b7a76d2f089ed15e1094671d72b926385de79ba62a016456d82b3ac0a",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "98d5be5239a44033347a773b49591fc9a4f7a4a1e8d425565aca3275bdc06a27",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "666dc89239b6051bcc7d7f23a9d2ceb2a912e0bc5932ae31433c877b489b7a21",
+        "native_test_executables": 3,
+        "passed": 3,
+        "sources_sha256": "80e7913d283033da188a9bd134fff95f331399999b2827fbd5c718234569addd",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "51370a150c3318d4376063cee0d78983361f8bcb55671e05b2d412db01a3b2ea",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "01289496d0a210087f608ce53bda2f74edefc42a138c008a96c9c9f9294a7d06",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "5a7d5bff18943896d79f28d33980e5e980391364a8cef899a619177fdd551691",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "f8cef0edb0af0d61d778b5708b2c5c436159c63408e2c8586aad1764cf8bfe27",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "05d4f0f0ecbf7c805922f0917dbcc13088efe3f6943d74216e2d895ce282edf0",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "5d01c3deb6faeeef4cf1132f85d56105d809de33e75601792ab90d8ebff6cb84",
+        "version": "0.1.0"
+      },
+      "sorting/one-spill-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "a00dfdcf58d2f3fd921c6bc2b3d0c468fcbd7ab616b32082c153d3abdf68c503",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "0d089214a9ccbf3ad8b05c7a3130dc3d0c821b9140b96ab1ff5eb2273c0893da",
+        "version": "0.1.1"
+      },
+      "sorting/twin-bucket-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "91fe94d74e243ba360125029142b0b7b1a69e5b1ae4904e10d2f490f451061be",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "b3e409aacef4c80dac0544221d480de6d27542afcbb3027861341c8a299267bb",
+        "version": "0.1.0"
+      }
+    },
+    "target": "aarch64-pc-windows-msvc"
+  },
+  {
+    "arch": "X64",
+    "attempt": "1",
+    "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05)",
+    "commit": "8386cc3844484399277c91781fd27a71288ec94f",
+    "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "label": "macos-15-intel",
+    "linker": null,
+    "os": "macOS-15.7.9-x86_64-i386-64bit-Mach-O",
+    "python": "3.13.17",
+    "python_arch": "X64",
+    "python_ports": {
+      "intervals/anchor-mask-counter": {
+        "manifest_sha256": "35f70007297218775a2f6e94bf90993e2444e7ac2f8edddedbb612adc7887919",
+        "passed": 3,
+        "skipped": [],
+        "sources_sha256": "eca8b63d2da89036aa844c5cf7b250b2a229de1f49b01b66f065f5739acf016f",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "manifest_sha256": "c65012452a31496de71f2197e20efaa8ae1639ab74efd7b6dbb89041d01ff06e",
+        "passed": 4,
+        "skipped": [],
+        "sources_sha256": "f7bcfdd00e8cac7768f4427c796473ea812f068bf445592f9b338152c362d938",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "manifest_sha256": "8294626de353c875a5929b3f732536a154b96bb389fd0a8542a4ee4a1be4195a",
+        "passed": 5,
+        "skipped": [],
+        "sources_sha256": "27c52299cc8e7f835322d55464ac714404601714b8275796aba5d3ed757b3a91",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "manifest_sha256": "2b2ca1b4acbacb05ac958ae788d73a9198dea373dc3477a4a6bfc3779cdc6111",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "15f865db0e89e3d11a6e1cee94ae4048e402aad198aa0cf351bf61009e0cb837",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "manifest_sha256": "368d6c0269942dd7507100b0b2fe683a0fd15d3f568e4e027e500b4affc2245a",
+        "passed": 4,
+        "skipped": [
+          "test_rank_raster_profile.RankRasterTest.test_native_adapter"
+        ],
+        "sources_sha256": "f37367e9f06be5e7375fdcf5e6dda0742c5ff28c836f4261cca9d43568ea6a14",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "manifest_sha256": "83a60fcfc0c5fedec8723095b3a263ae7176da85317b76465cf78da1b996c7b1",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d6e66cffcb88cbe12aa98bbe14fdc64892abe118c2259e533ce8b59e299917a5",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "manifest_sha256": "a3a4fea7ed81258688c314a3ea49753f2cdf314357891d50109be5ddbf795156",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "e66b63383b64c02dc40bf8a28c8743e75377e0d1611165bed7dd73703df02c1b",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "manifest_sha256": "65a36697ea4cd4fc8fa6cea69a6070166d0eb785d9264fd4aaa8ae874e608c5c",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "c898e997893ca7c351670bf470b253ef81b86218405eeaecf704b21e4d78d268",
+        "version": "0.1.1"
+      },
+      "sorting/one-spill-sort": {
+        "manifest_sha256": "4b33ac8a25f0d1fd210d14d4071278df17f56bdccfa4a895b1137d1a2f454c02",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d1b60faad917563b56dc90e61f9accbc5f0136ac529c0a7073de41eff6902e95",
+        "version": "0.1.0"
+      },
+      "sorting/twin-bucket-sort": {
+        "manifest_sha256": "26c3da17e0c0a97bf04f7d74d284fe9641f7498289ca5c7462b7f139b48d8ff8",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "50ca935dad9665d42baf6aa1ba43e65fb3fca95aea70d2e374a16f88772781ba",
+        "version": "0.1.0"
+      }
+    },
+    "python_probe": "Mach-O=x86_64,arm64; uname=x86_64; no Rosetta translation",
+    "run": "46175614531",
+    "runner_arch": "X64",
+    "rust_ports": {
+      "intervals/anchor-mask-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "edcf31c87dd9a35a043a3532fa9047a033fd54a986ed8202f6233acef892f366",
+        "native_test_executables": 1,
+        "passed": 3,
+        "sources_sha256": "c400c748eab03eecb78175b34c35c3a32958135aef09cfed3ae9aa3972b18f60",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "b51d81ed5f902700ae0c506a517be07721388882869378bc179337ac1e4c4cda",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "e948f8ad6cd7b6f9530e34f3bd7fcc559ab9dbdb364a3d63d7a45eec21f56cf6",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "74e82d7101b1b10141809890d074fe8e8aab353efe345e1fb84a01095dd7cc8e",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "b0361e640b77f5b2c3d00b73030fae6448efbea7e8bba35f975a1b1e7f7641fc",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "9dd3225b7a76d2f089ed15e1094671d72b926385de79ba62a016456d82b3ac0a",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "98d5be5239a44033347a773b49591fc9a4f7a4a1e8d425565aca3275bdc06a27",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "666dc89239b6051bcc7d7f23a9d2ceb2a912e0bc5932ae31433c877b489b7a21",
+        "native_test_executables": 3,
+        "passed": 3,
+        "sources_sha256": "80e7913d283033da188a9bd134fff95f331399999b2827fbd5c718234569addd",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "51370a150c3318d4376063cee0d78983361f8bcb55671e05b2d412db01a3b2ea",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "01289496d0a210087f608ce53bda2f74edefc42a138c008a96c9c9f9294a7d06",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "5a7d5bff18943896d79f28d33980e5e980391364a8cef899a619177fdd551691",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "f8cef0edb0af0d61d778b5708b2c5c436159c63408e2c8586aad1764cf8bfe27",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "05d4f0f0ecbf7c805922f0917dbcc13088efe3f6943d74216e2d895ce282edf0",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "5d01c3deb6faeeef4cf1132f85d56105d809de33e75601792ab90d8ebff6cb84",
+        "version": "0.1.0"
+      },
+      "sorting/one-spill-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "a00dfdcf58d2f3fd921c6bc2b3d0c468fcbd7ab616b32082c153d3abdf68c503",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "0d089214a9ccbf3ad8b05c7a3130dc3d0c821b9140b96ab1ff5eb2273c0893da",
+        "version": "0.1.1"
+      },
+      "sorting/twin-bucket-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "91fe94d74e243ba360125029142b0b7b1a69e5b1ae4904e10d2f490f451061be",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "b3e409aacef4c80dac0544221d480de6d27542afcbb3027861341c8a299267bb",
+        "version": "0.1.0"
+      }
+    },
+    "target": "x86_64-apple-darwin"
+  },
+  {
+    "arch": "ARM64",
+    "attempt": "1",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "commit": "8386cc3844484399277c91781fd27a71288ec94f",
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "label": "macos-15",
+    "linker": null,
+    "os": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.17",
+    "python_arch": "ARM64",
+    "python_ports": {
+      "intervals/anchor-mask-counter": {
+        "manifest_sha256": "35f70007297218775a2f6e94bf90993e2444e7ac2f8edddedbb612adc7887919",
+        "passed": 3,
+        "skipped": [],
+        "sources_sha256": "eca8b63d2da89036aa844c5cf7b250b2a229de1f49b01b66f065f5739acf016f",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "manifest_sha256": "c65012452a31496de71f2197e20efaa8ae1639ab74efd7b6dbb89041d01ff06e",
+        "passed": 4,
+        "skipped": [],
+        "sources_sha256": "f7bcfdd00e8cac7768f4427c796473ea812f068bf445592f9b338152c362d938",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "manifest_sha256": "8294626de353c875a5929b3f732536a154b96bb389fd0a8542a4ee4a1be4195a",
+        "passed": 5,
+        "skipped": [],
+        "sources_sha256": "27c52299cc8e7f835322d55464ac714404601714b8275796aba5d3ed757b3a91",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "manifest_sha256": "2b2ca1b4acbacb05ac958ae788d73a9198dea373dc3477a4a6bfc3779cdc6111",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "15f865db0e89e3d11a6e1cee94ae4048e402aad198aa0cf351bf61009e0cb837",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "manifest_sha256": "368d6c0269942dd7507100b0b2fe683a0fd15d3f568e4e027e500b4affc2245a",
+        "passed": 4,
+        "skipped": [
+          "test_rank_raster_profile.RankRasterTest.test_native_adapter"
+        ],
+        "sources_sha256": "f37367e9f06be5e7375fdcf5e6dda0742c5ff28c836f4261cca9d43568ea6a14",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "manifest_sha256": "83a60fcfc0c5fedec8723095b3a263ae7176da85317b76465cf78da1b996c7b1",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d6e66cffcb88cbe12aa98bbe14fdc64892abe118c2259e533ce8b59e299917a5",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "manifest_sha256": "a3a4fea7ed81258688c314a3ea49753f2cdf314357891d50109be5ddbf795156",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "e66b63383b64c02dc40bf8a28c8743e75377e0d1611165bed7dd73703df02c1b",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "manifest_sha256": "65a36697ea4cd4fc8fa6cea69a6070166d0eb785d9264fd4aaa8ae874e608c5c",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "c898e997893ca7c351670bf470b253ef81b86218405eeaecf704b21e4d78d268",
+        "version": "0.1.1"
+      },
+      "sorting/one-spill-sort": {
+        "manifest_sha256": "4b33ac8a25f0d1fd210d14d4071278df17f56bdccfa4a895b1137d1a2f454c02",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "d1b60faad917563b56dc90e61f9accbc5f0136ac529c0a7073de41eff6902e95",
+        "version": "0.1.0"
+      },
+      "sorting/twin-bucket-sort": {
+        "manifest_sha256": "26c3da17e0c0a97bf04f7d74d284fe9641f7498289ca5c7462b7f139b48d8ff8",
+        "passed": 2,
+        "skipped": [],
+        "sources_sha256": "50ca935dad9665d42baf6aa1ba43e65fb3fca95aea70d2e374a16f88772781ba",
+        "version": "0.1.0"
+      }
+    },
+    "python_probe": "Mach-O=x86_64,arm64; uname=arm64; no Rosetta translation",
+    "run": "46175614531",
+    "runner_arch": "ARM64",
+    "rust_ports": {
+      "intervals/anchor-mask-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "edcf31c87dd9a35a043a3532fa9047a033fd54a986ed8202f6233acef892f366",
+        "native_test_executables": 1,
+        "passed": 3,
+        "sources_sha256": "c400c748eab03eecb78175b34c35c3a32958135aef09cfed3ae9aa3972b18f60",
+        "version": "0.1.0"
+      },
+      "intervals/cadence-fold-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "b51d81ed5f902700ae0c506a517be07721388882869378bc179337ac1e4c4cda",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "e948f8ad6cd7b6f9530e34f3bd7fcc559ab9dbdb364a3d63d7a45eec21f56cf6",
+        "version": "0.1.0"
+      },
+      "intervals/peak-pair-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "74e82d7101b1b10141809890d074fe8e8aab353efe345e1fb84a01095dd7cc8e",
+        "native_test_executables": 2,
+        "passed": 3,
+        "sources_sha256": "b0361e640b77f5b2c3d00b73030fae6448efbea7e8bba35f975a1b1e7f7641fc",
+        "version": "0.1.0"
+      },
+      "intervals/phase-window-counter": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "9dd3225b7a76d2f089ed15e1094671d72b926385de79ba62a016456d82b3ac0a",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "98d5be5239a44033347a773b49591fc9a4f7a4a1e8d425565aca3275bdc06a27",
+        "version": "0.1.0"
+      },
+      "intervals/rank-raster-profile": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "666dc89239b6051bcc7d7f23a9d2ceb2a912e0bc5932ae31433c877b489b7a21",
+        "native_test_executables": 3,
+        "passed": 3,
+        "sources_sha256": "80e7913d283033da188a9bd134fff95f331399999b2827fbd5c718234569addd",
+        "version": "0.1.0"
+      },
+      "sorting/any-spacing-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "51370a150c3318d4376063cee0d78983361f8bcb55671e05b2d412db01a3b2ea",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "01289496d0a210087f608ce53bda2f74edefc42a138c008a96c9c9f9294a7d06",
+        "version": "0.1.0"
+      },
+      "sorting/exact-slot-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "5a7d5bff18943896d79f28d33980e5e980391364a8cef899a619177fdd551691",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "f8cef0edb0af0d61d778b5708b2c5c436159c63408e2c8586aad1764cf8bfe27",
+        "version": "0.1.0"
+      },
+      "sorting/mean-width-pair-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "05d4f0f0ecbf7c805922f0917dbcc13088efe3f6943d74216e2d895ce282edf0",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "5d01c3deb6faeeef4cf1132f85d56105d809de33e75601792ab90d8ebff6cb84",
+        "version": "0.1.0"
+      },
+      "sorting/one-spill-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "a00dfdcf58d2f3fd921c6bc2b3d0c468fcbd7ab616b32082c153d3abdf68c503",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "0d089214a9ccbf3ad8b05c7a3130dc3d0c821b9140b96ab1ff5eb2273c0893da",
+        "version": "0.1.1"
+      },
+      "sorting/twin-bucket-sort": {
+        "doc_ignored": 0,
+        "doc_passed": 0,
+        "ignored": 0,
+        "manifest_sha256": "91fe94d74e243ba360125029142b0b7b1a69e5b1ae4904e10d2f490f451061be",
+        "native_test_executables": 1,
+        "passed": 1,
+        "sources_sha256": "b3e409aacef4c80dac0544221d480de6d27542afcbb3027861341c8a299267bb",
+        "version": "0.1.0"
+      }
+    },
+    "target": "aarch64-apple-darwin"
+  }
+]

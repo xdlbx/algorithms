@@ -1,5 +1,16 @@
 # Phase Window Counter
 
+[![CC0 1.0 Universal for original work](../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](../../sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../../sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Native source tests on six platforms](../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../sorting/exact-slot-sort/python/release/platforms/matrix.md#phase-window-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only in all five languages.** None of the eight UCI household-meter and USGS earthquake settings qualified in any port. On the first held-out meter month (256 readings, 61-second bins, capacity one), Python Phase Window took 120.530 µs per query and the fastest tested alternative, the bitset counter, took 43.693 µs.
+>
+> [Python bitset counter](python/baselines.py#L50) · [Timings](python/benchmarks/public-workloads/results/paired.csv) · [Five-language results](python/benchmarks/public-workloads/results/summary.csv)
+<!-- /performance-verdict -->
+
+Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+
 Given sorted unsigned 64-bit keys, a width w ≥ 1 and a cap c ≥ 1, count the offsets p in 0 through w−1 for which every width-w bucket holds at most c keys. This can be used to test whether an existing time grid or spatial partition can be shifted to meet a capacity limit.
 
 [Paper](Phase-Window-Counter.pdf) · [Lean proof](PhaseWindowCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
@@ -42,13 +53,13 @@ The event archives were collected independently. We designed the capacity querie
 
 Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
 
-| Language | Source | Local package |
-|---|---|---|
-| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) |
-| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
-| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
-| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
-| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) |
+| Language | Source | Local package | GitHub dependency |
+|---|---|---|---|
+| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) | [Pinned installation](python/README.md#install-from-github) |
+| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) | [Pinned installation](java/README.md#install-from-github) |
+| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) | [Pinned installation](rust/README.md#install-from-github) |
+| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
+| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
 ## Version and installation
 

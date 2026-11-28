@@ -18,6 +18,10 @@ Coverlet 6.0.4 measured **26/26 executable source lines** and **10/10 instrument
 
 The XML retains the collector's counts and uses a checkout-relative path for the source. The managed consumer ran with a fresh package cache and the local feed as its only restore source. A second consumer compiled to an `osx-arm64` Native AOT executable and passed the same five examples using the same package. The native publish downloaded Microsoft's runtime and compiler packs separately. The local JIT and AOT caches both contained the tested ZIP with SHA-256 `0545163797d6fe166034f9b9c7992ff25042f1459d0be158ef0b43e4008d7751`. The tested [production source](../src/ExactSlotSort.cs) had SHA-256 `3b238ee5f964401f148df7ae0c07d764ee515d31c5fa16ccf96a3fab1e1bc541`. The local prerelease was built in a working tree, so the NuGet repository revision records its base commit. [Installed consumer](consumer/Program.cs)
 
+## Package licensing metadata
+
+The measured `0.1.0-research.1` archive predates the repository’s CC0 dedication. Its digest above identifies the exact archive used in the tests and study. The dedication covers the original code in that archive. A fresh local build now writes `CC0-1.0` into the NuGet license-expression field. Its package metadata and archive digest will therefore differ. [Repository license](../../../../LICENSE)
+
 ## Reproduce
 
 From `sorting/exact-slot-sort/csharp`, with a .NET 10 SDK on PATH, run the tests and pack a local feed. The first source/test restore downloads validation tooling from NuGet. Set `out` to a new scratch directory.

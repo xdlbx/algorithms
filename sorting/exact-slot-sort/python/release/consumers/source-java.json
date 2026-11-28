@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "scope": "fresh application project per algorithm, compiled and executed with each build tool",
+  "versions": {
+    "java": "openjdk 25.0.5.1 2026-11-17 LTS",
+    "maven": "Apache Maven 3.9.11",
+    "gradle": "9.3.1"
+  },
+  "results": [
+    {
+      "algorithm": "anchor-mask-counter",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "AnchorMaskCounter.java",
+      "sha256": "57022795ddef2667b478a8799a1ddb18b54aeec0750f8faed7fcca223473dcef",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "cadence-fold-counter",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "CadenceFoldCounter.java",
+      "sha256": "c56cad70f3bac6b2d43ecbb0bd1e4964c3309f51c9d5471b9408ca0992840897",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "peak-pair-profile",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "PeakPairProfile.java",
+      "sha256": "ba2a922fd2986acff7c31f1907c2df351000a43d98370b6563c4121a1c90a85e",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "phase-window-counter",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "PhaseWindowCounter.java",
+      "sha256": "879515f5414e82a30f304fa76b1356475b7060acd9a4da32b7422c0cd036e3c0",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "rank-raster-profile",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "RankRasterProfile.java",
+      "sha256": "2951ba4a7628e4fd0f683307560bdb382777e84d4d591ca1925aa6e5c51cdbf8",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "any-spacing-pair-sort",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "AnySpacingPairSort.java",
+      "sha256": "69a3a909c264adc129e48fa03c3beedecd6295b69932eeee64711fca192dd2a1",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "exact-slot-sort",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "ExactSlotSort.java",
+      "sha256": "2f33b6d757af971255c798b6c892adfa1583ddfab03e5e96952b6eb0cfb55942",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "mean-width-pair-sort",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "MeanWidthPairSort.java",
+      "sha256": "e063cab82bf533cd0c8814efdfa857ec222bbf93d575f97e09d686b52fdd607c",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "one-spill-sort",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "OneSpillSort.java",
+      "sha256": "ec2896219574ab54d9921a10523f182be97abf3431875bd32268e4cde957858a",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    },
+    {
+      "algorithm": "twin-bucket-sort",
+      "source_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+      "file": "TwinBucketSort.java",
+      "sha256": "420348e024b5cc2890cd15956b898a3a15e5bcf909c0914010465ae06a8cbd28",
+      "maven_compile_and_run": "passed",
+      "gradle_compile_and_run": "passed"
+    }
+  ]
+}

@@ -1,6 +1,15 @@
 # Exact Slot Sort
 
-A five-language replication of a checked rank prediction. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
+[![CC0 1.0 Universal for original work](python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](python/paper/badges/lean-4.36.0.svg)](python/paper/badges/lean-receipt.json) [![Native source tests on six platforms](python/paper/badges/native-platforms.svg)](python/release/platforms/matrix.md#exact-slot-sort)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only. Established sorts were faster on the public benchmarks.** At CMU PBBS's official small size of 10 million uniform keys, Exact Slot Sort in C++ took 633.64 ms. CMU's radix sort took 50.68 ms on the same Apple M1 Pro, using one worker and copying its result back. [CMU radix implementation](https://github.com/cmuparlay/pbbsbench/blob/3932578095bb73a2b5dbf8102ed5ebe3f5041b19/benchmarks/integerSort/parallelRadixSort/isort.h) · [Fastest measured alternatives by language](python/release/alternatives.md#exact-slot-sort) · [Paired timings](python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+<!-- /performance-verdict -->
+
+Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+
+Seven languages implement this checked rank prediction. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
 
 [Paper](Exact-Slot-Sort.pdf) · [Lean proof](ExactSlotSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
@@ -44,24 +53,31 @@ No Go cell passed the paired time and consistency criteria in either the 44-cell
 
 Across eleven C++ workload and size combinations, the candidate beat the fastest named external control on median paired time in **0 of 11**. The NASA rows use ten successive official integer-ranking inputs replayed as full sorts in three blocks. PBBS supplies fixed uniform and exponential inputs up to ten million keys. The record rows use three offsets of uniform or skewed 100-byte records and validate every output with upstream valsort. Disk I/O is outside the comparison.
 
-PBBS also tested the same inputs in every language that implements this algorithm, including any available checked native wrappers. Mean-Width additionally has Swift and JavaScript measurements. Across this algorithm’s 14 paired PBBS cases, 0 had a median lead over the fastest external method on each repetition. The five passes at each size reuse the same fixture. The linked data identify the baseline, input representation and runtime.
+The first PBBS study tested the same inputs across the six languages available at the time, including the checked native wrappers. Mean-Width additionally has Swift and JavaScript measurements. Across this algorithm’s 14 paired PBBS cases, 0 had a median lead over the fastest external method on each repetition. The five passes at each size reuse the same fixture. The linked data identify the baseline, input representation and runtime.
 
 [Source, protocol and three reproductions](../exact-slot-sort/python/benchmarks/public-workloads/) · [C++ chart values](../exact-slot-sort/python/benchmarks/public-workloads/cpp-summary.csv) · [PBBS comparisons by language](../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv) · [Specialized release workloads](../exact-slot-sort/python/benchmarks/strengthened-controls/)
 
 <!-- public-workloads:end -->
 
+### C# performance
+
+The .NET 10 JIT took **10.20–14.03 times** the fastest independent sort on the two uniform million-key PBBS inputs. The fit found a collision on the scaled input and rejected the range on the held-out window. On constructed inputs with exactly one key per dyadic slot and jitter inside each slot, Exact Slot Sort won 11 of 12 worker comparisons across .NET 10 JIT, .NET 11 JIT and .NET 10 Native AOT. Established methods won every public-data comparison. [C# study and complete timings](csharp/benchmarks/)
+
+[![Exact Slot Sort versus the fastest independent control on public and constructed inputs in three .NET modes](csharp/benchmarks/comparison.svg)](csharp/benchmarks/results/pairs.csv)
+
 ## Source and package usage
 
 Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
 
-| Language | Source | Local package |
-|---|---|---|
-| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) |
-| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
-| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
-| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
-| C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) |
-| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) |
+| Language | Source | Local package | GitHub dependency |
+|---|---|---|---|
+| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) | [Pinned installation](python/README.md#install-from-github) |
+| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) | [Pinned installation](java/README.md#install-from-github) |
+| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) | [Pinned installation](rust/README.md#install-from-github) |
+| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
+| C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
+| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
+| C# | [Example](csharp/README.md#source-usage) | [Build and use](csharp/README.md#local-package-usage) | [Pinned installation](csharp/README.md#install-from-github) |
 
 ## Version and installation
 
@@ -75,6 +91,7 @@ A language release requires a repeatable **10% reduction in elapsed time** again
 | Ruby | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.983x. The public benchmark missed the 10% saving. |
 | C++ | Research only | On eleven C++ public workload/size combinations, 0 beat the fastest measured external control on median paired time. The strongest PBBS ratio was 0.141x. |
 | Go | Research only | Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.091x. The public benchmark missed the 10% saving. |
+| C# | Research only | Exact Slot Sort fell back on both uniform PBBS inputs. The .NET 10 JIT took 10.20 to 14.03 times the fastest independent control in four comparisons. |
 
 Use the language guides for direct imports, local package builds and tests. To reproduce a research revision, pin its exact Git commit.
 

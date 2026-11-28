@@ -1,0 +1,272 @@
+[
+  {
+    "arch": "X64",
+    "attempt": "1",
+    "commit": "84cb881daea47ef640484462f9ae4135b062087f",
+    "consumers": {
+      "cpp": {
+        "binary_arch": "X64",
+        "binary_sha256": "09b85cb4d7b0e56a5a529b3934064386b1c01ea46a6cadb87b63706be6c58694",
+        "compiled_target_arch": "X64",
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "format": "ELF",
+        "profiles_checked": 127,
+        "upstream_tests": "51151 complete small input/width cases plus boundary and million-key checks passed."
+      },
+      "rust": {
+        "binary_arch": "X64",
+        "binary_sha256": "fd7aeb0d7f756ed4ed4cb7f668fb09d374ead0721f7a95c1fc887b9686f4275d",
+        "compiled_target_arch": "X64",
+        "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "compiler_host": "x86_64-unknown-linux-gnu",
+        "compiler_target": "x86_64-unknown-linux-gnu",
+        "format": "ELF",
+        "profiles_checked": 127,
+        "upstream_tests": "passed"
+      }
+    },
+    "host_probe": "x86_64",
+    "label": "ubuntu-24.04",
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "releases": {
+      "cpp": {
+        "archive_sha256": "732a8e072c0fd6804c53f911cf0a444235fa36a011711c0af86cf484f054e9e5",
+        "package_sha256": "5450e06d67bb95b149d9c5ee1886b934f31f227790ed1bc242a58ad830ba350e",
+        "tag": "rank-raster-profile-cpp-v0.1.0"
+      },
+      "rust": {
+        "archive_sha256": "998d7b9520b0bb2781a53206b56937dc7e92f6ec49e0d2071f7c6e4f611b62df",
+        "package_sha256": "1830016f2c8b3605670144082eb0715932853596db8490192073c9f4459e79e1",
+        "tag": "rank-raster-profile-rust-v0.1.0"
+      }
+    },
+    "run": "46174619989",
+    "runner_arch": "X64",
+    "status": "passed"
+  },
+  {
+    "arch": "ARM64",
+    "attempt": "1",
+    "commit": "84cb881daea47ef640484462f9ae4135b062087f",
+    "consumers": {
+      "cpp": {
+        "binary_arch": "ARM64",
+        "binary_sha256": "938c1ef15c11c936300a394b5fa39556ab4eb070fecd890adea97a61dec3fcae",
+        "compiled_target_arch": "ARM64",
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "format": "ELF",
+        "profiles_checked": 127,
+        "upstream_tests": "51151 complete small input/width cases plus boundary and million-key checks passed."
+      },
+      "rust": {
+        "binary_arch": "ARM64",
+        "binary_sha256": "0a71cb8f4998ae9a2bd07ce3137beb3a6ce34e1496e258cd858767c1499aa999",
+        "compiled_target_arch": "ARM64",
+        "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "compiler_host": "aarch64-unknown-linux-gnu",
+        "compiler_target": "aarch64-unknown-linux-gnu",
+        "format": "ELF",
+        "profiles_checked": 127,
+        "upstream_tests": "passed"
+      }
+    },
+    "host_probe": "aarch64",
+    "label": "ubuntu-24.04-arm",
+    "os": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+    "releases": {
+      "cpp": {
+        "archive_sha256": "732a8e072c0fd6804c53f911cf0a444235fa36a011711c0af86cf484f054e9e5",
+        "package_sha256": "5450e06d67bb95b149d9c5ee1886b934f31f227790ed1bc242a58ad830ba350e",
+        "tag": "rank-raster-profile-cpp-v0.1.0"
+      },
+      "rust": {
+        "archive_sha256": "998d7b9520b0bb2781a53206b56937dc7e92f6ec49e0d2071f7c6e4f611b62df",
+        "package_sha256": "1830016f2c8b3605670144082eb0715932853596db8490192073c9f4459e79e1",
+        "tag": "rank-raster-profile-rust-v0.1.0"
+      }
+    },
+    "run": "46174619989",
+    "runner_arch": "ARM64",
+    "status": "passed"
+  },
+  {
+    "arch": "X64",
+    "attempt": "1",
+    "commit": "84cb881daea47ef640484462f9ae4135b062087f",
+    "consumers": {
+      "cpp": {
+        "binary_arch": "X64",
+        "binary_sha256": "f35da8d021ea57c50a6f9f39c0025a0762219d3b890f8bf6f3a2982c75e3a925",
+        "compiled_target_arch": "X64",
+        "compiler": "MSVC 14.52.37025",
+        "format": "PE",
+        "profiles_checked": 127,
+        "upstream_tests": "51151 complete small input/width cases plus boundary and million-key checks passed."
+      },
+      "rust": {
+        "binary_arch": "X64",
+        "binary_sha256": "bc07ae39a1e115ddeb74a5c01cb02518aa3118e5a4d45afd91f4adf8e48481a2",
+        "compiled_target_arch": "X64",
+        "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "compiler_host": "x86_64-pc-windows-msvc",
+        "compiler_target": "x86_64-pc-windows-msvc",
+        "format": "PE",
+        "profiles_checked": 127,
+        "upstream_tests": "passed"
+      }
+    },
+    "host_probe": "IsWow64Process2 native=0x8664, python process=0x0",
+    "label": "windows-2025",
+    "os": "Windows-2025Server-10.0.26100-SP0",
+    "releases": {
+      "cpp": {
+        "archive_sha256": "732a8e072c0fd6804c53f911cf0a444235fa36a011711c0af86cf484f054e9e5",
+        "package_sha256": "5450e06d67bb95b149d9c5ee1886b934f31f227790ed1bc242a58ad830ba350e",
+        "tag": "rank-raster-profile-cpp-v0.1.0"
+      },
+      "rust": {
+        "archive_sha256": "998d7b9520b0bb2781a53206b56937dc7e92f6ec49e0d2071f7c6e4f611b62df",
+        "package_sha256": "1830016f2c8b3605670144082eb0715932853596db8490192073c9f4459e79e1",
+        "tag": "rank-raster-profile-rust-v0.1.0"
+      }
+    },
+    "run": "46174619989",
+    "runner_arch": "X64",
+    "status": "passed"
+  },
+  {
+    "arch": "ARM64",
+    "attempt": "1",
+    "commit": "84cb881daea47ef640484462f9ae4135b062087f",
+    "consumers": {
+      "cpp": {
+        "binary_arch": "ARM64",
+        "binary_sha256": "3f7a73422f42a3384e0f6ba2048330e90cb702901a0d13ef89238bfd5ab99f29",
+        "compiled_target_arch": "ARM64",
+        "compiler": "MSVC 14.52.37025",
+        "format": "PE",
+        "profiles_checked": 127,
+        "upstream_tests": "51151 complete small input/width cases plus boundary and million-key checks passed."
+      },
+      "rust": {
+        "binary_arch": "ARM64",
+        "binary_sha256": "d71808ee667ae1ab4d803a82cd9e0c8cc461d84259b2a893a951c413bd110c13",
+        "compiled_target_arch": "ARM64",
+        "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "compiler_host": "aarch64-pc-windows-msvc",
+        "compiler_target": "aarch64-pc-windows-msvc",
+        "format": "PE",
+        "profiles_checked": 127,
+        "upstream_tests": "passed"
+      }
+    },
+    "host_probe": "IsWow64Process2 native=0xaa64, python process=0x0",
+    "label": "windows-11-arm",
+    "os": "Windows-11-10.0.26200-SP0",
+    "releases": {
+      "cpp": {
+        "archive_sha256": "732a8e072c0fd6804c53f911cf0a444235fa36a011711c0af86cf484f054e9e5",
+        "package_sha256": "5450e06d67bb95b149d9c5ee1886b934f31f227790ed1bc242a58ad830ba350e",
+        "tag": "rank-raster-profile-cpp-v0.1.0"
+      },
+      "rust": {
+        "archive_sha256": "998d7b9520b0bb2781a53206b56937dc7e92f6ec49e0d2071f7c6e4f611b62df",
+        "package_sha256": "1830016f2c8b3605670144082eb0715932853596db8490192073c9f4459e79e1",
+        "tag": "rank-raster-profile-rust-v0.1.0"
+      }
+    },
+    "run": "46174619989",
+    "runner_arch": "ARM64",
+    "status": "passed"
+  },
+  {
+    "arch": "X64",
+    "attempt": "1",
+    "commit": "84cb881daea47ef640484462f9ae4135b062087f",
+    "consumers": {
+      "cpp": {
+        "binary_arch": "X64",
+        "binary_sha256": "2f9ffc3b3be361c0985cd4323dfadeda27e94f4f8483b78b1c7d590a6a5a9e75",
+        "compiled_target_arch": "X64",
+        "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+        "format": "Mach-O",
+        "profiles_checked": 127,
+        "upstream_tests": "51151 complete small input/width cases plus boundary and million-key checks passed."
+      },
+      "rust": {
+        "binary_arch": "X64",
+        "binary_sha256": "0197c085cc57b3b1134b63da43c598e33acf91083b19eb883c52f46e0c1286f9",
+        "compiled_target_arch": "X64",
+        "compiler": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+        "compiler_host": "x86_64-apple-darwin",
+        "compiler_target": "x86_64-apple-darwin",
+        "format": "Mach-O",
+        "profiles_checked": 127,
+        "upstream_tests": "passed"
+      }
+    },
+    "host_probe": "x86_64",
+    "label": "macos-15-intel",
+    "os": "macOS-15.7.9-x86_64-i386-64bit-Mach-O",
+    "releases": {
+      "cpp": {
+        "archive_sha256": "732a8e072c0fd6804c53f911cf0a444235fa36a011711c0af86cf484f054e9e5",
+        "package_sha256": "5450e06d67bb95b149d9c5ee1886b934f31f227790ed1bc242a58ad830ba350e",
+        "tag": "rank-raster-profile-cpp-v0.1.0"
+      },
+      "rust": {
+        "archive_sha256": "998d7b9520b0bb2781a53206b56937dc7e92f6ec49e0d2071f7c6e4f611b62df",
+        "package_sha256": "1830016f2c8b3605670144082eb0715932853596db8490192073c9f4459e79e1",
+        "tag": "rank-raster-profile-rust-v0.1.0"
+      }
+    },
+    "run": "46174619989",
+    "runner_arch": "X64",
+    "status": "passed"
+  },
+  {
+    "arch": "ARM64",
+    "attempt": "1",
+    "commit": "84cb881daea47ef640484462f9ae4135b062087f",
+    "consumers": {
+      "cpp": {
+        "binary_arch": "ARM64",
+        "binary_sha256": "35737f7f0768713d3df1f6198cd7d801761d212190c3201c3994227d65f826f6",
+        "compiled_target_arch": "ARM64",
+        "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+        "format": "Mach-O",
+        "profiles_checked": 127,
+        "upstream_tests": "51151 complete small input/width cases plus boundary and million-key checks passed."
+      },
+      "rust": {
+        "binary_arch": "ARM64",
+        "binary_sha256": "386b5a6c3d9971c1f49aed7386fe141668fac1a4275f793c3d04d5260799c38f",
+        "compiled_target_arch": "ARM64",
+        "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+        "compiler_host": "aarch64-apple-darwin",
+        "compiler_target": "aarch64-apple-darwin",
+        "format": "Mach-O",
+        "profiles_checked": 127,
+        "upstream_tests": "passed"
+      }
+    },
+    "host_probe": "arm64",
+    "label": "macos-15",
+    "os": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+    "releases": {
+      "cpp": {
+        "archive_sha256": "732a8e072c0fd6804c53f911cf0a444235fa36a011711c0af86cf484f054e9e5",
+        "package_sha256": "5450e06d67bb95b149d9c5ee1886b934f31f227790ed1bc242a58ad830ba350e",
+        "tag": "rank-raster-profile-cpp-v0.1.0"
+      },
+      "rust": {
+        "archive_sha256": "998d7b9520b0bb2781a53206b56937dc7e92f6ec49e0d2071f7c6e4f611b62df",
+        "package_sha256": "1830016f2c8b3605670144082eb0715932853596db8490192073c9f4459e79e1",
+        "tag": "rank-raster-profile-rust-v0.1.0"
+      }
+    },
+    "run": "46174619989",
+    "runner_arch": "ARM64",
+    "status": "passed"
+  }
+]

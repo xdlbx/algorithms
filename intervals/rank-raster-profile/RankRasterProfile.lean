@@ -453,6 +453,75 @@ theorem histogram_translation {w : Nat} (hw : 0<w) (xs : List Nat) (s m : Nat) :
   intro p hp
   simp [peak_rotation hw (List.mem_range.mp hp)]
 
+/-- The native allocation rounds span + 2 up to a whole row. The last key is
+written at relative position span + 1 because rank sites use a strict prefix. -/
+def allocatedRows (span width : Nat) := (span + 1) / width + 1
+
+/-- Agreement with the quotient/remainder definition of unsigned ceil division.
+The word implementation first checks that the padded span and product fit. -/
+theorem allocated_rows_div_ceil (span w : Nat) :
+    allocatedRows span w = (span + 2) / w + (if (span + 2) % w = 0 then 0 else 1) := by
+  change (span + 1) / w + 1 = ((span + 1) + 1) / w +
+    (if ((span + 1) + 1) % w = 0 then 0 else 1)
+  by_cases h : ((span + 1) + 1) % w = 0
+  · rw [Nat.succ_div_of_mod_eq_zero h]
+    simp [h]
+  · rw [Nat.succ_div_of_not_dvd (mt Nat.mod_eq_zero_of_dvd h)]
+    simp [h]
+
+/-- This row count is minimal and leaves room for the largest scatter index. -/
+theorem allocated_rows_minimal {span w : Nat} (hw : 0 < w) :
+    (allocatedRows span w - 1) * w ≤ span + 1 ∧
+      span + 1 < allocatedRows span w * w := by
+  have eq := Nat.mod_add_div' (span + 1) w
+  have remLt := Nat.mod_lt (span + 1) hw
+  simp only [allocatedRows, Nat.add_sub_cancel, Nat.add_mul, Nat.one_mul]
+  omega
+
+/-- The checked layout caps the native allocation at four million cells.
+On sorted u64 keys the native subtraction and increment therefore agree with
+the mathematical scatter address, even when the timestamps are near u64::MAX. -/
+theorem native_scatter_index {base x last : UInt64} {w : Nat}
+    (hw : 0 < w) (lo : base ≤ x) (hi : x ≤ last)
+    (cap : allocatedRows (last.toNat - base.toNat) w * w ≤ 4000000) :
+    ((x - base) + 1).toNat = x.toNat - base.toNat + 1 ∧
+    ((x - base) + 1).toNat < allocatedRows (last.toNat - base.toNat) w * w := by
+  have xLe : x.toNat ≤ last.toNat := UInt64.le_iff_toNat_le.mp hi
+  have addr : x.toNat - base.toNat + 1 < allocatedRows (last.toNat - base.toNat) w * w := by
+    have cover := (allocated_rows_minimal (span := last.toNat - base.toNat) hw).2
+    omega
+  have small : x.toNat - base.toNat + 1 < 2^64 := by omega
+  have word : ((x - base) + 1).toNat = x.toNat - base.toNat + 1 := by
+    rw [UInt64.toNat_add, UInt64.toNat_sub_of_le _ _ lo]
+    simpa only [UInt64.toNat_one] using Nat.mod_eq_of_lt small
+  exact ⟨word, word ▸ addr⟩
+
+/-- Rounding this exact layout to a power of two permits the Rust kernel's
+masked write. The mask cannot alias two valid scatter sites. -/
+theorem native_mask_identity {base x last : UInt64} {w k : Nat}
+    (hw : 0 < w) (lo : base ≤ x) (hi : x ≤ last)
+    (cap : allocatedRows (last.toNat - base.toNat) w * w ≤ 4000000)
+    (padded : allocatedRows (last.toNat - base.toNat) w * w ≤ 2^k) :
+    (((x - base) + 1).toNat &&& (2^k - 1)) = x.toNat - base.toNat + 1 := by
+  have safe := native_scatter_index hw lo hi cap
+  rw [Nat.and_two_pow_sub_one_of_lt_two_pow (Nat.lt_of_lt_of_le safe.2 padded), safe.1]
+
+/-- The size computed by the implementation discharges the cover premise of the
+earlier full scatter/carry theorem for sorted, normalized timestamps. -/
+theorem allocated_raster_pipeline {w p span : Nat} (hw : 0 < w) (hp : p < w)
+    (xs : List Nat) (hs : xs.Pairwise (· ≤ ·)) (last : ∀ x ∈ xs, x ≤ span) :
+    supremum (fun j => rasterRank xs (boundary w p j + w) - rasterRank xs (boundary w p j))
+      (List.range (allocatedRows span w + 1)) = peak w p xs := by
+  apply raster_pipeline hw hp xs hs
+  intro x hx
+  have cover := (allocated_rows_minimal (span := span) hw).2
+  have bound := last x hx
+  omega
+
+/-- Rounding span + 1 instead would place the maximum key at the first invalid index. -/
+example : ((0xFFFFFFFFFFFFFFFF : UInt64) - 0xFFFFFFFFFFFFFFFC + 1).toNat = 4 ∧
+    allocatedRows 3 4 * 4 = 8 := by decide
+
 end RankRasterProfile
 
 #print axioms RankRasterProfile.bucket_interval
@@ -474,3 +543,10 @@ end RankRasterProfile
 #print axioms RankRasterProfile.peak_rotation
 
 #print axioms RankRasterProfile.histogram_translation
+
+#print axioms RankRasterProfile.allocated_rows_minimal
+#print axioms RankRasterProfile.native_scatter_index
+#print axioms RankRasterProfile.native_mask_identity
+#print axioms RankRasterProfile.allocated_raster_pipeline
+
+#print axioms RankRasterProfile.allocated_rows_div_ceil

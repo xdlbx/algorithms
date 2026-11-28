@@ -1,5 +1,16 @@
 # Cadence Fold Counter
 
+[![CC0 1.0 Universal for original work](../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](../../sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../../sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Native source tests on six platforms](../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../sorting/exact-slot-sort/python/release/platforms/matrix.md#cadence-fold-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only in all six languages.** On eight held-out PhysioNet ECG records of 2,048 beats each (640-tick bins, capacity six), CPython Cadence Fold took 9.30× the fastest alternative’s time at the paired median in worker A. A span check was fastest on seven records. For a similar workload, compare against that short-circuit before adopting the fold.
+>
+> [Python span check](python/benchmarks/recorded-holdout/cadence_controls.py#L64) · [Timings](python/benchmarks/recorded-holdout/summary.csv)
+<!-- /performance-verdict -->
+
+Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+
 How many integer origins of a fixed-width grid keep every bin within a prescribed event capacity? A direct solution checks a long list of overlapping constraints on a circle. We ask whether a run of those constraints can be represented by one interval.
 
 [Paper](Cadence-Fold-Counter.pdf) · [Lean proof](CadenceFoldCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
@@ -18,14 +29,14 @@ The ECG results use PhysioNet’s MIT-BIH Normal Sinus Rhythm Database under the
 
 ## Source and package usage
 
-| Language | Direct source | Package |
-|---|---|---|
-| Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) |
-| Java | [Source and tests](java/README.md#source-usage) | [Local installation](java/README.md#local-package-usage) |
-| Rust | [Source and tests](rust/README.md#source-usage) | [Local installation](rust/README.md#local-package-usage) |
-| Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) |
-| C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) |
-| Go | [Source and tests](go/README.md#source-usage) | [Local installation](go/README.md#local-package-usage) |
+| Language | Direct source | Package | GitHub dependency |
+|---|---|---|---|
+| Python | [Source and tests](python/README.md#source-usage) | [Local installation](python/README.md#local-package-usage) | [Pinned installation](python/README.md#install-from-github) |
+| Java | [Source and tests](java/README.md#source-usage) | [Local installation](java/README.md#local-package-usage) | [Pinned installation](java/README.md#install-from-github) |
+| Rust | [Source and tests](rust/README.md#source-usage) | [Local installation](rust/README.md#local-package-usage) | [Pinned installation](rust/README.md#install-from-github) |
+| Ruby | [Source and tests](ruby/README.md#source-usage) | [Local installation](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
+| C++ | [Source and tests](cpp/README.md#source-usage) | [Local installation](cpp/README.md#local-package-usage) | [Pinned installation](cpp/README.md#install-from-github) |
+| Go | [Source and tests](go/README.md#source-usage) | [Local installation](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
 ## Version and installation
 

@@ -16,7 +16,12 @@
         "https://github.com/lemire/SIMDCompressionAndIntersection",
         "https://github.com/xdlbx/algorithms/tree/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery"
       ],
-      "rationale": "On census-income the frozen candidate missed all eight fixture groups in both discovery workers; weather confirmation stayed sealed."
+      "rationale": "On census-income the frozen candidate missed all eight fixture groups in both discovery workers; weather confirmation stayed sealed.",
+      "refinement": {
+        "strongest_check": "Two randomized workers with scalar, galloping, four-lane SIMD and clipped/dense ablations. Lean verifies the six-route list model; the executable model agrees with the native source on 8,201 route/count cases.",
+        "next_question": "For a Boolean threshold API, can a remaining-range bound outperform early-exit SIMD? See the independently scored threshold-postings proposal.",
+        "reopen_when": "A different publicly documented workload actually contains multi-key consecutive intersections or the source or bounds logic changes."
+      }
     },
     {
       "id": "indexed-log-windows",
@@ -93,7 +98,7 @@
       "id": "road-frontier-tiles",
       "title": "Compute complete road-network distances with tiled frontiers",
       "category": "graphs",
-      "stage": "active",
+      "stage": "closed",
       "reach": 2,
       "depth": 5,
       "likelihood": 2,
@@ -102,9 +107,15 @@
         "https://snap.stanford.edu/data/roadNet-CA.html",
         "https://snap.stanford.edu/data/roadNet-PA.html",
         "https://github.com/sbeamer/gapbs",
-        "https://github.com/GraphBLAS/LAGraph"
+        "https://github.com/GraphBLAS/LAGraph",
+        "https://github.com/xdlbx/algorithms/tree/e0b7c7039d0fb8a7a466485294428bcc21703f31/graphs/road-frontier-tiles/cpp/discovery"
       ],
-      "rationale": "The two SNAP road networks each exceed one million intersections; sparse frontiers may benefit from adjacency locality, but tuned queue and direction-optimizing BFS are strong."
+      "rationale": "The two SNAP road networks each exceed one million intersections; sparse frontiers may benefit from adjacency locality, but tuned queue and direction-optimizing BFS are strong.",
+      "refinement": {
+        "strongest_check": "Full distance vectors for eight sources in two workers; comparisons with FIFO, ungrouped and sorted frontiers, GAPBS and SuiteSparse/LAGraph.",
+        "next_question": "A per-level trace could distinguish useful locality from tile-management overhead on genuinely wide frontiers.",
+        "reopen_when": "Independent traces from an applicable operator or public graph show routinely wide frontiers and poor ordinary-frontier locality sufficient to justify a new timed hypothesis."
+      }
     },
     {
       "id": "guarded-json-field",
@@ -124,6 +135,22 @@
         "https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/"
       ],
       "rationale": "GH Archive exposes hourly JSON events; a guarded common prefix could skip large payloads, but simdjson, Sparser and Mison already exploit selective parsing."
+    },
+    {
+      "id": "threshold-postings",
+      "title": "Decide whether two posting lists share at least k IDs",
+      "category": "sets",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2",
+        "https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv",
+        "https://pyroaringbitmap.readthedocs.io/en/latest/"
+      ],
+      "rationale": "The census pilot had at least 8 shared IDs in 117 of 199 pairs. A threshold query can stop as soon as the answer is known, but incumbent early-exit kernels may already capture the gain."
     }
   ]
 }

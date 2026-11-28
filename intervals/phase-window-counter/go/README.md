@@ -1,5 +1,16 @@
 # Phase Window Counter in Go
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../../sorting/exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#phase-window-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only.** On the first held-out month of the UCI household-meter study (256 readings, 61-second bins, capacity one), Phase Window took 5.53 µs per query. The fastest tested alternative on that month, the dense difference array, took 0.425 µs. None of the eight public query settings qualified in Go. On the 60-second grid, it won five of six discovery months and all six confirmation months.
+>
+> [Dense difference array code](../../anchor-mask-counter/go/study/controls.go#L228) · [Timings](../python/benchmarks/public-workloads/results/paired.csv) · [All eight settings](../python/benchmarks/public-workloads/results/summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 Intersects phase restrictions and sorts the surviving exclusions. The public function `Count(keys []uint64, width uint64, capacity int) uint64` reads an ascending slice and counts offsets in [0, width) for which each width-sized bin holds at most capacity keys. The caller supplies sorted input. Zero width and nonpositive capacity panic. Empty input returns width. The input is never mutated.
 
 ## Overview and API
@@ -14,9 +25,33 @@ Run the checked-in Go example from this module directory. It calls the exported 
 go test -run '^Example' -v .
 ~~~
 
+### Install from GitHub
+
+In an empty application directory, initialize a module and fetch this exact source revision. An existing Go project can start with the second command. The command uses GitHub directly and leaves Go checksum verification enabled.
+
+```sh
+go mod init example.org/algorithm-demo
+GOPROXY=direct go get github.com/xdlbx/algorithms/intervals/phase-window-counter/go@7d0fbc028d0c8607f3c45bdff8980532f45ac1fb
+```
+
+Save this as `main.go` and run `go run .` from your application directory.
+
+```go
+package main
+
+import (
+    "fmt"
+    phasewindow "github.com/xdlbx/algorithms/intervals/phase-window-counter/go"
+)
+
+func main() {
+    fmt.Println(phasewindow.Count([]uint64{0, 1}, 3, 1)) // 1
+}
+```
+
 ## Local package usage
 
-For a local consumer with its own `go.mod`, replace the absolute path with the path to a checkout of this private repository.
+For a local consumer with its own `go.mod`, replace the absolute path with the path to a local checkout of this repository.
 
 ```sh
 go mod edit -require=github.com/xdlbx/algorithms/intervals/phase-window-counter/go@v0.0.0

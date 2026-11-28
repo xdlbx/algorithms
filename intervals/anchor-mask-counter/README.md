@@ -1,5 +1,16 @@
 # Anchor Mask Counter
 
+[![CC0 1.0 Universal for original work](../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](../../sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../../sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Native source tests on six platforms](../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../sorting/exact-slot-sort/python/release/platforms/matrix.md#anchor-mask-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only in all five languages.** Java came closest on 256 UCI meter readings with 61-second bins and capacity one. It saved 41.1% and 30.6% at the discovery and confirmation paired medians, winning five of six and six of six months. Two fresh JVMs both lost January 2009. In the first confirmation month, Anchor Mask took 0.397 µs and the fastest alternative, a dense difference array, took 0.628 µs.
+>
+> [Java dense difference array](../phase-window-counter/java/PhaseBench.java#L65) · [Timings](../phase-window-counter/python/benchmarks/public-workloads/results/summary.csv) · [Monthly timings](../phase-window-counter/python/benchmarks/public-workloads/results/paired.csv) · [Fresh JVMs and months](../phase-window-counter/python/benchmarks/public-workloads/near-wins/README.md)
+<!-- /performance-verdict -->
+
+Every line of our original implementation, proof, and paper is free to copy, change, and redistribute, including commercially and without attribution. [Reuse terms](../../README.md#reuse)
+
 Count the grid offsets that keep every bin at or below a chosen capacity. The input is a sorted sequence of unsigned 64-bit coordinates. A close pair can restrict a grid with billions of offsets to at most 64 candidates, which the algorithm tracks in a single word.
 
 [Paper](Anchor-Mask-Counter.pdf) · [Lean proof](AnchorMaskCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
@@ -53,13 +64,13 @@ On 61-second household-meter bins at capacity one, warmed Java saved 41.1% media
 
 Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
 
-| Language | Source | Local package |
-|---|---|---|
-| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) |
-| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
-| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
-| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
-| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) |
+| Language | Source | Local package | GitHub dependency |
+|---|---|---|---|
+| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) | [Pinned installation](python/README.md#install-from-github) |
+| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) | [Pinned installation](java/README.md#install-from-github) |
+| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) | [Pinned installation](rust/README.md#install-from-github) |
+| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) | [Pinned installation](ruby/README.md#install-from-github) |
+| Go | [Example](go/README.md#source-usage) | [Build and use](go/README.md#local-package-usage) | [Pinned installation](go/README.md#install-from-github) |
 
 ## Version and installation
 

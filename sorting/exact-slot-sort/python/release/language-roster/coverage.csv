@@ -1,6 +1,12 @@
 scope,named_choices,unique_users,any_language_grid_response,share_grid_percent,any_past_use_response,share_past_use_percent,all_valid_responses,share_all_valid_percent,languages
 catalog_released_languages,2,4925,14099,34.932,13924,35.371,30903,15.937,C++|Rust
-catalog_source_languages,8,12973,14099,92.014,13924,93.170,30903,41.980,JavaScript|Python|Java|C++|Rust|Go|Swift|Ruby
+catalog_source_languages,9,13401,14099,95.049,13924,96.244,30903,43.365,JavaScript|Python|Java|C#|C++|Rust|Go|Swift|Ruby
+exact_slot_sort_released_languages,0,0,14099,0.000,13924,0.000,30903,0.000,
+exact_slot_sort_source_languages,7,12234,14099,86.772,13924,87.863,30903,39.588,Python|Java|C#|C++|Rust|Go|Ruby
+catalog_before_csharp,8,12973,14099,92.014,13924,93.170,30903,41.980,JavaScript|Python|Java|C++|Rust|Go|Swift|Ruby
+catalog_with_csharp,9,13401,14099,95.049,13924,96.244,30903,43.365,JavaScript|Python|Java|C#|C++|Rust|Go|Swift|Ruby
+exact_slot_sort_before_csharp,6,11054,14099,78.403,13924,79.388,30903,35.770,Python|Java|C++|Rust|Go|Ruby
+exact_slot_sort_with_csharp,7,12234,14099,86.772,13924,87.863,30903,39.588,Python|Java|C#|C++|Rust|Go|Ruby
 top_20_named,20,13812,14099,97.964,13924,99.196,30903,44.695,JavaScript|SQL|HTML/CSS|Python|Bash/Shell (all shells)|TypeScript|Java|C#|PowerShell|C++|C|Rust|PHP|Go|Kotlin|Lua|Assembly|Swift|Ruby|Dart
 top_20_remove_SQL_and_HTML_CSS,18,13752,14099,97.539,13924,98.765,30903,44.501,JavaScript|Python|Bash/Shell (all shells)|TypeScript|Java|C#|PowerShell|C++|C|Rust|PHP|Go|Kotlin|Lua|Assembly|Swift|Ruby|Dart
 top_20_refill_without_SQL_and_HTML_CSS,20,13778,14099,97.723,13924,98.951,30903,44.585,JavaScript|Python|Bash/Shell (all shells)|TypeScript|Java|C#|PowerShell|C++|C|Rust|PHP|Go|Kotlin|Lua|Assembly|Swift|Ruby|Dart|R|Nix

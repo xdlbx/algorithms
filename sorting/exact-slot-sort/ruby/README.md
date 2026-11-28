@@ -1,5 +1,14 @@
 # Exact Slot Sort in Ruby
 
+[![CC0 1.0 Universal for original work](../python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../python/paper/badges/native-platforms.svg)](../python/release/platforms/matrix.md#exact-slot-sort)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Exact Slot Sort took **117.11 ms**. The fastest method tested was Ruby Array#sort! at **110.71 ms**. [Tested implementation](../python/benchmarks/public-workloads/pbbs/src/ruby_port.rb) · [Ruby Array#sort!](https://docs.ruby-lang.org/en/master/Array.html#method-i-sort-21) · [Measured times](../python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Exact-Slot-Sort.pdf)
 
 ## Overview and API
@@ -17,6 +26,23 @@ require 'exact_slot_sort'
 keys = [(1 << 64) - 1, 8, 0, 8]
 route = ExactSlotSort.sort!(keys)
 raise unless keys == [0, 8, 8, (1 << 64) - 1]
+```
+
+### Install from GitHub
+
+Add this dependency to your application’s `Gemfile`. Bundler selects `exact-slot-sort` from the nested gemspecs at the pinned revision.
+
+```ruby
+source "https://rubygems.org"
+gem "exact-slot-sort", git: "https://github.com/xdlbx/algorithms.git",
+  ref: "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb", glob: "*/*/ruby/*.gemspec"
+```
+
+Run Bundler and call the gem from your application directory. Commit its `Gemfile.lock` to keep the resolved revision.
+
+```sh
+bundle install
+bundle exec ruby -rexact_slot_sort -e 'keys = [7, 1, 7, 0]; ExactSlotSort.sort!(keys); raise unless keys == [0, 1, 7, 7]'
 ```
 
 ## Local package usage
@@ -57,7 +83,7 @@ The [shared Cucumber acceptance suite](acceptance/README.md) exercises all five 
 
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.983x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+This implementation is available from this repository for source use and local packaging. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.983x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

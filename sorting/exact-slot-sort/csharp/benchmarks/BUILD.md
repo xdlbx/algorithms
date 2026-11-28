@@ -108,7 +108,7 @@ python3 "$b/run.py" --fixtures "$s/fixtures" \
   --assembly "$s/driver-jit/SortingStudy.dll" --aot "$s/driver-aot/SortingStudy" \
   --library "$s/native/libcsharp_sort_controls.dylib" --package "$pkg" \
   --valsort "$s/fixture-build/gensort/gensort-1.5/valsort" --out "$s/raw"
-python3 "$b/analyze.py" --raw "$s/raw" --out "$s/results"
+python3 "$b/analyze.py" --raw "$s/raw" --out "$s/results" --local-rebuild
 ```
 
-To analyze the archived workers without building or timing a new run, use `python3 "$b/analyze.py" --raw "$b/raw" --out "$s/archived-results"`. The repository keeps its published summaries in `benchmarks/results/`.
+A new build can have different package metadata or binary identities. The local-rebuild flag labels its measurements as a separate replication and retains the same input, worker and comparison checks. To verify the exact published binaries and analyze the archived workers, use `python3 "$b/analyze.py" --raw "$b/raw" --out "$s/archived-results"`. The repository keeps its published summaries in `benchmarks/results/`.

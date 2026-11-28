@@ -1,5 +1,14 @@
 # Exact Slot Sort in Java
 
+[![CC0 1.0 Universal for original work](../python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../python/paper/badges/native-platforms.svg)](../python/release/platforms/matrix.md#exact-slot-sort)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Exact Slot Sort took **59.58 ms**. The fastest method tested was counting sort with the known key bound at **8.12 ms**. [Tested implementation](../python/benchmarks/public-workloads/pbbs/src/JavaPorts.java) · [NIST counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) · [Measured times](../python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Exact-Slot-Sort.pdf)
 
 ## Overview and API
@@ -24,6 +33,67 @@ long[] keys = {-1L, 8L, 0L, 8L};
 String route = ExactSlotSort.sort(keys);
 if (!java.util.Arrays.equals(keys, new long[] {0, 8, 8, -1L})) throw new AssertionError();
 ```
+
+### Install from GitHub
+
+For an experiment on **JDK 17+**, Maven or Gradle can fetch this single dependency-free Java class at a fixed Git commit during a consumer build. This is a research port. The two configurations below use the public repository directly. The coordinates in the Gradle example are local to its GitHub resolver.
+
+<details><summary>Maven · paste under <code>build/plugins</code> in your application's pom.xml</summary>
+
+~~~xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId><artifactId>maven-antrun-plugin</artifactId><version>3.2.0</version>
+  <executions><execution><id>fetch-exact-slot-sort</id><phase>generate-sources</phase><goals><goal>run</goal></goals>
+    <configuration><target>
+      <mkdir dir="${project.build.directory}/generated-sources/github/exact-slot-sort"/>
+      <get src="https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/exact-slot-sort/java/ExactSlotSort.java" dest="${project.build.directory}/generated-sources/github/exact-slot-sort/ExactSlotSort.java" skipexisting="true"/>
+      <checksum file="${project.build.directory}/generated-sources/github/exact-slot-sort/ExactSlotSort.java" algorithm="SHA-256" property="ExactSlotSort.digest"/>
+      <fail message="Unexpected ExactSlotSort source">
+        <condition><not><equals arg1="${ExactSlotSort.digest}" arg2="2f33b6d757af971255c798b6c892adfa1583ddfab03e5e96952b6eb0cfb55942"/></not></condition>
+      </fail>
+    </target></configuration>
+  </execution></executions>
+</plugin>
+<plugin>
+  <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.6.1</version>
+  <executions><execution><id>compile-exact-slot-sort</id><phase>generate-sources</phase><goals><goal>add-source</goal></goals>
+    <configuration><sources><source>${project.build.directory}/generated-sources/github/exact-slot-sort</source></sources></configuration>
+  </execution></executions>
+</plugin>
+~~~
+
+Run `mvn compile`. The build verifies the source file's SHA-256 before compiling it alongside your application.
+
+</details>
+
+<details><summary>Gradle · paste into build.gradle (Groovy) in a project with the Java plugin</summary>
+
+~~~groovy
+def githubSource = configurations.create("sourceForExactSlotSort") { transitive = false }
+repositories {
+    ivy {
+        url = uri("https://raw.githubusercontent.com/xdlbx/algorithms")
+        patternLayout { artifact("[revision]/sorting/exact-slot-sort/java/[artifact].[ext]") }
+        metadataSources { artifact() }
+        content { includeModule("github.xdlbx.algorithms", "ExactSlotSort") }
+    }
+}
+dependencies {
+    add(githubSource.name, "github.xdlbx.algorithms:ExactSlotSort:7d0fbc028d0c8607f3c45bdff8980532f45ac1fb@java")
+}
+def fetchExactSlotSort = tasks.register("fetchExactSlotSort", Copy) {
+    from(githubSource)
+    into(layout.buildDirectory.dir("generated/sources/github/exact-slot-sort"))
+    rename { "ExactSlotSort.java" }
+}
+sourceSets.main.java.srcDir(fetchExactSlotSort)
+~~~
+
+Run `gradle compileJava`. Gradle resolves the pinned Java source as a dependency and adds it to the main source set.
+
+</details>
+
+The import and API in the source example above are the same in both builds. [Pinned Java source](https://raw.githubusercontent.com/xdlbx/algorithms/7d0fbc028d0c8607f3c45bdff8980532f45ac1fb/sorting/exact-slot-sort/java/ExactSlotSort.java)
 
 ## Local package usage
 
@@ -63,7 +133,7 @@ java -cp "$classes" research.algorithms.sorting.ExactSlotSort
 
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.137x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+This implementation is available from this repository for source use and local packaging. Across 2 PBBS comparisons, the best median fastest-control/candidate time ratio was 0.137x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Benchmarks
 

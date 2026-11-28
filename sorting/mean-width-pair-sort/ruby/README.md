@@ -1,5 +1,14 @@
 # Mean-Width Pair Sort in Ruby
 
+[![CC0 1.0 Universal for original work](../../exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../exact-slot-sort/python/paper/badges/native-platforms.svg)](../../exact-slot-sort/python/release/platforms/matrix.md#mean-width-pair-sort)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only. This implementation was slower on the public benchmark.** For one million uniform CMU PBBS integer keys on an Apple M1 Pro, Mean-Width Pair Sort took **116.28 ms**. The fastest method tested was Ruby Array#sort! at **110.71 ms**. The compiled binding took 118.19 ms on the same input. [Tested implementation](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/ruby_port.rb) · [Ruby Array#sort!](https://docs.ruby-lang.org/en/master/Array.html#method-i-sort-21) · [Measured times](../../exact-slot-sort/python/benchmarks/public-workloads/pbbs/results/candidate-summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Mean-Width-Pair-Sort.pdf)
 
 ## Overview and API
@@ -17,6 +26,23 @@ require 'mean_width_pair_sort'
 keys = [(1 << 64) - 1, 8, 0, 8]
 route = MeanWidthPairSort.sort!(keys)
 raise unless keys == [0, 8, 8, (1 << 64) - 1]
+```
+
+### Install from GitHub
+
+Add this dependency to your application’s `Gemfile`. Bundler selects `mean-width-pair-sort` from the nested gemspecs at the pinned revision.
+
+```ruby
+source "https://rubygems.org"
+gem "mean-width-pair-sort", git: "https://github.com/xdlbx/algorithms.git",
+  ref: "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb", glob: "*/*/ruby/*.gemspec"
+```
+
+Run Bundler and call the gem from your application directory. Commit its `Gemfile.lock` to keep the resolved revision.
+
+```sh
+bundle install
+bundle exec ruby -rmean_width_pair_sort -e 'keys = [7, 1, 7, 0]; MeanWidthPairSort.sort!(keys); raise unless keys == [0, 1, 7, 7]'
 ```
 
 ## Local package usage
@@ -66,7 +92,7 @@ Use the platform's shared-library filename on Linux or Windows.
 
 ## Version and registry
 
-This implementation is available from this repository for source use and local packaging. Its private language release is withheld under the public-workload rule. Across 4 PBBS comparisons including the native wrapper, the best median fastest-control/candidate time ratio was 0.952x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
+This implementation is available from this repository for source use and local packaging. Across 4 PBBS comparisons including the native wrapper, the best median fastest-control/candidate time ratio was 0.952x. The public benchmark missed the 10% saving. [Results and reproduction](../../exact-slot-sort/python/benchmarks/public-workloads/)
 
 ## Optional compiled Mean-Width sort
 

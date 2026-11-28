@@ -87,7 +87,7 @@ def build():
     y=section(c,y,'Verification and interpretation','The Lean reference materializes pairs and orders the exclusions before counting their complement. The proof certifies results. The bounded-word ports have separate tests and operational bounds. Ratios use paired observations. Small measured durations are especially sensitive to timer resolution.')
     text(c,54,y,'Primary sources and research artifacts',11,'Helvetica-Bold');y-=14
     for label,url in SOURCES:source(c,54,y,label,url);y-=13
-    source(c,54,y,'Verified source, full numerical tables and raw trials in the private algorithms repository.',URL)
+    source(c,54,y,'Verified source, full numerical tables and raw trials in the public algorithms repository.',URL)
     assert y>44
     footer(c,TITLE,2)
     y=header(c,'Paired comparison','Changing the counting rule')
@@ -123,6 +123,8 @@ def build():
     footer(c,TITLE,8)
     from release_page import release_pages
     release_pages(c,ALGO)
+    from platform_page import portability_page
+    portability_page(c, ALGO)
     c.save()
 
 if __name__=='__main__':build()

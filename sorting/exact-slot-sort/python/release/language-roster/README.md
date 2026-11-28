@@ -31,12 +31,14 @@ The [top 30 named language categories](top-30-named.csv) also give respondent co
 
 ## Unique respondent coverage
 
-Each row below is a union of past-year language responses. A person who reported three included languages counts once. The primary denominator is the 14,099 people who answered any of the language grid's usage, desired-use or AI-use columns. The past-use field was populated for 13,924 of them. The release row counts respondents who used at least one language with a currently qualified entry. The source row includes implementations retained for research. The generator recomputes both unions from the current eligibility manifests. [Sorting evidence](../../benchmarks/public-workloads/) · [Interval evidence](../../../../../intervals/phase-window-counter/python/benchmarks/release-qualification/) A respondent's language overlap is potential reach. It gives no evidence that the person installed an algorithm, requires unsigned sorting, or achieved a performance improvement.
+Each row below is a union of past-year language responses. A person who reported three included languages counts once. The primary denominator is the 14,099 people who answered any of the language grid's usage, desired-use or AI-use columns. The past-use field was populated for 13,924 of them. The release row counts respondents who used at least one language with a currently qualified entry. The source row includes implementations retained for research. The generator recomputes catalog and Exact Slot Sort coverage from their current eligibility manifests. [Sorting evidence](../../benchmarks/public-workloads/) · [Interval evidence](../../../../../intervals/phase-window-counter/python/benchmarks/release-qualification/) A respondent's language overlap is potential reach. It gives no evidence that the person installed an algorithm, requires unsigned sorting, or achieved a performance improvement.
 
 | Catalog or potential roster | Count with any selected language | Share of 14,099 |
 |---|---:|---:|
 | Released language somewhere in the catalog (2) | 4,925 | 34.932% |
-| Source language somewhere in the catalog (8) | 12,973 | 92.014% |
+| Source language somewhere in the catalog (9) | 13,401 | 95.049% |
+| Released language for Exact Slot Sort (0) | 0 | 0.000% |
+| Source language for Exact Slot Sort (7) | 12,234 | 86.772% |
 | Published top 20 named categories | 13,812 | 97.964% |
 | Published top 25 named categories | 13,836 | 98.135% |
 | Published top 30 named categories | 13,841 | 98.170% |
@@ -47,6 +49,17 @@ Each row below is a union of past-year language responses. A person who reported
 Moving from the top 20 to 25 adds 24 respondent records. Moving from 25 to 30 adds another five. After dropping SQL and HTML/CSS, restricting the fixed top 20 again to exclude Bash/Shell, PowerShell and Assembly yields 13,661 people (96.893%). For 25 and 30 we also exclude Nix, yielding 13,717 (97.291%) and 13,729 (97.376%). These are explicit choices about native general-purpose libraries. Shell tools, a web frontend or a database extension would have different interfaces and controls. The [full aggregate table](coverage.csv) also includes refilled lists (for example the first 20 choices after excluding SQL and HTML/CSS) and shares among the 13,924 with past-use responses and all 30,903 valid respondents. The latter treats nonresponse as unknown and counts only people with observed matches in the numerator.
 
 The [archived public responses](https://github.com/StackExchange/Survey/tree/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2026) and the published dashboard have small differences in their per-language counts, including 8,182 versus 8,184 for Python. We use the dashboard to rank the languages and the archived response field to compute unions. The [marginal check](marginal-check.csv) lists the differences. The export labels write-ins as “Other, please specify”; the dashboard relabels the displayed category “Other.” The released aggregate counts cannot reconstruct respondent-level overlap on their own.
+
+## How many additional respondents does C# reach?
+
+C# ranked eighth on the published dashboard, with 3,826 respondents. The pinned row-level export contains 3,818 C# respondents. To estimate the additional language overlap from adding the C# research source, we count a respondent only if they selected C# and none of the earlier source languages. Each row compares the same survey population and holds the other languages fixed. [Published C# count](https://survey.stackoverflow.co/2026/technology/data/languages) · [Survey export and dashboard count check](marginal-check.csv)
+
+| Source scope | Language count | Before C# | With C# | Added respondents | C# users already covered |
+|---|---:|---:|---:|---:|---:|
+| Entire catalog | 8 → 9 | 12,973 | 13,401 | 428 | 3,390 |
+| Exact Slot Sort | 6 → 7 | 11,054 | 12,234 | 1,180 | 2,638 |
+
+Exact Slot Sort previously had C++, Go, Java, Python, Ruby and Rust sources. The wider catalog also had JavaScript and Swift. The 428 people newly covered across the catalog are included among the 1,180 newly covered for Exact Slot Sort. These figures describe potential source users in the survey. The release rows above count only languages with a qualified catalog entry. [Full aggregate results](coverage.csv)
 
 ## What a port means
 

@@ -1,0 +1,22 @@
+{
+  "primary": ".NET 10 JIT, PBBS randomSeq scaled and held-out window, two fresh workers",
+  "artifact_validation": "published binary identities",
+  "primary_pass": false,
+  "eligible_arms": 0,
+  "required_arms": 4,
+  "timing_batches": 4896,
+  "timing_calls": 5419,
+  "correctness_10m_calls": 90,
+  "verified_valsort_outputs": 24,
+  "modes": [
+    "jit10",
+    "jit11",
+    "aot10"
+  ],
+  "timing_fixtures": 20,
+  "worker_fixture_cells": 120,
+  "all_resolved_cells": 120,
+  "build_receipt_sha256": "3daf9651bd7303afaf71b7f22eb7ba0d03ab8f500eda50b9997870760e1a9d5d",
+  "rule": "Median candidate/control time at most 9/10; strictly faster than every independent control in each paired round; every timed batch in the cell resolved.",
+  "ratio_definition": "Candidate median of three per-call batch means divided by the minimum independent-control median. Round ratios use each round's minimum independent control."
+}

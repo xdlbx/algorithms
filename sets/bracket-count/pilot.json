@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "algorithm": "bracket-count",
+  "stage": "discovery",
+  "qualified": [],
+  "evidence": "python/benchmarks/discovery/results/summary.csv"
+}

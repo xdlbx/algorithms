@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="20" viewBox="0 0 139 20" role="img" aria-labelledby="title desc">
+  <title id="title">speed: scoped release</title>
+  <desc id="desc">A release is available for the language and workload scope documented on the linked page.</desc>
+  <defs><clipPath id="ends"><rect width="139" height="20" rx="3"/></clipPath></defs>
+  <g clip-path="url(#ends)">
+    <rect width="45" height="20" fill="#3e494f"/>
+    <rect x="45" width="94" height="20" fill="#246480"/>
+  </g>
+  <g text-anchor="middle" fill="#fff" font-family="Verdana,DejaVu Sans,Arial,sans-serif" font-size="11">
+    <text x="22.5" y="14">speed</text>
+    <text x="92" y="14">scoped release</text>
+  </g>
+</svg>

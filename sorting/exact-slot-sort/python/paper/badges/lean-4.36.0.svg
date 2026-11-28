@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="143" height="20" viewBox="0 0 143 20" role="img" aria-labelledby="title desc">
+  <title id="title">Lean 4.36.0: checked</title>
+  <desc id="desc">The mathematical Lean files listed in the receipt passed Lean with warnings treated as errors.</desc>
+  <defs><clipPath id="ends"><rect width="143" height="20" rx="3"/></clipPath></defs>
+  <g clip-path="url(#ends)">
+    <rect width="82" height="20" fill="#3e494f"/>
+    <rect x="82" width="61" height="20" fill="#28714e"/>
+  </g>
+  <g text-anchor="middle" fill="#fff" font-family="Verdana,DejaVu Sans,Arial,sans-serif" font-size="11">
+    <text x="41" y="14">Lean 4.36.0</text>
+    <text x="112.5" y="14">checked</text>
+  </g>
+</svg>

@@ -2,9 +2,11 @@
 import argparse
 import csv
 import json
-from math import isfinite
+from math import isclose, isfinite
+from fractions import Fraction
 from pathlib import Path
 from statistics import median
+from xml.dom import minidom
 
 from reportlab.graphics import renderPDF, renderSVG
 from reportlab.graphics.shapes import Drawing, Line, Rect, String
@@ -55,6 +57,10 @@ def read_study(study):
             row[field] = float(row[field])
             if row["resolved"] and (not isfinite(row[field]) or row[field] <= 0):
                 raise ValueError(f"invalid {field} in {key}")
+        exact = Fraction(row["ratio_exact"])
+        if not isclose(row["ratio"], float(exact), rel_tol=1e-10):
+            raise ValueError(f"displayed and exact ratios differ in {key}")
+        row["faster"] = exact < 1
         row["round_wins"] = int(row["round_wins"])
         row["margin_pass"] = int(row["margin_pass"])
         records[key] = row
@@ -83,7 +89,7 @@ def grouped(records, mode, ids):
 
 def section_outcomes(records, families):
     values = [r for _, _, ids in families for mode, _ in MODES for r in grouped(records, mode, ids) if r["resolved"]]
-    return sum(r["ratio"] < 1 for r in values), len(values)
+    return sum(r["faster"] for r in values), len(values)
 
 
 def ratio_label(x):
@@ -115,7 +121,7 @@ def chart(records):
             for j, (mode, _) in enumerate(MODES):
                 measurements = grouped(records, mode, ids)
                 valid = [r["ratio"] for r in measurements if r["resolved"]]
-                wins = sum(v < 1 for v in valid)
+                wins = sum(r["faster"] for r in measurements if r["resolved"])
                 if not valid:
                     tone, value = "#e6eded", ("Timer limit" if measurements else "Unmeasured")
                 else:
@@ -138,6 +144,24 @@ def chart(records):
     label(10, 27, "Equal time is 1.00×. A ratio of 0.90 equals 10% less time. The primary test also requires every paired round to win.", 9.3, color=MUTED)
     label(10, 11, "Record controls return all 100 bytes per record. The full 10M PBBS inputs were checked outside the timers.", 9.0, color=MUTED)
     return d
+
+
+def save_svg(records, path):
+    svg = minidom.parseString(renderSVG.drawToString(chart(records)))
+    root = svg.documentElement
+    root.setAttribute("width", str(W * 2))
+    root.setAttribute("height", str(H * 2))
+    root.setAttribute("role", "img")
+    root.setAttribute("aria-labelledby", "comparison-title comparison-description")
+    for tag, ident, content in (
+        ("title", "comparison-title", "C# Exact Slot Sort compared with the fastest independent sort"),
+        ("desc", "comparison-description", "Ten workload rows and three .NET compilation modes. Each cell gives the range of four candidate-to-control time ratios and how often the candidate was faster. Ratios below one favor Exact Slot Sort.")
+    ):
+        element = svg.createElementNS(root.namespaceURI, tag)
+        element.setAttribute("id", ident)
+        element.appendChild(svg.createTextNode(content))
+        root.insertBefore(element, root.firstChild)
+    path.write_bytes(svg.toxml(encoding="utf-8"))
 
 
 def names(method):
@@ -177,7 +201,7 @@ def paper_page(c, algo):
     passed = sum(r["margin_pass"] for _, _, r in primary)
     result = "met" if decision["primary_pass"] else "missed"
     y = section(c, y, "PBBS uniform keys under the .NET 10 JIT",
-                f"The package {result} the prespecified performance rule. {passed} of four fixture/process comparisons met both requirements of at least 10% lower median time and a strict win in each of three resolved rounds. Both inputs contain one million keys. The second is a disjoint window at positions 8,000,000 through 8,999,999 of the official ten-million-key generator stream.", 504)
+                f"The package {result} the prespecified performance rule. {passed} of 4 fixture/process comparisons met both requirements of at least 10% lower median time and a strict win in each of three resolved rounds. Both inputs contain one million keys. The second is a disjoint window at positions 8,000,000 through 8,999,999 of the official ten-million-key generator stream.", 504)
     text(c,54,y,"Input / worker",8.5,"Helvetica-Bold")
     for x,title in ((215,"Candidate (ms)"),(279,"Best (ms)"),(330,"Ratio"),(389,"Rounds won")):
         right(c,x,y,title,8.5,"Helvetica-Bold")
@@ -192,6 +216,15 @@ def paper_page(c, algo):
         right(c,389,y,f"{r['round_wins']}/3",9.6)
         text(c,403,y,names(r["fastest"]),8.8)
     y -= 28
+    public_ids = {i for _, _, ids in GROUPS[0][1] for i in ids}
+    fallback = {i for i in public_ids if all(r["route"].endswith("Fallback")
+                for (m, fid, w), r in records.items() if fid == i)}
+    jitter = next(f for f in GROUPS[1][1] if f[0] == "Aligned slot jitter")
+    progression = next(f for f in GROUPS[1][1] if f[0] == "Shuffled progression")
+    jw, jt = section_outcomes(records, [jitter])
+    pw, pt = section_outcomes(records, [progression])
+    y = section(c, y, "When placement helped",
+                f"The candidate took its sorting fallback on {len(fallback)} of the {len(public_ids)} distinct public fixtures. It beat its fastest competitor in {jw} of {jt} comparisons on aligned slot jitter, where its rivals were ordinary or GCD-compressed bitmaps. Shuffled progressions also filled every predicted slot, yet the candidate won {pw} of {pt} comparisons. Successful placement alone did not predict a faster sort.", 504)
     y = section(c, y, "What transfers between workloads",
                 "PBBS supplies uniform and exponential key distributions. NASA IS supplies class S and W keys from iterations 1 and 10, which share most records. The timed operation here sorts every key. For Sort Benchmark the surrogate-key adapter resolves ties on all ten key bytes and copies back every 100-byte record. Direct record comparison and indexed byte radix also compete. These are in-memory runs on a single machine.", 504)
     y = section(c, y, "Verified algorithm and tested implementation",
@@ -212,4 +245,4 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=HERE/"comparison.svg")
     args = parser.parse_args()
     data, _ = read_study(args.study)
-    renderSVG.drawToFile(chart(data), str(args.output))
+    save_svg(data, args.output)

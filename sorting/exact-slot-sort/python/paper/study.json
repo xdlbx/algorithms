@@ -1,7 +1,7 @@
 {
   "slug": "dyadic-strict",
   "title": "Exact Slot Sort",
-  "subtitle": "A five-language replication of a checked rank prediction",
+  "subtitle": "A checked rank prediction across seven languages",
   "problem": "Can an integer array be sorted in one scatter when its high bits already identify rank? This study tests a sufficient certificate and measures the price of guessing wrong. It extends the original C++ experiment to four additional language ecosystems.",
   "algorithm": "For n >= 2 compute R = max - min and s = bit_length(R // n). Define q(x) = (x >> s) - (min >> s). Require q(max) = n - 1. Keep one slot per predicted rank. Any repeated rank rejects the attempt and the original array is sorted with the language fallback.",
   "theorem": "Successful placement is equivalent to the predicted ranks forming a permutation of 0 through n - 1. A monotone predictor then yields the keys in strictly increasing order. For n >= 4, one key anywhere in each consecutive binary-aligned cell of width 2^s is sufficient to recover s from the extrema. All input permutations qualify.",

@@ -10,19 +10,35 @@ REV="9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7"
 URL=f"https://media.githubusercontent.com/media/StackExchange/Survey/{REV}/packages/archive/2026/survey_results_public.csv"
 SHA="ad520b4d5d71f240141e63f0d6f81a3b1898cbdc69efe9ea985496533b15fc2c"
 FIELDS=["LanguagesHaveWorkedWith","LanguagesWantToWorkWith","LanguagesUsedAI"]
-def present(x): return x not in ("","NA")
-def analyze(path):
+# Keep the two historical source rosters fixed as the catalog gains later ports.
+EXACT_BEFORE_CSHARP = {"C++", "Go", "Java", "Python", "Ruby", "Rust"}
+CATALOG_BEFORE_CSHARP = EXACT_BEFORE_CSHARP | {"JavaScript", "Swift"}
+
+
+def present(x):
+    return x not in ("", "NA")
+
+
+def analyze(path, catalog_root):
     if hashlib.sha256(path.read_bytes()).hexdigest()!=SHA: raise ValueError("wrong public archive version")
     data=json.loads((ROOT/'stack-overflow-2026-usage.json').read_text())
     ranked=[r['response'] for r in data['data'] if r['response']!='Other']
     markup_query={'SQL','HTML/CSS'}
-    labels = {'cpp':'C++','java':'Java','rust':'Rust','go':'Go','python':'Python','ruby':'Ruby','javascript':'JavaScript','swift':'Swift'}
-    manifests = [json.loads(p.read_text()) for p in ROOT.parents[4].glob('*/*/python/paper/eligibility.json')]
+    labels = {'cpp':'C++','java':'Java','rust':'Rust','go':'Go','python':'Python','ruby':'Ruby','javascript':'JavaScript','swift':'Swift','csharp':'C#'}
+    manifests = [json.loads(p.read_text()) for p in catalog_root.glob('*/*/python/paper/eligibility.json')]
     if not manifests:
         raise ValueError("missing catalog eligibility manifests")
     released = {labels[l] for m in manifests for l in m['qualified']}
     source = {labels[l] for m in manifests for l in m['entries']}
     groups={'catalog_released_languages':released,'catalog_source_languages':source}
+    exact = next(m for m in manifests if m["algorithm"] == "exact-slot-sort")
+    groups["exact_slot_sort_released_languages"] = {labels[l] for l in exact["qualified"]}
+    groups["exact_slot_sort_source_languages"] = {labels[l] for l in exact["entries"]}
+    historical = {"catalog": CATALOG_BEFORE_CSHARP, "exact_slot_sort": EXACT_BEFORE_CSHARP}
+    new_csharp_users = Counter()
+    for scope, earlier in historical.items():
+        groups[f"{scope}_before_csharp"] = earlier
+        groups[f"{scope}_with_csharp"] = earlier | {"C#"}
     for n in (20,25,30):
         ranked_n=ranked[:n]
         groups[f'top_{n}_named']=set(ranked_n)
@@ -40,21 +56,40 @@ def analyze(path):
             used_rows+=1
             used={l.strip() for l in r[FIELDS[0]].split(';')}
             separate_counts.update(used)
+            if "C#" in used:
+                new_csharp_users.update(scope for scope, earlier in historical.items() if earlier.isdisjoint(used))
             counts.update(name for name,choices in groups.items() if used & choices)
     assert (all_rows,any_grid,used_rows)==(30903,14099,13924)
     with (ROOT/'coverage.csv').open('w',newline='') as file:
-        out=csv.writer(file);out.writerow(['scope','named_choices','unique_users','any_language_grid_response','share_grid_percent','any_past_use_response','share_past_use_percent','all_valid_responses','share_all_valid_percent','languages'])
+        out=csv.writer(file, lineterminator='\n');out.writerow(['scope','named_choices','unique_users','any_language_grid_response','share_grid_percent','any_past_use_response','share_past_use_percent','all_valid_responses','share_all_valid_percent','languages'])
         for name,choices in groups.items():
             k=counts[name]
             out.writerow([name,len(choices),k,any_grid,f'{100*k/any_grid:.3f}',used_rows,f'{100*k/used_rows:.3f}',all_rows,f'{100*k/all_rows:.3f}','|'.join(x for x in ranked if x in choices)])
     guide = ROOT / "README.md"
     body = guide.read_text()
-    for group_name, label in [("catalog_released_languages", "Released"), ("catalog_source_languages", "Source")]:
-        k = counts[group_name]
-        line = f"| {label} language somewhere in the catalog ({len(groups[group_name])}) | {k:,} | {100*k/any_grid:.3f}% |"
-        body, replacements = re.subn(rf"^\| {label} language somewhere in the catalog .*$", line, body, flags=re.M)
+    current_rows = {
+        "catalog_released_languages": "Released language somewhere in the catalog",
+        "catalog_source_languages": "Source language somewhere in the catalog",
+        "exact_slot_sort_released_languages": "Released language for Exact Slot Sort",
+        "exact_slot_sort_source_languages": "Source language for Exact Slot Sort",
+    }
+    for group, label in current_rows.items():
+        k = counts[group]
+        line = f"| {label} ({len(groups[group])}) | {k:,} | {100*k/any_grid:.3f}% |"
+        body, replacements = re.subn(rf"^\| {label} .*$", line, body, flags=re.M)
         if replacements != 1:
-            raise ValueError(f"missing coverage table row for {label}")
+            raise ValueError(f"missing coverage row for {group}")
+    for scope, label in [("catalog", "Entire catalog"), ("exact_slot_sort", "Exact Slot Sort")]:
+        before = counts[f"{scope}_before_csharp"]
+        after = counts[f"{scope}_with_csharp"]
+        extra = new_csharp_users[scope]
+        if before + extra != after:
+            raise ValueError("C# marginal count disagrees with the two respondent unions")
+        line = (f"| {label} | {len(historical[scope])} → {len(historical[scope])+1} | {before:,} | "
+                f"{after:,} | {extra:,} | {separate_counts['C#'] - extra:,} |")
+        body, replacements = re.subn(rf"^\| {label} \|.*$", line, body, flags=re.M)
+        if replacements != 1:
+            raise ValueError(f"missing historical coverage row for {scope}")
     guide.write_text(body)
     with (ROOT/'marginal-check.csv').open('w',newline='') as file:
         out=csv.writer(file);out.writerow(['published_label','site_count','export_raw_count','difference_export_minus_site'])
@@ -63,12 +98,14 @@ def analyze(path):
             out.writerow([label,row['count'],k,k-row['count']])
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('public_csv',nargs='?',type=Path)
+    ap.add_argument('--catalog-root', type=Path, default=ROOT.parents[4],
+                    help='checkout containing the catalog eligibility manifests')
     opts=ap.parse_args()
-    if opts.public_csv: analyze(opts.public_csv)
+    if opts.public_csv: analyze(opts.public_csv, opts.catalog_root)
     else:
         with TemporaryDirectory() as tmp:
             path=Path(tmp)/'survey.csv'
             with urlopen(URL,timeout=180) as src,path.open('wb') as dest:
                 while block:=src.read(1024*1024):dest.write(block)
-            analyze(path)
+            analyze(path, opts.catalog_root)
 if __name__=='__main__':main()

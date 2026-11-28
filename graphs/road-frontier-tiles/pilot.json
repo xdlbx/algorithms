@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "algorithm": "road-frontier-tiles",
+  "stage": "discovery",
+  "qualified": [],
+  "evidence": "cpp/discovery/results/summary.csv"
+}

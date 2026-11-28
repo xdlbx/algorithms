@@ -1,5 +1,16 @@
 # Cadence Fold Counter in Ruby
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../../sorting/exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#cadence-fold-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only.** On eight held-out PhysioNet ECG records (2,048 beat timestamps each, width 640 ticks, capacity six), CRuby Cadence Fold took 7.41× the fastest alternative’s time at the paired median in worker A. The span check was fastest on seven of the eight records.
+>
+> [Span-check code](benchmarks/recorded-holdout/cadence_controls.rb#L108) · [Timings](../python/benchmarks/recorded-holdout/summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Cadence-Fold-Counter.pdf)
 
 ## Overview and API
@@ -17,6 +28,23 @@ require 'cadence_fold_counter'
 
 raise unless CadenceFoldCounter.count([5, 9], 7, 1) == 4
 raise unless CadenceFoldCounter.count([2**64 - 1] * 2, 7, 1).zero?
+```
+
+### Install from GitHub
+
+Add this dependency to your application’s `Gemfile`. Bundler selects `cadence-fold-counter` from the nested gemspecs at the pinned revision.
+
+```ruby
+source "https://rubygems.org"
+gem "cadence-fold-counter", git: "https://github.com/xdlbx/algorithms.git",
+  ref: "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb", glob: "*/*/ruby/*.gemspec"
+```
+
+Run Bundler and call the gem from your application directory. Commit its `Gemfile.lock` to keep the resolved revision.
+
+```sh
+bundle install
+bundle exec ruby -rcadence_fold_counter -e 'raise unless CadenceFoldCounter.count([0, 1], 3, 1) == 1'
 ```
 
 ## Local package usage

@@ -1,0 +1,432 @@
+{
+  "bundler": "4.0.16",
+  "commit": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+  "go": "go version go1.27.4 darwin/arm64",
+  "go_ports": {
+    "anchor-mask-counter": {
+      "go_mod_sum": "h1:jn7n9FzO7oG+S90NmxToO/pNAJ1vw+1xBwzfrzjJMsc=",
+      "guide_blocks_sha256": "f7e8b77a397e56a49649c5394128122d1f415a8b0bdbc3bb50d39ca0a3b65fd8",
+      "mod_sum": "h1:9j/q1i01RBTorbilbfHGRdvbIPEkliSBLQHETjpe+SA=",
+      "module": "github.com/xdlbx/algorithms/intervals/anchor-mask-counter/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "intervals/anchor-mask-counter/go",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "counter.go": "9534b5e10b73bb08f0f036d4a4c05f914c894ae16ed37bfa0b732dcf8cff7a83"
+      }
+    },
+    "any-spacing-pair-sort": {
+      "go_mod_sum": "h1:hfw1NFBd/p7oU/9TGBkVPaFS90OXWXKoDR5W0lePW54=",
+      "guide_blocks_sha256": "6d79741b1cb045cfab020f241b689e4ede0b88473652620548a2a48bb05f2177",
+      "mod_sum": "h1:rrM/ynrLLxn3P9HY2jhgzLCelxXKGx5l8ffm0WXWhxM=",
+      "module": "github.com/xdlbx/algorithms/sorting/any-spacing-pair-sort/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "sorting/any-spacing-pair-sort/go",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "sort.go": "82127ac6302c11c7aa6a721df38d9ceac2a27a2d4343008c7b7a25286c312ceb"
+      }
+    },
+    "cadence-fold-counter": {
+      "go_mod_sum": "h1:YOKH7joQZH+ZVzVIyT4rOh62iyWo0tzI79rT/OwlbcQ=",
+      "guide_blocks_sha256": "61b40fb5ec6c0eb7182cb1482e55234e8cab9c2b0bc89bebe7c44e4511409807",
+      "mod_sum": "h1:LANtPKchbfZDnmbIWceKK4qyH6ZDpO0zwY4QW/cW3uQ=",
+      "module": "github.com/xdlbx/algorithms/intervals/cadence-fold-counter/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "intervals/cadence-fold-counter/go",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "counter.go": "a5a2c5743c3782c1b9d4fd0774d057780acb86e3a9000b0a279c025372c7df18"
+      }
+    },
+    "exact-slot-sort": {
+      "go_mod_sum": "h1:fIwTufDj9OFEuNdCs+DQnjlJ7MipRSTkPaM4qWUXTJ4=",
+      "guide_blocks_sha256": "1626eaf18546963fffd336a34572cb83a022992881370642a0e352d50d45bd74",
+      "mod_sum": "h1:UbbQKOnJJjR4tOUp1IEaj0bqU/K99HGW99t1BkYCrcA=",
+      "module": "github.com/xdlbx/algorithms/sorting/exact-slot-sort/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "sorting/exact-slot-sort/go",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "sort.go": "4c58cb82419ceeaec4551cab5a6c8ce024c2ea395e1a9848a4022f7d70d013e6"
+      }
+    },
+    "mean-width-pair-sort": {
+      "go_mod_sum": "h1:fvKNen8zlrH5CuFOBY3lGr06MoojrSDQHpU3dBEipSM=",
+      "guide_blocks_sha256": "2b678c98c8dcad79cbb60367b8829f158ea709ac4bb912567b938d922257466e",
+      "mod_sum": "h1:LCoEEgbIp12dNeXDykj53Zqmf/hp9jCvlgVonIyksbU=",
+      "module": "github.com/xdlbx/algorithms/sorting/mean-width-pair-sort/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "sorting/mean-width-pair-sort/go",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "sort.go": "d2c0856ad45a02422c09e39e4b6ec27ea6eb28a519c9b957102014d7bcf03aa9"
+      }
+    },
+    "one-spill-sort": {
+      "go_mod_sum": "h1:anNvtPwkTJ4agJQOnMtEovBNj1easf05VoyqNj3R7GY=",
+      "guide_blocks_sha256": "37012e855497aa220eb68b9a8534db388c5f90c997db44dfc7b69ff82f235696",
+      "mod_sum": "h1:7IgkNKuLIULo6zkMqGXcCDM9RZhSxysLtzzw4PcVIdk=",
+      "module": "github.com/xdlbx/algorithms/sorting/one-spill-sort/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "sorting/one-spill-sort/go",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "sort.go": "0c049d388570e0a30124d5163538fd8a1a6d167743063030463068c2d8239725"
+      }
+    },
+    "peak-pair-profile": {
+      "go_mod_sum": "h1:WfAENj+hB3dAQnawQ99wRbsnlzOBS7G5IrXD8cTOGKk=",
+      "guide_blocks_sha256": "5e77b0b44de058ad9373f83c2d1952b0fcfd30cec5369dd3a346e6ad21c3b77a",
+      "mod_sum": "h1:DgGCSObz+ATwQjz7tF0Pt7tSRLJoZORDJ6efzDFntHE=",
+      "module": "github.com/xdlbx/algorithms/intervals/peak-pair-profile/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "intervals/peak-pair-profile/go",
+        "TagPrefix": "intervals/peak-pair-profile/go/",
+        "TagSum": "t1:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "profile.go": "7d831cb63514d728b53e36883ca16b783cd6c781d376f32ce25f5891549cf962"
+      }
+    },
+    "phase-window-counter": {
+      "go_mod_sum": "h1:C3MEuCfmcy3x6gAIc02TYUPIT/pKTFCRRSOmNrvTABs=",
+      "guide_blocks_sha256": "e3b1239138f998a83a2a1f4ab7febccca84b4891e03290375fdcaaa0d1d5f724",
+      "mod_sum": "h1:nfmIfvWDwN1OQQ4ey9+7eP2yfbEV0MpmUGipz6lxlLM=",
+      "module": "github.com/xdlbx/algorithms/intervals/phase-window-counter/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "intervals/phase-window-counter/go",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "counter.go": "8d2ac89ca840e341ecca99f18fdb64ec93a35055ae73d74326e721dab4595d1c"
+      }
+    },
+    "twin-bucket-sort": {
+      "go_mod_sum": "h1:u/cSrvYdUJXSwW1tHtHl/EoY9KeEKAK4+sHNqNugyG4=",
+      "guide_blocks_sha256": "0756a2b6bd4591d64e7089e2e89a4a0e1aeb1ad28abd1ba995b85f9bf30f83e5",
+      "mod_sum": "h1:yRyMUo6E5SFItgEYXTpf7ppgHFvqukkKhnCoJpyo0yU=",
+      "module": "github.com/xdlbx/algorithms/sorting/twin-bucket-sort/go",
+      "origin": {
+        "Hash": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+        "Subdir": "sorting/twin-bucket-sort/go",
+        "URL": "https://github.com/xdlbx/algorithms",
+        "VCS": "git"
+      },
+      "pseudo_version": "v0.0.0-20261128182027-7d0fbc028d0c",
+      "source_sha256": {
+        "sort.go": "067e34e83cf9002236bfc0c8b3eeaa8e2d490c86525eb7bb24417504f782d3de"
+      }
+    }
+  },
+  "host": "Darwin 24.6.0 arm64",
+  "method": [
+    "Fetched the public repository over HTTPS into an empty bare clone with credential helpers and system/global Git config disabled; verified the full commit object and its tree.",
+    "Each pip consumer had a fresh virtual environment, installed a PEP 508 requirements.txt and checked its distribution direct_url.json, installed import path and complete output of the demonstrated operation. Package-source Git fetches reused the anonymous bare mirror. Build isolation remained on.",
+    "Each Bundler application had a fresh Gemfile and install directory, and verified the full lockfile revision, nested gemspec identity and actual loaded implementation. A separate application pinned all ten gems together. Git fetched from the same anonymous mirror.",
+    "Each Go application initialized a new module, used GOPROXY=direct for go get at the full commit, left sum.golang.org verification enabled, and ran its example. A combined consumer imported and executed all nine packages. Go reused an initially empty module/build cache during the panel. Each downloaded Go source file was compared to the public Git blob at the full commit.",
+    "A default Go-proxy full-hash lookup initially failed for Peak Pair Profile while its canonical pseudo-version and public checksum lookup worked. The documented direct GitHub fetch succeeded with checksum verification enabled.",
+    "Guide digests cover ordered [fence language, literal code] pairs from the Install from GitHub section serialized as compact UTF-8 JSON. The 29 exact consumer-side examples were executed outside the repository."
+  ],
+  "pip": "pip 26.1.2",
+  "public_ref_at_verification": "refs/heads/research/catalog-portability",
+  "python": "Python 3.12.13",
+  "python_ports": {
+    "anchor-mask-counter": {
+      "direct_url": {
+        "subdirectory": "intervals/anchor-mask-counter/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "5fb3e5bf46ae89f7ea4361f7347520e2eaf8b735f82d77f3ef7e68db20cb9396",
+      "module": "anchor_mask_counter",
+      "module_sha256": "ef38ab99f1375ca65da6365d27c33af9c6f00f779825694654edf291a183c420",
+      "name": "anchor-mask-counter",
+      "version": "0.1.0"
+    },
+    "any-spacing-pair-sort": {
+      "direct_url": {
+        "subdirectory": "sorting/any-spacing-pair-sort/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "819efd8d0a57fbbdb5c1c5b08551c68c896e819ce3fa7c63f745fb1ffaff5421",
+      "module": "any_spacing_pair_sort",
+      "module_sha256": "387c12513959452a3cbabe0a4fa4d89a8a4f59c8c4e3b3cc77c0e80f7afca06d",
+      "name": "any-spacing-pair-sort",
+      "version": "0.1.0"
+    },
+    "cadence-fold-counter": {
+      "direct_url": {
+        "subdirectory": "intervals/cadence-fold-counter/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "e0b1c39c767d6f37093abd12c4fd61f051bd3dc32ee481d2b5fae8986fc21f0c",
+      "module": "cadence_fold_counter",
+      "module_sha256": "dad03467f030ec4ebcb0369e7e8378cfaf490fb7726db864fe27ed2a382418f6",
+      "name": "cadence-fold-counter",
+      "version": "0.1.0"
+    },
+    "exact-slot-sort": {
+      "direct_url": {
+        "subdirectory": "sorting/exact-slot-sort/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "5e2f6951ae713bf4251a836c0644cf7a058f47825b7363d1fccffc37768fcfe4",
+      "module": "exact_slot_sort",
+      "module_sha256": "46aded17132fac0beb2b13d1b6610f17f4add232da39101f60a034996da6091c",
+      "name": "exact-slot-sort",
+      "version": "0.1.0"
+    },
+    "mean-width-pair-sort": {
+      "direct_url": {
+        "subdirectory": "sorting/mean-width-pair-sort/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "590cac8e6d19df6a50eee7d7da00cf288ab44cca5e87b5e88ed9e303224190b7",
+      "module": "mean_width_pair_sort",
+      "module_sha256": "49a7ccc4f964abc5aef37e3527e91e4c9a9ad916acad736c4fdeb1a105c30b37",
+      "name": "mean-width-pair-sort",
+      "version": "0.1.1"
+    },
+    "one-spill-sort": {
+      "direct_url": {
+        "subdirectory": "sorting/one-spill-sort/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "696fba83140dbc85d3c52f5a95458c14bb9d344383bfe07ca475cff0641d53eb",
+      "module": "one_spill_sort",
+      "module_sha256": "258669376a6b0125456b5b0188f73109b7de98bcc116cebfacbf16244d2f6fbf",
+      "name": "one-spill-sort",
+      "version": "0.1.0"
+    },
+    "peak-pair-profile": {
+      "direct_url": {
+        "subdirectory": "intervals/peak-pair-profile/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "665c82d0dce7295c2a6984fec25f064cb6c067a168b46f42b1f012798d6d1f70",
+      "module": "peak_pair_profile",
+      "module_sha256": "d643eede76befcd4a0c59984aeff6cd040dd9485eb4c886ed1769ed6098e34a2",
+      "name": "peak-pair-profile",
+      "version": "0.1.0"
+    },
+    "phase-window-counter": {
+      "direct_url": {
+        "subdirectory": "intervals/phase-window-counter/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "19c8dadf1a1e918e01ce4d6142c90a86154ac4d37375cfac92fc54340e7f102b",
+      "module": "phase_window_counter",
+      "module_sha256": "4247946a5342704fcca04e196dc5a81ab8d1fb6a7cecc52958c6bed33a9883a5",
+      "name": "phase-window-counter",
+      "version": "0.1.0"
+    },
+    "rank-raster-profile": {
+      "direct_url": {
+        "subdirectory": "intervals/rank-raster-profile/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "c14c7f1dd6a0af4629d49030cdbe96d781a4b5a7798e093f734f2d34830cd63d",
+      "module": "rank_raster_profile",
+      "module_sha256": "3a0d5a615ba27c06a92c71d30592fad37f73fe65e6e7fa740391da99501f7915",
+      "name": "rank-raster-profile",
+      "version": "0.1.0"
+    },
+    "twin-bucket-sort": {
+      "direct_url": {
+        "subdirectory": "sorting/twin-bucket-sort/python",
+        "url": "https://github.com/xdlbx/algorithms.git",
+        "vcs_info": {
+          "commit_id": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "requested_revision": "7d0fbc028d0c8607f3c45bdff8980532f45ac1fb",
+          "vcs": "git"
+        }
+      },
+      "guide_blocks_sha256": "792f45b1ea22c655618bea6bc305361d92df37d2c4c522199c01d22bd930915d",
+      "module": "twin_bucket_sort",
+      "module_sha256": "8aea375ab58924b1e30d9978e7fccb982b9ae4003a8a8dc2a6fc376e44efa11c",
+      "name": "twin-bucket-sort",
+      "version": "0.1.0"
+    }
+  },
+  "ruby": "ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +PRISM [arm64-darwin24]",
+  "ruby_group_gemfile_lock_sha256": "0465fa0808e3bc3a3c097df0174ef12de021b9e68424c338d2ef20011357cff0",
+  "ruby_ports": {
+    "anchor-mask-counter": {
+      "guide_blocks_sha256": "1cf6ddec10cd72b150a42ee0276f92e187ffe279c3f5a981f165b27654eab589",
+      "individual_lock_sha256": "718fa5c58707aea9572ece6b3e6769ec03f10daf26e0fdd9c27119c0d6d76978",
+      "module_sha256": "961ac6c6cc092b2684a4fa13f6bcfaf69ac88863b1483c84eb4af4c08f4ed466",
+      "name": "anchor-mask-counter",
+      "require": "anchor_mask_counter",
+      "subdirectory": "intervals/anchor-mask-counter/ruby/anchor-mask-counter.gemspec",
+      "version": "0.1.0"
+    },
+    "any-spacing-pair-sort": {
+      "guide_blocks_sha256": "691f74e48ac48038bd50fae4eda1735a28b265bfc79628fa8a7148b1984a4200",
+      "individual_lock_sha256": "e9e313d3658b21c457dcdf7d6863638e920316608fe68e0bd80ad85531dfdd59",
+      "module_sha256": "c55d0ee3490b960a0461c3180eb83e176e7aeac48cdfe86250af025f55d8a7dd",
+      "name": "any-spacing-pair-sort",
+      "require": "any_spacing_pair_sort",
+      "subdirectory": "sorting/any-spacing-pair-sort/ruby/any-spacing-pair-sort.gemspec",
+      "version": "0.1.0"
+    },
+    "cadence-fold-counter": {
+      "guide_blocks_sha256": "f3992fdcc7747438560d0aab8828e765b2cf14bb2157683472c39771fd5ff03f",
+      "individual_lock_sha256": "4bf95f15d69f6a3942e71e5bf09982b7ae2ff065916487975a0e13f765e9d36b",
+      "module_sha256": "9b884aae028abca36a74228aadcf0d9b15eef8faec931a8b423894dfc6646ec9",
+      "name": "cadence-fold-counter",
+      "require": "cadence_fold_counter",
+      "subdirectory": "intervals/cadence-fold-counter/ruby/cadence-fold-counter.gemspec",
+      "version": "0.1.0"
+    },
+    "exact-slot-sort": {
+      "guide_blocks_sha256": "7e2582f84ae4e43ff07235afc34e90b668887eb456b3c222c8f9ccd89d27adf1",
+      "individual_lock_sha256": "46d8c59544015a5fdf6450ac3ccaed5b756165f9a756e85b340e180d98ebf601",
+      "module_sha256": "cf998252491a7f802ed424ccc65ac1cab5d4e367bf7747a3574e468900471d24",
+      "name": "exact-slot-sort",
+      "require": "exact_slot_sort",
+      "subdirectory": "sorting/exact-slot-sort/ruby/exact-slot-sort.gemspec",
+      "version": "0.1.0"
+    },
+    "mean-width-pair-sort": {
+      "guide_blocks_sha256": "18ca34a188d1ff8e553ff7decbc7e8130ad5cfc379077381b4266f27a916d7fd",
+      "individual_lock_sha256": "14769f2223f9264212a6605f8f8d517c1206bffad70dfea2dbfc562a0eb4e9e7",
+      "module_sha256": "e1582100b91ae78f56dc5efad488679d8910be964a6245b285646b8b21dffc33",
+      "name": "mean-width-pair-sort",
+      "require": "mean_width_pair_sort",
+      "subdirectory": "sorting/mean-width-pair-sort/ruby/mean-width-pair-sort.gemspec",
+      "version": "0.1.1"
+    },
+    "one-spill-sort": {
+      "guide_blocks_sha256": "c022015546f6500391706a2267bd1ab35a32c46b5e96f0728ea4c975719768b8",
+      "individual_lock_sha256": "967b7084164487c92842f5594a1d666779c82e30d101ddc7e12c4005978ff72b",
+      "module_sha256": "62bde40d15fa9de111bf2a4684859e18d186ef5b8bee1430862535a6a486ccb0",
+      "name": "one-spill-sort",
+      "require": "one_spill_sort",
+      "subdirectory": "sorting/one-spill-sort/ruby/one-spill-sort.gemspec",
+      "version": "0.1.0"
+    },
+    "peak-pair-profile": {
+      "guide_blocks_sha256": "36fb4b24426ef69a8ad01dd7aa9166443db2d83238436098ee993a1c7c0cab69",
+      "individual_lock_sha256": "29db787e2ecb11ebcd42e3e20a0703d233b9633591b6754a68cafbc9f65090e5",
+      "module_sha256": "0bf8b69b9a4754bad8036d85095f134ecd3ef5ea5d7c9c3e429aef5753167ce8",
+      "name": "peak-pair-profile",
+      "require": "peak_pair_profile",
+      "subdirectory": "intervals/peak-pair-profile/ruby/peak-pair-profile.gemspec",
+      "version": "0.1.0"
+    },
+    "phase-window-counter": {
+      "guide_blocks_sha256": "c32c1a3d90f674f7ac7ad9aeb6a8587192e46f4476e1c0349f1f16ec23665531",
+      "individual_lock_sha256": "d0df20b56a3ef8f832b93c5601284e4019a3c62d7c76c548a28e79cf447a8b7a",
+      "module_sha256": "1a15b19fc35fdc68088fb4fe3df706023c656624a33df5a1e898d547d59b3f44",
+      "name": "phase-window-counter",
+      "require": "phase_window_counter",
+      "subdirectory": "intervals/phase-window-counter/ruby/phase-window-counter.gemspec",
+      "version": "0.1.0"
+    },
+    "rank-raster-profile": {
+      "guide_blocks_sha256": "f121030d3a72d346935bd49984973261ffb58ef5eefe5c8b43a4fbb476f260bc",
+      "individual_lock_sha256": "04bfaf1b172a136ca794ce516c7cb1c3bd56a14179b1b2a4d0ebf0ee8fd28fa0",
+      "module_sha256": "20d3db8cb9565cabcf8aa6e05708c5a6fb23987eeeb3473a525110a0cabeef03",
+      "name": "rank-raster-profile",
+      "require": "rank_raster_profile",
+      "subdirectory": "intervals/rank-raster-profile/ruby/rank-raster-profile.gemspec",
+      "version": "0.1.0"
+    },
+    "twin-bucket-sort": {
+      "guide_blocks_sha256": "0d49842eaa1df67563b3e3ba39c025ced804389052d8c5044468f42a2f6eb074",
+      "individual_lock_sha256": "7eecb2d358ef6cf704115bc4fd590f9b09f2c7418e6faf4ccc834cdad9dde0d3",
+      "module_sha256": "f41c288dc15bdad94e56c6ecd7482aa8a0e533ad70cbd39ee4e7474d5acdb749",
+      "name": "twin-bucket-sort",
+      "require": "twin_bucket_sort",
+      "subdirectory": "sorting/twin-bucket-sort/ruby/twin-bucket-sort.gemspec",
+      "version": "0.1.0"
+    }
+  },
+  "scope": {
+    "go": 9,
+    "go_combined_application": 9,
+    "python": 10,
+    "readme_examples_executed": 29,
+    "ruby": 10,
+    "ruby_combined_gemfile": 10
+  },
+  "tree": "afbc5bd43a40ce4176719ccc9888ce61144a9141",
+  "upstream": "https://github.com/xdlbx/algorithms.git",
+  "verified_at_utc": "2026-11-28T18:35:47+00:00"
+}

@@ -1,5 +1,16 @@
 # Cadence Fold Counter in Python
 
+[![CC0 1.0 Universal for original work](../../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../../README.md#reuse) [![Research implementation](../../../sorting/exact-slot-sort/python/paper/badges/research-source.svg)](../README.md#version-and-installation) [![Native source tests on six platforms](../../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../../sorting/exact-slot-sort/python/release/platforms/matrix.md#cadence-fold-counter)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only.** On eight held-out PhysioNet ECG records (2,048 beat timestamps each, width 640 ticks, capacity six), CPython Cadence Fold took 9.30× the fastest alternative’s time at the paired median in worker A. The span check was fastest on seven of the eight records.
+>
+> [Span-check code](benchmarks/recorded-holdout/cadence_controls.py#L64) · [Timings](benchmarks/recorded-holdout/summary.csv)
+<!-- /performance-verdict -->
+
+You can copy every line of our original implementation, modify it, and use or sell it without attribution or permission. [CC0 reuse terms](../../../README.md#reuse)
+
 [Algorithm guide](../README.md) · [Research paper](../Cadence-Fold-Counter.pdf)
 
 ## Overview and API
@@ -15,6 +26,21 @@ from cadence_fold_counter import count
 
 assert count([5, 9], 7, 1) == 4
 assert count([(1 << 64) - 1] * 2, 7, 1) == 0
+```
+
+### Install from GitHub
+
+Add this pinned source dependency to your project’s `requirements.txt`. The subdirectory selects the Python distribution for this algorithm.
+
+```text
+cadence-fold-counter @ git+https://github.com/xdlbx/algorithms.git@7d0fbc028d0c8607f3c45bdff8980532f45ac1fb#subdirectory=intervals/cadence-fold-counter/python
+```
+
+From your project’s Python environment, install the requirement and call the public function.
+
+```sh
+python -m pip install -r requirements.txt
+python -c 'import cadence_fold_counter as m; assert m.count([0, 1], 3, 1) == 1'
 ```
 
 ## Local package usage

@@ -1,0 +1,12 @@
+# Road Frontier Tiles
+
+[![CC0 original work](../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Lean proof](../../sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../../sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![No qualifying speed advantage](../../sorting/exact-slot-sort/python/paper/badges/research-source.svg)](cpp/discovery/)
+
+<!-- performance-verdict -->
+> [!IMPORTANT]
+> **Research only. Tiling was slower on all eight Pennsylvania source vertices in both workers.** The ordinary level frontier won 13 of 16 paired source comparisons. A FIFO queue won the other three. The tiled code took 35.9–37.5% more time at the paired medians. [Tested C++ traversals](cpp/discovery/traversal.hpp) · [Per-source measurements](cpp/discovery/results/pairs.csv)
+<!-- /performance-verdict -->
+
+Road Frontier Tiles computes a complete vector of unweighted hop distances from one source junction. It groups a breadth-first search level into 256-vertex tiles and visits each touched tile. The study compared the complete C++ query with FIFO, ordinary and sorted level frontiers, GAPBS and SuiteSparse/LAGraph on Stanford SNAP's Pennsylvania road network. California was reserved for confirmation and stayed unopened. [Discovery experiment](cpp/discovery/) · [Frozen protocol](cpp/discovery/PLAN.md)
+
+The Lean model proves that visiting a level in tile order preserves shortest-hop distances and the labels of unreachable vertices. On a closed domain of N vertices, N rounds suffice. Omitting a touched tile on a one-edge graph loses its reachable neighbor. [Paper and comparison chart](Road-Frontier-Tiles.pdf) · [Lean proof](RoadFrontierTiles.lean) · [C++ implementation guide](cpp/README.md)

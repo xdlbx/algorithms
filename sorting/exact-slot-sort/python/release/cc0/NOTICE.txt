@@ -1,0 +1,13 @@
+CC0 1.0 Universal — Algorithms project
+
+The project dedicates the original software, build descriptions, original
+tests, documentation and Lean proofs distributed here to the public domain
+under CC0 1.0 Universal. Use, study, modify, redistribute or incorporate
+them commercially or privately. CC0 includes a fallback license where a
+public-domain dedication does not take full effect. Attribution is welcome
+and optional. Read LICENSE for the exact terms, limitations and warranty
+disclaimer. CC0 does not grant patent or trademark rights.
+
+The source archive was built from an explicit, digest-pinned list. Its
+SHA256SUMS covers every other member. Toolchains, standard libraries and
+independently obtained dependencies retain their respective terms.
