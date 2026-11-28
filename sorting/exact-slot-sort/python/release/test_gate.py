@@ -26,6 +26,7 @@ class ReleaseGateTest(unittest.TestCase):
         self.tmp = TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name).resolve()
+        (self.root / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
         self.leaf = self.root / "sorting/demo"
         (self.leaf / "python/paper").mkdir(parents=True)
         self.audit = self.leaf / "python/paper/eligibility.json"
@@ -107,6 +108,27 @@ class ReleaseGateTest(unittest.TestCase):
         path.write_text("module example.org/wrong\n\ngo 1.22\n")
         with self.assertRaises(ValueError):
             validate_go_mod(self.leaf, "0.1.0")
+
+    def test_new_bundles_include_license_in_both_offline_archives(self):
+        self.allow("cpp")
+        license_text = (self.root / "LICENSE").read_bytes()
+        inputs = sources(self.port)
+        self.assertEqual(inputs["LICENSE"], license_text)
+        package = zipped(cpp_package_files(inputs))
+        outer = members_for(self.port, package, docs(self.port))
+        self.assertEqual(outer["LICENSE"], license_text)
+        self.assertIn(b"CC0-1.0", outer["README.md"])
+        self.assertIn((digest(license_text) + "  LICENSE\n").encode(), outer["SHA256SUMS"])
+        archive = self.root / (self.port.tag + ".zip")
+        archive.write_bytes(zipped(outer))
+        verify_archive(archive, self.port, self.root)
+        # Recalculating every checksum cannot remove either the inner or outer dedication.
+        stripped = zipped({k: v for k, v in cpp_package_files(inputs).items() if k != "LICENSE"})
+        for missing in (members_for(self.port, stripped, docs(self.port)),
+                        members_for(self.port, package, {k: v for k, v in docs(self.port).items() if k != "LICENSE"})):
+            archive.write_bytes(zipped(missing))
+            with self.assertRaises(ValueError):
+                verify_archive(archive, self.port, self.root)
 
     def test_modified_members_rejected_even_with_rewritten_checksums(self):
         self.allow("cpp")

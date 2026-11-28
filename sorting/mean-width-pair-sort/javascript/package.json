@@ -2,6 +2,7 @@
   "name": "mean-width-pair-sort",
   "version": "0.1.0",
   "private": true,
+  "license": "CC0-1.0",
   "type": "module",
   "exports": "./index.mjs",
   "files": ["index.mjs", "mean-width-pair-sort.mjs", "number-lane-sort.mjs", "README.md"],

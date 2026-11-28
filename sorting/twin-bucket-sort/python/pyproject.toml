@@ -1,8 +1,9 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
+license = "CC0-1.0"
 name = "twin-bucket-sort"
 version = "0.1.0"
 description = "TwinBucketSort for lists of unsigned 64-bit keys."

@@ -6,6 +6,13 @@
   <groupId>research.algorithms</groupId>
   <artifactId>phase-window-counter</artifactId>
   <version>0.1.0</version>
+  <licenses>
+    <license>
+      <name>CC0-1.0</name>
+      <url>https://creativecommons.org/publicdomain/zero/1.0/</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -2,6 +2,7 @@
 Gem::Specification.new do |spec|
   spec.name = 'peak-pair-profile'
   spec.version = '0.1.0'
+  spec.license = 'CC0-1.0'
   spec.authors = ['Algorithm study contributors']
   spec.summary = 'Exact peak-load distribution over every integer grid alignment.'
   spec.required_ruby_version = '>= 3.0'

@@ -11,6 +11,7 @@
     <Description>Experimental in-place ascending UInt64 sort with checked dyadic slot prediction and a comparison-sort fallback.</Description>
     <RepositoryUrl>https://github.com/xdlbx/algorithms</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>CC0-1.0</PackageLicenseExpression>
     <PackageTags>algorithms;sorting;research</PackageTags>
   </PropertyGroup>
 </Project>

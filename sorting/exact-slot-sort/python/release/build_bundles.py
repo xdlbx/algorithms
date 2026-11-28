@@ -73,7 +73,14 @@ def sources(port):
             paths.append(folder / "test.cpp")
         if folder / cpp_header(leaf) not in paths:
             raise ValueError(f"missing C++ interface in {folder}")
-    return checked_files(folder, paths)
+    if lang == "rust" and (folder / "LICENSE").is_file():
+        paths.append(folder / "LICENSE")
+    files = checked_files(folder, paths)
+    if lang in ("cpp", "go"):
+        # A header-only extraction and our plain Go ZIP must carry their own legal text.
+        # The Go module proxy independently applies the repository-root LICENSE rule.
+        files.setdefault("LICENSE", repository_license(port))
+    return files
 
 
 def checked_files(root, paths):
@@ -85,10 +92,15 @@ def checked_files(root, paths):
     return result
 
 
+def repository_license(port):
+    root = port.leaf.parent.parent
+    return checked_files(root, [root / "LICENSE"])["LICENSE"]
+
+
 def docs(port):
     pdf, = port.leaf.glob("*.pdf")
     lean, = port.leaf.glob("*.lean")
-    return checked_files(port.leaf, [pdf, lean])
+    return {**checked_files(port.leaf, [pdf, lean]), "LICENSE": repository_license(port)}
 
 
 def abi_sources(port):
@@ -108,8 +120,11 @@ def check_tagged_inputs(port, root, inputs, extra):
     files = {f"{port.language}/{name}": data for name, data in inputs.items()}
     files.update(extra)
     for rel, data in files.items():
-        path = (port.leaf / rel).relative_to(root).as_posix()
-        if git(root, "show", f"{port.commit}:{path}").stdout != data:
+        path = port.leaf / rel
+        if rel == "LICENSE" or (rel == f"{port.language}/LICENSE" and not path.is_file()):
+            path = root / "LICENSE"
+        relative = path.relative_to(root).as_posix()
+        if git(root, "show", f"{port.commit}:{relative}").stdout != data:
             raise ValueError(f"{path} differs from {port.tag}")
 
 
@@ -229,6 +244,9 @@ def verify_package(port, package, inputs):
     elif lang == "python":
         meta, = [k for k in members if k.endswith(".dist-info/METADATA")]
         values = BytesParser().parsebytes(members[meta])
+        declared = tomllib.loads(inputs["pyproject.toml"].decode())["project"].get("license")
+        if isinstance(declared, str) and values.get_all("License-Expression") != [declared]:
+            raise ValueError("wheel license expression differs from its project")
         modules = {k: v for k, v in inputs.items() if k.endswith(".py")}
         dist_info = meta.rsplit("/", 1)[0] + "/"
         if (values["Name"] != slug or values["Version"] != port.version or
@@ -239,6 +257,13 @@ def verify_package(port, package, inputs):
         if not re.search(r"^name: " + re.escape(slug) + "$", metadata, re.M) or not re.search(
                 r"^version: !ruby/object:Gem::Version\n  version: " + re.escape(port.version) + "$", metadata, re.M):
             raise ValueError("gem identity mismatch")
+        declaration = re.search(r"""^  spec\.license = ['"]([^'"]+)['"]$""",
+                                inputs[slug + ".gemspec"].decode(), re.M)
+        if declaration:
+            block = re.search(r"^licenses:\n((?:- [^\n]+\n)+)", metadata, re.M)
+            licenses = [] if block is None else [line[2:] for line in block[1].splitlines()]
+            if licenses != [declaration[1]]:
+                raise ValueError("gem license differs from its specification")
         payload = {k: v for k, v in inputs.items() if not k.endswith(".gemspec")}
         if tar_members(members["data.tar.gz"]) != payload:
             raise ValueError("gem payload differs from source")
@@ -248,6 +273,9 @@ def verify_package(port, package, inputs):
             raise ValueError("crate has an unexpected entry")
         inner = {k[len(prefix):]: v for k, v in members.items()}
         normalized = inner.pop("Cargo.toml")
+        declared = tomllib.loads(inputs["Cargo.toml"].decode())["package"].get("license")
+        if tomllib.loads(normalized.decode())["package"].get("license") != declared:
+            raise ValueError("crate license expression differs from its manifest")
         if identity(port.leaf, lang, normalized.decode()) != port.version:
             raise ValueError("crate identity mismatch")
         inner["Cargo.toml"] = inner.pop("Cargo.toml.orig")
@@ -321,6 +349,8 @@ Pass the resulting shared library path to `{example}`. The default package path 
     return f"""# {slug} · {lang} {port.version}
 
 Source tag `{port.tag}`. Source revision `{commit}`.
+
+The repository’s original code, proof and paper in this bundle are dedicated under CC0 1.0 Universal (SPDX `CC0-1.0`). The full legal text is in `LICENSE`. Third-party materials retain their respective terms.
 
 From the extracted directory, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS.
 
