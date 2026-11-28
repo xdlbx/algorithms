@@ -157,16 +157,20 @@ For each worker and each arm, compare the candidate with the fastest applicable 
 
 ### Following up on a promising mechanism
 
-Record the strongest check completed, the next question that could change the result and the evidence that would reopen the study. Rank promising refinements alongside new ideas.
+Revisit a failed Lean proof or benchmark while there is a concrete change worth testing. Record what you tried, the strongest check completed, and the reason to continue or stop. Rank promising refinements alongside new ideas.
 
 <details>
 <summary>Follow-up measurements and Lean checks</summary>
 
-Apply the review to the selected algorithm and its affected ports. Keep an unfinished proof or experiment active across cycles when it still has a credible payoff.
+Apply this review on every six-hour research run to the active algorithm and its affected ports. Keep a promising revision active across cycles when its next check could change the decision.
 
-A discovery decision applies to that version, input representation and API. When a candidate loses, inspect how often its shortcut actually fired, which comparator won, and what happened when the shortcut was removed. Carry a plausible change forward with its own falsifier and fresh inputs. Record the concrete reason to stop a line that has exhausted its opportunity. Preserve the distinction between exploratory work informed by old results and independent confirmation.
+| What happened | What to do next |
+|---|---|
+| A theorem fails or its assumptions exclude supported inputs | Minimize a counterexample and check it against the executable contract. If the invariant is false, revise the algorithm and prove the revised invariant. If the statement or proof is the problem, repair it against the intended contract. Add the case as a regression and recheck dispatch, fallback and boundary conditions that the change touches. |
+| Lean passes and the benchmark loses | Inspect the winning control, costs and ablations. If a plausible mechanism can close the measured gap, build the smallest version that tests it. Update the affected Lean model and proofs when behavior or assumptions change. Time the revised version under a frozen plan and reserve fresh inputs for independent confirmation. |
+| The evidence supports stopping | Record the specific constraint, exhausted mechanism, or missing prerequisite and what evidence would reopen the study. If another direction offers a better use of the next cycle, rerank it. |
 
-For Lean, connect the algorithmic invariant to the operations that could invalidate it in real code. Seek counterexamples at boundaries, cover dispatch and fallback, and compare a deliberately broken version with an independent oracle when possible. Revisit an earlier release when a stronger theorem, realistic input or new competitor changes the evidence. The Rust Rank Raster layout check and the expanded Bracket Count model are examples. [Rust word arithmetic and rejected mutation](intervals/rank-raster-profile/python/benchmarks/native-layout/) · [Set-intersection proof](sets/bracket-count/BracketCount.lean)
+Report mathematical proof, executable agreement and performance evidence separately. When feasible, verify that a deliberately broken version fails its proof or an independent executable check. Revisit previously closed work when new inputs, a stronger theorem or a competitor materially changes the case. Line Seek is an example of stopping based on an ablation: removing checkpoints still exceeded the storage cap in seven of eight fixtures. [Line Seek comparison](compression/line-seek/#performance-comparisons) · [Rust arithmetic and rejected mutation](intervals/rank-raster-profile/python/benchmarks/native-layout/) · [Set-intersection proof](sets/bracket-count/BracketCount.lean)
 
 </details>
 
