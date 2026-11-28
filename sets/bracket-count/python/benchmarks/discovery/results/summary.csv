@@ -1,0 +1,3 @@
+worker,group,pairs,wins,losses,ties,median_ratio,median_candidate_ns,median_fastest_ns,resolved,fastest_counts,groups_won,median_vs_clip_dispatch,timed_calls,raw_batches,unresolved_batches,screen_pass
+A,all,199,9,190,0,1.5390814721526993,15376.181818181818,6629.4078947368425,199,"{""clip-dispatch"":13,""dense-dispatch"":21,""dispatch"":16,""gallop"":30,""vector4"":119}",0,0.9994224655006908,1027458,7164,0,0
+B,all,199,10,189,0,1.5969843461380746,14266.027777777777,6401.430379746836,199,"{""clip-dispatch"":4,""dense-dispatch"":18,""dispatch"":31,""gallop"":26,""vector4"":120}",0,0.9955480285377795,1095247,7164,0,0

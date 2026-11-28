@@ -1,0 +1,56 @@
+{
+  "archive_sha256": "dee51384493553b393d0fb50d0d6db9d41c7292dbc54b6a34fd3cfd5413a2326",
+  "byteorder": "little",
+  "clock": {
+    "implementation": "mach_absolute_time()",
+    "resolution_s": 4.166666666666667e-08
+  },
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "compiler_flags": [
+    "-std=c++20",
+    "-O3",
+    "-DNDEBUG",
+    "-mcpu=native",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-shared",
+    "-fPIC"
+  ],
+  "correctness": {
+    "comparisons": 50796,
+    "exhaustive_pairs": 4096,
+    "extra_pairs": 137,
+    "input_preservation": true,
+    "methods": 12,
+    "pairs": 4233,
+    "routes": [
+      "clipped_empty",
+      "dense_left",
+      "dense_right",
+      "disjoint",
+      "empty",
+      "fallback"
+    ]
+  },
+  "cpu": "Apple M1 Pro",
+  "library_sha256": "7e97454625c9575b378481a4d82aa9c72ae75a6945e8e8f60a7c5c6478507a6e",
+  "machine": "arm64",
+  "packages": {
+    "numpy": "2.5.5",
+    "pyroaring": "1.2.0"
+  },
+  "parallel_workers": false,
+  "platform": "macOS-15.7.7-arm64-arm-64bit",
+  "power": "Now drawing from 'Battery Power'",
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "source_sha256": {
+    "PLAN.md": "47a41cc81416786c1d77062e5d360a6daf6afa43462e89c7bb59bd50e35acc6f",
+    "counts.cpp": "e1011d7b1fb1e23fe18b482246b019c24408fb148b83e2fedbe1dd3c4dd6464b",
+    "study.py": "cede87450fb0bde9e26ab6afcbb1dd241c5f1bd10f3b2b412aecab604290169a"
+  },
+  "worker_seeds": {
+    "A": 582013,
+    "B": 582014
+  }
+}
