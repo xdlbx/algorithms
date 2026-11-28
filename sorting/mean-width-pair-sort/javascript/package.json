@@ -1,0 +1,9 @@
+{
+  "name": "mean-width-pair-sort",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "mean-width-pair-sort.mjs", "number-lane-sort.mjs", "README.md"],
+  "scripts": {"test": "node --test test/sort.test.mjs"}
+}

@@ -31,15 +31,27 @@ The local distribution is `phase-window-counter`, version 0.1.0. The manifest is
 
 ## Tests
 
-The independent bitset baseline in the test suite uses Python 3.10 or newer. From this directory, run with Python 3.12 as used in the study.
+From this directory, the same 2 unit tests run with standard-library unittest or pytest. To measure the implementation files, install pytest and coverage.py in a test environment and run:
 
 ```sh
-python3.12 test_counter.py
+python3 -m unittest discover -v
+python3 -m pytest -q
+python3 -m coverage run --branch --include='counter.py,phase_window_counter.py' -m unittest discover
+python3 -m coverage report -m
 ```
+
+The standalone command `python3 test_counter.py` remains available. The direct-binning reference checks 22,876 cases, seven uint64-width extremes and three invalid parameter combinations. The differential tests use Python 3.10 or newer for the bitset reference. A separate check preserves the caller’s original sequence.
+
+| Measured source | Executable lines | Branch outcomes |
+|---|---:|---:|
+| counter.py | 2/2 | None |
+| phase_window_counter.py | 43/43 | 28/28 |
+
+CPython 3.12.13 with coverage.py 7.17.5 and pytest 9.2.0 recorded all listed lines and branch outcomes. [Per-file coverage data](../../../sorting/exact-slot-sort/python/benchmarks/python-coverage/coverage.csv)
 
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to PyPI, this section will identify its verified distribution name and version. The local-package instructions above are available now.
+This implementation is available for source use and local testing. Its benchmark results have not qualified for a language release. See the [decision and evidence](../README.md#version-and-installation).
 
 ## Benchmarks
 

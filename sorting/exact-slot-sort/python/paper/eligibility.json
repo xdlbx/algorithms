@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "algorithm": "exact-slot-sort",
+  "qualified": [],
+  "versions": {},
+  "minimum_median_time_reduction": 0.1,
+  "entries": {
+    "python": {
+      "status": "Unreleased",
+      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+    },
+    "java": {
+      "status": "Unreleased",
+      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+    },
+    "rust": {
+      "status": "Unreleased",
+      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+    },
+    "ruby": {
+      "status": "Unreleased",
+      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+    },
+    "cpp": {
+      "status": "Unreleased",
+      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+    }
+  }
+}

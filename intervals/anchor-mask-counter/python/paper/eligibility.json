@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "algorithm": "anchor-mask-counter",
+  "qualified": [
+    "java"
+  ],
+  "versions": {
+    "java": "0.1.1"
+  },
+  "minimum_median_time_reduction": 0.1,
+  "entries": {
+    "python": {
+      "status": "Unreleased",
+      "reason": "On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.606x with 0/8 winning pairs."
+    },
+    "java": {
+      "status": "Qualified",
+      "reason": "Warm JVM, ordinary alternating exclusions at 8,192 and 65,536 keys. Across three processes all 48 inputs won. Each process saved 14.0–16.3% median time across the two sizes. Short warm-up lost the first observation at both sizes."
+    },
+    "rust": {
+      "status": "Unreleased",
+      "reason": "On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.973x with 2/8 winning pairs."
+    },
+    "ruby": {
+      "status": "Unreleased",
+      "reason": "On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.958x with 1/8 winning pairs. The original Ruby lead did not replicate."
+    }
+  }
+}

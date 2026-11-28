@@ -29,23 +29,36 @@ python3 -m venv "$env_dir"
 "$env_dir/bin/python" -m pip install .
 ```
 
-The local distribution is `mean-width-pair-sort`, version 0.1.0. The manifest is [pyproject.toml](pyproject.toml).
+The local distribution is `mean-width-pair-sort`, version 0.1.1. The manifest is [pyproject.toml](pyproject.toml).
 
 ## Tests
 
-Run the checks from this directory.
+From this directory, the same 9 unit tests run with standard-library unittest or pytest. To measure the implementation files, install pytest and coverage.py in a test environment and run:
 
 ```sh
-python3 test_mean_width_pair_sort.py
+python3 -m unittest discover -v
+python3 -m pytest -q
+python3 -m coverage run --branch --include='mean_width_pair_sort.py,mean_width_pair_sort_native.py,sorter.py' -m unittest discover
+python3 -m coverage report -m
 ```
+
+The standalone command `python3 test_mean_width_pair_sort.py` remains available. The shared differential suite checks 20,168 inputs against independent ordering and route references. The compatibility test also calls the source entry point with duplicates and unsigned extrema while a second reference points to the caller’s list. A C++20 compiler builds the real ABI-1 shared library for the native integration cases. Set `PUBLIC_MWPS` to test an existing build. Missing or incompatible ABI symbols, native error returns and a simulated non-eight-byte storage width are exercised with test doubles. Valid routes and invalid-key rejection also run against the actual library.
+
+| Measured source | Executable lines | Branch outcomes |
+|---|---:|---:|
+| mean_width_pair_sort.py | 32/32 | 16/16 |
+| mean_width_pair_sort_native.py | 41/41 | 12/12 |
+| sorter.py | 2/2 | None |
+
+CPython 3.12.13 with coverage.py 7.17.5 and pytest 9.2.0 recorded all listed lines and branch outcomes. [Per-file coverage data](../../exact-slot-sort/python/benchmarks/python-coverage/coverage.csv)
 
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to PyPI, this section will identify its verified distribution name and version. The local-package instructions above are available now.
+Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-python-v0.1.1). Pin the annotated tag `mean-width-pair-sort-python-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums. The performance qualification applies to the optional native binding with all conversion and writeback costs included.
 
 ## Optional compiled Mean-Width sort
 
-The 0.1.0 package also includes an explicit loader for the version-1 native library. From this language directory, build with CMake and a C++20 compiler. The default API above continues to use the pure-language implementation.
+The 0.1.1 package also includes an explicit loader for the version-1 native library. From this language directory, build with CMake and a C++20 compiler. The default API above continues to use the pure-language implementation.
 
 ~~~sh
 cmake -S ../cpp/native -B build/mwps-native -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/build/mwps-install"

@@ -33,15 +33,27 @@ The local distribution is `exact-slot-sort`, version 0.1.0. The manifest is [pyp
 
 ## Tests
 
-Run the checks from this directory.
+From this directory, the same 2 unit tests run with standard-library unittest or pytest. To measure the implementation files, install pytest and coverage.py in a test environment and run:
 
 ```sh
-python3 test_exact_slot_sort.py
+python3 -m unittest discover -v
+python3 -m pytest -q
+python3 -m coverage run --branch --include='exact_slot_sort.py,sorter.py' -m unittest discover
+python3 -m coverage report -m
 ```
+
+The standalone command `python3 test_exact_slot_sort.py` remains available. The shared differential suite checks 20,168 inputs against independent ordering and route references. The compatibility test also calls the source entry point with duplicates and unsigned extrema while a second reference points to the caller’s list.
+
+| Measured source | Executable lines | Branch outcomes |
+|---|---:|---:|
+| exact_slot_sort.py | 19/19 | 8/8 |
+| sorter.py | 2/2 | None |
+
+CPython 3.12.13 with coverage.py 7.17.5 and pytest 9.2.0 recorded all listed lines and branch outcomes. [Per-file coverage data](benchmarks/python-coverage/coverage.csv)
 
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to PyPI, this section will identify its verified distribution name and version. The local-package instructions above are available now.
+This implementation is available for source use and local testing. Its benchmark results have not qualified for a language release. See the [decision and evidence](../README.md#version-and-installation).
 
 ## Benchmarks
 

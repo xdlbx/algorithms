@@ -1,0 +1,8 @@
+algorithm,instrumented_lines,hit_lines
+any-spacing-pair-sort,51,51
+exact-slot-sort,33,33
+mean-width-pair-sort,50,50
+one-spill-sort,61,61
+twin-bucket-sort,51,51
+anchor-mask-counter,105,105
+phase-window-counter,63,63

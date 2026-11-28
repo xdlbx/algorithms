@@ -1,0 +1,3 @@
+# Persistent JVM experiment
+
+The short-warm-up study stays in the results. At both alternating workload sizes the first measured Java observation lost, while each later paired observation won. This motivates a separate service workload. Before timing this workload, fix three new JVMs and seeds starting at 18001, 28001 and 38001. Each process completes two full passes over the prior 9001 seed panel before timing the fresh panel. The candidate must beat the fastest same-contract control on every measured fixture at one previously observed size, with a median advantage of at least 5% in each process. Show all three outcomes including loss and disclose warm-up. This diagnostic only qualifies the specified warmed-service use. No exclusion of individual observations.

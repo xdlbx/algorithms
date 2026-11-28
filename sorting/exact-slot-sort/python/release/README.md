@@ -1,27 +1,42 @@
-# Private release verification and offline bundles
+# Independent language releases
 
-Each algorithm has its own semantic version and scoped annotated tag. For version 0.1.0, the tag for Exact Slot Sort is `exact-slot-sort-v0.1.0`. The other five use the corresponding folder slug. GitHub release ZIP names match their tags.
+Each qualified algorithm and language has an independent version, annotated source tag and offline ZIP. For example, the Java tag and ZIP stem for Anchor Mask Counter 0.1.1 are both `anchor-mask-counter-java-v0.1.1`. Use the exact language folder token from the audit, including `cpp` for C++. A project with an empty qualification list produces zero releases. The tools inspect existing Git refs and build local files.
 
-Run these commands from a repository checkout with Python 3.11 or later:
+## Select packages
 
-```sh
-python3 sorting/exact-slot-sort/python/release/verify_release.py --version 0.1.0
-python3 sorting/exact-slot-sort/python/release/verify_release.py --algorithm exact-slot-sort --require-tags --at-head
-```
+Every algorithm requires `python/paper/eligibility.json`, containing a list such as `{"qualified":["java","rust"]}`. The verifier rejects duplicates, unknown language names, absent language directories and missing manifests. Other audit fields can document the evidence behind each decision. Language source directories may remain available for research independently of eligibility. Versions come from the qualified language's own `pyproject.toml`, gemspec, `Cargo.toml`, Maven POM or `cpp/VERSION.txt`.
 
-The first command accepts missing local tags while preparing a release. When a tag exists the verifier requires an annotated tag directly naming a commit, four matching package IDs and versions in the working tree, and the same manifest values at the tag. The second form requires the tag and checks its peeled commit against the checkout's HEAD. When needed, fetch the repository's tags before verification.
-
-## Build assets
-
-Install setuptools, wheel and pip in the build Python environment. A RubyGems executable, a working Cargo toolchain, and JDK 17+ tools must be available. From the repository root:
+Run with Python 3.11+ from the repository root:
 
 ```sh
-python3 sorting/exact-slot-sort/python/release/build_bundles.py --output /tmp/release-assets --packages /tmp/release-native-packages --rebuild
-python3 sorting/exact-slot-sort/python/release/build_bundles.py --output /tmp/release-assets --packages /tmp/release-native-packages --require-tags
+tools=sorting/exact-slot-sort/python/release
+python3 "$tools/verify_release.py"
+python3 "$tools/verify_release.py" --algorithm anchor-mask-counter --language java --version 0.1.1
 ```
 
-The first run stages fresh source files in temporary directories, builds the wheel, gem, crate and JAR, and stores hash-checked packages in the cache. Subsequent invocations recheck cached input and output digests, insert the current algorithm-specific PDF and self-contained Lean source, write offline usage instructions and SHA256SUMS, and verify every ZIP member. If package inputs change, run with `--rebuild` again. When tags are present the bundler also checks each packaged source, paper, and Lean file against the tag before assembling a release ZIP. Environment variables `GEM`, `CARGO`, `JAVAC` and `JAR` can select tools explicitly.
+Without filters, the tools select all qualified releases. Repeat `--algorithm` to select multiple projects or `--language` to restrict the language set. An explicit algorithm/language request must qualify. A language-wide filter without an algorithm selects that language wherever qualified. All commands accept `--root PATH` to operate on another checkout.
 
-Every archive contains the four packages for that algorithm, its paper, proof, install README and checksums. Mean-Width Pair Sort additionally includes portable C ABI source, build files and tests for its optional native wrappers. The build and verification tools only read Git refs.
+## Build and validate
 
-To build one independently versioned release, add `--algorithm <folder-name>` to the bundle command. Repeat the option to select several algorithms.
+Build tools depend on the selected languages. Python requires pip and the setuptools/wheel build backend. Ruby requires RubyGems. Java uses JDK 17+ javac. Rust uses Cargo in offline mode with any optional benchmark dependencies already available to the package builder. C++ header packages need only Python to assemble. The scripts honor `GEM`, `CARGO` and `JAVAC` executable overrides.
+
+```sh
+python3 "$tools/build_bundles.py" --output /tmp/language-assets --packages /tmp/package-cache --rebuild
+python3 "$tools/verify_release.py" --assets /tmp/language-assets --exact-assets --recompile-java
+python3 "$tools/check_consumers.py" --assets /tmp/language-assets
+```
+
+Use a dedicated output directory. Each language archive contains one wheel, gem, JAR, crate or C++ headers ZIP under `packages/`, along with the paper, standalone Lean source, offline instructions and SHA-256 checksums. Qualified Python or Ruby Mean-Width packages additionally carry CMake/ABI sources and their own wrapper test. Their C++ headers serve as a dependency for the opted-in wrapper. The C++ header product places headers under `include/` and its guide and version at the package root.
+
+The default verifier checks the selected packages' source identities and annotated tags when present. Passing `--assets` checks the ZIP allowlist, checksums, paper, proof, package contents/metadata and companion source files. Add `--exact-assets` to reject missing and stray ZIPs in a dedicated batch directory. Add `--recompile-java` to byte-compare JARs to fresh source builds with the same JDK. The builder caches each package under its individual tag and rejects stale inputs or changed cached products. Use `--rebuild` to refresh it.
+
+The consumer check installs the wheel and gem in temporary locations, invokes a Java class through its JAR, runs a Cargo path-dependent consumer with an empty registry cache and compiles a C++20 consumer from extracted headers. It verifies outputs through public APIs, including unsigned-order duplicate cases for sorting and feasible/infeasible phase counts for interval counters. For either optional Mean-Width native wrapper it also builds the C/C++ library, runs CTest and executes the installed wrapper's fixture test. These checks require the matching language runtime/compiler. CMake 3.16+ and C/C++ compilers are needed for the wrapper checks. Ruby's loader requires Fiddle. `JAVA`, `RUBY`, `CXX` and `CMAKE` can select these tools.
+
+## Build from release tags
+
+```sh
+python3 "$tools/build_bundles.py" --output /tmp/tagged-release --algorithm anchor-mask-counter --language java --require-tags
+python3 "$tools/verify_release.py" --algorithm anchor-mask-counter --language java --assets /tmp/tagged-release --require-tags --exact-assets --recompile-java
+```
+
+The selected port must qualify in both the working tree and the tagged commit. When a tag exists, the package manifest, consumed source files, paper, proof and optional ABI sources must match it byte for byte for bundled assets. `--at-head` additionally requires the selected tags to name the current HEAD. Independently versioned release tags can validly identify different commits. Regenerate pre-tag assets after the annotated tag exists so the install guide records the revision. A release ZIP's outer SHA-256 can then be compared with the hosting service's upload digest.

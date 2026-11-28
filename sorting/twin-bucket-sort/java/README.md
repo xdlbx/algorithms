@@ -45,6 +45,14 @@ To try the packaged JAR directly, run `jshell --class-path target/twin-bucket-so
 
 ## Tests
 
+Maven runs the JUnit Jupiter contract suite against the public API. It includes unsigned boundaries and independent oracle comparisons. Test dependencies have test scope.
+
+```sh
+mvn test
+```
+
+Run `mvn -Pcoverage verify` to measure JaCoCo line and branch coverage. [Production coverage and scope](../../exact-slot-sort/java/benchmarks/coverage/README.md)
+
 Run the checks from this directory.
 
 ```sh
@@ -55,7 +63,7 @@ java -cp "$classes" research.algorithms.sorting.TwinBucketSort
 
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to a Maven repository, this section will identify its verified group ID, artifact ID and version. The local-package instructions above are available now.
+This implementation is available for source use and local testing. Its benchmark results have not qualified for a language release. See the [decision and evidence](../README.md#version-and-installation).
 
 ## Benchmarks
 

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "algorithm": "any-spacing-pair-sort",
+  "qualified": [
+    "java"
+  ],
+  "versions": {
+    "java": "0.1.1"
+  },
+  "minimum_median_time_reduction": 0.1,
+  "entries": {
+    "python": {
+      "status": "Unreleased",
+      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+    },
+    "java": {
+      "status": "Qualified",
+      "reason": "13.8% less median time on nondyadic_triple (65,536 keys). All nine paired runs beat every eligible control. The fastest by median was matched-bucket."
+    },
+    "rust": {
+      "status": "Unreleased",
+      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+    },
+    "ruby": {
+      "status": "Unreleased",
+      "reason": "No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18."
+    },
+    "cpp": {
+      "status": "Unreleased",
+      "reason": "An initial lead did not meet the release rule on the matched confirmation family and size. Independent panel tested 18 cells."
+    }
+  }
+}

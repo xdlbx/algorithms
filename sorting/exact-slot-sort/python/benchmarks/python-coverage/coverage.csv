@@ -1,0 +1,15 @@
+algorithm,file,unittest_tests,pytest_tests,lines_hit,lines_total,branches_hit,branches_total,missing_lines,missing_branches,python,coverage,pytest
+anchor-mask-counter,anchor_mask_counter.py,3,3,70,70,42,42,,,3.12.13,7.17.5,9.2.0
+phase-window-counter,counter.py,2,2,2,2,0,0,,,3.12.13,7.17.5,9.2.0
+phase-window-counter,phase_window_counter.py,2,2,43,43,28,28,,,3.12.13,7.17.5,9.2.0
+any-spacing-pair-sort,any_spacing_pair_sort.py,2,2,33,33,16,16,,,3.12.13,7.17.5,9.2.0
+any-spacing-pair-sort,sorter.py,2,2,2,2,0,0,,,3.12.13,7.17.5,9.2.0
+exact-slot-sort,exact_slot_sort.py,2,2,19,19,8,8,,,3.12.13,7.17.5,9.2.0
+exact-slot-sort,sorter.py,2,2,2,2,0,0,,,3.12.13,7.17.5,9.2.0
+mean-width-pair-sort,mean_width_pair_sort.py,9,9,32,32,16,16,,,3.12.13,7.17.5,9.2.0
+mean-width-pair-sort,mean_width_pair_sort_native.py,9,9,41,41,12,12,,,3.12.13,7.17.5,9.2.0
+mean-width-pair-sort,sorter.py,9,9,2,2,0,0,,,3.12.13,7.17.5,9.2.0
+one-spill-sort,one_spill_sort.py,2,2,34,34,16,16,,,3.12.13,7.17.5,9.2.0
+one-spill-sort,sorter.py,2,2,2,2,0,0,,,3.12.13,7.17.5,9.2.0
+twin-bucket-sort,sorter.py,2,2,2,2,0,0,,,3.12.13,7.17.5,9.2.0
+twin-bucket-sort,twin_bucket_sort.py,2,2,33,33,16,16,,,3.12.13,7.17.5,9.2.0

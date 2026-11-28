@@ -1,0 +1,15 @@
+{
+  "format": "SRTQA001",
+  "cases": 12626,
+  "entries": 28,
+  "full_sequence_matches": 353528,
+  "per_entry_input_keys": 12304134,
+  "largest": 1048576,
+  "valid_input_route_disagreements": 0,
+  "sha256": {
+    "corpus.bin": "f43a420c9688b43b0f1e1a1f22f8840447eb81fa67837d6fbcf82d124ebce478",
+    "manifest.csv": "adff87f39f86810e1d56df526a2ce257ef7129562f1b2fd9d28d966c83ad0e97",
+    "uci-source/seconds.bin": "89688a70d8155339d98aa3471394846d3faf94ef5084c4c01dcea30996270cc4",
+    "uci-source/centivolts.bin": "646a645a81074d697a8d8a93d3cb50d5c612b9018d0ee7ca48da42ac01bc035e"
+  }
+}

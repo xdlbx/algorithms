@@ -281,6 +281,8 @@ def build(s):
     large_page(c,s,10 if s['folder']=='mean-width-pair-sort' else 9)
     if s['folder']=='mean-width-pair-sort':
         compiler_pages(c,s,algo)
+    from release_page import release_pages
+    release_pages(c,algo)
     c.save()
     cells=sorted({(lang,f,n) for lang,f,n,m in RAW if m==slug})
     rows=[cell(lang,f,n,slug) for lang,f,n in cells]

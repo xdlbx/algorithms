@@ -2,7 +2,7 @@
 
 A five-language replication of a checked rank prediction. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
 
-[Paper](Exact-Slot-Sort.pdf) · [Lean proof](ExactSlotSort.lean) · [Release 0.1.0](https://github.com/xdlbx/algorithms/releases/tag/exact-slot-sort-v0.1.0) · [Usage](#source-and-package-usage)
+[Paper](Exact-Slot-Sort.pdf) · [Lean proof](ExactSlotSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
 ## Performance comparisons
 
@@ -30,51 +30,29 @@ On the `aligned_jitter` workload with 65,536 keys, the table compares median nan
 
 ## Source and package usage
 
-The language guides include a runnable source example, instructions for building and consuming a local package, and its tests. The distributed package version is **0.1.0**.
+Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
 
-| Language | Use the source | Use the package |
-| --- | --- | --- |
-| Python | [Source example](python/README.md#source-usage) | [Local package](python/README.md#local-package-usage) |
-| Java | [Source example](java/README.md#source-usage) | [Local package](java/README.md#local-package-usage) |
-| Rust | [Source example](rust/README.md#source-usage) | [Local package](rust/README.md#local-package-usage) |
-| Ruby | [Source example](ruby/README.md#source-usage) | [Local package](ruby/README.md#local-package-usage) |
-| C++ | [Source example](cpp/README.md#source-usage) | [Local package](cpp/README.md#local-package-usage) |
+| Language | Source | Local package |
+|---|---|---|
+| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) |
+| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
+| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
+| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
+| C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) |
 
 ## Version and installation
 
-Version **0.1.0** uses the scoped tag `exact-slot-sort-v0.1.0`. With access to this private repository, the [versioned release](https://github.com/xdlbx/algorithms/releases/tag/exact-slot-sort-v0.1.0) supplies an offline ZIP with the wheel, gem, JAR, crate, paper, proof and checksums.
+For each input, we measure the fraction of time saved against its fastest eligible same-contract competitor. The median must reach **10%** on a named workload, both in the initial study and in independent confirmation. This audit also requires every confirmation pair to favor the candidate in the qualifying operating mode. Each version pin names one implementation.
 
-To check out exactly this version and install the Java artifact into your local Maven repository:
+| Language | Decision | Benchmark finding |
+|---|---|---|
+| Python | Research only | No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18. |
+| Java | Research only | No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18. |
+| Rust | Research only | No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18. |
+| Ruby | Research only | No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18. |
+| C++ | Research only | No matched discovery and confirmation case met the release rule. The initial panel had 44 cells and the fresh panel had 18. |
 
-```sh
-git clone --depth 1 --branch exact-slot-sort-v0.1.0 git@github.com:xdlbx/algorithms.git algorithms-exact-slot-sort-v0.1.0
-git -C algorithms-exact-slot-sort-v0.1.0 checkout --detach exact-slot-sort-v0.1.0
-git -C algorithms-exact-slot-sort-v0.1.0 rev-parse HEAD
-mvn -f algorithms-exact-slot-sort-v0.1.0/sorting/exact-slot-sort/java/pom.xml install
-```
-
-Install the Python package directly from its tagged monorepo subdirectory:
-
-```sh
-python -m pip install 'exact-slot-sort @ git+ssh://git@github.com/xdlbx/algorithms.git@exact-slot-sort-v0.1.0#subdirectory=sorting/exact-slot-sort/python'
-```
-
-For a Rust consumer, add the tagged Git dependency under `[dependencies]` in Cargo.toml:
-
-```toml
-exact-slot-sort = { git = "ssh://git@github.com/xdlbx/algorithms.git", tag = "exact-slot-sort-v0.1.0", version = "=0.1.0" }
-```
-
-If Git can access the private repository over SSH and Cargo reports an SSH-agent authentication error, run `CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build` in the consumer project. Cargo then uses the same Git executable and SSH configuration as the successful clone.
-
-For a Ruby consumer, add the following to its Gemfile, then run `bundle install`:
-
-```ruby
-gem 'exact-slot-sort', '= 0.1.0', git: 'ssh://git@github.com/xdlbx/algorithms.git',
-    tag: 'exact-slot-sort-v0.1.0', glob: 'sorting/exact-slot-sort/ruby/*.gemspec'
-```
-
-See the [Python](python/README.md), [Java](java/README.md), [Ruby](ruby/README.md) and [Rust](rust/README.md) guides for public APIs, local builds and usage examples.
+[Paired timings and decision method](python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](python/release/language-roster/) · [Python and Ruby execution modes](python/benchmarks/runtime-modes/)
 
 ## How it works
 
@@ -85,6 +63,10 @@ Successful placement is equivalent to the predicted ranks forming a permutation 
 ## Verification and tests
 
 Verify the proof from this directory with `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true ExactSlotSort.lean`. It imports only the standard library. The [recorded audit](python/paper/lean-audit.txt) identifies the foundational axioms. The native ports are tested against independent sorted outputs and checked for consistent fast-path decisions.
+
+[Full-output correctness corpus, commands and per-port results](python/benchmarks/correctness-corpus/).
+
+[Ruby behavior suite](./ruby/acceptance/) · [Minitest and RSpec coverage](./ruby/test_support/) · [unittest and pytest coverage](./python/benchmarks/python-coverage/) · [Compiled-language coverage](./python/benchmarks/correctness-corpus/compiled-coverage.csv)
 
 ## Benchmarks and reproduction
 

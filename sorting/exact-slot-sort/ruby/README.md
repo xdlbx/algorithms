@@ -40,9 +40,24 @@ Run the checks from this directory.
 ruby test_sorter.rb
 ```
 
+Minitest and RSpec each exercise the public API against shared behavior cases. Install the pinned developer dependencies into a local directory, then run either framework from this Ruby directory.
+
+```sh
+export BUNDLE_GEMFILE="$PWD/../../../sorting/exact-slot-sort/ruby/test_support/Gemfile"
+export BUNDLE_PATH="${TMPDIR:-/tmp}/algorithm-ruby-test-gems"
+bundle install
+bundle exec ruby test/test_exact_slot_sort.rb
+bundle exec rspec spec
+bundle exec ruby ../../../sorting/exact-slot-sort/ruby/test_support/measure.rb minitest
+```
+
+The coverage command reports line and branch counts for this implementation. Pass `rspec` to measure that framework. [Coverage results and test scope](../../../sorting/exact-slot-sort/ruby/test_support/README.md)
+
+The [shared Cucumber acceptance suite](acceptance/README.md) exercises all five sorting APIs, both interval counters and the optional compiled Mean-Width wrapper.
+
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to RubyGems, this section will identify its verified gem name and version. The local-package instructions above are available now.
+This implementation is available for source use and local testing. Its benchmark results have not qualified for a language release. See the [decision and evidence](../README.md#version-and-installation).
 
 ## Benchmarks
 

@@ -1,0 +1,6 @@
+algorithm,release_tag,status,qualified_languages,qualified_entry_count,matching_cells
+any-spacing-pair-sort,any-spacing-pair-sort-v0.1.0,admit these language entries,java,1,1
+exact-slot-sort,exact-slot-sort-v0.1.0,remove from admitted releases,,0,0
+mean-width-pair-sort,mean-width-pair-sort-v0.1.0,admit these language entries,cpp|java|python (optional public native ABI)|ruby (optional public native ABI),4,8
+one-spill-sort,one-spill-sort-v0.1.0,admit these language entries,cpp|java|rust,3,4
+twin-bucket-sort,twin-bucket-sort-v0.1.0,admit these language entries,cpp,1,1

@@ -33,18 +33,26 @@ The local distribution is `anchor-mask-counter`, version 0.1.0. The manifest is 
 
 ## Tests
 
-Run the checks from this directory.
+From this directory, the same 3 unit tests run with standard-library unittest or pytest. To measure the implementation files, install pytest and coverage.py in a test environment and run:
 
 ```sh
-python3 test_counter.py
+python3 -m unittest discover -v
+python3 -m pytest -q
+python3 -m coverage run --branch --include='anchor_mask_counter.py' -m unittest discover
+python3 -m coverage report -m
 ```
 
-The differential suite performs 12,760 comparisons with an independent bin-occupancy oracle. It includes duplicate keys, positive witness gaps of 1, 63, 64 and 65, unsigned extremes, and invalid parameters.
+The standalone command `python3 test_counter.py` remains available. The suite includes 12,760 comparisons with an independent occupancy oracle, early-read termination, uint64 width extremes, invalid parameters, and a forced run through the Python 3.9 popcount fallback.
+
+| Measured source | Executable lines | Branch outcomes |
+|---|---:|---:|
+| anchor_mask_counter.py | 70/70 | 42/42 |
+
+CPython 3.12.13 with coverage.py 7.17.5 and pytest 9.2.0 recorded all listed lines and branch outcomes. [Per-file coverage data](../../../sorting/exact-slot-sort/python/benchmarks/python-coverage/coverage.csv)
 
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to PyPI, this section will identify its verified distribution name and version. The local-package instructions above are available now.
-
+This implementation is available for source use and local testing. Its benchmark results have not qualified for a language release. See the [decision and evidence](../README.md#version-and-installation).
 
 ## Benchmarks
 

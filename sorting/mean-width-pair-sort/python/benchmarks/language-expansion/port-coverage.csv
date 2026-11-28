@@ -1,0 +1,8 @@
+language,scope,metric,covered,total,percent
+Swift,MeanWidthPairSort.swift,instrumented lines,39,39,100.00
+Swift,MeanWidthPairSort.swift,regions,20,20,100.00
+Swift,MeanWidthPairSort.swift,functions,1,1,100.00
+Swift,MeanWidthPairSort.swift,branches unavailable,,,
+JavaScript,index.mjs and both implementations,V8 lines,122,122,100.00
+JavaScript,index.mjs and both implementations,V8 branches,61,62,98.39
+JavaScript,index.mjs and both implementations,V8 functions,2,2,100.00

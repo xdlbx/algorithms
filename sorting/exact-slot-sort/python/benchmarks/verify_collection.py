@@ -6,6 +6,7 @@ checkout. Local benchmark outputs and toolchain caches are ignored.
 from pathlib import Path
 import argparse
 import csv
+import json
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[4]
@@ -23,7 +24,9 @@ def audit(proofs):
         assert sorted(path.suffix for path in files) == ['.lean', '.md', '.pdf'], prefix
         assert prefix/'README.md' in files
         language_dirs = {p.parts[2] for p in tracked if len(p.parts)>3 and Path(*p.parts[:2])==prefix}
-        assert {'python','java','rust','ruby'}.issubset(language_dirs), prefix
+        manifest = json.loads((ROOT/prefix/'python/paper/eligibility.json').read_text())
+        assert set(manifest['entries']) == language_dirs, prefix
+        assert set(manifest['qualified']) == {k for k,v in manifest['entries'].items() if v['status']=='Qualified'}, prefix
         if proofs:
             proof = next(path for path in files if path.suffix == '.lean')
             subprocess.run(['lean','+leanprover/lean4:v4.36.0','-DwarningAsError=true',str(proof)],

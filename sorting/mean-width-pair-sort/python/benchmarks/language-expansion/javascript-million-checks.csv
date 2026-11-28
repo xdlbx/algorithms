@@ -1,0 +1,17 @@
+language,method,family,n,route,verified_words
+JavaScript,number-lane-mean-width,sorted,1048576,placed,1048576
+JavaScript,mean-width-pair-sort,sorted,1048576,placed,1048576
+JavaScript,number-lane-mean-width,reverse,1048576,placed,1048576
+JavaScript,mean-width-pair-sort,reverse,1048576,placed,1048576
+JavaScript,number-lane-mean-width,all_duplicates,1048576,collision_fallback,1048576
+JavaScript,mean-width-pair-sort,all_duplicates,1048576,collision_fallback,1048576
+JavaScript,number-lane-mean-width,many_duplicates,1048576,collision_fallback,1048576
+JavaScript,mean-width-pair-sort,many_duplicates,1048576,collision_fallback,1048576
+JavaScript,number-lane-mean-width,wide_random,1048576,collision_fallback,1048576
+JavaScript,mean-width-pair-sort,wide_random,1048576,collision_fallback,1048576
+JavaScript,number-lane-mean-width,shuffled_unique,1048576,pairs,1048576
+JavaScript,mean-width-pair-sort,shuffled_unique,1048576,pairs,1048576
+JavaScript,number-lane-mean-width,near_uint64_max,1048576,placed,1048576
+JavaScript,mean-width-pair-sort,near_uint64_max,1048576,placed,1048576
+JavaScript,number-lane-mean-width,cross_sign_bit,1048576,placed,1048576
+JavaScript,mean-width-pair-sort,cross_sign_bit,1048576,placed,1048576

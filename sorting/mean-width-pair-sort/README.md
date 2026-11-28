@@ -2,7 +2,7 @@
 
 A one-pass scatter certificate with at most n buckets. This is a sorting algorithm for unsigned 64-bit keys in memory. The public functions reorder the caller's sequence and return which route ran.
 
-[Paper](Mean-Width-Pair-Sort.pdf) · [Lean proof](MeanWidthPairSort.lean) · [Release 0.1.0](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-v0.1.0) · [Usage](#source-and-package-usage)
+[Paper](Mean-Width-Pair-Sort.pdf) · [Lean proof](MeanWidthPairSort.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
 ## Performance comparisons
 
@@ -34,53 +34,50 @@ The optional native **0.1.0 package API** sorted 262,144 shuffled meter timestam
 
 A Lean-verified, range-checked reciprocal can reduce the inner bucket calculation to one multiply-high instruction on ARM64. On this CPU it helped some nonbinary strata and lost to the original division on the smaller real clock input. See the [compiler study](cpp/compiler-study/) for the disassembly, all four compilation profiles and an independent libdivide comparison.
 
+### Swift and JavaScript confirmation
+
+The full-strength controls reversed the Swift screening result. JavaScript improved after changing its uint64 representation, then missed the release threshold. Both studies retain their negative results and all eligible comparators.
+
+![Swift and JavaScript screening and confirmation](python/benchmarks/language-expansion/qualification.png)
+
+[Raw observations and fixtures](python/benchmarks/language-expansion/)
+
 ## Source and package usage
 
-The language guides include a runnable source example, instructions for building and consuming a local package, and its tests. The distributed package version is **0.1.0**.
+Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
 
-| Language | Use the source | Use the package |
-| --- | --- | --- |
-| Python | [Source example](python/README.md#source-usage) | [Local package](python/README.md#local-package-usage) |
-| Java | [Source example](java/README.md#source-usage) | [Local package](java/README.md#local-package-usage) |
-| Rust | [Source example](rust/README.md#source-usage) | [Local package](rust/README.md#local-package-usage) |
-| Ruby | [Source example](ruby/README.md#source-usage) | [Local package](ruby/README.md#local-package-usage) |
-| C++ | [Source example](cpp/README.md#source-usage) | [Local package](cpp/README.md#local-package-usage) |
+| Language | Source | Local package |
+|---|---|---|
+| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) |
+| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
+| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
+| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
+| C++ | [Example](cpp/README.md#source-usage) | [Build and use](cpp/README.md#local-package-usage) |
+| JavaScript | [Example](javascript/README.md#source-usage) | [Build and use](javascript/README.md#local-package-usage) |
+| Swift | [Example](swift/README.md#source-usage) | [Build and use](swift/README.md#local-package-usage) |
 
 ## Version and installation
 
-Version **0.1.0** uses the scoped tag `mean-width-pair-sort-v0.1.0`. With access to this private repository, the [versioned release](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-v0.1.0) supplies an offline ZIP with the wheel, gem, JAR, crate, paper, proof and checksums.
+For each input, we measure the fraction of time saved against its fastest eligible same-contract competitor. The median must reach **10%** on a named workload, both in the initial study and in independent confirmation. This audit also requires every confirmation pair to favor the candidate in the qualifying operating mode. Each version pin names one implementation.
 
-To check out exactly this version and install the Java artifact into your local Maven repository:
+| Language | Decision | Benchmark finding |
+|---|---|---|
+| Python | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-python-v0.1.1) | The optional native binding qualified on stride_three (65,536 keys), saving 35.6% median time and winning 9/9 fresh pairs. The runtime repeat also won 9/9. Timestamp repeats were mixed on CPython and lost under the PyPy JIT. Pure CPython missed the rule. |
+| Java | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-java-v0.1.1) | 30.3% less median time on stride_three (65,536 keys). All nine paired runs beat every eligible control. The fastest by median was spacing-pair-sort. |
+| Rust | Research only | An initial lead did not meet the release rule on the matched confirmation family and size. Independent panel tested 18 cells. |
+| Ruby | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-ruby-v0.1.1) | The optional native binding saved 32.7% median time on 65,536 shuffled timestamps and won 9/9 fresh pairs. CRuby interpreter, YJIT and ZJIT repeated the advantage. JRuby JIT lost it. Pure CRuby missed the rule. |
+| C++ | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-cpp-v0.1.1) | 38.8% less median time on trace_seconds (4,096 keys). All nine paired runs beat every eligible control. The fastest by median was dyadic-pair-buckets. |
+| JavaScript | Research only | On 65,536 shuffled meter timestamps the optimized typed-array route beat all controls on eight of nine new inputs. The median ratio was 1.079x, about 7.3% less time. |
+| Swift | Research only | On 65,536 shuffled meter timestamps the initial 1.54x lead became 0.49x against the strengthened panel. A verified progression control won on all nine new inputs. |
+
+[Paired timings and decision method](../exact-slot-sort/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../exact-slot-sort/python/release/language-roster/) · [Python and Ruby execution modes](../exact-slot-sort/python/benchmarks/runtime-modes/)
+
+Each release ZIP contains one language package with its paper, proof, usage instructions and checksums. Select the version in the table to download it. To pin a source checkout, use a language-specific tag.
 
 ```sh
-git clone --depth 1 --branch mean-width-pair-sort-v0.1.0 git@github.com:xdlbx/algorithms.git algorithms-mean-width-pair-sort-v0.1.0
-git -C algorithms-mean-width-pair-sort-v0.1.0 checkout --detach mean-width-pair-sort-v0.1.0
-git -C algorithms-mean-width-pair-sort-v0.1.0 rev-parse HEAD
-mvn -f algorithms-mean-width-pair-sort-v0.1.0/sorting/mean-width-pair-sort/java/pom.xml install
+git clone --depth 1 --branch mean-width-pair-sort-python-v0.1.1 git@github.com:xdlbx/algorithms.git
+cd algorithms/sorting/mean-width-pair-sort/python
 ```
-
-Install the Python package directly from its tagged monorepo subdirectory:
-
-```sh
-python -m pip install 'mean-width-pair-sort @ git+ssh://git@github.com/xdlbx/algorithms.git@mean-width-pair-sort-v0.1.0#subdirectory=sorting/mean-width-pair-sort/python'
-```
-
-For a Rust consumer, add the tagged Git dependency under `[dependencies]` in Cargo.toml:
-
-```toml
-mean-width-pair-sort = { git = "ssh://git@github.com/xdlbx/algorithms.git", tag = "mean-width-pair-sort-v0.1.0", version = "=0.1.0" }
-```
-
-If Git can access the private repository over SSH and Cargo reports an SSH-agent authentication error, run `CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build` in the consumer project. Cargo then uses the same Git executable and SSH configuration as the successful clone.
-
-For a Ruby consumer, add the following to its Gemfile, then run `bundle install`:
-
-```ruby
-gem 'mean-width-pair-sort', '= 0.1.0', git: 'ssh://git@github.com/xdlbx/algorithms.git',
-    tag: 'mean-width-pair-sort-v0.1.0', glob: 'sorting/mean-width-pair-sort/ruby/*.gemspec'
-```
-
-See the [Python](python/README.md), [Java](java/README.md), [Ruby](ruby/README.md) and [Rust](rust/README.md) guides for public APIs, local builds and usage examples.
 
 ## How it works
 
@@ -97,6 +94,10 @@ Exactly at the bound, a shuffled series of 60,000 real meter timestamps with 1,0
 ## Verification and tests
 
 Verify the proof from this directory with `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true MeanWidthPairSort.lean`. It imports only the standard library. The [recorded audit](python/paper/lean-audit.txt) identifies the foundational axioms. The native ports are tested against independent sorted outputs and checked for consistent fast-path decisions.
+
+[Full-output correctness corpus, commands and per-port results](../exact-slot-sort/python/benchmarks/correctness-corpus/).
+
+[Ruby behavior suite](../exact-slot-sort/ruby/acceptance/) · [Minitest and RSpec coverage](../exact-slot-sort/ruby/test_support/) · [unittest and pytest coverage](../exact-slot-sort/python/benchmarks/python-coverage/) · [Compiled-language coverage](../exact-slot-sort/python/benchmarks/correctness-corpus/compiled-coverage.csv)
 
 ## Benchmarks and reproduction
 

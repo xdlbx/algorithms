@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "algorithm": "phase-window-counter",
+  "qualified": [],
+  "versions": {},
+  "minimum_median_time_reduction": 0.1,
+  "entries": {
+    "python": {
+      "status": "Unreleased",
+      "reason": "Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.969x and the candidate won 0/8 paired inputs."
+    },
+    "java": {
+      "status": "Unreleased",
+      "reason": "Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 1.030x and the candidate won 7/8 paired inputs."
+    },
+    "rust": {
+      "status": "Unreleased",
+      "reason": "Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.960x and the candidate won 1/8 paired inputs."
+    },
+    "ruby": {
+      "status": "Unreleased",
+      "reason": "Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.971x and the candidate won 1/8 paired inputs."
+    }
+  }
+}

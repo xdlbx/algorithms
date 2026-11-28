@@ -36,7 +36,7 @@ cargo add one-spill-sort --path /absolute/path/to/algorithms/sorting/one-spill-s
 cargo run
 ```
 
-The local package version is 0.1.0. Its [Cargo manifest](Cargo.toml) excludes research tables and fixture files from the package.
+The local package version is 0.1.1. Its [Cargo manifest](Cargo.toml) excludes research tables and fixture files from the package.
 
 ## Tests
 
@@ -48,7 +48,7 @@ cargo test --locked
 
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to crates.io, this section will identify its verified crate name and version. The local-package instructions above are available now.
+Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/one-spill-sort-rust-v0.1.1). Pin the annotated tag `one-spill-sort-rust-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums.
 
 ## Benchmarks
 

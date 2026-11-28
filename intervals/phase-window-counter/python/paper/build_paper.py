@@ -121,6 +121,8 @@ def build():
     source(c,54,y,'Million-coordinate code, inputs and checked counts.',URL+'/python/benchmarks/large-inputs')
     assert y>45
     footer(c,TITLE,8)
+    from release_page import release_pages
+    release_pages(c,ALGO)
     c.save()
 
 if __name__=='__main__':build()

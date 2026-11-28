@@ -1,5 +1,6 @@
 """Audit shared reader navigation and the published papers. Requires pypdf."""
 import re
+import json
 from pathlib import Path
 from pypdf import PdfReader
 
@@ -28,7 +29,18 @@ def check():
             guide = (leaf/language/'README.md').read_text()
             headings = re.findall(r'^## (.+)$', guide, re.M)
             assert [h for h in headings if h in GUIDE_SECTIONS] == list(GUIDE_SECTIONS),(leaf,language,headings)
-        print(f'{leaf.relative_to(ROOT)}: {len(pages)} pages, {len(languages)} language guides')
+        audit=json.loads((leaf/'python/paper/eligibility.json').read_text())
+        assert 'Which implementations qualify?' in '\n'.join(pages), pdf
+        assert 'Python and Ruby runtime sensitivity' in pages[-1], pdf
+        assert set(audit['qualified'])==set(audit['versions']), leaf
+        for language,item in audit['entries'].items():
+            guide = (leaf/language/'README.md').read_text()
+            assert [h for h in re.findall(r'^## (.+)$',guide,re.M) if h in GUIDE_SECTIONS] == list(GUIDE_SECTIONS),(leaf,language)
+            assert item['reason'] in readme, (leaf, language)
+            assert (language in audit['qualified'])==(item['status']=='Qualified'), (leaf, language)
+        if 'swift' in audit['entries']:
+            assert any('Swift and JavaScript on meter timestamps' in page for page in pages),pdf
+        print(f'{leaf.relative_to(ROOT)}: {len(pages)} pages, {len(audit['entries'])} language guides')
         total += len(pages)
     print(f'Checked {total} pages of canonical papers.')
 

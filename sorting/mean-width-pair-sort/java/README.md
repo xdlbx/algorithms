@@ -37,13 +37,21 @@ mvn install
 <dependency>
   <groupId>research.algorithms</groupId>
   <artifactId>mean-width-pair-sort</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
-To try the packaged JAR directly, run `jshell --class-path target/mean-width-pair-sort-0.1.0.jar` and use the example above. The [Maven manifest](pom.xml) packages the dependency-free public class.
+To try the packaged JAR directly, run `jshell --class-path target/mean-width-pair-sort-0.1.1.jar` and use the example above. The [Maven manifest](pom.xml) packages the dependency-free public class.
 
 ## Tests
+
+Maven runs the JUnit Jupiter contract suite against the public API. It includes unsigned boundaries and independent oracle comparisons. Test dependencies have test scope.
+
+```sh
+mvn test
+```
+
+Run `mvn -Pcoverage verify` to measure JaCoCo line and branch coverage. [Production coverage and scope](../../exact-slot-sort/java/benchmarks/coverage/README.md)
 
 Run the checks from this directory.
 
@@ -55,7 +63,7 @@ java -cp "$classes" research.algorithms.sorting.MeanWidthPairSort
 
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to a Maven repository, this section will identify its verified group ID, artifact ID and version. The local-package instructions above are available now.
+Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-java-v0.1.1). Pin the annotated tag `mean-width-pair-sort-java-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums.
 
 ## Benchmarks
 

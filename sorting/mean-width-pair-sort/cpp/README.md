@@ -39,9 +39,17 @@ Run the differential checks from this directory.
 clang++ -std=c++20 -O2 test.cpp -o /tmp/algorithm-cpp-check && /tmp/algorithm-cpp-check
 ```
 
+The same differential suite is available through CTest.
+
+```sh
+cmake -S . -B build -DBUILD_TESTING=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
 ## Version and registry
 
-Use the algorithm-specific version and installation instructions in the parent guide to pin the header source. Its release tag for version 0.1.0 is `mean-width-pair-sort-v0.1.0`.
+Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-cpp-v0.1.1). Pin the annotated tag `mean-width-pair-sort-cpp-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums.
 
 ## Benchmarks
 

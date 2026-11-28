@@ -46,7 +46,7 @@ cargo test --locked --release --features bench
 
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to crates.io, this section will identify its verified crate name and version. The local-package instructions above are available now.
+This implementation is available for source use and local testing. Its benchmark results have not qualified for a language release. See the [decision and evidence](../README.md#version-and-installation).
 
 ## Benchmarks
 

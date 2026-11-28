@@ -269,6 +269,8 @@ def build():
     source(c,54,y,'Supplemental generator, workloads, all controls, raw observations and paired ranges.',WEB+'/python/benchmarks/interior-holes')
     assert y>45
     footer(c,TITLE,9)
+    from release_page import release_pages
+    release_pages(c,LEAF)
     c.save()
     write_readme(table,old,held)
 

@@ -1,0 +1,16 @@
+entry,scenario,observed,check
+python,negative,OverflowError,pass
+python,above_uint64,OverflowError,pass
+python,float,TypeError,pass
+python,none,TypeError,pass
+python,wrong_container,TypeError,pass
+c-abi,null_empty,0,pass
+c-abi,null_nonempty,-1,pass
+c-abi,impossible_length,-1,pass
+c-abi,unaligned_buffer,3,pass
+ruby,negative,RangeError,pass
+ruby,above_uint64,RangeError,pass
+ruby,float,TypeError,pass
+ruby,nil,TypeError,pass
+ruby,wrong_container,TypeError,pass
+ruby,frozen_array,FrozenError,pass

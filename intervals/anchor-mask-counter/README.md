@@ -2,7 +2,7 @@
 
 Count the grid offsets that keep every bin at or below a chosen capacity. The input is a sorted sequence of unsigned 64-bit coordinates. A close pair can restrict a grid with billions of offsets to at most 64 candidates, which the algorithm tracks in a single word.
 
-[Paper](Anchor-Mask-Counter.pdf) · [Lean proof](AnchorMaskCounter.lean) · [Release 0.1.0](https://github.com/xdlbx/algorithms/releases/tag/anchor-mask-counter-v0.1.0) · [Usage](#source-and-package-usage)
+[Paper](Anchor-Mask-Counter.pdf) · [Lean proof](AnchorMaskCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
 ## Performance comparisons
 
@@ -29,50 +29,34 @@ The first Python prototype spent 75.2 ms on a million-key query whose first two 
 
 ## Source and package usage
 
-The language guides include a runnable source example, instructions for building and consuming a local package, and its tests. The distributed package version is **0.1.0**.
+Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
 
-| Language | Use the source | Use the package |
-| --- | --- | --- |
-| Python | [Source example](python/README.md#source-usage) | [Local package](python/README.md#local-package-usage) |
-| Java | [Source example](java/README.md#source-usage) | [Local package](java/README.md#local-package-usage) |
-| Rust | [Source example](rust/README.md#source-usage) | [Local package](rust/README.md#local-package-usage) |
-| Ruby | [Source example](ruby/README.md#source-usage) | [Local package](ruby/README.md#local-package-usage) |
+| Language | Source | Local package |
+|---|---|---|
+| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) |
+| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
+| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
+| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
 
 ## Version and installation
 
-Version **0.1.0** uses the scoped tag `anchor-mask-counter-v0.1.0`. With access to this private repository, the [versioned release](https://github.com/xdlbx/algorithms/releases/tag/anchor-mask-counter-v0.1.0) supplies an offline ZIP with the wheel, gem, JAR, crate, paper, proof and checksums.
+For each input, we measure the fraction of time saved against its fastest eligible same-contract competitor. The median must reach **10%** on a named workload, both in the initial study and in independent confirmation. This audit also requires every confirmation pair to favor the candidate in the qualifying operating mode. Each version pin names one implementation.
 
-To check out exactly this version and install the Java artifact into your local Maven repository:
+| Language | Decision | Benchmark finding |
+|---|---|---|
+| Python | Research only | On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.606x with 0/8 winning pairs. |
+| Java | [0.1.1](https://github.com/xdlbx/algorithms/releases/tag/anchor-mask-counter-java-v0.1.1) | Warm JVM, ordinary alternating exclusions at 8,192 and 65,536 keys. Across three processes all 48 inputs won. Each process saved 14.0–16.3% median time across the two sizes. Short warm-up lost the first observation at both sizes. |
+| Rust | Research only | On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.973x with 2/8 winning pairs. |
+| Ruby | Research only | On ordinary alternating exclusions at 8,192 keys the fresh median fastest-control/candidate ratio was 0.958x with 1/8 winning pairs. The original Ruby lead did not replicate. |
+
+[Paired timings and decision method](../phase-window-counter/python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../../sorting/exact-slot-sort/python/release/language-roster/) · [Python and Ruby execution modes](../../sorting/exact-slot-sort/python/benchmarks/runtime-modes/)
+
+Each release ZIP contains one language package with its paper, proof, usage instructions and checksums. Select the version in the table to download it. To pin a source checkout, use a language-specific tag.
 
 ```sh
-git clone --depth 1 --branch anchor-mask-counter-v0.1.0 git@github.com:xdlbx/algorithms.git algorithms-anchor-mask-counter-v0.1.0
-git -C algorithms-anchor-mask-counter-v0.1.0 checkout --detach anchor-mask-counter-v0.1.0
-git -C algorithms-anchor-mask-counter-v0.1.0 rev-parse HEAD
-mvn -f algorithms-anchor-mask-counter-v0.1.0/intervals/anchor-mask-counter/java/pom.xml install
+git clone --depth 1 --branch anchor-mask-counter-java-v0.1.1 git@github.com:xdlbx/algorithms.git
+cd algorithms/intervals/anchor-mask-counter/java
 ```
-
-Install the Python package directly from its tagged monorepo subdirectory:
-
-```sh
-python -m pip install 'anchor-mask-counter @ git+ssh://git@github.com/xdlbx/algorithms.git@anchor-mask-counter-v0.1.0#subdirectory=intervals/anchor-mask-counter/python'
-```
-
-For a Rust consumer, add the tagged Git dependency under `[dependencies]` in Cargo.toml:
-
-```toml
-anchor-mask-counter = { git = "ssh://git@github.com/xdlbx/algorithms.git", tag = "anchor-mask-counter-v0.1.0", version = "=0.1.0" }
-```
-
-If Git can access the private repository over SSH and Cargo reports an SSH-agent authentication error, run `CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build` in the consumer project. Cargo then uses the same Git executable and SSH configuration as the successful clone.
-
-For a Ruby consumer, add the following to its Gemfile, then run `bundle install`:
-
-```ruby
-gem 'anchor-mask-counter', '= 0.1.0', git: 'ssh://git@github.com/xdlbx/algorithms.git',
-    tag: 'anchor-mask-counter-v0.1.0', glob: 'intervals/anchor-mask-counter/ruby/*.gemspec'
-```
-
-See the [Python](python/README.md), [Java](java/README.md), [Ruby](ruby/README.md) and [Rust](rust/README.md) guides for public APIs, local builds and usage examples.
 
 ## How it works
 
@@ -91,6 +75,10 @@ For any **1 ≤ d < w**, all **2ᵈ** survivor patterns can occur on sorted, equ
 Run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true AnchorMaskCounter.lean` from this directory. The [audit](python/paper/lean-audit.txt) records the theorem dependencies. The reference connects 64-bit masking, clipped shifts and population count to exhaustive occupancy counting.
 
 Each public implementation passed 12,760 occupancy-oracle cases. An additional [survivor-pattern corpus](python/benchmarks/patterns/) checks all small masks and sampled full 64-bit masks on all four ports, including coordinates near the unsigned maximum. The language guides give runnable source and package examples.
+
+[Full-output correctness corpus, commands and per-port results](../phase-window-counter/python/benchmarks/correctness-corpus/).
+
+[Ruby behavior suite](../../sorting/exact-slot-sort/ruby/acceptance/) · [Minitest and RSpec coverage](../../sorting/exact-slot-sort/ruby/test_support/) · [unittest and pytest coverage](../../sorting/exact-slot-sort/python/benchmarks/python-coverage/) · [Compiled-language coverage](../../sorting/exact-slot-sort/python/benchmarks/correctness-corpus/compiled-coverage.csv)
 
 ## Benchmarks and reproduction
 

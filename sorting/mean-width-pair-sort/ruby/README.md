@@ -26,8 +26,8 @@ Build the gem from this checkout and install it into a temporary gem home. Start
 ```sh
 export GEM_HOME=$(mktemp -d)
 export GEM_PATH="$GEM_HOME"
-gem build mean-width-pair-sort.gemspec --output "$GEM_HOME/mean-width-pair-sort-0.1.0.gem"
-gem install --local "$GEM_HOME/mean-width-pair-sort-0.1.0.gem" --no-document
+gem build mean-width-pair-sort.gemspec --output "$GEM_HOME/mean-width-pair-sort-0.1.1.gem"
+gem install --local "$GEM_HOME/mean-width-pair-sort-0.1.1.gem" --no-document
 ```
 
 The local gem specification is [mean-width-pair-sort.gemspec](mean-width-pair-sort.gemspec).
@@ -40,13 +40,37 @@ Run the checks from this directory.
 ruby test_sorter.rb
 ```
 
+Minitest and RSpec each exercise the public API against shared behavior cases. Install the pinned developer dependencies into a local directory, then run either framework from this Ruby directory.
+
+```sh
+export BUNDLE_GEMFILE="$PWD/../../../sorting/exact-slot-sort/ruby/test_support/Gemfile"
+export BUNDLE_PATH="${TMPDIR:-/tmp}/algorithm-ruby-test-gems"
+bundle install
+bundle exec ruby test/test_mean_width_pair_sort.rb
+bundle exec rspec spec
+bundle exec ruby ../../../sorting/exact-slot-sort/ruby/test_support/measure.rb minitest
+```
+
+The coverage command reports line and branch counts for this implementation. Pass `rspec` to measure that framework. [Coverage results and test scope](../../../sorting/exact-slot-sort/ruby/test_support/README.md)
+
+Five ABI protocol cases run in each framework using an explicit dependency double: a mismatched version, allocation and buffer errors, and two unexpected status values. They verify that error returns leave the caller's array intact even after the private storage changes. For the two real ABI integration cases, build the library using the instructions below, set `MWPS_NATIVE_LIB` to the shared library's absolute path, and rerun either framework. The adapter loads that exact source build. With both groups enabled, Minitest and RSpec each recorded 27/27 lines and 18/18 branches in the public Ruby wrapper.
+
+```sh
+export MWPS_NATIVE_LIB="$PWD/build/mwps-install/lib/libmean_width_pair_sort_v1.dylib"
+bundle exec ruby test/test_mean_width_pair_sort.rb
+bundle exec rspec spec
+```
+
+Use the platform's shared-library filename on Linux or Windows.
+
+
 ## Version and registry
 
-Version 0.1.0 is available from this checkout. If a release is published to RubyGems, this section will identify its verified gem name and version. The local-package instructions above are available now.
+Version **0.1.1** has its own private [GitHub release](https://github.com/xdlbx/algorithms/releases/tag/mean-width-pair-sort-ruby-v0.1.1). Pin the annotated tag `mean-width-pair-sort-ruby-v0.1.1`. The release ZIP contains the offline package, usage instructions, proof, paper and checksums. The performance qualification applies to the optional native binding with all conversion and writeback costs included.
 
 ## Optional compiled Mean-Width sort
 
-The 0.1.0 package also includes an explicit loader for the version-1 native library. From this language directory, build with CMake and a C++20 compiler. The default API above continues to use the pure-language implementation.
+The 0.1.1 package also includes an explicit loader for the version-1 native library. From this language directory, build with CMake and a C++20 compiler. The default API above continues to use the pure-language implementation.
 
 ~~~sh
 cmake -S ../cpp/native -B build/mwps-native -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/build/mwps-install"

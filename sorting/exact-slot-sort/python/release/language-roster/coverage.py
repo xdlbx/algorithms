@@ -1,0 +1,60 @@
+"""Count respondent unions for the fixed 2026 roster. Emit aggregate counts only."""
+import argparse,csv,hashlib,json
+from collections import Counter
+from pathlib import Path
+from urllib.request import urlopen
+from tempfile import TemporaryDirectory
+
+ROOT=Path(__file__).resolve().parent
+REV="9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7"
+URL=f"https://media.githubusercontent.com/media/StackExchange/Survey/{REV}/packages/archive/2026/survey_results_public.csv"
+SHA="ad520b4d5d71f240141e63f0d6f81a3b1898cbdc69efe9ea985496533b15fc2c"
+FIELDS=["LanguagesHaveWorkedWith","LanguagesWantToWorkWith","LanguagesUsedAI"]
+def present(x): return x not in ("","NA")
+def analyze(path):
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=SHA: raise ValueError("wrong public archive version")
+    data=json.loads((ROOT/'stack-overflow-2026-usage.json').read_text())
+    ranked=[r['response'] for r in data['data'] if r['response']!='Other']
+    markup_query={'SQL','HTML/CSS'}
+    released={'C++','Java','Python','Ruby','Rust'}
+    groups={'catalog_released_languages':released,'catalog_source_languages':released|{'JavaScript','Swift'}}
+    for n in (20,25,30):
+        ranked_n=ranked[:n]
+        groups[f'top_{n}_named']=set(ranked_n)
+        groups[f'top_{n}_remove_SQL_and_HTML_CSS']=set(ranked_n)-markup_query
+        groups[f'top_{n}_refill_without_SQL_and_HTML_CSS']=set(x for x in [r for r in ranked if r not in markup_query][:n])
+        groups[f'top_{n}_direct_library_targets']=set(ranked_n)-markup_query-{'Bash/Shell (all shells)','PowerShell','Assembly','Nix'}
+    counts=Counter();all_rows=any_grid=used_rows=0
+    separate_counts=Counter()
+    with path.open(encoding='utf8',newline='') as file:
+        for r in csv.DictReader(file):
+            all_rows+=1
+            if not any(present(r[k]) for k in FIELDS):continue
+            any_grid+=1
+            if not present(r[FIELDS[0]]):continue
+            used_rows+=1
+            used={l.strip() for l in r[FIELDS[0]].split(';')}
+            separate_counts.update(used)
+            counts.update(name for name,choices in groups.items() if used & choices)
+    assert (all_rows,any_grid,used_rows)==(30903,14099,13924)
+    with (ROOT/'coverage.csv').open('w',newline='') as file:
+        out=csv.writer(file);out.writerow(['scope','named_choices','unique_users','any_language_grid_response','share_grid_percent','any_past_use_response','share_past_use_percent','all_valid_responses','share_all_valid_percent','languages'])
+        for name,choices in groups.items():
+            k=counts[name]
+            out.writerow([name,len(choices),k,any_grid,f'{100*k/any_grid:.3f}',used_rows,f'{100*k/used_rows:.3f}',all_rows,f'{100*k/all_rows:.3f}','|'.join(x for x in ranked if x in choices)])
+    with (ROOT/'marginal-check.csv').open('w',newline='') as file:
+        out=csv.writer(file);out.writerow(['published_label','site_count','export_raw_count','difference_export_minus_site'])
+        for row in data['data']:
+            label=row['response']; k=separate_counts['Other, please specify' if label=='Other' else label]
+            out.writerow([label,row['count'],k,k-row['count']])
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('public_csv',nargs='?',type=Path)
+    opts=ap.parse_args()
+    if opts.public_csv: analyze(opts.public_csv)
+    else:
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/'survey.csv'
+            with urlopen(URL,timeout=180) as src,path.open('wb') as dest:
+                while block:=src.read(1024*1024):dest.write(block)
+            analyze(path)
+if __name__=='__main__':main()

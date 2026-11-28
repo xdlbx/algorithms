@@ -1,0 +1,29 @@
+language,algorithm,entry,full_sequence_matches,route_matches,million_cases,trivial,placed,range_fallback,collision_fallback,repaired,pairs
+cpp,exact-slot-sort,source,12626,12626,6,38,288,11363,937,0,0
+cpp,one-spill-sort,source,12626,12626,6,38,288,11363,662,275,0
+cpp,twin-bucket-sort,source,12626,12626,6,38,292,0,10201,0,2095
+cpp,any-spacing-pair-sort,source,12626,12626,6,38,331,0,10166,0,2091
+cpp,mean-width-pair-sort,source,12626,12626,6,38,203,0,10540,0,1845
+cpp,mean-width-pair-sort,C ABI 1,12626,12626,6,38,203,0,10540,0,1845
+java,exact-slot-sort,source,12626,12626,6,38,288,11363,937,0,0
+java,one-spill-sort,source,12626,12626,6,38,288,11363,662,275,0
+java,twin-bucket-sort,source,12626,12626,6,38,292,0,10201,0,2095
+java,any-spacing-pair-sort,source,12626,12626,6,38,331,0,10166,0,2091
+java,mean-width-pair-sort,source,12626,12626,6,38,203,0,10540,0,1845
+rust,exact-slot-sort,source,12626,12626,6,38,288,11363,937,0,0
+rust,one-spill-sort,source,12626,12626,6,38,288,11363,662,275,0
+rust,twin-bucket-sort,source,12626,12626,6,38,292,0,10201,0,2095
+rust,any-spacing-pair-sort,source,12626,12626,6,38,331,0,10166,0,2091
+rust,mean-width-pair-sort,source,12626,12626,6,38,203,0,10540,0,1845
+python,exact-slot-sort,source,12626,12626,6,38,288,11363,937,0,0
+python,one-spill-sort,source,12626,12626,6,38,288,11363,662,275,0
+python,twin-bucket-sort,source,12626,12626,6,38,292,0,10201,0,2095
+python,any-spacing-pair-sort,source,12626,12626,6,38,331,0,10166,0,2091
+python,mean-width-pair-sort,source,12626,12626,6,38,203,0,10540,0,1845
+python,mean-width-pair-sort,ctypes ABI 1,12626,12626,6,38,203,0,10540,0,1845
+ruby,exact-slot-sort,source,12626,12626,6,38,288,11363,937,0,0
+ruby,one-spill-sort,source,12626,12626,6,38,288,11363,662,275,0
+ruby,twin-bucket-sort,source,12626,12626,6,38,292,0,10201,0,2095
+ruby,any-spacing-pair-sort,source,12626,12626,6,38,331,0,10166,0,2091
+ruby,mean-width-pair-sort,source,12626,12626,6,38,203,0,10540,0,1845
+ruby,mean-width-pair-sort,Fiddle ABI 1,12626,12626,6,38,203,0,10540,0,1845

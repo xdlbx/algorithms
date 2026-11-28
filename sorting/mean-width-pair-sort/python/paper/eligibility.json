@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "algorithm": "mean-width-pair-sort",
+  "qualified": [
+    "python",
+    "java",
+    "ruby",
+    "cpp"
+  ],
+  "versions": {
+    "python": "0.1.1",
+    "java": "0.1.1",
+    "ruby": "0.1.1",
+    "cpp": "0.1.1"
+  },
+  "minimum_median_time_reduction": 0.1,
+  "entries": {
+    "python": {
+      "status": "Qualified",
+      "reason": "The optional native binding qualified on stride_three (65,536 keys), saving 35.6% median time and winning 9/9 fresh pairs. The runtime repeat also won 9/9. Timestamp repeats were mixed on CPython and lost under the PyPy JIT. Pure CPython missed the rule."
+    },
+    "java": {
+      "status": "Qualified",
+      "reason": "30.3% less median time on stride_three (65,536 keys). All nine paired runs beat every eligible control. The fastest by median was spacing-pair-sort."
+    },
+    "rust": {
+      "status": "Unreleased",
+      "reason": "An initial lead did not meet the release rule on the matched confirmation family and size. Independent panel tested 18 cells."
+    },
+    "ruby": {
+      "status": "Qualified",
+      "reason": "The optional native binding saved 32.7% median time on 65,536 shuffled timestamps and won 9/9 fresh pairs. CRuby interpreter, YJIT and ZJIT repeated the advantage. JRuby JIT lost it. Pure CRuby missed the rule."
+    },
+    "cpp": {
+      "status": "Qualified",
+      "reason": "38.8% less median time on trace_seconds (4,096 keys). All nine paired runs beat every eligible control. The fastest by median was dyadic-pair-buckets."
+    },
+    "javascript": {
+      "status": "Unreleased",
+      "reason": "On 65,536 shuffled meter timestamps the optimized typed-array route beat all controls on eight of nine new inputs. The median ratio was 1.079x, about 7.3% less time."
+    },
+    "swift": {
+      "status": "Unreleased",
+      "reason": "On 65,536 shuffled meter timestamps the initial 1.54x lead became 0.49x against the strengthened panel. A verified progression control won on all nine new inputs."
+    }
+  }
+}

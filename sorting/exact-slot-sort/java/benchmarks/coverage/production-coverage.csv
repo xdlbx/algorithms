@@ -1,0 +1,8 @@
+algorithm,covered_lines,total_lines,line_pct,covered_branches,total_branches,branch_pct,missed_lines,partial_branch_lines
+anchor-mask-counter,61,61,100.0,56,56,100.0,,
+phase-window-counter,45,45,100.0,38,38,100.0,,
+any-spacing-pair-sort,72,72,100.0,52,55,94.55,,23 92 98
+exact-slot-sort,27,27,100.0,18,18,100.0,,
+mean-width-pair-sort,37,37,100.0,27,27,100.0,,
+one-spill-sort,53,53,100.0,38,38,100.0,,
+twin-bucket-sort,72,72,100.0,52,55,94.55,,23 92 98

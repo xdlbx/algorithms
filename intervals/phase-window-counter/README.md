@@ -2,7 +2,7 @@
 
 Given sorted unsigned 64-bit keys, a width w ≥ 1 and a cap c ≥ 1, count the offsets p in 0 through w−1 for which every width-w bucket holds at most c keys. This can be used to test whether an existing time grid or spatial partition can be shifted to meet a capacity limit.
 
-[Paper](Phase-Window-Counter.pdf) · [Lean proof](PhaseWindowCounter.lean) · [Release 0.1.0](https://github.com/xdlbx/algorithms/releases/tag/phase-window-counter-v0.1.0) · [Usage](#source-and-package-usage)
+[Paper](Phase-Window-Counter.pdf) · [Lean proof](PhaseWindowCounter.lean) · [Release decisions](#version-and-installation) · [Usage](#source-and-package-usage)
 
 ## Performance comparisons
 
@@ -20,50 +20,27 @@ On 32,768 sorted keys with a common feasible window, the counter beat the fastes
 
 ## Source and package usage
 
-The language guides include a runnable source example, instructions for building and consuming a local package, and its tests. The distributed package version is **0.1.0**.
+Each guide includes a direct-source example, a local package build and runnable tests. All tested implementations retain their source, including those without a release.
 
-| Language | Use the source | Use the package |
-| --- | --- | --- |
-| Python | [Source example](python/README.md#source-usage) | [Local package](python/README.md#local-package-usage) |
-| Java | [Source example](java/README.md#source-usage) | [Local package](java/README.md#local-package-usage) |
-| Rust | [Source example](rust/README.md#source-usage) | [Local package](rust/README.md#local-package-usage) |
-| Ruby | [Source example](ruby/README.md#source-usage) | [Local package](ruby/README.md#local-package-usage) |
+| Language | Source | Local package |
+|---|---|---|
+| Python | [Example](python/README.md#source-usage) | [Build and use](python/README.md#local-package-usage) |
+| Java | [Example](java/README.md#source-usage) | [Build and use](java/README.md#local-package-usage) |
+| Rust | [Example](rust/README.md#source-usage) | [Build and use](rust/README.md#local-package-usage) |
+| Ruby | [Example](ruby/README.md#source-usage) | [Build and use](ruby/README.md#local-package-usage) |
 
 ## Version and installation
 
-Version **0.1.0** uses the scoped tag `phase-window-counter-v0.1.0`. With access to this private repository, the [versioned release](https://github.com/xdlbx/algorithms/releases/tag/phase-window-counter-v0.1.0) supplies an offline ZIP with the wheel, gem, JAR, crate, paper, proof and checksums.
+For each input, we measure the fraction of time saved against its fastest eligible same-contract competitor. The median must reach **10%** on a named workload, both in the initial study and in independent confirmation. This audit also requires every confirmation pair to favor the candidate in the qualifying operating mode. Each version pin names one implementation.
 
-To check out exactly this version and install the Java artifact into your local Maven repository:
+| Language | Decision | Benchmark finding |
+|---|---|---|
+| Python | Research only | Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.969x and the candidate won 0/8 paired inputs. |
+| Java | Research only | Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 1.030x and the candidate won 7/8 paired inputs. |
+| Rust | Research only | Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.960x and the candidate won 1/8 paired inputs. |
+| Ruby | Research only | Shared windows at 8,192 keys originally beat the general controls. With projected methods included, the median fastest-control/candidate ratio was 0.971x and the candidate won 1/8 paired inputs. |
 
-```sh
-git clone --depth 1 --branch phase-window-counter-v0.1.0 git@github.com:xdlbx/algorithms.git algorithms-phase-window-counter-v0.1.0
-git -C algorithms-phase-window-counter-v0.1.0 checkout --detach phase-window-counter-v0.1.0
-git -C algorithms-phase-window-counter-v0.1.0 rev-parse HEAD
-mvn -f algorithms-phase-window-counter-v0.1.0/intervals/phase-window-counter/java/pom.xml install
-```
-
-Install the Python package directly from its tagged monorepo subdirectory:
-
-```sh
-python -m pip install 'phase-window-counter @ git+ssh://git@github.com/xdlbx/algorithms.git@phase-window-counter-v0.1.0#subdirectory=intervals/phase-window-counter/python'
-```
-
-For a Rust consumer, add the tagged Git dependency under `[dependencies]` in Cargo.toml:
-
-```toml
-phase-window-counter = { git = "ssh://git@github.com/xdlbx/algorithms.git", tag = "phase-window-counter-v0.1.0", version = "=0.1.0" }
-```
-
-If Git can access the private repository over SSH and Cargo reports an SSH-agent authentication error, run `CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build` in the consumer project. Cargo then uses the same Git executable and SSH configuration as the successful clone.
-
-For a Ruby consumer, add the following to its Gemfile, then run `bundle install`:
-
-```ruby
-gem 'phase-window-counter', '= 0.1.0', git: 'ssh://git@github.com/xdlbx/algorithms.git',
-    tag: 'phase-window-counter-v0.1.0', glob: 'intervals/phase-window-counter/ruby/*.gemspec'
-```
-
-See the [Python](python/README.md), [Java](java/README.md), [Ruby](ruby/README.md) and [Rust](rust/README.md) guides for public APIs, local builds and usage examples.
+[Paired timings and decision method](python/benchmarks/release-qualification/) · [Machine-readable decisions](python/paper/eligibility.json) · [Language coverage](../../sorting/exact-slot-sort/python/release/language-roster/) · [Python and Ruby execution modes](../../sorting/exact-slot-sort/python/benchmarks/runtime-modes/)
 
 ## How it works
 
@@ -74,6 +51,10 @@ Each pair of keys c positions apart must have a grid boundary strictly after the
 ## Verification and tests
 
 From this directory, run `lean +leanprover/lean4:v4.36.0 -DwarningAsError=true PhaseWindowCounter.lean`. The [standalone proof](PhaseWindowCounter.lean) establishes that the result equals exhaustive occupancy counting on sorted natural keys. See the [axiom audit](python/paper/lean-audit.txt) and the language guides for differential tests.
+
+[Full-output correctness corpus, commands and per-port results](python/benchmarks/correctness-corpus/).
+
+[Ruby behavior suite](../../sorting/exact-slot-sort/ruby/acceptance/) · [Minitest and RSpec coverage](../../sorting/exact-slot-sort/ruby/test_support/) · [unittest and pytest coverage](../../sorting/exact-slot-sort/python/benchmarks/python-coverage/) · [Compiled-language coverage](../../sorting/exact-slot-sort/python/benchmarks/correctness-corpus/compiled-coverage.csv)
 
 ## Benchmarks and reproduction
 
