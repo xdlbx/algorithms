@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+      - name: Check publication and reconciliation behavior
+        run: python3 release-queue/test_operations.py -v
       - name: Inspect the private repository
         env:
           GH_TOKEN: ${{ github.token }}
