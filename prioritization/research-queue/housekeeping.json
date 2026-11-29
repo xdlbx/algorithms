@@ -12,6 +12,17 @@
         "sorting/exact-slot-sort/python/benchmarks/public-workloads/pbbs/src/ruby_port.rb",
         "sorting/exact-slot-sort/python/paper/check_publications.py"
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "area": "releases-and-installation",
+      "result": "Verified both public Rank Raster Profile annotated tag targets and rehashed both downloaded package archives. Verified the C++ CMake fetch digest and the Rust Cargo mirror manifest, lock and source against the released crate tree. The documented pins and download bytes agreed.",
+      "evidence": [
+        "intervals/rank-raster-profile/cpp/README.md",
+        "intervals/rank-raster-profile/rust/README.md",
+        "intervals/rank-raster-profile/python/benchmarks/platforms/receipts.json",
+        "sorting/exact-slot-sort/python/release/consumers/source-cpp-rust.py"
+      ]
     }
   ]
 }

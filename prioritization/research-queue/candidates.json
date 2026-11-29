@@ -102,13 +102,14 @@
         "https://numpy.org/doc/stable/reference/generated/numpy.partition.html",
         "https://numpy.org/doc/stable/reference/generated/numpy.bincount.html",
         "https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c",
-        "https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/summary.csv"
+        "https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/summary.csv",
+        "https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/july-confirmation/summary.csv"
       ],
-      "rationale": "The striped selector passed January discovery. An equivalent Zstandard histogram adapter and the sealed July confirmation are pending.",
+      "rationale": "The fixed striped selector retained a 16.2–16.3% median lead on the held-out July hours against the strongest measured controls. Python package and platform qualification are pending.",
       "refinement": {
-        "strongest_check": "Lean proves exact prefix and tail rank selection. Two workers independently replayed the eight January fixtures with a matched scalar ablation.",
-        "next_question": "Can the frozen candidate retain its lead against the upstream Zstandard histogram with full uint32 conversion, spill correction and tail fallback?",
-        "reopen_when": "If the challenger overturns the lead, resume only with a mechanism that can beat it under the same representation and output contract."
+        "strongest_check": "Lean verifies exact prefix and tail ranks and corrected saturation. Both January and July cleared against the equivalent upstream controls in two workers.",
+        "next_question": "Does the installable package match the tested source and pass direct consumer and native portability checks while retaining the verified Apple M1 Pro performance scope?",
+        "reopen_when": "A package discrepancy, stronger competitor or independent platform replication changes the release scope."
       }
     },
     {

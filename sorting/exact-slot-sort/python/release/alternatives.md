@@ -179,4 +179,4 @@ For sorted wind and station timestamps, the compiled pointwise linear merge was 
 
 ## Cap and Select
 
-For four exact ranks of Wikipedia page counts, the striped C++ kernel called from Python led all eight discovery hours in both workers. A matched adaptation of the upstream Zstandard histogram and independent confirmation are pending. [Study and example](../../../../selection/cap-and-select/README.md) · [Per-hour comparisons](../../../../selection/cap-and-select/python/benchmarks/results/summary.csv) · [Upstream four-table histogram](https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c)
+For four exact ranks of Wikipedia page counts, the striped C++ kernel called from Python led all eight held-out July hours in both workers on Apple M1 Pro. Zstandard's blocked histogram adapter was the fastest control most often. Package and portability checks are pending. [Study and example](../../../../selection/cap-and-select/README.md) · [Per-hour comparisons](../../../../selection/cap-and-select/python/benchmarks/results/july-confirmation/summary.csv) · [Upstream four-table histogram](https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c)

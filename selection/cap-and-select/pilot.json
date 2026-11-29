@@ -3,5 +3,12 @@
   "algorithm": "cap-and-select",
   "stage": "discovery",
   "qualified": [],
-  "evidence": "python/benchmarks/results/summary.csv"
+  "evidence": "python/benchmarks/results/july-confirmation/summary.csv",
+  "qualification": {
+    "python": {
+      "performance": "confirmed",
+      "scope": "Apple M1 Pro, prepared uint32 Wikipedia pageview arrays, four exact ranks",
+      "release": "pending-portability-and-consumer-tests"
+    }
+  }
 }

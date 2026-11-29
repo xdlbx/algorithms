@@ -63,7 +63,7 @@ A weather analyst can pair each wind sample with an earlier station report while
 
 ### How do I find exact percentiles of hourly page traffic?
 
-Cap and Select uses a small histogram to answer four exact rank queries on viewed pages. It passed its Wikipedia discovery screen. A stronger histogram challenge and independent confirmation are pending. [Cap and Select discovery](selection/cap-and-select/)
+Cap and Select uses a small histogram to answer four exact rank queries on viewed pages. It used 16.2–16.3% less median time on held-out Wikipedia hours on Apple M1 Pro. Package and portability checks are pending. [Cap and Select study](selection/cap-and-select/)
 
 ## Using and verifying a result
 

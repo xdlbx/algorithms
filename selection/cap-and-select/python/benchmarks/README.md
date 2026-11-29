@@ -28,3 +28,33 @@ python3 -B "$B/memory.py" ./cap.dylib arrays > memory.csv
 ```
 
 The memory CSV uses a fresh process for each method and records the whole-process peak before and after one call. It includes the runtime and input. The scratch ceiling uses array allocation bounds independently of this RSS measurement. Run `python3 -B "$B/build_paper.py"` with ReportLab to rebuild the paper and chart from checked-in evidence. Run Lean 4.36 with `-DwarningAsError=true` on the study's `CapAndSelect.lean` from the repository root.
+
+## Upstream challenge and held-out confirmation
+
+Use the January build above for `cap.dylib`. Set `ZSTD` to an absolute directory for the unmodified Zstandard checkout at `f8745da6ff1ad1e7bab384bd1f9d742439278e99`. The comparison uses actual upstream histogram code and times every step needed to return the same four uint32 results. [Frozen comparison plan](CHALLENGE.md) · [January challenge](results/january-challenge/summary.csv) · [July input hashes](july-fixtures.csv) · [July confirmation](results/july-confirmation/summary.csv)
+
+```sh
+make -C "$ZSTD/lib" libzstd.a
+c++ -std=c++17 -O3 -Wall -Wextra -Werror -dynamiclib \
+  -I"$ZSTD/lib/compress" "$B/zstd_adapter.cpp" "$ZSTD/lib/libzstd.a" -o challenger.dylib
+python3 -B "$B/challenge.py" --lib ./cap.dylib --upstream ./challenger.dylib --test
+mkdir -p january-challenge
+for worker in A B; do
+  python3 -B "$B/challenge.py" --lib ./cap.dylib --upstream ./challenger.dylib \
+    --arrays arrays --phase january --worker "$worker" --output "january-challenge/$worker.csv"
+done
+python3 -B "$B/replay_challenge.py" january-challenge > january-challenge/summary.csv
+```
+
+To reproduce the held-out arm after the January check passes, run:
+
+```sh
+python3 -B "$B/fetch_confirmation.py" july-arrays july-fixtures.csv
+cmp july-fixtures.csv "$B/july-fixtures.csv" || exit 1
+mkdir -p july-confirmation
+for worker in A B; do
+  python3 -B "$B/challenge.py" --lib ./cap.dylib --upstream ./challenger.dylib \
+    --arrays july-arrays --phase july --worker "$worker" --output "july-confirmation/$worker.csv"
+done
+python3 -B "$B/replay_challenge.py" july-confirmation > july-confirmation/summary.csv
+```

@@ -8,16 +8,16 @@ An analyst can summarize traffic by returning four exact view counts from an hou
 
 ## Performance comparisons
 
-**Discovery lead.** The striped C++ kernel called from Python used **73.4–73.6% less median time** than the fastest measured control on each paired round, across two workers on Apple M1 Pro. It won all eight January Wikimedia hours in both workers. A same-contract challenger built from Zstandard's four-table histogram is still outstanding. The July confirmation data remain sealed and the release decision is pending. [Per-hour comparison](python/benchmarks/results/summary.csv) · [Wikimedia workload](https://dumps.wikimedia.org/other/pageviews/readme.html) · [Upstream histogram](https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c)
+**Confirmed on Apple M1 Pro.** The striped C++ kernel called from Python used **16.2–16.3% less median time** than the fastest eligible control across paired rounds on eight held-out July hours. It won all eight in both workers. The Zstandard blocked histogram adapter was most often fastest among the controls. A package release awaits consumer and portability checks. [July timings](python/benchmarks/results/july-confirmation/summary.csv) · [Upstream histogram](https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c) · [Wikimedia workload](https://dumps.wikimedia.org/other/pageviews/readme.html)
 
 ![Paired elapsed time of the striped method relative to the fastest measured control](python/benchmarks/comparison.svg)
 
-All 32 requested ranks across the eight hours fell within the cap. The largest selected value was 124. The four private histograms cut about 74% of elapsed time versus the same algorithm with one table. Zstandard already uses four tables for byte-frequency counting. This study tests its application to exact rank selection from uint32 inputs and preserves an exact fallback for counts over 255.
+Adding Zstandard’s actual histogram reduced the original January lead from about 74% to **16.8–16.9%**. The comparison charges byte packing, exact spill correction and tail selection. Every requested rank in both arms fell within the cap of 255, so the tail path was exercised in correctness tests. July’s per-hour median savings ranged from **13.6% to 17.6%** across workers. The workers share the same hours and this range describes the measured workloads. [Original discovery](python/benchmarks/results/summary.csv) · [January challenge](python/benchmarks/results/january-challenge/summary.csv)
 
 ## Verification and tests
 
-Lean verifies the lane reduction, exact histogram counts, the condition for a low rank, and the adjusted rank for exact tail selection. The proof compares against full numeric sort. Executable tests covered 952 valid fixtures across seven implementations, including uint32 extremes and a million-value fixture, and rejected invalid ranks. The benchmark workers checked all outputs against full sort. [Lean proof](CapAndSelect.lean) · [Tests and evidence](python/benchmarks/)
+Lean verifies the lane reduction, exact histogram and tail ranks, and Zstandard’s saturated-bin correction. Executable tests covered 952 fixtures across nine implementations and another 40 adapter comparisons at vector and block boundaries. Both timing arms checked every answer against full sort. [Lean proof](CapAndSelect.lean) · [Tests and evidence](python/benchmarks/)
 
 ## Source and package usage
 
-[Python source guide](python/) · [Discovery paper](Cap-and-Select.pdf) · [Preregistered study](python/benchmarks/PROTOCOL.md) · [Run closeout](../../prioritization/research-queue/audits/2026-11-28-cap-and-select.md) · [CC0 reuse](../../README.md#reuse)
+[Python source guide](python/) · [Paper](Cap-and-Select.pdf) · [Preregistered comparison](python/benchmarks/CHALLENGE.md) · [Run closeout](../../prioritization/research-queue/audits/2026-11-29-cap-and-select-confirmation.md) · [CC0 reuse](../../README.md#reuse)

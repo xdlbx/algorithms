@@ -279,16 +279,17 @@ def clock_section():
 
 def quantile_section():
     leaf = ROOT / "selection/cap-and-select"
-    result = leaf / "python/benchmarks/results/summary.csv"
+    result = leaf / "python/benchmarks/results/july-confirmation/summary.csv"
     rows = data(result)
     expected = {(w, str(i)) for w in ("A", "B") for i in range(1, 9)}
     if len(rows) != 16 or {(row["worker"], row["day"]) for row in rows} != expected:
-        raise ValueError("Incomplete Cap and Select discovery")
-    if any(Decimal(row["median_ratio"]) >= 1 for row in rows):
-        raise ValueError("Review the Cap and Select discovery comparison")
+        raise ValueError("Incomplete Cap and Select confirmation")
+    if any(Decimal(row["median_ratio"]) >= 1 or row["fastest_control"] != "zstd_block" for row in rows):
+        raise ValueError("Review the Cap and Select confirmation comparison")
     return ("## Cap and Select\n\nFor four exact ranks of Wikipedia page counts, the striped C++ kernel "
-            "called from Python led all eight discovery hours in both workers. A matched adaptation of the "
-            "upstream Zstandard histogram and independent confirmation are pending. "
+            "called from Python led all eight held-out July hours in both workers on Apple M1 Pro. "
+            "Zstandard's blocked histogram adapter was the fastest control most often. Package and "
+            "portability checks are pending. "
             + link(INDEX, "Study and example", leaf / "README.md") + " · "
             + link(INDEX, "Per-hour comparisons", result) + " · "
             + link(INDEX, "Upstream four-table histogram", "https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c"))

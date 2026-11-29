@@ -182,6 +182,45 @@ theorem first_tail_from_spill (xs : List Nat) (cap : Nat) :
   rw [clipped_spill, mass_exact]
   omega
 
+/-- Saturating each input at the largest histogram symbol merges two disjoint
+    groups: exact matches at the cap and strictly larger input values. -/
+theorem saturated_top_partition (xs : List Nat) (cap : Nat) :
+    clippedCell xs cap cap = xs.count cap + (high xs (cap+1)).length := by
+  rw [clipped_spill]
+  induction xs with
+  | nil => rfl
+  | cons v rest ih =>
+    rcases Nat.lt_trichotomy v cap with h | rfl | h
+    · have h' : v < cap + 1 := by omega
+      simpa [high, List.count_cons, h, h', Nat.ne_of_lt h] using ih
+    · simp [high] at ih ⊢
+      omega
+    · have h₁ : ¬ v < cap := by omega
+      have h₂ : ¬ v < cap + 1 := by omega
+      have h₃ : v ≠ cap := by omega
+      simp [high] at ih
+      simp [high, h₁, h₂, h₃]
+      omega
+
+/-- The byte adapter uses cap 255, subtracting its separately counted wide
+    inputs only from the last of the 256 upstream histogram cells. -/
+def correctedBins (xs : List Nat) (cap : Nat) : List (Nat × Nat) :=
+  let overflow := (high xs (cap+1)).length
+  (List.range (cap+1)).map fun k =>
+    (k, if k = cap then clippedCell xs cap k - overflow else clippedCell xs cap k)
+
+theorem corrected_bins_exact (xs : List Nat) (cap : Nat) :
+    correctedBins xs cap = bins xs (cap+1) := by
+  unfold correctedBins bins
+  apply List.map_congr_left
+  intro k hk
+  have hk' := List.mem_range.mp hk
+  by_cases he : k = cap
+  · subst k
+    simp [saturated_top_partition]
+  · have hlt : k < cap := by omega
+    simp [he, clipped_exact_bin xs cap k hlt]
+
 /-- Tail sorting supplies an exact oracle for partition/selection at the adjusted rank. -/
 def select (xs : List Nat) (cap rank : Nat) : Option Nat :=
   let bs := bins xs (cap+1)
@@ -192,6 +231,14 @@ theorem select_exact (xs : List Nat) (cap rank : Nat) :
     select xs cap rank = xs.mergeSort[rank]? := by
   simp only [select]
   rw [← sorted_decomposition xs (cap+1), List.getElem?_append, mass_exact, lookup_exact]
+
+/-- Feeding a saturated and corrected histogram to the rank selector recovers
+    the full-sort order statistic, including queries in the original wide tail. -/
+theorem corrected_select_exact (xs : List Nat) (cap rank : Nat) :
+    (let bs := correctedBins xs cap
+     if rank < mass bs then lookup bs rank
+     else (high xs (cap+1)).mergeSort[rank - mass bs]?) = xs.mergeSort[rank]? := by
+  simpa only [select, corrected_bins_exact] using select_exact xs cap rank
 
 theorem all_low (xs ranks : List Nat) (cap : Nat)
     (h : ∀ r ∈ ranks, r < mass (bins xs (cap+1))) :
@@ -274,9 +321,20 @@ example :
       select xs 255 3 = some 900 ∧ (high xs 256).mergeSort[3 - mass bs - 1]? = some 256 := by
   cbv
 
+/-- A mixed top cell exposes both errors: leaving it saturated counts two
+    exact matches; subtracting everything at or above the cap counts zero. -/
+example :
+    let xs := [255, 256]
+    clippedCell xs 255 255 = 2 ∧ xs.count 255 = 1 ∧
+      clippedCell xs 255 255 - (high xs 256).length = 1 ∧
+      clippedCell xs 255 255 - (high xs 255).length = 0 := by decide
+
 #print axioms merge_lanes
 #print axioms clipped_exact_bin
 #print axioms clipped_spill
+#print axioms saturated_top_partition
+#print axioms corrected_bins_exact
+#print axioms corrected_select_exact
 #print axioms first_tail_from_spill
 #print axioms low_iff
 #print axioms adjusted_rank_valid

@@ -246,13 +246,16 @@
     {
       "path": "selection/cap-and-select/CapAndSelect.lean",
       "role": "algorithm",
-      "sha256": "86078887618863187610c3b3068571f0a5d5719da4977df854611f782c5d4c7b",
+      "sha256": "84da2fee0cd1adcd2754fc49014b315f2666ffecd17137e9b2ca1ced6ab7247c",
       "exit_code": 0,
-      "axiom_queries": 13,
+      "axiom_queries": 16,
       "lean_output": [
         "'CapAndSelect.merge_lanes' depends on axioms: [propext, Quot.sound]",
         "'CapAndSelect.clipped_exact_bin' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'CapAndSelect.clipped_spill' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.saturated_top_partition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.corrected_bins_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CapAndSelect.corrected_select_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'CapAndSelect.first_tail_from_spill' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'CapAndSelect.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'CapAndSelect.adjusted_rank_valid' depends on axioms: [propext, Classical.choice, Quot.sound]",

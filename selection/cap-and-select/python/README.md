@@ -1,6 +1,6 @@
 # Cap and Select in Python
 
-**Discovery lead.** The C-backed kernel passed the January screen. A stronger histogram control and July confirmation remain pending. [Comparison and scope](../README.md#performance-comparisons)
+**Confirmed on Apple M1 Pro.** The C-backed kernel used 16.2–16.3% less median time on held-out Wikipedia hours. Consumer and portability checks are pending. [Comparison and scope](../README.md#performance-comparisons)
 
 ## Overview and API
 
@@ -20,4 +20,4 @@ The example uses the NumPy implementation. To try the measured native variant, c
 
 ## Version and registry
 
-Use a pinned repository revision for research. The candidate is pending further qualification.
+Use a pinned repository revision for research. A package release awaits further qualification.
