@@ -215,6 +215,27 @@
       ]
     },
     {
+      "path": "parsing/guarded-json-field/GuardedJSONField.lean",
+      "role": "algorithm",
+      "sha256": "4322669973e37ecc0470bf0952033f5fc00b8eb0517341842c7f7a87bf6cefa7",
+      "exit_code": 0,
+      "axiom_queries": 12,
+      "lean_output": [
+        "'GuardedJSONField.prefix_decides' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.packed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.digit_mask_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.block_has_lf_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.block_offsets_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.exact_record_spans' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.vector_load_in_bounds' depends on axioms: [propext, Quot.sound]",
+        "'GuardedJSONField.value_probe_in_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.fourth_vector_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.dual_delimiter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'GuardedJSONField.dual_literal_in_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
       "path": "prioritization/research-queue/verification/QueueRank.lean",
       "role": "queue-policy",
       "sha256": "5a2f3e05b759d55e2d23e8120f9fea51693d8341ead632da3ace854dce1f105a",

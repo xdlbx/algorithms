@@ -77,7 +77,7 @@ Cap and Select uses a small histogram to answer four exact rank queries on viewe
 
 ### How do I count a particular event type in JSON lines?
 
-Guarded JSON Field checks a common record opening before scanning to the next line. The Ruby prototype used **7.9–9.5% less median time** in one GH Archive hour on Apple M1 Pro. A fresh confirmation is required for a release. [Guarded JSON Field study](parsing/guarded-json-field/)
+Guarded JSON Field checks a common record opening before scanning to the next line. On Apple M1 Pro, the Ruby prototype saved **9.7–10.7%** on the March GH Archive hour and used **4.5–5.7% more time** on the October confirmation hour. A change in event ID width forced every October record through fallback. The prototype remains research only. [Guarded JSON Field study](parsing/guarded-json-field/)
 
 ## Using and verifying a result
 

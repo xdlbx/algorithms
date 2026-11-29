@@ -1,0 +1,66 @@
+{
+  "phase": "october",
+  "compressed_sha256": "9c55dfa3c2c7c1bee06296759332490faf0636feb96b518193f69ecf803a3eb4",
+  "records": 32768,
+  "python": "3.9.6",
+  "fresh_gzip_prefix_ns": 105789167,
+  "os_page_cache": "warm after hashing",
+  "groups": [
+    {
+      "group": 0,
+      "count": 263,
+      "bytes": 5015586,
+      "recognized": 0,
+      "sha256": "f17c1de9a62561389697c09bc0b68caacd8bc53b135bf94fe4d685bd698bc038"
+    },
+    {
+      "group": 1,
+      "count": 352,
+      "bytes": 6265072,
+      "recognized": 0,
+      "sha256": "a6a66c44f077d053d410f09c7b30b4be29960e21dea35bb50c2e049282f40e4a"
+    },
+    {
+      "group": 2,
+      "count": 325,
+      "bytes": 6907747,
+      "recognized": 0,
+      "sha256": "667149e882a6b0f972b07d06b0eb125f5a80266b6445a094c7bdc12951845da4"
+    },
+    {
+      "group": 3,
+      "count": 327,
+      "bytes": 6239856,
+      "recognized": 0,
+      "sha256": "f935b89bbf8706ad035578dee459064b31c9149ed30b0ccab1732cca8f3b049a"
+    },
+    {
+      "group": 4,
+      "count": 369,
+      "bytes": 6677649,
+      "recognized": 0,
+      "sha256": "d1489d08c3c00d6aed68ec2b9c5fb113fb5414b634fe2546f3f69bcf2fcf22d4"
+    },
+    {
+      "group": 5,
+      "count": 339,
+      "bytes": 6929707,
+      "recognized": 0,
+      "sha256": "535653f5c17469ce24f043a0eb9c8fa9f718f3429515596dce209ed03c1410a2"
+    },
+    {
+      "group": 6,
+      "count": 333,
+      "bytes": 6614733,
+      "recognized": 0,
+      "sha256": "6a7d75d153d5a2e15eb8f2e97923017535adfcd92957dbf6139b511f7f8cd481"
+    },
+    {
+      "group": 7,
+      "count": 318,
+      "bytes": 6387245,
+      "recognized": 0,
+      "sha256": "5fa1b27e84db5398d6b1577a5b5e965379c38ca5d55719dac0907c41f93a4138"
+    }
+  ]
+}

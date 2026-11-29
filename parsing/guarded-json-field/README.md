@@ -2,29 +2,31 @@
 
 ## What problem does this solve?
 
-A dashboard needs the number of pull-request events among millions of JSON log records. A record with top-level `"type":"PullRequestEvent"` counts once, even when another event concerns the same pull request. An issue whose comment mentions `PullRequestEvent` counts zero. Building a Ruby object for every actor, comment and payload can do far more work than this one count requires.
+A dashboard needs the number of pull-request events in a buffer of JSON logs. A record with top-level `"type":"PullRequestEvent"` counts once. An issue whose comment mentions the same text counts zero. Building a Ruby object for every actor, comment and payload can cost more than reading the one field the dashboard needs.
 
 ## Performance comparisons
 
-**Research only.** On one February GH Archive hour, the refined Ruby-callable ARM64 counter took **7.9–9.5% less time** than the fastest measured control in paired trials. All four workers missed the **10%** threshold frozen before timing. No August confirmation was run. The fastest alternative in 262 of 288 refined rounds was the plain prefix recognizer using exactly the same ARM64 newline scanner. [Plain recognizer](ruby/ext/guard.hpp) · [Shared newline scanner](ruby/ext/refined.cpp)
+**Research only. The Ruby implementation failed independent confirmation.** On Apple M1 Pro, the eleven-digit guard saved time on a March GH Archive hour and cost time on an October hour. The event keys stayed in the same order. The IDs changed from eleven digits to ten, so every October row took the fallback. The same-scanner general field walker won 220 of the 288 October rounds. [General walker](ruby/ext/lookup.hpp) · [ARM64 line scanner](ruby/ext/refined.cpp) · [Measured ID widths](ruby/benchmarks/replication/opening-widths.json)
 
-![Percentage time saved by the two guarded implementations against the best control in each paired round, for four independent Ruby workers](ruby/benchmarks/comparison.svg)
-
-| Runtime | Original, workers 1 / 2 | ARM64 refinement, workers 1 / 2 |
+| CRuby 4.0.6 mode | March discovery, eleven-digit IDs | October confirmation, ten-digit IDs |
 |---|---:|---:|
-| CRuby 4.0.6, YJIT off | 4.7% / 5.7% | 7.9% / 9.4% |
-| CRuby 4.0.6, YJIT on | 4.7% / 6.0% | 8.4% / 9.5% |
+| Interpreter | 9.7–10.0% less time | 4.8–5.5% more time |
+| YJIT | 10.0–10.7% less time | 4.5–5.7% more time |
 
-The sample contained 2,151 matching events in 32,768 records (101.2 MB). Every record had this specific opening layout. Generalization to logs with different field orders, length distributions or escape rates remains unmeasured. Eight consecutive groups describe one hour. The comparisons include Ruby JSON, simdjson On-Demand, RapidJSON SAX, the Sparser raw search with exact verification, a fused raw filter, and independent prefix and general field walkers. [First trial](ruby/benchmarks/discovery-summary.json) · [Refinement](ruby/benchmarks/refinement-summary.json) · [Source and workload](ruby/benchmarks/README.md)
+Each range spans two fresh processes. Each process measured 72 paired rounds across eight groups of 4,096 records. The comparator was the fastest of twelve complete controls in each round, including two native NOSJ JSON Pointer implementations, simdjson On-Demand, RapidJSON SAX, Sparser, Ruby JSON and same-scanner walkers. Every March group passed the clock-resolution-adjusted speed gate. Every October group failed it. The eight groups within each hour describe variation within that sample. [Frozen protocol](ruby/benchmarks/REPLICATION.md) · [March results](ruby/benchmarks/replication/march-summary.json) · [October results](ruby/benchmarks/replication/october-summary.json)
+
+![The eleven-digit guard saved about 10 percent in all four March workers and used about 5 percent more time in all four October workers](ruby/benchmarks/replication/comparison.svg)
 
 ## How it works
 
-When the record begins with `id` containing exactly eleven ASCII digits, immediately followed by an unescaped `type` string of at most 64 bytes, the kernel checks that field and skips the rest of the line. Each object must be valid and contain at most one decoded top-level `type`. Other layouts use a full field lookup. The refinement compares 64 bytes at once to find newline positions and leaves scalar tails to libc. A separate newline-only experiment motivated this change. [Diagnostic and hypotheses](ruby/benchmarks/REFINEMENT.md)
+The counter recognizes an opening with an eleven-digit ASCII `id` followed immediately by an unescaped `type` string of at most 64 bytes. Other layouts use an exact decoded-field lookup. Each input object must be valid and contain at most one decoded top-level `type`. The ARM64 implementation checks 64 bytes at a time for newlines, then enumerates every LF in positive blocks. For a fixed query, time is linear in buffer size. Fallback scratch space grows with the longest key or candidate value decoded.
 
-The candidate uses linear time in the buffer size for a fixed query. Its fallback skips nested values without recursion and uses temporary space proportional to the longest key or candidate value it decodes. The Lean proof checks the eight-byte digit test for every possible 64-bit word, proves that the recognized pair of decoded members determines the first top-level field, and lifts this result to counts. The connection from UTF-8 bytes and native parser callbacks to those decoded members is checked by executable tests. Both Ruby modes passed 1,078 differential assertions per mode, and three RSpec dashboard examples passed. [Lean source](GuardedJSONField.lean) · [Minitest](ruby/test/guarded_json_test.rb) · [RSpec](ruby/spec/event_dashboard_spec.rb)
+Lean proves the eight-byte packed digit test for every 64-bit word, the decoded-field count, all line boundaries produced by the four-vector scanner model, and the final unterminated record span. Differential tests connect these models to native code and exercise CRLF, each of the 64 LF positions, escapes, Unicode, deep nesting and unsupported ID widths. [Lean proof](GuardedJSONField.lean) · [Minitest](ruby/test/guarded_json_test.rb) · [RSpec](ruby/spec/event_dashboard_spec.rb)
 
 ## Release decision and follow-up
 
-Both implementations had worker and group medians below parity in the historical discovery, meeting the later strict-improvement rule retrospectively. The public asset decision requires prospective evidence. Before another timed run, freeze the refined implementation, controls, hashes, grouping and workers for fresh GH Archive hours with different time and traffic profiles. March 8, 2025 at 12:00 UTC and October 15, 2025 at 18:00 UTC are two publicly available candidates. Preserve the previously sealed August hour as an additional independent check. Include same-scanner controls and investigate an exact native Ruby JSON Pointer batch adapter if it can implement decoded keys, escaped strings and the same end-to-end API. Publish all selected hours, including losses. [March archive](https://data.gharchive.org/2025-03-08-12.json.gz) · [October archive](https://data.gharchive.org/2025-10-15-18.json.gz) · [NOSJ Ruby](https://github.com/yaroslav/nosj-ruby)
+The first February guard used 4.7–6.0% less time and its ARM64 refinement used 7.9–9.5% less. Both missed their preregistered 10% threshold. The later March–October study gave the unchanged ARM64 guard a fresh test under the strict-improvement rule. October closed that version. The previously reserved August hour remains untimed. [February comparison](ruby/benchmarks/comparison.svg) · [Original results](ruby/benchmarks/discovery-summary.json) · [February refinement](ruby/benchmarks/refinement-summary.json)
+
+A prototype accepting either ID width saved 12.0–12.4% on the observed October rows against four same-scanner alternatives. It cost 0.6–1.3% in March, where the original fixed-width guard was usually fastest. The combined claim failed its diagnostic gate. A future design would have to avoid that eleven-digit overhead and establish its results on unseen inputs. [Diagnostic plan](ruby/benchmarks/DUAL_WIDTH.md) · [March diagnostic](ruby/benchmarks/dual-width/march-summary.json) · [October diagnostic](ruby/benchmarks/dual-width/october-summary.json) · [Refinement log](ruby/benchmarks/REFINEMENT_LOG.md)
 
 [Ruby source and usage](ruby/) · [Paper](Guarded-JSON-Field.pdf) · [Reproduction](ruby/benchmarks/) · [CC0 reuse](../../README.md#reuse)

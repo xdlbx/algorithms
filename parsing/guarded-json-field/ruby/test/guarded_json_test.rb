@@ -7,7 +7,13 @@ class GuardedJSONTest < Minitest::Test
   PREFIX = '{"id":"01234567890",'
   def check(lines, value, expected)
     data = lines.is_a?(Array) ? lines.join("\n") : lines
-    api = if ENV["GUARDED_REFINEMENT_LIBRARY"]
+    api = if ENV["GUARDED_DUAL_LIBRARY"]
+      require_relative "../benchmarks/dual_width_api"
+      DualWidthAPI
+    elsif ENV["GUARDED_NOSJ_LIBRARY"]
+      require_relative "../benchmarks/replication_api"
+      ReplicationAPI
+    elsif ENV["GUARDED_REFINEMENT_LIBRARY"]
       require_relative "../refined_json_field"
       RefinedJSONField
     else
@@ -66,6 +72,29 @@ class GuardedJSONTest < Minitest::Test
       text
     end
     strings.each { |query| check(rows, query, counts[query]) }
+  end
+
+  def test_framing_at_every_neon_lane
+    first = '{"type":"PullRequestEvent"}'
+    tail = first
+    64.times do |lane|
+      # LF at 64 + lane, then another LF in or directly after the same block.
+      data = first.ljust(64 + lane) + "\n{}\n" + tail
+      check(data, TARGET, 2)
+      check(data + "\r\n", TARGET, 2)
+    end
+  end
+
+  def test_id_widths_and_escape_boundaries
+    (0..13).each do |width|
+      id = "3" * width
+      [63, 64, 65].each do |length|
+        value = "q" * length
+        check(%({"id":"#{id}","type":"#{value}"}), value, 1)
+      end
+      check(%({"id":"#{id}","type":"PullRequestEven\\u0074"}), TARGET, 1)
+      check(%({"id":"#{id}","payload":{"type":"PullRequestEvent"},"type":false}), TARGET, 0)
+    end
   end
 
   def test_digit_guard_and_false_positive_raw_hits

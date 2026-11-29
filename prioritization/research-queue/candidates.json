@@ -214,7 +214,7 @@
       "title": "Confirm the Ruby ARM64 event counter on fresh public hours",
       "application": "Test the faster event counter on independently chosen hours.",
       "category": "parsing",
-      "stage": "active",
+      "stage": "closed",
       "reach": 4,
       "depth": 4,
       "likelihood": 4,
@@ -223,11 +223,19 @@
         "https://github.com/xdlbx/algorithms/tree/main/parsing/guarded-json-field",
         "https://data.gharchive.org/2025-03-08-12.json.gz",
         "https://data.gharchive.org/2025-10-15-18.json.gz",
-        "https://github.com/yaroslav/nosj-ruby"
+        "https://github.com/yaroslav/nosj-ruby",
+        "https://github.com/xdlbx/algorithms/blob/main/parsing/guarded-json-field/ruby/benchmarks/REPLICATION.md"
       ],
       "rationale": "The refined Ruby call won every group in four workers against ten controls, including a same-scanner plain prefix. The measurements share one hour and need fresh independent inputs.",
       "claimant": "Algorithms research chat",
-      "claimed": "2026-11-29"
+      "claimed": "2026-11-29",
+      "closed": "2026-11-29",
+      "outcome": "Four March workers passed the strict-win rule. All four October workers and all groups lost. March IDs were all eleven digits and October IDs ten. The two-width diagnostic won October and lost March. No release.",
+      "refinement": {
+        "strongest_check": "Independent decoded oracle and twelve controls in each fresh phase; kernel-checked packed digit and 64-byte newline framing proofs; matched scalar and native controls in both-hours diagnostic.",
+        "next_question": "Can a materially different dispatch reduce fallback cost without adding the two-width branch overhead to homogeneous eleven-digit groups?",
+        "reopen_when": "A profile isolates a cheaper dispatch and two genuinely untimed disjoint public cohorts are available. Scope any ten-digit-only bid independently."
+      }
     },
     {
       "id": "dictionary-count",

@@ -4,8 +4,7 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| Active | **16** (4×4)<br>Effort&nbsp;2 | [Test the faster event counter on independently chosen hours.](#guarded-json-replication) |
-| 1 | **12** (4×3)<br>Effort&nbsp;2 | [Count trips paid by a selected set of payment methods.](prioritization/research-queue/briefs.md#dictionary-count) |
+| **1 · next** | **12** (4×3)<br>Effort&nbsp;2 | [Count trips paid by a selected set of payment methods.](prioritization/research-queue/briefs.md#dictionary-count) |
 | 2 | **12** (4×3)<br>Effort&nbsp;2 | [Report source locations to editor clients that use UTF-16 columns.](prioritization/research-queue/briefs.md#editor-column-batch) |
 | 3 | **9** (3×3)<br>Effort&nbsp;2 | [Measure how much of a labeled object survives a crop.](prioritization/research-queue/briefs.md#mask-window-area) |
 | 4 | **8** (4×2)<br>Effort&nbsp;2 | [Tell a rider whether waiting for a later express service gets them there sooner.](prioritization/research-queue/briefs.md#overtaking-departures) |
@@ -36,14 +35,11 @@
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
 
-The active experiment keeps its slot. Ranks apply to the ready work behind it.
-
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Active | 4 | 4 | 4 | 4 | 2 | 16 | `guarded-json-replication` · Confirm the Ruby ARM64 event counter on fresh public hours (parsing) · [1](https://github.com/xdlbx/algorithms/tree/main/parsing/guarded-json-field) · [2](https://data.gharchive.org/2025-03-08-12.json.gz) · [3](https://data.gharchive.org/2025-10-15-18.json.gz) · [4](https://github.com/yaroslav/nosj-ruby) |
 | 1 | 4 | 4 | 4 | 3 | 2 | 12 | `dictionary-count` · Count accepted values in an encoded column (aggregation) · [1](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [2](https://arrow.apache.org/docs/python/generated/pyarrow.compute.is_in.html) |
 | 2 | 3 | 4 | 4 | 3 | 2 | 12 | `editor-column-batch` · Translate batches of UTF-8 editor columns to UTF-16 (text) · [1](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) · [2](https://github.com/rust-lang/rust-analyzer) · [3](https://github.com/microsoft/TypeScript) · [4](https://github.com/ruby/ruby) |
 | 3 | 3 | 3 | 3 | 3 | 2 | 9 | `mask-window-area` · Count foreground pixels inside an annotation crop (imaging) · [1](https://cocodataset.org/#download) · [2](https://github.com/cocodataset/cocoapi/blob/master/common/maskApi.c) |
@@ -73,7 +69,7 @@ The active experiment keeps its slot. Ranks apply to the ready work behind it.
 
 </details>
 
-1 active · 26 ready · 0 blocked · 6 closed.
+0 active · 26 ready · 0 blocked · 7 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
@@ -82,6 +78,7 @@ The active experiment keeps its slot. Ranks apply to the ready work behind it.
 - **Closed.** [Show how many products match two catalog filters.](#bracket-count)
 - **Closed.** [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles)
 - **Closed.** [Count pull-request events per hour.](#guarded-json-field)
+- **Closed.** [Test the faster event counter on independently chosen hours.](#guarded-json-replication)
 - **Closed.** [Read lines around an error in archived logs.](#indexed-log-windows)
 - **Closed.** [Find disconnected road junctions and count hops to reachable ones.](#road-frontier-tiles)
 
@@ -152,6 +149,8 @@ Test a key written as `"t\u0079pe"` and an escaped type value. Both must count l
 
 ### Confirm the Ruby event counter on fresh hours · parsing · Ruby
 
+**Closed at confirmation.** Every March worker passed. Every October worker lost after the archived opening changed from eleven digits to ten. A two-width diagnostic restored the October lead and lost the March comparisons. [Replication protocol](parsing/guarded-json-field/ruby/benchmarks/REPLICATION.md) · [Study and results](parsing/guarded-json-field/)
+
 Freeze the checked ARM64 counter and the complete native Ruby call. One `PullRequestEvent` followed by an issue record returns **1**. Use previously untimed March 8 and October 15, 2025 GH Archive hours as candidates for prospectively pinned discovery and confirmation. Benchmark the plain and general recognizers with the same line scanner, published Sparser search, RapidJSON SAX and simdjson On-Demand. Check whether a NOSJ batch adapter can match the decoded-key contract. Report the layout coverage, unresolved timing and every group result. Stop if a worker or group fails to show a resolved advantage. [Original evidence and next question](parsing/guarded-json-field/#release-decision-and-follow-up)
 
 <a name="threshold-postings"></a>
@@ -199,6 +198,8 @@ Keep the recorded decision under each study's original protocol. Replay older ev
 Revisit a failed Lean proof or benchmark while there is a concrete change worth testing. Record what you tried, the strongest check completed, and the reason to continue or stop. Rank promising refinements alongside new ideas.
 
 Treat deep optimization and proof refinement as part of each study. Review the strongest same-contract controls, measure which costs dominate the complete call, and isolate the benefit of each credible change with an ablation. Where the measured costs warrant it, inspect allocation, data layout, dispatch, compiler output, instruction selection or runtime boundaries. Carry promising lines across runs. Close a line when the evidence identifies a constraint or lack of remaining headroom, and record what would reopen it.
+
+Complete and record at least **ten distinct refinement passes per research run** across the Lean model and its implementations. Each pass states an improvement question, the check or experiment, and its outcome. A pass may strengthen a claim, produce a counterexample, measure a change, or rule out a specific idea from evidence. Repeating an unchanged check does not count as another pass. Keep fresh confirmation data sealed during exploratory passes.
 
 <details>
 <summary>Follow-up measurements and Lean checks</summary>

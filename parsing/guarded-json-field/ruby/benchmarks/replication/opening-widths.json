@@ -1,0 +1,18 @@
+[
+  {
+    "phase": "march",
+    "compressed_sha256": "16e616ba0db597012a879d045eb047b39d2fc319677545c2746aad5668e0e78a",
+    "records_by_id_width": {
+      "11": 32768
+    },
+    "other_opening": 0
+  },
+  {
+    "phase": "october",
+    "compressed_sha256": "9c55dfa3c2c7c1bee06296759332490faf0636feb96b518193f69ecf803a3eb4",
+    "records_by_id_width": {
+      "10": 32768
+    },
+    "other_opening": 0
+  }
+]
