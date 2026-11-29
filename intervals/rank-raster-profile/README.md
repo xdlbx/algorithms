@@ -1,6 +1,6 @@
 # Rank Raster Profile
 
-[![CC0 1.0 Universal for original work](../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](../../sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../../sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Latest native tests of the released C++ and Rust packages](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=research%2Fplatform-checks)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Aresearch%2Fplatform-checks) [![Native source tests on six platforms](../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../sorting/exact-slot-sort/python/release/platforms/matrix.md#rank-raster-profile)
+[![CC0 1.0 Universal for original work](../../sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](../../README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](../../sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](../../sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Latest native tests of the released C++ and Rust packages](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Amain) [![Native source tests on six platforms](../../sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](../../sorting/exact-slot-sort/python/release/platforms/matrix.md#rank-raster-profile)
 
 <!-- performance-verdict -->
 > [!IMPORTANT]
@@ -26,6 +26,10 @@ For pickups at seconds `[59, 60, 61]` and width 60, the profile is `[(2, 2), (3,
 Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. Qualification also requires a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
 
 [Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust crate trials](python/benchmarks/rust-study/) · [Final Rust fixed-loop challenge](python/benchmarks/rust-study/literal-stream-challenge/) · [Python and Ruby bindings](python/benchmarks/bindings/)
+
+### Checked C++ rank repair
+
+On eight fresh yellow-taxi dates at 300 seconds, a checked rank-repair variant took 0.997× and 1.001× the median time of the released C++ function in two Apple M1 Pro workers. The apparent speed gain in the earlier variant came from skipping input-order validation. The checked follow-up missed the release threshold. [Preregistered comparison and results](python/benchmarks/native/validated-repair/)
 
 ### Hardware and workload transfer
 

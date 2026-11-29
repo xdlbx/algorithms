@@ -18,6 +18,12 @@ from urllib.request import Request, urlopen
 import zipfile
 
 HERE = Path(__file__).resolve().parent
+REMOTE = "https://github.com/xdlbx/algorithms"
+RELEASE_REVISION = "8aef98de9e5f396d6568c4cc1c8ae87d23045a05"
+TAG_OBJECTS = {
+    "rank-raster-profile-cpp-v0.1.0": "674e409e269c50c7cd06750d163cdbd3f3c90d04",
+    "rank-raster-profile-rust-v0.1.0": "f777e9e235c451cb6435abe8e90862bf1d5a9cc6",
+}
 PINS = {
     "cpp": ("732a8e072c0fd6804c53f911cf0a444235fa36a011711c0af86cf484f054e9e5",
             "rank-raster-profile-0.1.0-headers.zip",
@@ -40,6 +46,12 @@ def need(ok, message):
 
 
 def releases(tmp, assets):
+    if assets is None:
+        expected = {f"refs/tags/{tag}": sha for tag, sha in TAG_OBJECTS.items()}
+        expected.update({f"refs/tags/{tag}^{{}}": RELEASE_REVISION for tag in TAG_OBJECTS})
+        refs = output(["git", "ls-remote", "--exit-code", REMOTE, *expected], timeout=30)
+        actual = dict(line.split("\t", 1)[::-1] for line in refs.splitlines())
+        need(actual == expected, "Rank Raster release tags differ from the published tag pins")
     release_ids = {}
     for lang, (outer, member, inner) in PINS.items():
         tag = f"rank-raster-profile-{lang}-v0.1.0"
@@ -47,7 +59,7 @@ def releases(tmp, assets):
         if assets:
             data = (assets / filename).read_bytes()
         else:
-            url = f"https://github.com/xdlbx/algorithms/releases/download/{tag}/{filename}"
+            url = f"{REMOTE}/releases/download/{tag}/{filename}"
             with urlopen(Request(url, headers={"User-Agent": "rank-raster-public-package-check/1"}), timeout=90) as f:
                 data = f.read()
         need(digest(data) == outer, f"{tag} outer archive digest mismatch")
