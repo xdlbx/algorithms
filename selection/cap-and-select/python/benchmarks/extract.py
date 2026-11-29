@@ -17,30 +17,35 @@ def digest(path):
     return h.hexdigest()
 
 
+def extract_archive(archive, output):
+    values = array("I")
+    if values.itemsize != 4:
+        raise RuntimeError("requires a platform with 32-bit unsigned int")
+    with gzip.open(archive, "rb") as stream:
+        for row in stream:
+            if row.startswith(b"en "):
+                parts = row.rstrip(b"\n").split(b" ")
+                if len(parts) != 4 or not parts[2].isdigit():
+                    raise ValueError(f"invalid pageview row in {archive.name}")
+                values.append(int(parts[2]))
+    if not values:
+        raise ValueError(f"no desktop en rows in {archive.name}")
+    if sys.byteorder != "little":
+        values.byteswap()
+    with output.open("wb") as stream:
+        values.tofile(stream)
+    return len(values)
+
+
 def extract(source, output, receipt):
     rows = []
     output.mkdir(parents=True, exist_ok=True)
     for day in range(1, 9):
         archive = source / f"{day:02d}.gz"
-        values = array("I")
-        if values.itemsize != 4:
-            raise RuntimeError("requires a platform with 32-bit unsigned int")
         checksum = digest(archive)
-        with gzip.open(archive, "rb") as stream:
-            for row in stream:
-                if row.startswith(b"en "):
-                    parts = row.rstrip(b"\n").split(b" ")
-                    if len(parts) != 4 or not parts[2].isdigit():
-                        raise ValueError(f"invalid pageview row in {archive.name}")
-                    values.append(int(parts[2]))
-        if not values:
-            raise ValueError(f"no desktop en rows in {archive.name}")
-        if sys.byteorder != "little":
-            values.byteswap()
         path = output / f"{day:02d}.u32"
-        with path.open("wb") as stream:
-            values.tofile(stream)
-        rows.append((f"2025-01-{day:02d}T00:00:00Z", checksum, len(values), digest(path)))
+        count = extract_archive(archive, path)
+        rows.append((f"2025-01-{day:02d}T00:00:00Z", checksum, count, digest(path)))
     with receipt.open("w", newline="") as stream:
         out = csv.writer(stream, lineterminator="\n")
         out.writerow(("hour_utc", "gzip_sha256", "count", "uint32_le_sha256"))
