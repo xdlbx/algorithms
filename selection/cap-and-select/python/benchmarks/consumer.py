@@ -14,7 +14,7 @@ import cap_and_select
 
 class InstalledWheel(unittest.TestCase):
     def test_installed_location(self):
-        self.assertEqual(version("cap-and-select"), "0.1.0rc1")
+        self.assertEqual(version("cap-and-select"), "0.1.0")
         for module in (cap_and_select, _cap_and_select_native):
             self.assertTrue(Path(module.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()))
 

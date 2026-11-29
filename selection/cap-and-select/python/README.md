@@ -42,4 +42,4 @@ The wheel check builds from the source distribution, installs into an isolated v
 
 ## Version and registry
 
-The source build uses candidate version `0.1.0rc1`. Package releases and any registry publication are separate from the source build.
+The source build uses version `0.1.0`. The package is built with C++17 and tested with CPython 3.12 and NumPy 2.3.5. Pin the repository release or its source distribution. [Study and release status](../README.md)
