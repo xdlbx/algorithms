@@ -6,6 +6,12 @@ Runnable code, Lean proofs and performance comparisons for 15 studies. [Fastest 
 
 ## Released implementations
 
+### Cap and Select · Python v0.1.0
+
+Cap and Select returned four exact percentiles from hourly Wikipedia pageview counts in **16.4% less median time** than the fastest measured control on Apple M1 Pro. The package passed installation and correctness on Linux, Windows and macOS, on x64 and Arm64. [Python v0.1.0 release](https://github.com/xdlbx/algorithms/releases/tag/cap-and-select-python-v0.1.0) · [Study and installation](selection/cap-and-select/)
+
+### Rank Raster Profile · Rust and C++
+
 **Rank Raster Profile** checks whether a burst alert depends on where the reporting minute starts. For pickups at seconds 59, 60 and 61, the busiest clock minute contains two pickups. Shift the boundary and 58 of the 60 possible alignments put all three together. [Worked example and algorithm](intervals/rank-raster-profile/#what-problem-does-this-solve)
 
 **Why yellow and green taxis?** Their recorded pickup times let us test a dense sample (32,768 pickups per date) and a sparser one (4,096). Each result compares the release with the fastest independent method we measured on Apple M1 Pro. [NYC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
@@ -19,12 +25,10 @@ Runnable code, Lean proofs and performance comparisons for 15 studies. [Fastest 
 
 Both releases missed the speed threshold on the tested AMD and Intel Linux machines. The comparison covers 16 dates per taxi service. Each range spans two months and two runs. [Yellow-taxi measurements](intervals/rank-raster-profile/python/benchmarks/) · [Green-taxi measurements](intervals/rank-raster-profile/python/benchmarks/green-taxi-transfer/) · [Linux replication](intervals/rank-raster-profile/python/benchmarks/linux-x86/)
 
-**Cap and Select in Python** returned four exact percentiles from hourly Wikipedia pageview counts in **16.4% less median time** on Apple M1 Pro. The package passed installation and correctness on Linux, Windows and macOS, on x64 and Arm64. [Python v0.1.0 release](https://github.com/xdlbx/algorithms/releases/tag/cap-and-select-python-v0.1.0) · [Study and installation](selection/cap-and-select/)
+![Elapsed-time changes for C++ and Rust across Apple, AMD, and Intel processors on two taxi workloads](intervals/rank-raster-profile/python/paper/transfer-comparison.png)
 
 > [!IMPORTANT]
 > **Three language releases qualified for their measured workloads.** The other 58 implementations in the ten full studies and the four discovery studies are research only. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
-
-![Elapsed-time changes for C++ and Rust across Apple, AMD, and Intel processors on two taxi workloads](intervals/rank-raster-profile/python/paper/transfer-comparison.png)
 
 ## Research by problem
 

@@ -14,6 +14,8 @@ Run correctness on the standard public Linux, Windows and macOS x64 and Arm64 ru
 
 ## Public release lifecycle
 
+After publishing, put the newest qualified release first in the root README's Released implementations section. Include its language, version, measured workload and platform, and links to the release and installation guide.
+
 Every public release, annotated tag, and downloadable asset keeps its original version. When new evidence limits an earlier performance claim, update the algorithm README, paper, and eligibility record. Ship changed code under a fresh language-specific version. Build and verify the package from its tagged source, attach the checked ZIP to a draft, and publish the completed release. The repository's [release catalog](https://github.com/xdlbx/algorithms/releases) lists the published versions.
 
 During private research, language releases could be withdrawn and later requalified under fresh versions. The [operations archive](https://github.com/xdlbx/algorithms/tree/release-operations) records those decisions. Previously withdrawn names stay retired.
