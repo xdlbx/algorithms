@@ -1,0 +1,7 @@
+# Refinement · ARM64 newline enumeration
+
+The frozen discovery missed the 10% gate in all four workers. The plain prefix recognizer was the fastest control in 281 of 288 rounds. All 32,768 records used the recognized opening layout.
+
+An independent diagnostic returned the same sum of all newline positions for two exact enumeration methods. A 64-byte NEON scan ORs four equality vectors before checking for any LF. Median paired NEON/libc ratios were 0.784 and 0.799 in two fresh workers. These measurements exclude JSON lookup. They motivate a second implementation on ARM64. [Diagnostic code](newline_probe.cpp) · [Raw probe rows](newline/)
+
+Before timing the refined API, fix the following. Use the same source buffer, query, original seven controls, and both Ruby modes. Add two controls that use exactly the candidate's NEON line enumeration with the plain and general field walkers respectively. Repeat the original 72-pair per-worker and all-groups gates against the fastest applicable control in each round. Use fresh seeds 92821 and 92822, eight groups, one warm-up and nine shuffled paired rounds per group. Verify every method on the original executable corpus and archive oracle. Compare the refined candidate descriptively to the original candidate. The reused February groups support mechanism development. Only a qualifying result could proceed to the untouched August timing. Stop when the same-scanner plain control removes the 10% margin unless new independent evidence identifies another substantial cost.
