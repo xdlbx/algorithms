@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cap-and-select"
+version = "0.1.0rc1"
+description = "Four exact order statistics from contiguous uint32 counts"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0"]
+license = "CC0-1.0"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/xdlbx/algorithms/tree/main/selection/cap-and-select"
+
+[tool.setuptools]
+py-modules = ["cap_and_select"]

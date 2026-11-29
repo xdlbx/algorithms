@@ -1,6 +1,6 @@
 # Cap and Select in Python
 
-**Confirmed on Apple M1 Pro.** The C-backed kernel used 16.2–16.3% less median time on held-out Wikipedia hours. Consumer and portability checks are pending. [Comparison and scope](../README.md#performance-comparisons)
+**Confirmed on Apple M1 Pro.** The C++ kernel called from Python used 16.2–16.3% less median time on held-out Wikipedia hours. The source-built package candidate is under qualification. [Comparison and scope](../README.md#performance-comparisons)
 
 ## Overview and API
 
@@ -18,6 +18,28 @@ assert select_counts(counts, (2, 3, 3, 3)).tolist() == [2, 4, 4, 4]
 
 The example uses the NumPy implementation. To try the measured native variant, compile the library and use `native_methods(path)["striped"]` with the same arguments. [Native build and executable tests](benchmarks/)
 
+## Local package usage
+
+From a pinned checkout, enter this directory and install the package in a clean virtual environment. Building requires a C++17 compiler.
+
+```sh
+python -m pip install .
+```
+
+The installed native entry point accepts the same arrays and ranks.
+
+```python
+import numpy as np
+from cap_and_select import select_native
+
+counts = np.array([20, 4, 1, 2, 1], dtype=np.uint32)
+assert select_native(counts, (2, 3, 3, 3)).tolist() == [2, 4, 4, 4]
+```
+
+## Tests
+
+The wheel check builds from the source distribution, installs into an isolated virtual environment, and tests native rank selection, boundary values and invalid inputs. [Consumer test](benchmarks/consumer.py) · [Native platform jobs](https://github.com/xdlbx/algorithms/actions/workflows/cap-and-select-python.yml)
+
 ## Version and registry
 
-Use a pinned repository revision for research. A package release awaits further qualification.
+The source build uses candidate version `0.1.0rc1`. Package releases and any registry publication are separate from the source build.

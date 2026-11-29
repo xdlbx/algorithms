@@ -1,6 +1,7 @@
 """Exact uint32 order statistics with an inclusive fixed cap of 255."""
 
 import ctypes
+from functools import lru_cache
 from operator import index
 
 import numpy as np
@@ -52,3 +53,15 @@ def native_methods(path):
 
         methods[name] = run
     return methods
+
+
+@lru_cache(maxsize=1)
+def _installed_kernel():
+    from _cap_and_select_native import __file__ as path
+
+    return native_methods(path)["striped"]
+
+
+def select_native(values, ranks):
+    """Return four exact ranks using the native kernel from the installed wheel."""
+    return _installed_kernel()(values, ranks)
