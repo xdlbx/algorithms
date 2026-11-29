@@ -35,6 +35,13 @@ def cpp_header(leaf):
     return "sort.hpp" if leaf.parent.name == "sorting" else leaf.name.replace("-", "_") + ".hpp"
 
 
+def native_python(port):
+    if port.language != "python":
+        return False
+    project = tomllib.loads(manifest(port.leaf, "python").read_text())
+    return project.get("tool", {}).get("algorithms", {}).get("distribution") == "native-sdist"
+
+
 def sources(port):
     leaf, lang = port.leaf, port.language
     folder = leaf / lang
@@ -44,6 +51,8 @@ def sources(port):
         paths += [folder / (name.replace(".", "/") + ".py")
                   for name in project["tool"]["setuptools"]["py-modules"]]
         paths += [folder / project["project"]["readme"]]
+        if native_python(port):
+            paths += [folder / name for name in ("LICENSE", "setup.py", "native.cpp", "python_module.cpp")]
     elif lang == "go":
         paths += [folder / "go.mod", *folder.glob("*.go")]
         for name in ("go.sum", "README.md", "LICENSE", "LICENSE.txt"):
@@ -76,6 +85,8 @@ def sources(port):
     if lang == "rust" and (folder / "LICENSE").is_file():
         paths.append(folder / "LICENSE")
     files = checked_files(folder, paths)
+    if native_python(port) and files["LICENSE"] != repository_license(port):
+        raise ValueError("native Python license differs from the repository license")
     if lang in ("cpp", "go"):
         # A header-only extraction and our plain Go ZIP must carry their own legal text.
         # The Go module proxy independently applies the repository-root LICENSE rule.
@@ -132,6 +143,8 @@ def package_name(port):
     slug = port.leaf.name
     version = port.version
     if port.language == "python":
+        if native_python(port):
+            return f"{slug.replace('-', '_')}-{version}.tar.gz"
         return f"{slug.replace('-', '_')}-{version}-py3-none-any.whl"
     ext = {"java": "jar", "ruby": "gem", "rust": "crate", "cpp": "zip", "go": "zip"}[port.language]
     suffix = {"cpp": "-headers", "go": "-go-source"}.get(port.language, "")
@@ -190,7 +203,9 @@ def build_package(port, inputs):
             path.write_bytes(data)
         env = dict(os.environ, SOURCE_DATE_EPOCH="315619200")
         product = out / package_name(port)
-        if lang == "python":
+        if native_python(port):
+            run([sys.executable, "-m", "build", "--sdist", "--no-isolation", "--outdir", out, stage], env=env)
+        elif lang == "python":
             run([sys.executable, "-m", "pip", "wheel", "--disable-pip-version-check", "--no-index", "--no-deps",
                  "--no-build-isolation", "--wheel-dir", out, stage], env=env)
         elif lang == "ruby":
@@ -218,6 +233,23 @@ def build_package(port, inputs):
 def verify_package(port, package, inputs):
     """Check the actual payload and version metadata, even when a build cache is reused."""
     lang, slug = port.language, port.leaf.name
+    if native_python(port):
+        stem = package_name(port).removesuffix(".tar.gz")
+        members = tar_members(package)
+        prefix = stem + "/"
+        if any(not name.startswith(prefix) for name in members):
+            raise ValueError("unexpected native Python sdist root")
+        files = {name.removeprefix(prefix): value for name, value in members.items()}
+        metadata = BytesParser().parsebytes(files["PKG-INFO"])
+        allowed = {"PKG-INFO", "setup.cfg"}
+        allowed.update(f"{slug.replace('-', '_')}.egg-info/{name}" for name in (
+            "PKG-INFO", "SOURCES.txt", "dependency_links.txt", "requires.txt", "top_level.txt"))
+        if (metadata["Name"] != slug or metadata["Version"] != port.version
+                or metadata.get_all("License-Expression") != ["CC0-1.0"]
+                or files.get("setup.cfg", b"").replace(b"\r\n", b"\n") != b"[egg_info]\ntag_build = \ntag_date = 0\n\n"
+                or {name: data for name, data in files.items() if name not in allowed} != inputs):
+            raise ValueError("native Python sdist source or metadata differs from the release")
+        return
     if lang in ("cpp", "go", "java", "python"):
         members = zip_members(package)
     else:
@@ -315,6 +347,9 @@ def readme(port):
         "ruby": f"Run `gem install --local --no-document packages/{name}`, then `require '{module}'`.",
         "rust": f"Extract `packages/{name}` with `tar -xzf` and add `{slug} = {{ path = \"../{slug}-{port.version}\" }}` under your consumer's Cargo `[dependencies]`. Adjust the relative path to the extracted directory."
     }
+    if native_python(port):
+        commands["python"] = (f"With CPython 3.12 and a C++17 compiler, run "
+                              f"`python -m pip install packages/{name}`. Import `select_native` from `{module}`.")
     if lang == "cpp" and (port.leaf / lang / "test.cpp").is_file():
         commands[lang] += " From the extracted header package, run `c++ -std=c++20 -O2 -I include test.cpp -o package-test && ./package-test`."
     if lang == "rust":

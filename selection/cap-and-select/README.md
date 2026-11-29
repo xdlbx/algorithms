@@ -10,7 +10,7 @@ An analyst can summarize traffic by returning four exact view counts from an hou
 
 **Confirmed on Apple M1 Pro.** The striped C++ kernel called from Python used **16.2–16.3% less median time** than the fastest eligible control across paired rounds on eight held-out July hours. It won all eight in both workers. The Zstandard blocked histogram adapter was most often fastest among the controls. [July timings](python/benchmarks/results/july-confirmation/summary.csv) · [Upstream histogram](https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c) · [Wikimedia workload](https://dumps.wikimedia.org/other/pageviews/readme.html)
 
-The installed Python candidate retained **16.1% lower median time** in both workers on the same July inputs. It passed clean-install correctness tests on Linux, Windows and macOS, each on x64 and Arm64. The final tagged release still requires verification of its distribution archive. [Native job receipts](python/benchmarks/results/wheel-timings/native-platforms.json) · [Wheel qualification](python/benchmarks/PACKAGE.md) · [Installed-call timings](python/benchmarks/results/wheel-timings/summary.csv)
+The installed Python **0.1.0** package retained **16.4% lower median time** in both workers on the same July inputs. It passed clean-install correctness tests on Linux, Windows and macOS, each on x64 and Arm64. [Native job receipts](python/benchmarks/results/final-wheel/native-platforms.json) · [Wheel qualification](python/benchmarks/PACKAGE.md) · [Installed-call timings](python/benchmarks/results/final-wheel/summary.csv)
 
 ![Paired elapsed time of the striped method relative to the fastest measured control](python/benchmarks/comparison.svg)
 

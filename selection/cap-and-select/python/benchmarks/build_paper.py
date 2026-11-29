@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 STUDY = HERE.parents[1]
 ROOT = STUDY.parents[1]
 sys.path.insert(0, str(ROOT / "sorting/exact-slot-sort/python/paper"))
-from paper_style import GREY, INK, LIGHT, MUTED, ORANGE, TEAL, footer, header, right, section, source
+from paper_style import GREY, INK, LIGHT, MUTED, ORANGE, TEAL, footer, header, section, source
 
 BASE = "https://github.com/xdlbx/algorithms/tree/main/selection/cap-and-select"
 TITLE = "Cap and Select"
@@ -64,13 +64,12 @@ def main():
     c.setTitle("Cap and Select - discovery and confirmation on Wikimedia page counts")
     c.setAuthor("Algorithms Research")
     y = header(c, "Selection / Confirmation", TITLE, "Exact percentiles of hourly Wikipedia page counts")
-    right(c, 558, 742, "SPEED  /  TAGGED RELEASE PENDING", 8.4, "Helvetica-Bold", ORANGE)
     y = section(c, y, "What problem does this solve?",
                 "An analyst needs exact cutoffs for the distribution of hourly views across pages. These cutoffs can distinguish typical observed traffic from the high end without requiring all page titles to be sorted.")
     y = section(c, y, "Worked example",
                 "For observed counts 1, 1, 2, 4 and 20, the rank floor(p times (n minus 1)) gives a median of 2 and a 90th percentile of 4.")
     y = section(c, y, "Verified result",
-                "The unchanged striped kernel used 16.2% and 16.3% less time at the paired medians on held-out July hours, winning every hour in both workers on Apple M1 Pro. The installed wheel retained a 16.1% saving on those inputs and passed six native consumer tests. The final tagged release remains pending.")
+                "The unchanged striped kernel used 16.2% and 16.3% less time at the paired medians on held-out July hours, winning every hour in both workers on Apple M1 Pro. The installed version 0.1.0 wheel retained a 16.4% saving on those inputs and passed consumer tests on six native platforms.")
     renderPDF.draw(chart, c, 54, y - chart.height)
     source(c, 54, y - 232, "Raw timings, source and reproduction", BASE + "/python/benchmarks")
     footer(c, TITLE, 1)

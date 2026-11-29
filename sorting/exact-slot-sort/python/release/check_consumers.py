@@ -7,7 +7,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from build_bundles import cpp_header, package_name, run, tar_members, verify_archive, zip_members
+from build_bundles import cpp_header, native_python, package_name, run, tar_members, verify_archive, zip_members
 from verify_release import local_ports, module_path, options, ports
 
 
@@ -55,13 +55,23 @@ def consume(port, assets, root):
         native = (work / "cpp/native").exists()
         if port.language == "python":
             target = work / "installed"
+            build_flags = ["--no-build-isolation"] if native_python(port) else []
             run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "--no-index",
-                 "--no-deps", "--target", target, product], cwd=work)
+                 "--no-deps", *build_flags, "--target", target, product], cwd=work)
             prefix = f"import sys;sys.path.insert(0,{str(target)!r});import {module} as m;"
             check = ("a=[2**64-1,2,0,2];m.sort_in_place(a);assert a==[0,2,2,2**64-1]"
                      if sort else "assert m.count([4,6],5,1)==2 and m.count([6,6],5,1)==0")
             if profile:
                 check = "assert m.profile([0,0,1,3],3)==[(2,1),(3,2)] and m.profile([],7)==[(0,7)]"
+            if native_python(port):
+                check = (
+                    "import numpy as np; from importlib.metadata import version;"
+                    f"assert version({slug!r})=={port.version!r};"
+                    "a=np.array([20,4,1,2,1],dtype=np.uint32);"
+                    "assert m.select_native(a,(2,3,3,3)).tolist()==[2,4,4,4];"
+                    "b=np.array([2**32-1,256,255,0],dtype=np.uint32);"
+                    "assert m.select_native(b,(3,0,2,1)).tolist()==[2**32-1,0,256,255]"
+                )
             run([sys.executable, "-I", "-c", prefix + check], work)
             if native:
                 lib = native_library(work)

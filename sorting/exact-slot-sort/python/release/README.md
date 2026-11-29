@@ -2,6 +2,8 @@
 
 Each qualified algorithm and language has an independent version, annotated source tag and offline ZIP. The usual tag and ZIP stem is `<algorithm>-<language>-v<version>`. Use the exact language folder token from the audit, including `cpp` for C++. A project with an empty qualification list produces zero releases. The tools read existing Git refs and build local files. Go uses the module subdirectory tag described below.
 
+The Cap and Select Python bundle carries a single source distribution. Install it with CPython 3.12 and a C++17 compiler. The release check compares the distribution's code with the immutable tag and builds and calls the native API from the extracted package. Native wheel checks record Linux, Windows and macOS installation and correctness separately from the Apple M1 Pro speed results.
+
 Each algorithm and language guide puts its measured adoption verdict before any installation command. A slower implementation identifies a concrete faster method, its workload, the size of the difference and a link to the tested code. A mixed result records the cells that improved and the reason a release was withheld. These recommendations follow the strongest measured same-contract comparison. [Fastest measured alternatives](alternatives.md) · [Tested GitHub dependency instructions](consumers/)
 
 ## Native platform evidence

@@ -1,0 +1,12 @@
+{
+  "revision": "7ff9cc78c0d3f7efe339739574cdee0493569b4c",
+  "system": "Darwin",
+  "arch": "ARM64",
+  "python": "3.12.14",
+  "kernel_sha256": "42baf812956296c5267e854a9cb7a3bd9396236e5919f73ea08746ae2199b6f8",
+  "artifacts": {
+    "cap_and_select-0.1.0-cp312-cp312-macosx_11_0_arm64.whl": "aa06d8f061004aefcdbe64c76fc058278bd0cdbcfe10381f37e90ca953f69634",
+    "cap_and_select-0.1.0.tar.gz": "af6e8d399cd0b62366680cc25399a77c5ece2965e790677da2abcb04acea5203"
+  },
+  "consumer": "passed"
+}

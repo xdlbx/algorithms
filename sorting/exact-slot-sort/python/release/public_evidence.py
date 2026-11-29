@@ -17,6 +17,7 @@ import sys
 if sys.flags.isolated:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rank_raster_evidence import validate_rank_raster
+from cap_select_evidence import validate_cap_and_select
 
 
 def checked(condition, message):
@@ -150,7 +151,8 @@ def recorded_events(root, leaf, language, spec):
 
 
 # Adding a public protocol requires its audited adapter and validation tests.
-PROTOCOLS = {"recorded-events-v1": recorded_events, "rank-raster-tlc-v1": validate_rank_raster}
+PROTOCOLS = {"recorded-events-v1": recorded_events, "rank-raster-tlc-v1": validate_rank_raster,
+             "wikimedia-capped-ranks-v1": validate_cap_and_select}
 
 
 def validate(leaf, manifest):

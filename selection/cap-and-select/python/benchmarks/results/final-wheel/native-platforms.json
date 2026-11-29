@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "workflow_run": 46271578474,
+  "revision": "7ff9cc78c0d3f7efe339739574cdee0493569b4c",
+  "run_url": "https://github.com/xdlbx/algorithms/actions/runs/46271578474",
+  "native_cpp_sha256": "42baf812956296c5267e854a9cb7a3bd9396236e5919f73ea08746ae2199b6f8",
+  "jobs": [
+    {
+      "runner": "macos-15",
+      "architecture": "ARM64",
+      "job_id": 141373452874,
+      "url": "https://github.com/xdlbx/algorithms/actions/runs/46271578474/job/141373452874",
+      "python": "3.12.10",
+      "system": "Darwin",
+      "artifacts": {
+        "cap_and_select-0.1.0-cp312-cp312-macosx_10_13_universal2.whl": "4cf70d4fb5448dbca6d96206f63adb34fceae38d0fc602d6fba65daf5af1390c",
+        "cap_and_select-0.1.0.tar.gz": "347a45ad9acef007afe98c2c4fdc2157aea66c15743e0b3e046aa7f5c10dbcef"
+      },
+      "consumer": "passed"
+    },
+    {
+      "runner": "macos-15-intel",
+      "architecture": "X64",
+      "job_id": 141373452827,
+      "url": "https://github.com/xdlbx/algorithms/actions/runs/46271578474/job/141373452827",
+      "python": "3.12.10",
+      "system": "Darwin",
+      "artifacts": {
+        "cap_and_select-0.1.0-cp312-cp312-macosx_10_13_universal2.whl": "d5d4510b2675e685b862a6297420a51b4143e86d90f86dd80858a4178046a5ae",
+        "cap_and_select-0.1.0.tar.gz": "0f045e3105005f2f31c4589ea1d3d441d0ece47133822988c6357632a2dc3dca"
+      },
+      "consumer": "passed"
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "architecture": "X64",
+      "job_id": 141373452897,
+      "url": "https://github.com/xdlbx/algorithms/actions/runs/46271578474/job/141373452897",
+      "python": "3.12.16",
+      "system": "Linux",
+      "artifacts": {
+        "cap_and_select-0.1.0-cp312-cp312-linux_x86_64.whl": "1eca8e2540ee399382e77b4144d91d405fd3193ac6c559e5f773514c0a066141",
+        "cap_and_select-0.1.0.tar.gz": "f3467587cb12d5bc2abdc795e48e428e697c436204cedfe29800e85dd030a071"
+      },
+      "consumer": "passed"
+    },
+    {
+      "runner": "ubuntu-24.04-arm",
+      "architecture": "ARM64",
+      "job_id": 141373452849,
+      "url": "https://github.com/xdlbx/algorithms/actions/runs/46271578474/job/141373452849",
+      "python": "3.12.16",
+      "system": "Linux",
+      "artifacts": {
+        "cap_and_select-0.1.0-cp312-cp312-linux_aarch64.whl": "499ee4402aebf5b3fabab72b4fd060ba3197da53cc687ee2d996c682e7e8cab1",
+        "cap_and_select-0.1.0.tar.gz": "b5b0975b22262ba2df6200a755b15d6f69f34d5af191bfe4e3c8c5b3b395b933"
+      },
+      "consumer": "passed"
+    },
+    {
+      "runner": "windows-11-arm",
+      "architecture": "ARM64",
+      "job_id": 141373452815,
+      "url": "https://github.com/xdlbx/algorithms/actions/runs/46271578474/job/141373452815",
+      "python": "3.12.10",
+      "system": "Windows",
+      "artifacts": {
+        "cap_and_select-0.1.0-cp312-cp312-win_arm64.whl": "f7910ba2d5ff916684139fff2f0848cda4089e5202592c3bcc07187cf3b48d7f",
+        "cap_and_select-0.1.0.tar.gz": "eacf0182b1e241444fac7ae6bd25742ee0d060010fb19ed66535f5ab0ceaba67"
+      },
+      "consumer": "passed"
+    },
+    {
+      "runner": "windows-2025",
+      "architecture": "X64",
+      "job_id": 141373452547,
+      "url": "https://github.com/xdlbx/algorithms/actions/runs/46271578474/job/141373452547",
+      "python": "3.12.10",
+      "system": "Windows",
+      "artifacts": {
+        "cap_and_select-0.1.0-cp312-cp312-win_amd64.whl": "ce1f01422116f9390373fe510267b275d92f4458c309732f6ece25167bebd2b6",
+        "cap_and_select-0.1.0.tar.gz": "7a940d5894d92236b6af062259b1f5b0654fab98041820f28a56ffcbc8ef6eb0"
+      },
+      "consumer": "passed"
+    }
+  ]
+}

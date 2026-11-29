@@ -35,6 +35,17 @@ def check():
         leaf = manifest.parents[2]
         assert len(list(leaf.glob('*.lean'))) == 1, leaf
         readme = (leaf/'README.md').read_text()
+        audit = json.loads(manifest.read_text())
+        if audit.get('paper_format') == 'compact-confirmation':
+            pdf, = leaf.glob('*.pdf')
+            pages = [page.extract_text() for page in PdfReader(pdf).pages]
+            assert len(pages) >= 2 and all(t in pages[0] for t in (APPLICATION, 'Worked example', 'Verified result'))
+            assert 'Cost, scope and experiment' in pages[1] and 'Proof and checks' in pages[1]
+            assert set(audit['versions']) == set(audit['qualified'])
+            for language in audit['qualified']:
+                guide = (leaf/language/'README.md').read_text()
+                assert APPLICATION_LINK in guide and '## Local package usage' in guide
+            continue
         assert re.findall(r'^## (.+)$', readme, re.M) == list(SECTIONS), leaf
         assert '](python/paper/readme-comparison.png)' in readme, leaf
         assert (leaf/'python/paper/readme-comparison.png').stat().st_size > 1000
@@ -48,7 +59,6 @@ def check():
             guide = (leaf/language/'README.md').read_text()
             headings = re.findall(r'^## (.+)$', guide, re.M)
             assert [h for h in headings if h in GUIDE_SECTIONS] == list(GUIDE_SECTIONS),(leaf,language,headings)
-        audit=json.loads((leaf/'python/paper/eligibility.json').read_text())
         assert 'Which implementations qualify?' in '\n'.join(pages), pdf
         assert 'Native platform verification' in pages[-1], pdf
         assert 'Original work: CC0 1.0 Universal' in pages[0], pdf
