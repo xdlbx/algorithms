@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "algorithm": "guarded-json-field",
+  "stage": "discovery",
+  "qualified": [],
+  "evidence": "ruby/benchmarks/discovery-summary.json"
+}

@@ -124,6 +124,12 @@ def read_ledger(path: Path) -> list[Candidate]:
         ))
     if sum(candidate.stage == "active" for candidate in candidates) > 1:
         raise QueueError("only one candidate can be active")
+    minimum = document.get("minimum_runnable", 0)
+    if type(minimum) is not int or minimum < 0:
+        raise QueueError("minimum_runnable must be a nonnegative integer")
+    runnable = sum(candidate.stage in ("active", "ready") for candidate in candidates)
+    if runnable < minimum:
+        raise QueueError(f"only {runnable} runnable studies, at least {minimum} required")
     return candidates
 
 

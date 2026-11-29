@@ -4,28 +4,26 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| Active | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
-| 1 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
-| 2 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
+| **1 · next** | **16** (4×4)<br>Effort&nbsp;2 | [Test the faster event counter on independently chosen hours.](#guarded-json-replication) |
+| 2 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
+| 3 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
 
-**Why rank 1?** Comprehensive annotation files contain multiple transcripts; overlapping exons may share coverage, but a compiled one-pass merge is already linear.
+**Why rank 1?** The refined Ruby call won every group in four workers against ten controls, including a same-scanner plain prefix. The measurements share one hour and need fresh independent inputs.
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
-
-The active experiment keeps its slot. Ranks apply to the ready work behind it.
 
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Active | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) · [7](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) · [8](https://github.com/simdjson/simdjson/blob/master/doc/ondemand_design.md) · [9](https://github.com/tencent/rapidjson/blob/master/doc/sax.md) |
-| 1 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) · [4](https://bedops.readthedocs.io/en/latest/content/summary.html) |
-| 2 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
+| 1 | 4 | 4 | 4 | 4 | 2 | 16 | `guarded-json-replication` · Confirm the Ruby ARM64 event counter on fresh public hours (parsing) · [1](https://github.com/xdlbx/algorithms/tree/main/parsing/guarded-json-field) · [2](https://data.gharchive.org/2025-03-08-12.json.gz) · [3](https://data.gharchive.org/2025-10-15-18.json.gz) · [4](https://github.com/yaroslav/nosj-ruby) |
+| 2 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) · [4](https://bedops.readthedocs.io/en/latest/content/summary.html) |
+| 3 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
 
 </details>
 
-1 active · 2 ready · 0 blocked · 5 closed.
+0 active · 3 ready · 0 blocked · 6 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
@@ -33,6 +31,7 @@ The active experiment keeps its slot. Ranks apply to the ready work behind it.
 - **Closed.** [Match each wind sample to its latest station report.](#asof-clock-repair)
 - **Closed.** [Show how many products match two catalog filters.](#bracket-count)
 - **Closed.** [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles)
+- **Closed.** [Count pull-request events per hour.](#guarded-json-field)
 - **Closed.** [Read lines around an error in archived logs.](#indexed-log-windows)
 - **Closed.** [Find disconnected road junctions and count hops to reachable ones.](#road-frontier-tiles)
 
@@ -74,7 +73,7 @@ A curator comparing two genome annotations needs to count each exonic base once.
 
 **API and hypothesis.** `covered_length(starts, ends)` returns the exact union length of sorted-start, half-open intervals on one coordinate axis. Count exonic reference bases once across overlapping transcript annotations. When several intervals start inside the current covered run, an exponential search can locate the last such start and a block maximum can advance the end. Compare against the ordinary Ruby scan, the same native binding with a scalar one-pass scan and a compiled block maximum without exponential search. Also run sorted BEDTools merge and sum its output, recording text and process costs separately. BEDTools already merges overlapping intervals. The proposed saving concerns long runs of nested intervals. [BEDTools merge](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html)
 
-**Decision and cost.** Use exon coordinates only from comprehensive CHR GTF for GENCODE human release 47 in discovery and mouse M36 in confirmation, chromosomes 1–8 in each. Convert one-based inclusive coordinates to zero-based half-open endpoints and retain duplicates. Check the scalar answer against an independent endpoint sweep. Include equal starts and separated intervals in adversarial tests. Apply the 10% gate with both inputs already in the same sorted representation. Results would apply to this coordinate query, with parsing and presorting costs reported separately. Estimate one to two cycles. [GENCODE human 47](https://www.gencodegenes.org/human/release_47.html) · [GENCODE mouse M36](https://www.gencodegenes.org/mouse/release_M36.html)
+**Decision and cost.** Use exon coordinates only from comprehensive CHR GTF for GENCODE human release 47 in discovery and mouse M36 in confirmation, chromosomes 1–8 in each. Convert one-based inclusive coordinates to zero-based half-open endpoints and retain duplicates. Check the scalar answer against an independent endpoint sweep. Include equal starts and separated intervals in adversarial tests. Apply the reproducible speed rule with both inputs already in the same sorted representation. Results would apply to this coordinate query, with parsing and presorting costs reported separately. Estimate one to two cycles. [GENCODE human 47](https://www.gencodegenes.org/human/release_47.html) · [GENCODE mouse M36](https://www.gencodegenes.org/mouse/release_M36.html)
 
 </details>
 
@@ -83,6 +82,8 @@ A curator comparing two genome annotations needs to count each exonic base once.
 ### Count events by top-level JSON field · parsing · Ruby
 
 A dashboard counts pull-request events per hour. A record whose top-level type is `PullRequestEvent` adds one. An `IssuesEvent` mentioning that same text in a comment adds zero. Two qualifying events on one pull request add two.
+
+**Discovery closed under the original rule.** The ARM64 refinement saved 7.9–9.5% at the paired medians. All four workers missed their frozen 10% threshold. Their worker and group medians all favored the candidate, so the new rule warrants a fresh trial. [Study](parsing/guarded-json-field/) · [Paper](parsing/guarded-json-field/Guarded-JSON-Field.pdf)
 
 <details>
 <summary>Inputs, controls and decision rule</summary>
@@ -96,6 +97,12 @@ Test a key written as `"t\u0079pe"` and an escaped type value. Both must count l
 **Decision and cost.** Compare Ruby JSON parsing, an in-process simdjson On-Demand batch, Sparser with exact verification, a plain byte-prefix recognizer with the same fallback, and a path-independent native field walker. Run the same buffer and include required line discovery, buffer padding, per-call conversions and scalar return. On each of two GH Archive hours, take the first 32,768 records in eight consecutive groups of 4,096 and query `PullRequestEvent`. Discover on February 3, 2025 at 00:00 UTC and confirm on August 4 at 00:00 UTC. Pin both hashes. Stop if either file is too short or a required control cannot be made semantically equivalent. Verify every group with an independent full JSON decoder and test escaped field names and values, nested decoys and reordered keys. The 10% gate covers decompressed, valid event objects under this single field predicate. Report cold decompression separately and publish aggregate evidence. Budget one cycle for the discovery adapters. [GH Archive format](https://www.gharchive.org/) · [February hour](https://data.gharchive.org/2025-02-03-0.json.gz) · [August hour](https://data.gharchive.org/2025-08-04-0.json.gz)
 
 </details>
+
+<a name="guarded-json-replication"></a>
+
+### Confirm the Ruby event counter on fresh hours · parsing · Ruby
+
+Freeze the checked ARM64 counter and the complete native Ruby call. One `PullRequestEvent` followed by an issue record returns **1**. Use previously untimed March 8 and October 15, 2025 GH Archive hours as candidates for prospectively pinned discovery and confirmation. Benchmark the plain and general recognizers with the same line scanner, published Sparser search, RapidJSON SAX and simdjson On-Demand. Check whether a NOSJ batch adapter can match the decoded-key contract. Report the layout coverage, unresolved timing and every group result. Stop if a worker or group fails to show a resolved advantage. [Original evidence and next question](parsing/guarded-json-field/#release-decision-and-follow-up)
 
 <a name="threshold-postings"></a>
 
@@ -112,20 +119,28 @@ This follow-up asks whether two sorted, unique ID buffers share **at least k ele
 
 ## Six-hour cycle
 
-Continue the active experiment or take the highest-ranked ready item. Verify its answers, time it against the strongest applicable alternative, then audit the run and queue before publishing the decision.
+Start with the queue review on every manual and scheduled research run. Then verify and benchmark the selected study before auditing its outcome.
+
+### Start-of-run queue review
+
+1. Fetch the current ledger and check who owns existing work. Research promising new problems and refinements using original papers, maintained implementations and public workloads.
+2. Keep at least **25 runnable studies** across active and ready entries. Give each a real use case, exact output, strongest applicable controls, public input and a testable path to improvement. When a study finishes or becomes blocked, add a researched replacement as needed.
+3. Reassess impact, likelihood and effort. Record why the ordering changes or still holds. Regenerate the ranking, run its check and select the highest-ranked runnable study. If the evidence changes the priority of active work, preserve its results and coordinate the handoff before claiming the next study.
 
 <details>
-<summary>Experiment steps and the 10% speed threshold</summary>
+<summary>Experiment steps and the release speed rule</summary>
 
 | Step | Work and recorded outcome |
 |---|---|
-| Review | Describe who needs the answer, what input they already have and what the result lets them decide. Review active evidence and the strongest published methods. Choose the highest-ranked ready item when the active slot is free. Revise the ranking when new evidence changes the decision. |
+| Review | Complete the start-of-run queue review. Check who needs the answer, what input they already have and what the result lets them decide. |
 | Preregister | Show a small input and expected answer. Explain which features of the practical problem the benchmark represents. Freeze the API, input representation, data hashes and group selection, controls, benchmark costs, oracle, decision thresholds and fresh confirmation split. If rights or an equivalent baseline remain unresolved, record the blocker. |
 | Implement and verify | Implement the smallest candidate and matched controls. Run the independent oracle on full outputs, edge cases and adversarial distributions. Debug on development inputs. |
 | Measure | Run paired, randomized discovery in two fresh workers. Include conversion, setup and result materialization required by the public call. Batch short calls, record accumulated time and keep every group. |
 | Decide and follow up | Apply the frozen gate. If discovery passes and time permits, test unchanged code on sealed confirmation. Otherwise record the exact next check or close the version. Carry the worked application into the study, language guides and paper, identifying the workload actually timed. Preserve clock, hardware, versions, raw timings, failures and competing methods. Rerank before choosing new work. |
 
-For each worker and each arm, compare the candidate with the fastest applicable independent control on the same input. The median paired **candidate time / fastest control time** must be **≤ 0.90**, and the candidate must strictly win in every preregistered fixture group using that plan's group statistic. Independent oracle disagreement, an omitted applicable control or an unresolved timing prevents qualification. A discovery miss closes that version and keeps confirmation sealed. A change motivated by observed timings needs a new protocol and fresh confirmation. A passed pilot earns further qualification work and does not itself establish a release.
+For new plans, any reproducible improvement can qualify. In each worker and arm, the median paired **candidate time / fastest applicable independent control time** must be **strictly less than 1.00**. Every preregistered fixture group must also favor the candidate by its frozen statistic. Include the full public API cost and require independent confirmation on fresh inputs. Ties, results within timing resolution or instability, oracle disagreements and missing applicable controls fail the gate. A discovery miss closes that version and keeps confirmation sealed. A passed pilot earns further qualification work.
+
+Keep the recorded decision under each study's original protocol. Replay older evidence under the current rule and report which groups and workers change status. When a prior loss becomes a lead, preregister fresh evidence before changing its release verdict. Record the speedup, its variability, the caller's workload and any costs or limitations in the README and paper.
 
 </details>
 

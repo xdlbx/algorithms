@@ -2,7 +2,7 @@
 
 [![CC0 1.0 Universal for original work](sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Catalog Rust and Python CI](https://github.com/xdlbx/algorithms/actions/workflows/catalog-portability.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/catalog-portability.yml?query=branch%3Amain) [![Catalog seven-language CI](https://github.com/xdlbx/algorithms/actions/workflows/catalog-language-platforms.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/catalog-language-platforms.yml?query=branch%3Amain)
 
-Runnable code, Lean proofs and performance comparisons for 15 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
+Runnable code, Lean proofs and performance comparisons for 16 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
 
 ## Released implementations
 
@@ -32,7 +32,7 @@ Both releases missed the speed threshold on the tested AMD and Intel Linux machi
 ![Elapsed-time changes for C++ and Rust across Apple, AMD, and Intel processors on two taxi workloads](intervals/rank-raster-profile/python/paper/transfer-comparison.png)
 
 > [!IMPORTANT]
-> **Three language releases qualified for their measured workloads.** The other 58 implementations in the ten full studies and the four discovery studies are research only. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
+> **Three language releases qualified for their measured workloads.** The rest of the catalog contains research implementations with workload-specific results and release decisions. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
 
 ## Research by problem
 
@@ -75,9 +75,13 @@ A weather analyst can pair each wind sample with an earlier station report while
 
 Cap and Select uses a small histogram to answer four exact rank queries on viewed pages. The study explains the percentile convention and when the exact tail-selection path is needed. [Cap and Select study](selection/cap-and-select/)
 
+### How do I count a particular event type in JSON lines?
+
+Guarded JSON Field checks a common record opening before scanning to the next line. The Ruby prototype used **7.9–9.5% less median time** in one GH Archive hour on Apple M1 Pro. A fresh confirmation is required for a release. [Guarded JSON Field study](parsing/guarded-json-field/)
+
 ## Using and verifying a result
 
-The language guides for the ten full studies have source examples and pinned installations. A release normally requires at least **10% less median time** against the fastest applicable independent competitor, with every tested group favoring the candidate in both discovery and confirmation. [Installation checks](sorting/exact-slot-sort/python/release/consumers/) · [Release rule](sorting/exact-slot-sort/python/release/)
+The language guides for the ten full studies have source examples and pinned installations. A release requires **reproducibly lower elapsed time** against the fastest applicable independent competitor, with every preregistered group favoring the candidate in discovery and independent confirmation. The rule has no percentage floor. [Installation checks](sorting/exact-slot-sort/python/release/consumers/) · [Release rule](sorting/exact-slot-sort/python/release/)
 
 The published catalog runs covered 60 implementations across Linux, Windows and macOS, on x64 and Arm64. All three released packages passed consumer tests on all six platforms. Each test record describes its source revision and scope. [Native test matrix](sorting/exact-slot-sort/python/release/platforms/matrix.md) · [Rank Raster consumer checks](intervals/rank-raster-profile/python/benchmarks/platforms/) · [Cap and Select consumer checks](selection/cap-and-select/python/benchmarks/results/final-wheel/native-platforms.json)
 

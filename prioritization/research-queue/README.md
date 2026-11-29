@@ -34,13 +34,13 @@ Sort ready candidates by higher score, lower effort, higher likelihood, then asc
 
 ## Updating and claiming work
 
-1. **Propose.** Write one sentence describing what a person could do. In the linked plan, show their input, the expected answer and what the benchmark represents. Use the candidate ID for the anchor, such as `<a name="indexed-log-windows"></a>`. Cite primary sources and record the date and reason for the ratings.
+1. **Research and rerank.** Start each run with the [queue review](../../RESEARCH_QUEUE.md#start-of-run-queue-review). Maintain at least 25 active and ready entries. Give each the practical problem, an example with an exact answer, a public workload, the strongest applicable comparison, and a falsifiable hypothesis. Use the candidate ID for the anchor. Cite primary sources and record the date and reason for rating changes. Regenerate and check the ranking before selecting work.
 2. **Claim.** From the shared revision, run `--next`. Continue an active study. For a ready study, mark it active and record the claimant and date. Run `--write` and `--check`, commit the ledger and page together, then fast-forward the shared branch before starting. If another claim lands first, update and rerun `--next`.
 3. **Close or block.** Record dated evidence for every outcome. Keep closed IDs, review blocked work before marking it ready, and give a materially changed experiment a new ID linked to the prior decision. Refresh the display after each edit. [Completed studies](../../RESEARCH_QUEUE.md#completed-studies) · [Ledger history](https://github.com/xdlbx/algorithms/commits/main/prioritization/research-queue/candidates.json)
 
 ## Ledger format
 
-Version 2 stores these fields in a `candidates` array. Optional metadata records owners, dates, outcomes and follow-ups. Unversioned and version 1 ledgers retain their original ranking and display.
+Version 2 stores these fields in a `candidates` array. The catalog's `minimum_runnable` setting makes selection and display checks reject a ledger below the required number of active and ready entries. Optional metadata records owners, dates, outcomes and follow-ups. Unversioned and version 1 ledgers retain their original ranking and display.
 
 | Field | Meaning |
 | --- | --- |

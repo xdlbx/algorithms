@@ -163,7 +163,7 @@
       "title": "Count an event type directly in a raw JSON-lines buffer",
       "application": "Count pull-request events per hour.",
       "category": "parsing",
-      "stage": "active",
+      "stage": "closed",
       "claimant": "Algorithms research chat",
       "claimed": "2026-11-29",
       "reach": 4,
@@ -179,9 +179,17 @@
         "https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/",
         "https://www.rfc-editor.org/rfc/rfc8259.html#section-4",
         "https://github.com/simdjson/simdjson/blob/master/doc/ondemand_design.md",
-        "https://github.com/tencent/rapidjson/blob/master/doc/sax.md"
+        "https://github.com/tencent/rapidjson/blob/master/doc/sax.md",
+        "https://github.com/xdlbx/algorithms/tree/main/parsing/guarded-json-field"
       ],
-      "rationale": "GH Archive exposes hourly JSON events; a guarded common prefix could skip large payloads, but simdjson, Sparser and Mison already exploit selective parsing."
+      "rationale": "GH Archive exposes hourly JSON events; a guarded common prefix could skip large payloads, but simdjson, Sparser and Mison already exploit selective parsing.",
+      "closed": "2026-11-29",
+      "outcome": "Both Ruby versions missed the frozen 10% cutoff. Their worker and group medians all favored the candidate. The ARM64 refinement used 7.9–9.5% less time on one public hour. No confirmation or release.",
+      "refinement": {
+        "strongest_check": "Fresh workers in CRuby and YJIT, including the strongest same-scanner plain prefix, exact Sparser search, RapidJSON SAX and simdjson On-Demand. All groups matched the independent decoded oracle.",
+        "next_question": "Does the unchanged ARM64 refinement retain a resolved lead on independently chosen hours using the same-scanner controls and exact decoded-key semantics?",
+        "reopen_when": "Freeze separate new hours, input representation and current controls before timing under the strict-improvement rule."
+      }
     },
     {
       "id": "threshold-postings",
@@ -200,6 +208,24 @@
         "https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h"
       ],
       "rationale": "The census pilot had at least 8 shared IDs in 117 of 199 pairs. A threshold query can stop as soon as the answer is known, but incumbent early-exit kernels may already capture the gain."
+    },
+    {
+      "id": "guarded-json-replication",
+      "title": "Confirm the Ruby ARM64 event counter on fresh public hours",
+      "application": "Test the faster event counter on independently chosen hours.",
+      "category": "parsing",
+      "stage": "ready",
+      "reach": 4,
+      "depth": 4,
+      "likelihood": 4,
+      "effort": 2,
+      "evidence": [
+        "https://github.com/xdlbx/algorithms/tree/main/parsing/guarded-json-field",
+        "https://data.gharchive.org/2025-03-08-12.json.gz",
+        "https://data.gharchive.org/2025-10-15-18.json.gz",
+        "https://github.com/yaroslav/nosj-ruby"
+      ],
+      "rationale": "The refined Ruby call won every group in four workers against ten controls, including a same-scanner plain prefix. The measurements share one hour and need fresh independent inputs."
     }
   ]
 }

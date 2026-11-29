@@ -282,6 +282,24 @@ class LedgerAndCliTests(unittest.TestCase):
         self.assertIn(b"[A reader needs a count.](#base)", self.page.read_bytes())
         self.assertEqual(self.cli("--check")[0], 0)
 
+    def test_runnable_floor_counts_active_and_ready_but_excludes_archived_studies(self):
+        ledger = {
+            "minimum_runnable": 2,
+            "candidates": [
+                record("working", stage="active"),
+                record("next", stage="ready"),
+                record("done", stage="closed"),
+                record("waiting", stage="blocked"),
+            ],
+        }
+        self.ledger.write_text(json.dumps(ledger))
+        self.assertEqual(self.cli("--next")[0], 0)
+        ledger["candidates"][1]["stage"] = "closed"
+        self.ledger.write_text(json.dumps(ledger))
+        code, _, diagnostic = self.cli("--next")
+        self.assertEqual(code, 2)
+        self.assertIn("only 1 runnable studies, at least 2 required", diagnostic)
+
     def test_no_items_and_unwritable_display_inputs(self):
         self.store()
         self.assertEqual(self.cli("--next")[:2], (0, "No active or ready candidates.\n"))

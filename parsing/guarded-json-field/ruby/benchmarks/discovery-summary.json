@@ -1,0 +1,129 @@
+{
+  "phase": "discovery",
+  "workers": [
+    {
+      "ruby": "ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +PRISM [arm64-darwin24]",
+      "yjit": false,
+      "seed": 71821,
+      "group_medians": [
+        0.9313186813186813,
+        0.947103274559194,
+        0.9567307692307693,
+        0.955607476635514,
+        0.9602803738317757,
+        0.9611650485436893,
+        0.9513381995133819,
+        0.95
+      ],
+      "median_ratio": 0.9528702582728007,
+      "pass_gate": false,
+      "fastest_controls": {
+        "plain": 71,
+        "walker": 1
+      },
+      "median_ns": {
+        "guarded": 408500.0,
+        "plain": 421500.0,
+        "rapidjson": 916000.0,
+        "raw_union": 5225000.0,
+        "ruby_json": 33341500.0,
+        "simdjson": 3944500.0,
+        "sparser": 8202500.0,
+        "walker": 486000.0
+      }
+    },
+    {
+      "ruby": "ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +PRISM [arm64-darwin24]",
+      "yjit": false,
+      "seed": 71822,
+      "group_medians": [
+        0.935933147632312,
+        0.9269521410579346,
+        0.9531615925058547,
+        0.9578454332552693,
+        0.9240780911062907,
+        0.9596977329974811,
+        0.9481481481481482,
+        0.9381443298969072
+      ],
+      "median_ratio": 0.9425834038369194,
+      "pass_gate": false,
+      "fastest_controls": {
+        "plain": 71,
+        "walker": 1
+      },
+      "median_ns": {
+        "guarded": 404000.0,
+        "plain": 427500.0,
+        "rapidjson": 916500.0,
+        "raw_union": 5233500.0,
+        "ruby_json": 33460000.0,
+        "simdjson": 4914500.0,
+        "sparser": 8283000.0,
+        "walker": 493500.0
+      }
+    },
+    {
+      "ruby": "ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin24]",
+      "yjit": true,
+      "seed": 71821,
+      "group_medians": [
+        0.912,
+        0.952755905511811,
+        0.9670588235294117,
+        0.9553990610328639,
+        0.9343891402714932,
+        0.976905311778291,
+        0.9655172413793104,
+        0.9521829521829522
+      ],
+      "median_ratio": 0.9534873658705434,
+      "pass_gate": false,
+      "fastest_controls": {
+        "plain": 70,
+        "walker": 2
+      },
+      "median_ns": {
+        "guarded": 407500.0,
+        "plain": 427000.0,
+        "rapidjson": 921000.0,
+        "raw_union": 5287000.0,
+        "ruby_json": 33813500.0,
+        "simdjson": 4041500.0,
+        "sparser": 8359500.0,
+        "walker": 490000.0
+      }
+    },
+    {
+      "ruby": "ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin24]",
+      "yjit": true,
+      "seed": 71822,
+      "group_medians": [
+        0.935933147632312,
+        0.896551724137931,
+        0.9614457831325302,
+        0.9410430839002267,
+        0.951048951048951,
+        0.9382716049382716,
+        0.9358669833729216,
+        0.9350393700787402
+      ],
+      "median_ratio": 0.9403506512869864,
+      "pass_gate": false,
+      "fastest_controls": {
+        "plain": 69,
+        "walker": 3
+      },
+      "median_ns": {
+        "guarded": 406500.0,
+        "plain": 428500.0,
+        "rapidjson": 922000.0,
+        "raw_union": 5264500.0,
+        "ruby_json": 33058000.0,
+        "simdjson": 4973000.0,
+        "sparser": 8246500.0,
+        "walker": 493500.0
+      }
+    }
+  ]
+}
