@@ -4,26 +4,28 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| **1 · next** | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
-| 2 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
-| 3 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
+| Active | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
+| 1 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
+| 2 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
 
-**Why rank 1?** GH Archive exposes hourly JSON events; a guarded common prefix could skip large payloads, but simdjson, Sparser and Mison already exploit selective parsing.
+**Why rank 1?** Comprehensive annotation files contain multiple transcripts; overlapping exons may share coverage, but a compiled one-pass merge is already linear.
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
+
+The active experiment keeps its slot. Ranks apply to the ready work behind it.
 
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) · [7](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) · [8](https://github.com/simdjson/simdjson/blob/master/doc/ondemand_design.md) |
-| 2 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) |
-| 3 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
+| Active | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) · [7](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) · [8](https://github.com/simdjson/simdjson/blob/master/doc/ondemand_design.md) · [9](https://github.com/tencent/rapidjson/blob/master/doc/sax.md) |
+| 1 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) · [4](https://bedops.readthedocs.io/en/latest/content/summary.html) |
+| 2 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
 
 </details>
 
-0 active · 3 ready · 0 blocked · 5 closed.
+1 active · 2 ready · 0 blocked · 5 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>

@@ -129,7 +129,8 @@
       "evidence": [
         "https://www.gencodegenes.org/human/release_47.html",
         "https://www.gencodegenes.org/mouse/release_M36.html",
-        "https://bedtools.readthedocs.io/en/latest/content/tools/merge.html"
+        "https://bedtools.readthedocs.io/en/latest/content/tools/merge.html",
+        "https://bedops.readthedocs.io/en/latest/content/summary.html"
       ],
       "rationale": "Comprehensive annotation files contain multiple transcripts; overlapping exons may share coverage, but a compiled one-pass merge is already linear."
     },
@@ -162,7 +163,9 @@
       "title": "Count an event type directly in a raw JSON-lines buffer",
       "application": "Count pull-request events per hour.",
       "category": "parsing",
-      "stage": "ready",
+      "stage": "active",
+      "claimant": "Algorithms research chat",
+      "claimed": "2026-11-29",
       "reach": 4,
       "depth": 4,
       "likelihood": 2,
@@ -175,7 +178,8 @@
         "https://github.com/stanford-futuredata/sparser",
         "https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/",
         "https://www.rfc-editor.org/rfc/rfc8259.html#section-4",
-        "https://github.com/simdjson/simdjson/blob/master/doc/ondemand_design.md"
+        "https://github.com/simdjson/simdjson/blob/master/doc/ondemand_design.md",
+        "https://github.com/tencent/rapidjson/blob/master/doc/sax.md"
       ],
       "rationale": "GH Archive exposes hourly JSON events; a guarded common prefix could skip large payloads, but simdjson, Sparser and Mison already exploit selective parsing."
     },
