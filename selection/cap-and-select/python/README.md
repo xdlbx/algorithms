@@ -1,6 +1,6 @@
 # Cap and Select in Python
 
-**Confirmed on Apple M1 Pro.** The C++ kernel called from Python used 16.2–16.3% less median time on held-out Wikipedia hours. The source-built package candidate is under qualification. [Comparison and scope](../README.md#performance-comparisons)
+**Python v0.1.0 is available.** The installed native entry point used 16.4% less median time than the fastest measured control on eight Wikipedia pageview hours on Apple M1 Pro. The package passed clean-install correctness tests on Linux, Windows and macOS, on x64 and Arm64. [Release](https://github.com/xdlbx/algorithms/releases/tag/cap-and-select-python-v0.1.0) · [Comparison and scope](../README.md#performance-comparisons)
 
 ## Overview and API
 

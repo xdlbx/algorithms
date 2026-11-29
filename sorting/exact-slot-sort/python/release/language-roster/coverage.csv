@@ -1,5 +1,5 @@
 scope,named_choices,unique_users,any_language_grid_response,share_grid_percent,any_past_use_response,share_past_use_percent,all_valid_responses,share_all_valid_percent,languages
-catalog_released_languages,2,4925,14099,34.932,13924,35.371,30903,15.937,C++|Rust
+catalog_released_languages,3,9546,14099,67.707,13924,68.558,30903,30.890,Python|C++|Rust
 catalog_source_languages,9,13401,14099,95.049,13924,96.244,30903,43.365,JavaScript|Python|Java|C#|C++|Rust|Go|Swift|Ruby
 exact_slot_sort_released_languages,0,0,14099,0.000,13924,0.000,30903,0.000,
 exact_slot_sort_source_languages,7,12234,14099,86.772,13924,87.863,30903,39.588,Python|Java|C#|C++|Rust|Go|Ruby

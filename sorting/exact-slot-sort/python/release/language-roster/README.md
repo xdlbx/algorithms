@@ -35,7 +35,7 @@ Each row below is a union of past-year language responses. A person who reported
 
 | Catalog or potential roster | Count with any selected language | Share of 14,099 |
 |---|---:|---:|
-| Released language somewhere in the catalog (2) | 4,925 | 34.932% |
+| Released language somewhere in the catalog (3) | 9,546 | 67.707% |
 | Source language somewhere in the catalog (9) | 13,401 | 95.049% |
 | Released language for Exact Slot Sort (0) | 0 | 0.000% |
 | Source language for Exact Slot Sort (7) | 12,234 | 86.772% |

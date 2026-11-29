@@ -25,13 +25,16 @@ def analyze(path, catalog_root):
     ranked=[r['response'] for r in data['data'] if r['response']!='Other']
     markup_query={'SQL','HTML/CSS'}
     labels = {'cpp':'C++','java':'Java','rust':'Rust','go':'Go','python':'Python','ruby':'Ruby','javascript':'JavaScript','swift':'Swift','csharp':'C#'}
-    manifests = [json.loads(p.read_text()) for p in catalog_root.glob('*/*/python/paper/eligibility.json')]
+    manifests = {p: json.loads(p.read_text()) for p in catalog_root.glob('*/*/python/paper/eligibility.json')}
     if not manifests:
         raise ValueError("missing catalog eligibility manifests")
-    released = {labels[l] for m in manifests for l in m['qualified']}
-    source = {labels[l] for m in manifests for l in m['entries']}
+    released = {labels[l] for m in manifests.values() for l in m['qualified']}
+    source = {labels[l] for m in manifests.values() for l in m['entries']}
     groups={'catalog_released_languages':released,'catalog_source_languages':source}
-    exact = next(m for m in manifests if m["algorithm"] == "exact-slot-sort")
+    exact_path = catalog_root / "sorting/exact-slot-sort/python/paper/eligibility.json"
+    if exact_path not in manifests:
+        raise ValueError("missing Exact Slot Sort eligibility manifest")
+    exact = manifests[exact_path]
     groups["exact_slot_sort_released_languages"] = {labels[l] for l in exact["qualified"]}
     groups["exact_slot_sort_source_languages"] = {labels[l] for l in exact["entries"]}
     historical = {"catalog": CATALOG_BEFORE_CSHARP, "exact_slot_sort": EXACT_BEFORE_CSHARP}

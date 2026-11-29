@@ -1,6 +1,6 @@
 # Algorithm benchmarks for sorting, time windows, set intersection and graph traversal
 
-[![CC0 1.0 Universal for original work](sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Latest native tests of the released C++ and Rust packages](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=research%2Fplatform-checks)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Aresearch%2Fplatform-checks) [![Native source tests on six platforms](sorting/exact-slot-sort/python/paper/badges/native-platforms.svg)](sorting/exact-slot-sort/python/release/platforms/matrix.md)
+[![CC0 1.0 Universal for original work](sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Catalog Rust and Python CI](https://github.com/xdlbx/algorithms/actions/workflows/catalog-portability.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/catalog-portability.yml?query=branch%3Amain) [![Catalog seven-language CI](https://github.com/xdlbx/algorithms/actions/workflows/catalog-language-platforms.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/catalog-language-platforms.yml?query=branch%3Amain)
 
 Runnable code, Lean proofs and performance comparisons for 15 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
 
@@ -8,9 +8,13 @@ Runnable code, Lean proofs and performance comparisons for 15 studies. [Fastest 
 
 ### Cap and Select · Python v0.1.0
 
+[![Cap and Select Python package CI](https://github.com/xdlbx/algorithms/actions/workflows/cap-and-select-python.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/cap-and-select-python.yml?query=branch%3Amain)
+
 Cap and Select returned four exact percentiles from hourly Wikipedia pageview counts in **16.4% less median time** than the fastest measured control on Apple M1 Pro. The package passed installation and correctness on Linux, Windows and macOS, on x64 and Arm64. [Python v0.1.0 release](https://github.com/xdlbx/algorithms/releases/tag/cap-and-select-python-v0.1.0) · [Study and installation](selection/cap-and-select/)
 
 ### Rank Raster Profile · Rust and C++
+
+[![Rank Raster released package CI](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/rank-raster-platforms.yml?query=branch%3Amain)
 
 **Rank Raster Profile** checks whether a burst alert depends on where the reporting minute starts. For pickups at seconds 59, 60 and 61, the busiest clock minute contains two pickups. Shift the boundary and 58 of the 60 possible alignments put all three together. [Worked example and algorithm](intervals/rank-raster-profile/#what-problem-does-this-solve)
 
@@ -75,8 +79,8 @@ Cap and Select uses a small histogram to answer four exact rank queries on viewe
 
 The language guides for the ten full studies have source examples and pinned installations. A release normally requires at least **10% less median time** against the fastest applicable independent competitor, with every tested group favoring the candidate in both discovery and confirmation. [Installation checks](sorting/exact-slot-sort/python/release/consumers/) · [Release rule](sorting/exact-slot-sort/python/release/)
 
-The 60 implementations in the full studies passed their declared correctness suites on Linux, Windows and macOS, on x64 and Arm64. The two released packages also passed independent consumer tests on all six platforms. [Native test matrix](sorting/exact-slot-sort/python/release/platforms/matrix.md) · [Release package checks](intervals/rank-raster-profile/python/benchmarks/platforms/)
+The published catalog runs covered 60 implementations across Linux, Windows and macOS, on x64 and Arm64. All three released packages passed consumer tests on all six platforms. Each test record describes its source revision and scope. [Native test matrix](sorting/exact-slot-sort/python/release/platforms/matrix.md) · [Rank Raster consumer checks](intervals/rank-raster-profile/python/benchmarks/platforms/) · [Cap and Select consumer checks](selection/cap-and-select/python/benchmarks/results/final-wheel/native-platforms.json)
 
 ## Reuse
 
-**Every original file is dedicated to the public domain under CC0 1.0**, including code, tests, proofs, papers, figures and measurements. You can copy, change, sell or redistribute it without payment, permission or attribution. This covers earlier public revisions and both release archives. Bundled third-party data and code keep their own terms. [Full license](LICENSE) · [Download original CC0 source](sorting/exact-slot-sort/python/release/cc0/algorithms-cc0-source.zip?raw=true) · [File inventory and notices](sorting/exact-slot-sort/python/release/cc0/)
+**Every original file is dedicated to the public domain under CC0 1.0**, including code, tests, proofs, papers, figures and measurements. You can copy, change, sell or redistribute it without payment, permission or attribution. This covers earlier public revisions and all release archives. Bundled third-party data and code keep their own terms. [Full license](LICENSE) · [Download original CC0 source](sorting/exact-slot-sort/python/release/cc0/algorithms-cc0-source.zip?raw=true) · [File inventory and notices](sorting/exact-slot-sort/python/release/cc0/)
