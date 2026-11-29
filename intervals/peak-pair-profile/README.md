@@ -23,9 +23,11 @@ Pickups at seconds `[59, 60, 61]` with width 60 give `[(2, 2), (3, 58)]`. Offset
 
 [![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
-Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. Qualification also requires a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
+Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. The original qualification rule required a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
 
 Google’s cluster trace is available under Creative Commons Attribution 4.0. The taxi pickup times come from the New York City Taxi and Limousine Commission’s public trip records. [Source credits, transformations and reuse](python/benchmarks/corpus/README.md#sources-and-reuse)
+
+At 60 seconds, CRuby won all 32 comparisons in the original Ruby-only taxi panel under the current strict-win rule. Later panels used the same Ruby array entry point and included native Ruby-facing controls. Peak Pair lost all 64 date-and-worker comparisons across those panels and remains research only. [Catalog reassessment and raw replay](../../prioritization/research-queue/audits/2026-11-29-catalog-review.md#refinements-and-counterexamples)
 
 ## Source and package usage
 

@@ -83,6 +83,8 @@ Guarded JSON Field checks a common record opening before scanning to the next li
 
 The language guides for the ten full studies have source examples and pinned installations. A release requires **reproducibly lower elapsed time** against the fastest applicable independent competitor, with every preregistered group favoring the candidate in discovery and independent confirmation. The rule has no percentage floor. [Installation checks](sorting/exact-slot-sort/python/release/consumers/) · [Release rule](sorting/exact-slot-sort/python/release/)
 
+The catalog audit rechecked the Lean models and earlier benchmarks under the current rule. It found a Ruby-only result worth distinguishing from the broader native comparison, and all three existing releases retained their original workload scopes. [Catalog audit and replay](prioritization/research-queue/audits/2026-11-29-catalog-review.md)
+
 The published catalog runs covered 60 implementations across Linux, Windows and macOS, on x64 and Arm64. All three released packages passed consumer tests on all six platforms. Each test record describes its source revision and scope. [Native test matrix](sorting/exact-slot-sort/python/release/platforms/matrix.md) · [Rank Raster consumer checks](intervals/rank-raster-profile/python/benchmarks/platforms/) · [Cap and Select consumer checks](selection/cap-and-select/python/benchmarks/results/final-wheel/native-platforms.json)
 
 ## Reuse

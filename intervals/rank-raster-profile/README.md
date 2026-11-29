@@ -23,7 +23,7 @@ For pickups at seconds `[59, 60, 61]` and width 60, the profile is `[(2, 2), (3,
 
 [![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
-Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. Qualification also requires a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
+Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. The original qualification rule required a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
 
 [Public fixtures and three oracles](python/benchmarks/corpus/) · [C++ and Java controls](python/benchmarks/native/) · [Rust crate trials](python/benchmarks/rust-study/) · [Final Rust fixed-loop challenge](python/benchmarks/rust-study/literal-stream-challenge/) · [Python and Ruby bindings](python/benchmarks/bindings/)
 

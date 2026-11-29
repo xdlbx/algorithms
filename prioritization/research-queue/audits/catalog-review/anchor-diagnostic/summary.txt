@@ -1,0 +1,12 @@
+931071 2009-01 one vs fastest 1.05424 round wins 0 / 7 vs original 0.96617 vs two-remainder comparison 1.01171 leaders {'two-61': 7}
+931071 2009-01 one-61 vs fastest 1.03796 round wins 0 / 7 vs original 0.96018 vs two-remainder comparison 1.03796 leaders {'two-61': 7}
+931071 2009-01 two-61 vs fastest 0.96877 round wins 7 / 7 vs original 0.9187 vs two-remainder comparison 0.96336 leaders {'one-61': 3, 'two': 4}
+931071 2009-02 one vs fastest 1.0383 round wins 1 / 7 vs original 0.98103 vs two-remainder comparison 1.03181 leaders {'two-61': 7}
+931071 2009-02 one-61 vs fastest 1.03076 round wins 0 / 7 vs original 0.96333 vs two-remainder comparison 1.03076 leaders {'two-61': 6, 'one': 1}
+931071 2009-02 two-61 vs fastest 0.98111 round wins 6 / 7 vs original 0.93381 vs two-remainder comparison 0.98111 leaders {'one-61': 1, 'two': 5, 'one': 1}
+991429 2009-01 one vs fastest 1.07096 round wins 0 / 7 vs original 0.97788 vs two-remainder comparison 1.02666 leaders {'two-61': 7}
+991429 2009-01 one-61 vs fastest 1.05775 round wins 0 / 7 vs original 0.96627 vs two-remainder comparison 1.05775 leaders {'two-61': 7}
+991429 2009-01 two-61 vs fastest 0.96553 round wins 7 / 7 vs original 0.91732 vs two-remainder comparison 0.96553 leaders {'two': 6, 'one-61': 1}
+991429 2009-02 one vs fastest 1.07642 round wins 0 / 7 vs original 0.98271 vs two-remainder comparison 1.02011 leaders {'two-61': 7}
+991429 2009-02 one-61 vs fastest 1.05246 round wins 0 / 7 vs original 0.96985 vs two-remainder comparison 1.05246 leaders {'two-61': 7}
+991429 2009-02 two-61 vs fastest 0.95949 round wins 7 / 7 vs original 0.91528 vs two-remainder comparison 0.94736 leaders {'two': 4, 'one-61': 3}

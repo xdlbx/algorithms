@@ -23,7 +23,7 @@ Given ticks `[0, 9, 18, 27]`, width 10 and capacity one, offsets 1 through 7 wor
 
 [![Paired confirmation speedups by language and case](python/paper/readme-comparison.png)](python/paper/readme-comparison.png)
 
-Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. Qualification also requires a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
+Above 1× favors the candidate. Each cell shows the lower of the two confirmation-worker median speedups against the fastest competing method. The original qualification rule required a win on every paired input and at least 10% lower median time in each stage. [Chart values and all runtime rows](python/paper/comparisons.csv)
 
 The ECG results use PhysioNet’s MIT-BIH Normal Sinus Rhythm Database under the Open Data Commons Attribution License 1.0. The Google job trace and UCI meter readings use Creative Commons Attribution 4.0. [ECG database](https://doi.org/10.13026/C2NK5R) · [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) · [All three sources, transformations and licenses](python/benchmarks/prior/README.md#data-sources-and-reuse)
 

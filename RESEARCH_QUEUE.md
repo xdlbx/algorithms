@@ -238,6 +238,8 @@ Once per Chicago calendar day, spend up to ten minutes on one rotating check aft
 
 ## Completed studies
 
+**Catalog reassessment.** The strict-win rule leaves all three release scopes intact. A Ruby-only Peak Pair result passed its narrower comparison, and the wider native-control comparison still failed. A checked Java Anchor arithmetic change also missed its development gate. [Audit, proof checks and raw replay](prioritization/research-queue/audits/2026-11-29-catalog-review.md)
+
 **Checked Rank Raster C++ follow-up.** A same-contract adaptation of the experimental rank-repair variant tied the released code on fresh yellow-taxi dates and missed the release rule. [Raw measurements and replay](intervals/rank-raster-profile/python/benchmarks/native/validated-repair/) · [Closeout and queue review](prioritization/research-queue/audits/2026-11-29-release-and-rank-raster-review.md)
 
 **C# Exact Slot Sort** won 11 of 12 constructed comparisons and 0 of 72 public comparisons, including repeat runs on the same inputs. It remains research only. [C# results and controls](sorting/exact-slot-sort/csharp/benchmarks/README.md) · [Stable-merge transfer](intervals/rank-raster-profile/python/benchmarks/stable-merge-transfer/) · [Algorithm catalog](README.md)

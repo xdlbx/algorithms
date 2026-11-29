@@ -1,0 +1,44 @@
+graphs/road-frontier-tiles/cpp/discovery: recorded raw replay passed
+sets/bracket-count/python/benchmarks/discovery: recorded raw replay passed
+searching/clock-repair/python/benchmarks: recorded raw replay passed
+compression/line-seek/ruby/benchmarks: recorded raw replay passed
+sorting/exact-slot-sort/python/benchmarks/public-workloads/pbbs/results: raw replay matched candidate-summary.csv checks.csv official-driver.csv
+intervals/phase-window-counter/python/benchmarks/public-workloads/results: raw replay matched paired.csv summary.csv
+Phase and Anchor: 0 of 80 rows win both sets of six months
+intervals/cadence-fold-counter/python/benchmarks/rust-go/results/heldout: raw replay matched pairs.csv summary.csv
+intervals/peak-pair-profile/python/benchmarks/interpreted: raw replay matched pairs.csv summary.csv
+intervals/rank-raster-profile/python/benchmarks/rust-study/packaged-reattest: raw replay matched paired.csv summary.csv
+intervals/rank-raster-profile/ruby/benchmarks/packed-60/package/replay: raw replay matched summary.csv
+CRuby, 60 s, interpreter-A-confirmation.csv.gz: 0/8, median 8.466209x
+CRuby, 60 s, interpreter-A-discovery.csv.gz: 0/8, median 6.534308x
+CRuby, 60 s, interpreter-B-confirmation.csv.gz: 0/8, median 8.408330x
+CRuby, 60 s, interpreter-B-discovery.csv.gz: 0/8, median 6.552383x
+CRuby, 60 s, cruby-A-confirmation.csv: 0/8, median 8.502939x
+CRuby, 60 s, cruby-A-discovery.csv: 0/8, median 8.830675x
+CRuby, 60 s, cruby-B-confirmation.csv: 0/8, median 8.549177x
+CRuby, 60 s, cruby-B-discovery.csv: 0/8, median 8.811424x
+Anchor Mask: one-remainder endpoint formula matches all 89440 narrow-width cases
+any-spacing-pair-sort: 1365 lists matched Python sorting
+exact-slot-sort: 1365 lists matched Python sorting
+mean-width-pair-sort: 1365 lists matched Python sorting
+one-spill-sort: 1365 lists matched Python sorting
+twin-bucket-sort: 1365 lists matched Python sorting
+Intervals: 1680 list/width cases, 18480 direct oracle comparisons
+LineSeek.lean: 3 kernel witnesses passed
+RoadFrontierTiles.lean: 2 kernel witnesses passed
+AnchorMaskCounter.lean: 1 kernel witnesses passed plus the general single-remainder lemma
+CadenceFoldCounter.lean: 2 kernel witnesses passed
+PeakPairProfile.lean: 1 kernel witnesses passed
+PhaseWindowCounter.lean: 1 kernel witnesses passed
+RankRasterProfile.lean: 2 kernel witnesses passed
+RollingWindow.lean: 1 kernel witnesses passed
+GuardedJSONField.lean: 2 kernel witnesses passed
+QueueRank.lean: 1 kernel witnesses passed
+ClockRepair.lean: 2 kernel witnesses passed
+CapAndSelect.lean: 1 kernel witnesses passed
+BracketCount.lean: 2 kernel witnesses passed
+AnySpacingPairSort.lean: 1 kernel witnesses passed
+ExactSlotSort.lean: 1 kernel witnesses passed
+MeanWidthPairSort.lean: 1 kernel witnesses passed
+OneSpillSort.lean: 1 kernel witnesses passed
+TwinBucketSort.lean: 1 kernel witnesses passed
