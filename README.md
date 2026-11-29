@@ -19,8 +19,10 @@ Runnable code, Lean proofs and performance comparisons for 15 studies. [Fastest 
 
 Both releases missed the speed threshold on the tested AMD and Intel Linux machines. The comparison covers 16 dates per taxi service. Each range spans two months and two runs. [Yellow-taxi measurements](intervals/rank-raster-profile/python/benchmarks/) · [Green-taxi measurements](intervals/rank-raster-profile/python/benchmarks/green-taxi-transfer/) · [Linux replication](intervals/rank-raster-profile/python/benchmarks/linux-x86/)
 
+**Cap and Select in Python** returned four exact percentiles from hourly Wikipedia pageview counts in **16.4% less median time** on Apple M1 Pro. The package passed installation and correctness on Linux, Windows and macOS, on x64 and Arm64. [Python v0.1.0 release](https://github.com/xdlbx/algorithms/releases/tag/cap-and-select-python-v0.1.0) · [Study and installation](selection/cap-and-select/)
+
 > [!IMPORTANT]
-> **Only the two releases above qualified for speed.** The other 58 implementations in the ten full studies and the five discovery studies are research only. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
+> **Three language releases qualified for their measured workloads.** The other 58 implementations in the ten full studies and the four discovery studies are research only. [Compare the fastest measured alternatives](sorting/exact-slot-sort/python/release/alternatives.md)
 
 ![Elapsed-time changes for C++ and Rust across Apple, AMD, and Intel processors on two taxi workloads](intervals/rank-raster-profile/python/paper/transfer-comparison.png)
 
@@ -63,7 +65,7 @@ A weather analyst can pair each wind sample with an earlier station report while
 
 ### How do I find exact percentiles of hourly page traffic?
 
-Cap and Select uses a small histogram to answer four exact rank queries on viewed pages. Its Python package candidate retained a 16.1% median saving on Wikipedia hours on Apple M1 Pro and passed installation checks on six native platforms. Final release review is pending. [Cap and Select study](selection/cap-and-select/)
+Cap and Select uses a small histogram to answer four exact rank queries on viewed pages. The study explains the percentile convention and when the exact tail-selection path is needed. [Cap and Select study](selection/cap-and-select/)
 
 ## Using and verifying a result
 

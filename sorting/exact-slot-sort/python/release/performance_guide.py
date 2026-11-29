@@ -286,7 +286,7 @@ def quantile_section():
         raise ValueError("Incomplete Cap and Select confirmation")
     if any(Decimal(row["median_ratio"]) >= 1 or row["fastest_control"] != "zstd_block" for row in rows):
         raise ValueError("Review the Cap and Select confirmation comparison")
-    ports = leaf / "python/benchmarks/results/wheel-timings/native-platforms.json"
+    ports = leaf / "python/benchmarks/results/final-wheel/native-platforms.json"
     checks = json.loads(ports.read_text())["jobs"]
     expected_ports = {(system, arch) for system in ("Linux", "Windows", "Darwin") for arch in ("X64", "ARM64")}
     if len(checks) != 6 or {(job["system"], job["architecture"]) for job in checks
@@ -294,11 +294,12 @@ def quantile_section():
         raise ValueError("Incomplete Cap and Select wheel consumer evidence")
     return ("## Cap and Select\n\nFor four exact ranks of Wikipedia page counts, the striped C++ kernel "
             "called from Python led all eight held-out July hours in both workers on Apple M1 Pro. "
-            "Zstandard's blocked histogram adapter was the fastest control most often. The package candidate "
-            "passed all six native consumer checks. Final tagged distribution verification is pending. "
+            "Zstandard's blocked histogram adapter was the fastest control most often. Python v0.1.0 "
+            "retained a 16.4% median saving on Apple M1 Pro and passed six native consumer checks. "
             + link(INDEX, "Study and example", leaf / "README.md") + " · "
             + link(INDEX, "Per-hour comparisons", result) + " · "
             + link(INDEX, "Native wheel receipts", ports) + " · "
+            + link(INDEX, "Python v0.1.0 release", "https://github.com/xdlbx/algorithms/releases/tag/cap-and-select-python-v0.1.0") + " · "
             + link(INDEX, "Upstream four-table histogram", "https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c"))
 
 
@@ -323,7 +324,7 @@ The counting methods use the known key bound. The PBBS study used five rounds pe
                 "## Counting and profiling time intervals\n\nA counter reports how many clock alignments stay within one capacity limit. A profile reports the full distribution of peaks.",
                 *interval_sections(), intersection_section(), road_section(), log_section(), clock_section(), quantile_section()]
     apply(INDEX, "\n\n".join(sections) + "\n", args.write)
-    print(f"Verified {len(sorts)} sorting studies and the measured alternatives for ten full studies and five discovery pilots.")
+    print(f"Verified {len(sorts)} sorting studies and the measured alternatives across the research catalog.")
 
 
 if __name__ == "__main__":

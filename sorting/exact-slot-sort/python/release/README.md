@@ -18,6 +18,10 @@ Every public release, annotated tag, and downloadable asset keeps its original v
 
 During private research, language releases could be withdrawn and later requalified under fresh versions. The [operations archive](https://github.com/xdlbx/algorithms/tree/release-operations) records those decisions. Previously withdrawn names stay retired.
 
+### Independent packaging audit
+
+Before publishing each language version, have a specialist who did not assemble the candidate review the exact tagged archive. Check the tag and the benchmarked build inputs, archive contents and checksums, a clean install and public API smoke test, native platform receipts, and the scope of the published speed claim. Record the reviewed revision, archive digest, findings, and how they were resolved in the release closeout. After a material fix, repeat the affected checks before publishing. Download the public asset and verify its digest against the reviewed candidate after publication. [Example release closeout](../../../../prioritization/research-queue/audits/2026-11-29-cap-and-select-release.md)
+
 ## Release evidence
 
 Describe the decision the measured call supports. For example, a monitoring engineer can check whether the same burst of events crosses a threshold under different choices of minute boundary. Recorded pickup times exercise that computation at two densities. The published measurements cover the time to produce the peak distribution for the stated inputs and hardware. [Clock-boundary example](../../../../intervals/rank-raster-profile/#what-problem-does-this-solve)

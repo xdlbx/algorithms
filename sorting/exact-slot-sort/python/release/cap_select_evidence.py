@@ -16,6 +16,15 @@ DAYS = range(1, 9)
 ROUNDS = range(9)
 CONTROLS = {"scalar", "sort", "nth", "radix", "partition", "fitted", "zstd_full", "zstd_block"}
 KERNEL = "42baf812956296c5267e854a9cb7a3bd9396236e5919f73ea08746ae2199b6f8"
+# Runtime and build inputs to the installed wheel and six native consumer jobs.
+BENCHMARKED_REVISION = "7ff9cc78c0d3f7efe339739574cdee0493569b4c"
+PACKAGE_SOURCE = {
+    "cap_and_select.py": "0419720b9a2ed3888acda166f1560aa31dce7c8a6575f6b22244c0d4c6552a38",
+    "native.cpp": KERNEL,
+    "pyproject.toml": "e2b5d8f75603636f1ee21346bd7540377072a9ed6e0f253063d113f6b500486c",
+    "python_module.cpp": "d3f0c9033fb829c1f4a286aeede686f14b05aeb6a7205258441fb22324942b1c",
+    "setup.py": "7864cc3be77673d32c00c54b5554e2e3520432f444e33bd284e77475039df21b",
+}
 CELLS = {(system, arch) for system in ("Linux", "Windows", "Darwin") for arch in ("X64", "ARM64")}
 ARMS = ("january-challenge", "july-confirmation", "final-wheel")
 
@@ -75,6 +84,10 @@ def validate_cap_and_select(root, leaf, language, spec):
     require(leaf == root / "selection/cap-and-select" and language == "python", "unexpected release port")
     port = leaf / "python"
     base = port / "benchmarks"
+    for name, digest in PACKAGE_SOURCE.items():
+        path = port / name
+        require(path.is_file() and path.resolve() == path and sha256(path.read_bytes()).hexdigest() == digest,
+                f"package source differs from the benchmarked revision: {name}")
     version = tomllib.loads((port / "pyproject.toml").read_text())["project"]["version"]
     wanted = {"fixtures.csv", "july-fixtures.csv", "results/final-wheel/native-platforms.json",
               "results/final-wheel/local-wheel.json", "CHALLENGE.md", "PACKAGE.md"}
@@ -85,7 +98,6 @@ def validate_cap_and_select(root, leaf, language, spec):
         path = base / name
         require(path.is_file() and path.resolve() == path and sha256(path.read_bytes()).hexdigest() == digest,
                 f"fingerprint disagreement for {name}")
-    require(sha256((port / "native.cpp").read_bytes()).hexdigest() == KERNEL, "different native kernel")
     jan_sizes, jan_digests = fixtures(base / "fixtures.csv", 1)
     july_sizes, july_digests = fixtures(base / "july-fixtures.csv", 7)
     require(not jan_digests & july_digests, "discovery and confirmation overlap")
@@ -96,7 +108,8 @@ def validate_cap_and_select(root, leaf, language, spec):
     local = json.loads((base / "results/final-wheel/local-wheel.json").read_text())
     jobs = evidence["jobs"]
     require(evidence["version"] == version and evidence["native_cpp_sha256"] == KERNEL
-            and evidence["revision"] == local["revision"] and local["consumer"] == "passed"
+            and evidence["revision"] == local["revision"] == BENCHMARKED_REVISION
+            and local["consumer"] == "passed"
             and local["arch"] == "ARM64" and local["system"] == "Darwin" and local["kernel_sha256"] == KERNEL,
             "incorrect wheel or consumer identity")
     require(len(jobs) == 6 and {(j["system"], j["architecture"]) for j in jobs if j["consumer"] == "passed"} == CELLS

@@ -1,17 +1,40 @@
 """Regression tests for the scoped Wikimedia release gate."""
 
 import csv
+import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from cap_select_evidence import fixtures, paired
+from cap_select_evidence import PACKAGE_SOURCE, fixtures, paired, validate_cap_and_select
 
-BASE = Path(__file__).resolve().parents[4] / "selection/cap-and-select/python/benchmarks"
+ROOT = Path(__file__).resolve().parents[4]
+STUDY = ROOT / "selection/cap-and-select"
+BASE = STUDY / "python/benchmarks"
 
 
 class WikimediaEvidence(unittest.TestCase):
+    def test_changed_package_inputs_cannot_reuse_installed_wheel_results(self):
+        spec = json.loads((STUDY / "python/paper/eligibility.json").read_text())
+        evidence = spec["entries"]["python"]["public_evidence"]
+        validate_cap_and_select(ROOT, STUDY, "python", evidence)
+        with TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            leaf = root / STUDY.relative_to(ROOT)
+            port = leaf / "python"
+            shutil.copytree(BASE, port / "benchmarks")
+            for name in PACKAGE_SOURCE:
+                shutil.copyfile(STUDY / "python" / name, port / name)
+            for name in PACKAGE_SOURCE:
+                with self.subTest(name=name):
+                    path = port / name
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"\n")
+                    with self.assertRaisesRegex(ValueError, "package source differs from the benchmarked revision"):
+                        validate_cap_and_select(root, leaf, "python", evidence)
+                    path.write_bytes(original)
+
     def test_final_wheel_satisfies_the_gate(self):
         sizes, _ = fixtures(BASE / "july-fixtures.csv", 7)
         original = paired(BASE / "results/july-confirmation", sizes)

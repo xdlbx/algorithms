@@ -4,8 +4,7 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| Active | **8** (4×2)<br>Effort&nbsp;2 | [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles) |
-| 1 | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
+| **1 · next** | **8** (4×2)<br>Effort&nbsp;2 | [Count pull-request events per hour.](#guarded-json-field) |
 | 2 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
 | 3 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
 
@@ -13,27 +12,25 @@
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
 
-The active experiment keeps its slot. Ranks apply to the ready work behind it.
-
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Active | 3 | 4 | 4 | 2 | 2 | 8 | `capped-exact-quantiles` · Select exact pageview quantiles with a bounded histogram (selection) · [1](https://dumps.wikimedia.org/other/pageviews/readme.html) · [2](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [3](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/) · [4](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [5](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html) · [6](https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c) · [7](https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/summary.csv) · [8](https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/july-confirmation/summary.csv) · [9](https://github.com/xdlbx/algorithms/actions/runs/46259993237) |
-| 1 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) · [7](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) |
+| 1 | 4 | 4 | 4 | 2 | 2 | 8 | `guarded-json-field` · Count an event type directly in a raw JSON-lines buffer (parsing) · [1](https://www.gharchive.org/) · [2](https://data.gharchive.org/2025-02-03-0.json.gz) · [3](https://data.gharchive.org/2025-08-04-0.json.gz) · [4](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [5](https://github.com/stanford-futuredata/sparser) · [6](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/) · [7](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) · [8](https://github.com/simdjson/simdjson/blob/master/doc/ondemand_design.md) |
 | 2 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) |
 | 3 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
 
 </details>
 
-1 active · 3 ready · 0 blocked · 4 closed.
+0 active · 3 ready · 0 blocked · 5 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
 
 - **Closed.** [Match each wind sample to its latest station report.](#asof-clock-repair)
 - **Closed.** [Show how many products match two catalog filters.](#bracket-count)
+- **Closed.** [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles)
 - **Closed.** [Read lines around an error in archived logs.](#indexed-log-windows)
 - **Closed.** [Find disconnected road junctions and count hops to reachable ones.](#road-frontier-tiles)
 
@@ -64,23 +61,6 @@ Effort is 1 for a small local pilot, 2 for a pilot feasible in one cycle, and 4�
 
 Each example gives a small input and the answer a caller needs.
 
-<a name="capped-exact-quantiles"></a>
-
-### Exact quantiles of pageview counts · selection · Python
-
-An analyst wants to know how many views a typical Wikipedia page received in one hour. For five observed pages with 1, 1, 2, 4 and 20 views, the proposed percentile rule gives a median of 2 and a 90th percentile of 4.
-
-**Package candidate verified.** The installed Python package retained a 16.1% median saving on Apple M1 Pro and passed six native consumer tests. Verify the final tagged distribution next. [Study](selection/cap-and-select/) · [Run closeout](prioritization/research-queue/audits/2026-11-29-cap-and-select-wheel.md)
-
-<details>
-<summary>Inputs, controls and decision rule</summary>
-
-**API and hypothesis.** `select_counts(values, ranks)` returns exact unsigned counts at four zero-based order-statistic ranks without modifying the input. Use ranks ⌊p(n−1)⌋ at p = 0.5, 0.9, 0.99 and 0.999. Count small values in a fixed histogram with one overflow bin. Read or partition the tail only for unresolved ranks. Histogram selection and partition are established. The proposal relies on the requested ranks falling below the cap often enough to avoid extra work. [NumPy multi-rank partition](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [NumPy bincount](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html)
-
-**Decision and cost.** Take all English Wikipedia desktop rows, project code `en`, at 00:00 UTC on days 1–8 of January 2025 and July 2025, one independent hourly file per group. Use January for discovery. Preserve every observed page row and compare all four values to a full numeric sort. Freeze the cap before timing. Include multi-rank partition, full sort, fitted bincount when memory permits and a compiled capped-histogram control with scalar tail selection. Enforce the same memory ceiling and report peak bytes. Record tail-heavy counterexamples. A pass under the 10% rule covers observed pages and these specified ranks. Budget one cycle after extraction. [Wikimedia definition and CC0 terms](https://dumps.wikimedia.org/other/pageviews/readme.html) · [January files](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [July files](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/)
-
-</details>
-
 <a name="exon-union-length"></a>
 
 ### Covered length of annotation intervals · intervals · Ruby
@@ -108,6 +88,8 @@ A dashboard counts pull-request events per hour. A record whose top-level type i
 **API and hypothesis.** `count_type(ndjson, value)` counts valid UTF-8 JSON-line objects whose unique top-level `type` string equals `value`. Return zero for missing or nonstring fields. Start each line with a bounded recognizer for a fixed, fully checked opening layout and an unescaped type. Once verified, skip directly to its newline. Fall back to a complete standards-conforming field lookup for every unfamiliar layout, escape or whitespace pattern. A match inside a user payload proves nothing about the top-level field. Selective structural and raw filtering are established approaches. The proposed difference is a narrowly guarded prefix within a single Ruby call. [simdjson streaming parser](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) · [Sparser raw filtering](https://github.com/stanford-futuredata/sparser) · [Mison field prediction](https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/)
 
 Before timing, independently validate that sampled records have at most one decoded top-level `type` key. Treat uniqueness as an explicit input precondition. If a raw-input API also accepts duplicate keys, freeze its duplicate semantics and include whatever validation or scan it needs in the timed call. [JSON object-name interoperability](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)
+
+Test a key written as `"t\u0079pe"` and an escaped type value. Both must count like their decoded equivalents. In the simdjson control, use decoded-key iteration or a decoded fallback when raw-key lookup misses. [simdjson On-Demand field lookup](https://github.com/simdjson/simdjson/blob/master/doc/ondemand_design.md)
 
 **Decision and cost.** Compare Ruby JSON parsing, an in-process simdjson On-Demand batch, Sparser with exact verification, a plain byte-prefix recognizer with the same fallback, and a path-independent native field walker. Run the same buffer and include required line discovery, buffer padding, per-call conversions and scalar return. On each of two GH Archive hours, take the first 32,768 records in eight consecutive groups of 4,096 and query `PullRequestEvent`. Discover on February 3, 2025 at 00:00 UTC and confirm on August 4 at 00:00 UTC. Pin both hashes. Stop if either file is too short or a required control cannot be made semantically equivalent. Verify every group with an independent full JSON decoder and test escaped field names and values, nested decoys and reordered keys. The 10% gate covers decompressed, valid event objects under this single field predicate. Report cold decompression separately and publish aggregate evidence. Budget one cycle for the discovery adapters. [GH Archive format](https://www.gharchive.org/) · [February hour](https://data.gharchive.org/2025-02-03-0.json.gz) · [August hour](https://data.gharchive.org/2025-08-04-0.json.gz)
 
@@ -154,6 +136,8 @@ Revisit a failed Lean proof or benchmark while there is a concrete change worth 
 
 Apply this review on every six-hour research run to the active algorithm and its affected ports. Keep a promising revision active across cycles when its next check could change the decision.
 
+Assign substantive algorithm design, implementation, optimization, proof and experimental analysis to a specialist. Give difficult packaging or integration and consequential release audits to an appropriately specialized reviewer. The coordinator owns work selection, routine builds, publication and light integration.
+
 | What happened | What to do next |
 |---|---|
 | A theorem fails or its assumptions exclude supported inputs | Minimize a counterexample and check it against the executable contract. If the invariant is false, revise the algorithm and prove the revised invariant. If the statement or proof is the problem, repair it against the intended contract. Add the case as a regression and recheck dispatch, fallback and boundary conditions that the change touches. |
@@ -172,6 +156,7 @@ Close every research run, scheduled or manual, by checking the work it touched a
 <summary>Run closeout and queue research</summary>
 
 1. Compare what the run promised with what actually finished. Check proof scope, executable tests, baseline coverage, reproduction, timing receipts and publication status where applicable. Fix in-scope gaps that can be resolved now. Record pending work, dependencies and outstanding verification without treating them as completed.
+   For any new language release, include the independent packaging audit and the verified public asset digest in the closeout. [Release audit requirements](sorting/exact-slot-sort/python/release/#independent-packaging-audit)
 2. Research the strongest new or changed leads. Read original papers, upstream implementations and workload documentation. Check for prior art, a stronger comparator, usable public inputs and a falsifiable performance opportunity. Reassess the leading ready candidates and credible refinements using that evidence. Add qualified proposals, update ratings or record why the order still stands.
 3. Record the dated closeout, source links, the reason for any rating changes and remaining work. Regenerate the ranked display, run its check and verify the next selection. Publish the audit with the run or link it from the affected study and ledger. [Research closeout records](prioritization/research-queue/audits/)
 
@@ -256,5 +241,22 @@ A station issued condition reports at 10:00 and 11:00. An analyst pairs a 10:45 
 **API and hypothesis.** `asof_indices(observed, queries, tolerance)` takes two sorted int64 time arrays and returns the last source index at or before each query within tolerance, or −1. Predict the index from the station clock, verify its two neighboring timestamps, and repair a miss with a bounded search followed by ordinary search. A straight sorted merge also needs only one forward pass. Compare against it, NumPy searchsorted, pandas merge_asof and Polars join_asof. Include packing, conversions and allocation of the complete answer from identical array inputs. [NumPy searchsorted](https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html) · [pandas merge_asof](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html) · [Polars join_asof](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html)
 
 **Decision and cost.** Match continuous-wind timestamps to the latest standard observation, per station and calendar month, with a one-hour tolerance. Use January through August 2023 at BUZM3 for discovery and January through August 2024 at DESW1 for confirmation. Preserve duplicate timestamps and use the last matching row. Check every answer against a scalar upper-bound search. Gaps, duplicate runs and clock changes can defeat prediction. Apply the 10% gate per station-year. Budget one cycle. [NOAA historical observations](https://www.ndbc.noaa.gov/historical_data.shtml) · [BUZM3 wind](https://www.ndbc.noaa.gov/data/historical/cwind/buzm3c2023.txt.gz) · [BUZM3 standard](https://www.ndbc.noaa.gov/data/historical/stdmet/buzm3h2023.txt.gz) · [DESW1 wind](https://www.ndbc.noaa.gov/data/historical/cwind/desw1c2024.txt.gz) · [DESW1 standard](https://www.ndbc.noaa.gov/data/historical/stdmet/desw1h2024.txt.gz)
+
+</details>
+
+<a name="capped-exact-quantiles"></a>
+
+### Exact quantiles of pageview counts · selection · Python
+
+An analyst wants to know how many views a typical Wikipedia page received in one hour. For five observed pages with 1, 1, 2, 4 and 20 views, the proposed percentile rule gives a median of 2 and a 90th percentile of 4.
+
+**Python v0.1.0 released.** The final installed package retained a 16.4% median saving on Apple M1 Pro. All six native consumer tests and the signed-out archive checks passed. [Release](https://github.com/xdlbx/algorithms/releases/tag/cap-and-select-python-v0.1.0) · [Study](selection/cap-and-select/) · [Run closeout](prioritization/research-queue/audits/2026-11-29-cap-and-select-release.md)
+
+<details>
+<summary>Inputs, controls and decision rule</summary>
+
+**API and hypothesis.** `select_counts(values, ranks)` returns exact unsigned counts at four zero-based order-statistic ranks without modifying the input. Use ranks ⌊p(n−1)⌋ at p = 0.5, 0.9, 0.99 and 0.999. Count small values in a fixed histogram with one overflow bin. Read or partition the tail only for unresolved ranks. Histogram selection and partition are established. The proposal relies on the requested ranks falling below the cap often enough to avoid extra work. [NumPy multi-rank partition](https://numpy.org/doc/stable/reference/generated/numpy.partition.html) · [NumPy bincount](https://numpy.org/doc/stable/reference/generated/numpy.bincount.html)
+
+**Decision and cost.** Take all English Wikipedia desktop rows, project code `en`, at 00:00 UTC on days 1–8 of January 2025 and July 2025, one independent hourly file per group. Use January for discovery. Preserve every observed page row and compare all four values to a full numeric sort. Freeze the cap before timing. Include multi-rank partition, full sort, fitted bincount when memory permits and a compiled capped-histogram control with scalar tail selection. Enforce the same memory ceiling and report peak bytes. Record tail-heavy counterexamples. A pass under the 10% rule covers observed pages and these specified ranks. Budget one cycle after extraction. [Wikimedia definition and CC0 terms](https://dumps.wikimedia.org/other/pageviews/readme.html) · [January files](https://dumps.wikimedia.org/other/pageviews/2025/2025-01/) · [July files](https://dumps.wikimedia.org/other/pageviews/2025/2025-07/)
 
 </details>
