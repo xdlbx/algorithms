@@ -214,7 +214,7 @@
       "title": "Confirm the Ruby ARM64 event counter on fresh public hours",
       "application": "Test the faster event counter on independently chosen hours.",
       "category": "parsing",
-      "stage": "ready",
+      "stage": "active",
       "reach": 4,
       "depth": 4,
       "likelihood": 4,
@@ -225,7 +225,422 @@
         "https://data.gharchive.org/2025-10-15-18.json.gz",
         "https://github.com/yaroslav/nosj-ruby"
       ],
-      "rationale": "The refined Ruby call won every group in four workers against ten controls, including a same-scanner plain prefix. The measurements share one hour and need fresh independent inputs."
+      "rationale": "The refined Ruby call won every group in four workers against ten controls, including a same-scanner plain prefix. The measurements share one hour and need fresh independent inputs.",
+      "claimant": "Algorithms research chat",
+      "claimed": "2026-11-29"
+    },
+    {
+      "id": "dictionary-count",
+      "title": "Count accepted values in an encoded column",
+      "application": "Count trips paid by a selected set of payment methods.",
+      "category": "aggregation",
+      "stage": "ready",
+      "reach": 4,
+      "depth": 4,
+      "likelihood": 3,
+      "effort": 2,
+      "evidence": [
+        "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+        "https://arrow.apache.org/docs/python/generated/pyarrow.compute.is_in.html"
+      ],
+      "rationale": "A scalar answer permits skipping allocation of the row mask, though a fused native lookup already benefits from the same opportunity."
+    },
+    {
+      "id": "run-boundary-changes",
+      "title": "Count state changes in a nullable event column",
+      "application": "Count how often the recorded payment state changes between consecutive trips.",
+      "category": "aggregation",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+        "https://arrow.apache.org/docs/python/generated/pyarrow.compute.run_end_encode.html"
+      ],
+      "rationale": "A count needs only adjacent boundaries. Established SIMD and run-end kernels make further savings uncertain."
+    },
+    {
+      "id": "probe-run-lower-bounds",
+      "title": "Locate batches of clustered ordered keys",
+      "application": "Locate the first matching or larger record for many index lookups.",
+      "category": "searching",
+      "stage": "ready",
+      "reach": 4,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://github.com/learnedsystems/SOSD",
+        "https://pgm.di.unipi.it/",
+        "https://github.com/learnedsystems/RadixSpline",
+        "https://github.com/learnedsystems/SOSD/blob/master/scripts/download.sh"
+      ],
+      "rationale": "Short monotone stretches may share work, but ordered merge, learned indexes and branchless search already exploit key structure."
+    },
+    {
+      "id": "grapheme-prefix-budget",
+      "title": "Find the longest grapheme-safe UTF-8 prefix",
+      "application": "Truncate text to a byte budget without breaking a visible character.",
+      "category": "text",
+      "stage": "ready",
+      "reach": 4,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://www.unicode.org/reports/tr29/",
+        "https://unicode-org.github.io/icu/userguide/boundaryanalysis/",
+        "https://github.com/UniversalDependencies/UD_English-EWT",
+        "https://github.com/UniversalDependencies/UD_French-GSD",
+        "https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt"
+      ],
+      "rationale": "A bounded ASCII scan may avoid constructing clusters, while ICU already has a boundary cursor and Ruby can stop its iterator early."
+    },
+    {
+      "id": "editor-column-batch",
+      "title": "Translate batches of UTF-8 editor columns to UTF-16",
+      "application": "Report source locations to editor clients that use UTF-16 columns.",
+      "category": "text",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 4,
+      "likelihood": 3,
+      "effort": 2,
+      "evidence": [
+        "https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/",
+        "https://github.com/rust-lang/rust-analyzer",
+        "https://github.com/microsoft/TypeScript",
+        "https://github.com/ruby/ruby"
+      ],
+      "rationale": "A bitmap count can replace repeated transcoding for sorted offsets, although an existing line index already caches non-ASCII locations."
+    },
+    {
+      "id": "decimal-batch-parse",
+      "title": "Parse same-scale decimal runs to binary64",
+      "application": "Read machine-generated decimal measurements with exact IEEE 754 rounding.",
+      "category": "parsing",
+      "stage": "ready",
+      "reach": 4,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 4,
+      "evidence": [
+        "https://github.com/fastfloat/float-data",
+        "https://github.com/fastfloat/fast_float"
+      ],
+      "rationale": "Homogeneous decimal widths might share parsing work, but fast_float already makes common short numbers inexpensive."
+    },
+    {
+      "id": "weather-observation-gaps",
+      "title": "Find the longest run of missing observation dates",
+      "application": "Identify weather stations with the longest hole in daily coverage.",
+      "category": "time-series",
+      "stage": "ready",
+      "reach": 2,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/",
+        "https://numpy.org/doc/stable/reference/generated/numpy.diff.html",
+        "https://duckdb.org/docs/stable/sql/functions/window_functions"
+      ],
+      "rationale": "A small dense-year mask might compress consecutive gaps, but a scalar differences scan needs little extra work."
+    },
+    {
+      "id": "trailing-window-max",
+      "title": "Compute repeated trailing maxima in daily series",
+      "application": "Find the highest temperature in each complete trailing observation window.",
+      "category": "time-series",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/",
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.maximum_filter1d.html"
+      ],
+      "rationale": "Long plateaus can reduce comparisons, but linear-time deque and prefix/suffix algorithms already have strong constants."
+    },
+    {
+      "id": "bitmap-window-counts",
+      "title": "Count set members in batches of numeric windows",
+      "application": "Count matching catalog records throughout a dashboard’s ID ranges.",
+      "category": "sets",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h",
+        "https://github.com/RoaringBitmap/real-roaring-datasets"
+      ],
+      "rationale": "Endpoint sharing may amortize visits to mixed Roaring containers, while native rank and range-cardinality operations are mature."
+    },
+    {
+      "id": "triple-facet-cardinality",
+      "title": "Count three simultaneous bitmap filters",
+      "application": "Count how many records satisfy three category filters together.",
+      "category": "sets",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h",
+        "https://github.com/RoaringBitmap/real-roaring-datasets"
+      ],
+      "rationale": "Fusing three operands can avoid an intermediate, but an exact cardinality-only native loop already captures most of that opportunity."
+    },
+    {
+      "id": "compressed-posting-seek",
+      "title": "Find successor IDs in delta-compressed postings",
+      "application": "Advance a search cursor to the first document at or beyond a target.",
+      "category": "compression",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://github.com/RoaringBitmap/real-roaring-datasets",
+        "https://github.com/lemire/streamvbyte",
+        "https://github.com/fast-pack/FastPFOR",
+        "https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h"
+      ],
+      "rationale": "Per-block skip metadata might avoid decoding long gaps, with a cost in stored bytes versus production block codecs."
+    },
+    {
+      "id": "mask-window-area",
+      "title": "Count foreground pixels inside an annotation crop",
+      "application": "Measure how much of a labeled object survives a crop.",
+      "category": "imaging",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 3,
+      "effort": 2,
+      "evidence": [
+        "https://cocodataset.org/#download",
+        "https://github.com/cocodataset/cocoapi/blob/master/common/maskApi.c"
+      ],
+      "rationale": "An exact crop count can skip whole run spans and avoid constructing a clipped mask. A direct run intersection is the strongest simple competitor."
+    },
+    {
+      "id": "polygon-cell-covers",
+      "title": "Classify point batches against prepared map boundaries",
+      "application": "Assign mapped places to administrative areas, including boundary points.",
+      "category": "geometry",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 4,
+      "evidence": [
+        "https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural",
+        "https://libgeos.org/usage/c_api/",
+        "https://shapely.readthedocs.io/en/stable/reference/shapely.prepare.html",
+        "https://shapely.readthedocs.io/en/stable/strtree.html"
+      ],
+      "rationale": "A proven interior cell can answer many points at once, but prepared GEOS and STRtree already avoid most expensive predicates."
+    },
+    {
+      "id": "neighbor-cell-batches",
+      "title": "Find exact nearest map features for clustered requests",
+      "application": "Locate the nearest mapped feature in a local projected coordinate grid.",
+      "category": "geometry",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural",
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.cKDTree.query.html",
+        "https://shapely.readthedocs.io/en/stable/strtree.html"
+      ],
+      "rationale": "A batch may share a certified nearest feature. KD-trees already prune far candidates and handle clustered requests efficiently."
+    },
+    {
+      "id": "triangle-prefix-reuse",
+      "title": "Reuse shared adjacency prefixes when counting triangles",
+      "application": "Count closed triples in an undirected collaboration network.",
+      "category": "graphs",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://snap.stanford.edu/data/ca-GrQc.html",
+        "https://snap.stanford.edu/data/ca-HepTh.html",
+        "https://github.com/sbeamer/gapbs",
+        "https://github.com/GraphBLAS/LAGraph"
+      ],
+      "rationale": "Repeated forward-neighbor prefixes might reduce intersections, but orientation and masked matrix multiplication already eliminate extensive work."
+    },
+    {
+      "id": "core-bucket-peeling",
+      "title": "Reduce repeated bucket updates during exact core peeling",
+      "application": "Find durable clusters in a collaboration graph using vertex core numbers.",
+      "category": "graphs",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://snap.stanford.edu/data/ca-GrQc.html",
+        "https://snap.stanford.edu/data/ca-HepTh.html",
+        "https://igraph.org/c/html/latest/igraph-Structural.html#igraph_coreness",
+        "https://github.com/GraphBLAS/LAGraph"
+      ],
+      "rationale": "High-degree neighbors may receive repeated decrements during one peel level. Linear-time bucket peeling is a difficult baseline."
+    },
+    {
+      "id": "sparse-active-rows",
+      "title": "Find graph vertices with at least k active neighbors",
+      "application": "Identify junctions affected by multiple neighboring closures.",
+      "category": "sparse-matrices",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://sparse.tamu.edu/SNAP/roadNet-CA",
+        "https://sparse.tamu.edu/SNAP/roadNet-PA",
+        "https://docs.scipy.org/doc/scipy/reference/sparse.html",
+        "https://github.com/DrTimothyAldenDavis/GraphBLAS"
+      ],
+      "rationale": "Degree bounds and early termination may reduce work for sparse active sets, though GraphBLAS and frontier accumulators already avoid many zeros."
+    },
+    {
+      "id": "temporal-edge-coalesce",
+      "title": "Count repeated graph edges in an exact sparse snapshot",
+      "application": "Turn repeated interactions into a weighted adjacency matrix.",
+      "category": "sparse-matrices",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://snap.stanford.edu/data/sx-stackoverflow.html",
+        "https://snap.stanford.edu/data/wiki-talk-temporal.html",
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_matrix.sum_duplicates.html",
+        "https://github.com/DrTimothyAldenDavis/GraphBLAS"
+      ],
+      "rationale": "Local bursts can accumulate within cache, but a radix-sort reducer and sparse builders already group duplicates efficiently."
+    },
+    {
+      "id": "bounded-rating-top-k",
+      "title": "Return the most highly rated items per viewer",
+      "application": "Build exact per-viewer recommendation shortlists with reproducible ties.",
+      "category": "selection",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://files.grouplens.org/datasets/movielens/",
+        "https://duckdb.org/2024/10/25/topn"
+      ],
+      "rationale": "A small score alphabet could avoid keeping full heaps, while native bounded top-N aggregation and partial selection are strong."
+    },
+    {
+      "id": "document-pattern-presence",
+      "title": "Report which literal patterns occur in each file",
+      "application": "Tag source files with the diagnostic and logging strings they contain.",
+      "category": "text",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://github.com/BurntSushi/aho-corasick",
+        "https://github.com/ruby/ruby",
+        "https://github.com/python/cpython"
+      ],
+      "rationale": "Recording only first presence can suppress repeated output. Aho–Corasick and direct SIMD substring search already have cheap short-pattern paths."
+    },
+    {
+      "id": "name-cutoff-search",
+      "title": "Retrieve all place names within a fixed edit radius",
+      "application": "Find spelling suggestions for a place-name lookup without losing matches.",
+      "category": "text",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural",
+        "https://github.com/rapidfuzz/RapidFuzz",
+        "https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/util/automaton/LevenshteinAutomata.html"
+      ],
+      "rationale": "Cheap length-aware filters could eliminate expensive comparisons, but RapidFuzz cutoffs and automaton-based enumeration already exploit small radii."
+    },
+    {
+      "id": "minimal-line-edit-count",
+      "title": "Compute the minimum line insertions and deletions across revisions",
+      "application": "Measure source churn between successive versions of a file.",
+      "category": "text",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://git-scm.com/docs/git-diff",
+        "https://github.com/git/git/tree/master/xdiff",
+        "https://github.com/ruby/ruby",
+        "https://github.com/python/cpython"
+      ],
+      "rationale": "Isolated common regions could divide the distance calculation, but a heuristic anchor can destroy optimality and Myers already handles small edits efficiently."
+    },
+    {
+      "id": "overtaking-departures",
+      "title": "Find the earliest direct arrival after a departure deadline",
+      "application": "Tell a rider whether waiting for a later express service gets them there sooner.",
+      "category": "searching",
+      "stage": "ready",
+      "reach": 2,
+      "depth": 4,
+      "likelihood": 2,
+      "effort": 2,
+      "evidence": [
+        "https://gtfs.org/documentation/schedule/reference/",
+        "https://cdn.mbta.com/archive/archived_feeds.txt",
+        "https://duckdb.org/2025/02/19/asof-plans"
+      ],
+      "rationale": "A timetable can collapse options dominated by later faster services, but a suffix-minimum array already answers individual queries cheaply."
+    },
+    {
+      "id": "bounded-csv-count",
+      "title": "Count matching field values in quoted CSV records",
+      "application": "Count station measurements of one kind directly from an archived CSV stream.",
+      "category": "parsing",
+      "stage": "ready",
+      "reach": 3,
+      "depth": 3,
+      "likelihood": 2,
+      "effort": 3,
+      "evidence": [
+        "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/",
+        "https://github.com/ruby/csv",
+        "https://arrow.apache.org/docs/python/csv.html",
+        "https://duckdb.org/docs/stable/data/csv/overview"
+      ],
+      "rationale": "An exact scalar count permits skipping unneeded field copies, although CSV projection pushdown and a native quote-aware scan already avoid much parsing."
     }
-  ]
+  ],
+  "minimum_runnable": 25
 }

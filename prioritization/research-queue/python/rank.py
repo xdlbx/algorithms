@@ -15,6 +15,7 @@ from urllib.parse import quote, urlsplit
 
 
 POLICY = Path(__file__).resolve().parents[1]
+BRIEFS = Path("prioritization/research-queue/briefs.md")
 START = "<!-- ranked-queue:start -->"
 END = "<!-- ranked-queue:end -->"
 STAGES = ("active", "ready", "blocked", "closed")
@@ -190,12 +191,16 @@ def legacy_display(candidates: list[Candidate]) -> str:
     return "\n".join(lines)
 
 
-def use_label(c: Candidate, anchors) -> str:
+def use_label(c: Candidate, anchors, brief_anchors) -> str:
     label = markdown_text(c.application or c.title)
-    return f"[{label}](#{c.id})" if c.id in anchors else label
+    if c.id in anchors:
+        return f"[{label}](#{c.id})"
+    if c.id in brief_anchors:
+        return f"[{label}]({BRIEFS.as_posix()}#{c.id})"
+    return label
 
 
-def render(candidates: list[Candidate], detail_anchors=()) -> str:
+def render(candidates: list[Candidate], detail_anchors=(), brief_anchors=()) -> str:
     if not any(c.application for c in candidates):
         return legacy_display(candidates)
     waiting = ready_order(candidates)
@@ -208,7 +213,7 @@ def render(candidates: list[Candidate], detail_anchors=()) -> str:
         for slot, c in rows:
             marker = "**1 · next**" if slot == "1" and not active else slot
             lines.append(f"| {marker} | **{c.score}** ({c.impact}×{c.likelihood})<br>"
-                         f"Effort&nbsp;{c.effort} | {use_label(c, detail_anchors)} |")
+                         f"Effort&nbsp;{c.effort} | {use_label(c, detail_anchors, brief_anchors)} |")
         if waiting:
             reason = markdown_text(" ".join(waiting[0].rationale.split()))
             lines.extend(["", f"**Why rank 1?** {reason}"])
@@ -235,7 +240,7 @@ def render(candidates: list[Candidate], detail_anchors=()) -> str:
     if archived:
         lines.extend(["", "<details>", "<summary>Blocked and closed studies</summary>", ""])
         for c in archived:
-            lines.append(f"- **{c.stage.title()}.** {use_label(c, detail_anchors)}")
+            lines.append(f"- **{c.stage.title()}.** {use_label(c, detail_anchors, brief_anchors)}")
         lines.extend(["", "</details>"])
     return "\n".join(lines)
 
@@ -287,8 +292,11 @@ def main(argv=None) -> int:
             return 0
         original = args.page.read_bytes()
         page = original.decode("utf-8")
-        anchors = set(re.findall(r'^<a name="([a-z0-9-]+)"></a>\r?$', page, re.M))
-        updated = replace_display(page, render(candidates, anchors)).encode("utf-8")
+        anchors = r'^<a name="([a-z0-9-]+)"></a>\r?$'
+        details = set(re.findall(anchors, page, re.M))
+        briefs = args.page.parent / BRIEFS
+        brief_anchors = set(re.findall(anchors, briefs.read_text(encoding="utf-8"), re.M)) if briefs.is_file() else ()
+        updated = replace_display(page, render(candidates, details, brief_anchors)).encode("utf-8")
         if original == updated:
             print("Queue display is current.")
             return 0

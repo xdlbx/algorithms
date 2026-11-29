@@ -8,7 +8,20 @@ from statistics import median
 from tempfile import TemporaryDirectory
 import unittest
 
-from public_evidence import METHODS, STAGES, event_inputs, validate
+from public_evidence import METHODS, STAGES, event_inputs, paired_arm, validate
+
+
+class PairedDecisionTests(unittest.TestCase):
+    def test_resolved_small_win_passes_current_rule_and_misses_frozen_ten_percent(self):
+        trials = {"group": {"candidate": (9950, 1, 42), "control": (10000, 1, 42)}}
+        methods = {"candidate", "control"}
+        inputs = {"group": 42}
+        self.assertEqual(paired_arm(trials, "candidate", methods, inputs), Fraction(199, 200))
+        with self.assertRaisesRegex(ValueError, "frozen threshold"):
+            paired_arm(trials, "candidate", methods, inputs, frozen_maximum=Fraction(9, 10))
+        trials["group"]["candidate"] = (10000, 1, 42)
+        with self.assertRaisesRegex(ValueError, "fails to beat"):
+            paired_arm(trials, "candidate", methods, inputs)
 
 
 class PublicEvidenceTests(unittest.TestCase):

@@ -36,7 +36,7 @@ def pinned(path, digest):
             f"unexpected source or sample fingerprint in {path}")
 
 
-def paired_arm(trials, candidate, expected_methods, expected_inputs):
+def paired_arm(trials, candidate, expected_methods, expected_inputs, *, frozen_maximum=None):
     """Return the exact paired median. Repeats, missing rivals and unverified answers cannot pass."""
     checked(set(trials) == set(expected_inputs), "missing or repeated independent fixtures")
     ratios = []
@@ -54,7 +54,8 @@ def paired_arm(trials, candidate, expected_methods, expected_inputs):
         checked(ns[candidate] < best, f"candidate fails to beat an applicable control on input {key}")
         ratios.append(ns[candidate] / best)
     fraction = median(ratios)
-    checked(fraction <= Fraction(9, 10), "paired median reduction below ten percent")
+    if frozen_maximum is not None:
+        checked(fraction <= frozen_maximum, "paired median missed the frozen threshold")
     return fraction
 
 
@@ -144,7 +145,9 @@ def recorded_events(root, leaf, language, spec):
                         and r.get("language", language).lower() == language and r.get("sha256", digest) == digest
                         and r.get("verified", "yes") == "yes", "row points to a different or unverified fixture")
                 trials[rep][method] = (int(r["elapsed_ns"]), int(r["calls"]), int(r["result"]))
-            frac = paired_arm(trials, candidate, METHODS, {i: a[0] for i,a in inputs[stage].items()})
+            # recorded-events-v1 preregistered a ten percent reduction.
+            frac = paired_arm(trials, candidate, METHODS, {i: a[0] for i,a in inputs[stage].items()},
+                              frozen_maximum=Fraction(9, 10))
             checked(summary[stage + "_wins"] == "6" and
                     isclose(float(frac), float(summary[stage + "_fraction"]), rel_tol=1e-12, abs_tol=1e-15),
                     "summary disagrees with the raw six-pair result")

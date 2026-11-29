@@ -146,19 +146,21 @@ The ledger contains 1 blocked and 1 closed.""")
 
     def test_protocol_fragments_land_outside_closed_disclosures(self):
         # GitHub need not auto-expand <details> to reach the linked heading and its example.
-        page = (rank.POLICY.parents[1] / "RESEARCH_QUEUE.md").read_text(encoding="utf-8")
+        root = rank.POLICY.parents[1]
+        pages = [root / "RESEARCH_QUEUE.md", root / rank.BRIEFS]
         anchored = set()
-        depth = 0
-        for line in page.splitlines():
-            if line == "<details>":
-                depth += 1
-            elif line == "</details>":
-                depth -= 1
-                self.assertGreaterEqual(depth, 0)
-            elif line.startswith('<a name="'):
-                self.assertEqual(depth, 0, line)
-                anchored.add(line.split('"')[1])
-        self.assertEqual(depth, 0)
+        for page in pages:
+            depth = 0
+            for line in page.read_text(encoding="utf-8").splitlines():
+                if line == "<details>":
+                    depth += 1
+                elif line == "</details>":
+                    depth -= 1
+                    self.assertGreaterEqual(depth, 0)
+                elif line.startswith('<a name="'):
+                    self.assertEqual(depth, 0, line)
+                    anchored.add(line.split('"')[1])
+            self.assertEqual(depth, 0)
         ready = rank.ready_order(rank.read_ledger(rank.POLICY / "candidates.json"))
         self.assertTrue(all(c.id in anchored for c in ready))
 
@@ -299,6 +301,16 @@ class LedgerAndCliTests(unittest.TestCase):
         code, _, diagnostic = self.cli("--next")
         self.assertEqual(code, 2)
         self.assertIn("only 1 runnable studies, at least 2 required", diagnostic)
+
+    def test_links_to_briefs_in_the_catalog(self):
+        ledger = {"schema_version": 2, "candidates": [record(application="Count events.")]}
+        self.ledger.write_text(json.dumps(ledger))
+        self.page.write_text(rank.START + "\n" + rank.END + "\n")
+        briefs = self.page.parent / rank.BRIEFS
+        briefs.parent.mkdir(parents=True)
+        briefs.write_text('<a name="base"></a>\n')
+        self.assertEqual(self.cli("--write")[0], 0)
+        self.assertIn(f"[Count events.]({rank.BRIEFS.as_posix()}#base)", self.page.read_text())
 
     def test_no_items_and_unwritable_display_inputs(self):
         self.store()
