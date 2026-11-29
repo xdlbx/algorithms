@@ -4,6 +4,10 @@ The package candidate wraps the exact native source frozen for Wikimedia confirm
 
 The six free GitHub-hosted cells cover Linux, Windows and macOS on x64 and Arm64 with CPython 3.12. Native test results apply to correctness and installation. Apple M1 Pro is the only measured performance target in the study. To check timing through the package entry point, compare the same frozen July arrays to the same Zstandard controls on the original machine. Repeat the established two-worker and per-hour 10% screen for the packaged call. Treat this as a package reattestation on previously used held-out data.
 
+The locally built Arm64 wheel passed its clean-install consumer tests. The installed call used 0.83891 and 0.83860 of the fastest control's time at the paired medians, with eight wins per worker. [Local wheel identity](results/wheel-timings/local-wheel.json) · [Paired summary](results/wheel-timings/summary.csv)
+
+All six native CI jobs passed at `4ff507205a8486bc5647384a3aafe182c71528f1`. The first Windows runs exposed a checkout line-ending change before compilation. The corrected run uses an explicit LF attribute so the kernel byte hash matches the benchmark source on every host. [Native run and logs](https://github.com/xdlbx/algorithms/actions/runs/46259993237) · [Job and build digests](results/wheel-timings/native-platforms.json)
+
 To reproduce the reattestation, install the wheel in a clean virtual environment with NumPy 2.3.5, then use the [frozen July inputs and control libraries](README.md#upstream-challenge-and-held-out-confirmation). From the fixture directory, with `B` pointing to this directory, run the two workers serially.
 
 ```sh

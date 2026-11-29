@@ -103,12 +103,13 @@
         "https://numpy.org/doc/stable/reference/generated/numpy.bincount.html",
         "https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c",
         "https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/summary.csv",
-        "https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/july-confirmation/summary.csv"
+        "https://github.com/xdlbx/algorithms/blob/main/selection/cap-and-select/python/benchmarks/results/july-confirmation/summary.csv",
+        "https://github.com/xdlbx/algorithms/actions/runs/46259993237"
       ],
-      "rationale": "The fixed striped selector retained a 16.2–16.3% median lead on the held-out July hours against the strongest measured controls. Python package and platform qualification are pending.",
+      "rationale": "The Python package candidate retained a 16.1% median lead against the strongest controls on Apple M1 Pro and passed six native consumer checks. Final tagged distribution verification is pending.",
       "refinement": {
-        "strongest_check": "Lean verifies exact prefix and tail ranks and corrected saturation. Both January and July cleared against the equivalent upstream controls in two workers.",
-        "next_question": "Does the installable package match the tested source and pass direct consumer and native portability checks while retaining the verified Apple M1 Pro performance scope?",
+        "strongest_check": "Lean verifies exact ranks and the saturation correction. The wheel from frozen source passed six native clean installs and reattested the Apple M1 Pro speed lead.",
+        "next_question": "Does the final tagged source distribution reproduce the tested package and pass the release gate and independent archive consumer check?",
         "reopen_when": "A package discrepancy, stronger competitor or independent platform replication changes the release scope."
       }
     },
@@ -169,7 +170,8 @@
         "https://data.gharchive.org/2025-08-04-0.json.gz",
         "https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md",
         "https://github.com/stanford-futuredata/sparser",
-        "https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/"
+        "https://www.microsoft.com/en-us/research/publication/mison-fast-json-parser-data-analytics/",
+        "https://www.rfc-editor.org/rfc/rfc8259.html#section-4"
       ],
       "rationale": "GH Archive exposes hourly JSON events; a guarded common prefix could skip large payloads, but simdjson, Sparser and Mison already exploit selective parsing."
     },

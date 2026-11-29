@@ -8,7 +8,10 @@
     "python": {
       "performance": "confirmed",
       "scope": "Apple M1 Pro, prepared uint32 Wikipedia pageview arrays, four exact ranks",
-      "release": "pending-portability-and-consumer-tests"
+      "package_candidate": "0.1.0rc1",
+      "native_consumers": "passed-six-platforms",
+      "release": "pending-final-tagged-distribution",
+      "package_evidence": "python/benchmarks/results/wheel-timings/native-platforms.json"
     }
   }
 }

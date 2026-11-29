@@ -1,0 +1,20 @@
+# Research run closeout · November 29, 2026
+
+## Cap and Select package candidate
+
+- **Delivered.** Built version `0.1.0rc1` as a Python source distribution and native wheel, then installed the wheel in a fresh environment and exercised the documented API. The original C++ kernel SHA-256 is unchanged. No change to the kernel or mathematical proof was needed. [Build and reproduction](../../../selection/cap-and-select/python/benchmarks/PACKAGE.md)
+- **Portability.** All six native CPython 3.12 jobs passed on Linux, Windows and macOS, each on x64 and Arm64. The first Windows jobs caught checkout line-ending drift at the source hash gate. Pinning the C++ file to LF fixed it and the rerun checked the exact benchmark bytes. [Initial run](https://github.com/xdlbx/algorithms/actions/runs/46259855036) · [Successful rerun](https://github.com/xdlbx/algorithms/actions/runs/46259993237) · [Per-job artifact digests](../../../selection/cap-and-select/python/benchmarks/results/wheel-timings/native-platforms.json)
+- **Packaged performance.** The installed wheel used 0.83891 and 0.83860 of the quickest control's time at the paired medians in two Apple M1 Pro workers and won all eight reused July hours in both. This retest checks that packaging preserves the previously confirmed result. The runner matrix establishes installation and correctness for its native configurations. [Raw results and local wheel digest](../../../selection/cap-and-select/python/benchmarks/results/wheel-timings/)
+- **Outstanding.** Freeze the final package version and add its scoped evidence to the tagged release gate. Build and test the exact final distribution from the immutable version, verify the archive and upload digests, then record the release outcome. The performance claim remains Apple M1 Pro. [Existing release procedure](../../../sorting/exact-slot-sort/python/release/)
+- **Housekeeping.** The November 29 release-pins check was already recorded. [Ledger](../housekeeping.json)
+
+## Queue research and reranking
+
+| Lead | Decision |
+|---|---|
+| Cap and Select | **Continue active at 8.** The benchmarked native kernel survives the package boundary. The remaining step concerns exact release identity. Standard GitHub-hosted public runners and NumPy 2.3.5 wheels cover the tested architectures using free infrastructure. [Standard runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [NumPy distributions](https://pypi.org/project/numpy/2.3.5/) |
+| Event filtering in JSON lines | **First ready at 8.** RFC 8259 permits parsers to differ on repeated names. Freeze the unique decoded top-level key precondition and validate the selected input before timing. A prefix hit alone cannot establish uniqueness. Added the explicit condition to the queued protocol and its source to the ledger. [JSON object names](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) · [simdjson batch parser](https://github.com/simdjson/simdjson/blob/master/doc/iterate_many.md) |
+| Covered length and posting thresholds | **Retain order.** The direct sorted merge and native intersection/cardinality primitives still match their proposed contracts. This packaging run produced no relevant faster replacement. [BEDTools merge](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) · [CRoaring primitives](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
+| Exact ranks on dictionary-coded columns | **Defer a new entry.** Parquet dictionary codes already use an RLE and bit-packed stream, and Arrow supplies decoders. Grouping counts by run length could save materialization only on inputs where run weighting is significant. A credible experiment needs public encoded inputs with enough long runs, exact rank alignment, and an equivalent decoder or aggregation baseline. [Parquet encodings](https://arrow.apache.org/rust/parquet/basic/enum.Encoding.html) · [Arrow RLE decoder](https://arrow.apache.org/rust/src/parquet/encodings/rle.rs.html) |
+
+No ready score changed. The next selection is the active Cap and Select release qualification.

@@ -64,13 +64,13 @@ def main():
     c.setTitle("Cap and Select - discovery and confirmation on Wikimedia page counts")
     c.setAuthor("Algorithms Research")
     y = header(c, "Selection / Confirmation", TITLE, "Exact percentiles of hourly Wikipedia page counts")
-    right(c, 558, 742, "SPEED  /  PACKAGE CHECKS PENDING", 8.4, "Helvetica-Bold", ORANGE)
+    right(c, 558, 742, "SPEED  /  TAGGED RELEASE PENDING", 8.4, "Helvetica-Bold", ORANGE)
     y = section(c, y, "What problem does this solve?",
                 "An analyst needs exact cutoffs for the distribution of hourly views across pages. These cutoffs can distinguish typical observed traffic from the high end without requiring all page titles to be sorted.")
     y = section(c, y, "Worked example",
                 "For observed counts 1, 1, 2, 4 and 20, the rank floor(p times (n minus 1)) gives a median of 2 and a 90th percentile of 4.")
     y = section(c, y, "Verified result",
-                "The unchanged striped kernel used 16.2% and 16.3% less time at the paired medians on held-out July hours. It won every hour in both workers on Apple M1 Pro. The fastest control was usually Zstandard's blocked histogram adapter. Platform and package checks are pending.")
+                "The unchanged striped kernel used 16.2% and 16.3% less time at the paired medians on held-out July hours, winning every hour in both workers on Apple M1 Pro. The installed wheel retained a 16.1% saving on those inputs and passed six native consumer tests. The final tagged release remains pending.")
     renderPDF.draw(chart, c, 54, y - chart.height)
     source(c, 54, y - 232, "Raw timings, source and reproduction", BASE + "/python/benchmarks")
     footer(c, TITLE, 1)
@@ -82,13 +82,14 @@ def main():
     y = section(c, y, "Why the screen passed",
                 "The original 74% January lead fell to 16.8%-16.9% with the upstream adapters. All selected values were at most 124, so tail selection was unnecessary on all 16 hours. Held-out hourly medians saved 13.6%-17.6% across workers. The sample covers midnight UTC at one site and the workers share the same fixtures. The spread is descriptive.")
     y = section(c, y, "Proof and checks",
-                "Lean verifies lane reduction, exact histogram selection, tail-rank adjustment and every bin of the upstream saturation correction. Executable tests checked 952 fixtures across nine implementations and added 40 adapter comparisons at vector and block boundaries. Cross-platform performance, broader traffic distributions and package behavior remain open.")
+                "Lean verifies lane reduction, exact histogram selection, tail-rank adjustment and every bin of the upstream saturation correction. Executable tests checked 952 fixtures across nine implementations and added 40 adapter boundary comparisons. Package correctness passed on Linux, Windows and macOS, each on x64 and Arm64. Speed on other machines and traffic distributions remains open.")
     for label, url in [
         ("Wikimedia hourly pageviews and usage terms", "https://dumps.wikimedia.org/other/pageviews/readme.html"),
         ("Zstandard four-table histogram", "https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c"),
         ("Frozen protocol", BASE.replace("/main/", "/6aa35ec/") + "/python/benchmarks/PROTOCOL.md"),
         ("Upstream and confirmation plan", BASE.replace("/main/", "/6596da7/") + "/python/benchmarks/CHALLENGE.md"),
         ("Lean proof", BASE + "/CapAndSelect.lean"),
+        ("Native wheel checks and installed-call timings", BASE + "/python/benchmarks/PACKAGE.md"),
     ]:
         source(c, 54, y, label, url)
         y -= 14
