@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/cap-and-select-python.yml
+      - selection/cap-and-select/python/.gitattributes
       - selection/cap-and-select/python/*.cpp
       - selection/cap-and-select/python/*.py
       - selection/cap-and-select/python/pyproject.toml
