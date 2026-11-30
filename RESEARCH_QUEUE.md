@@ -4,72 +4,74 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| **1 · next** | **12** (4×3)<br>Effort&nbsp;2 | [Count trips paid by a selected set of payment methods.](prioritization/research-queue/briefs.md#dictionary-count) |
-| 2 | **12** (4×3)<br>Effort&nbsp;2 | [Report source locations to editor clients that use UTF-16 columns.](prioritization/research-queue/briefs.md#editor-column-batch) |
-| 3 | **9** (3×3)<br>Effort&nbsp;2 | [Measure how much of a labeled object survives a crop.](prioritization/research-queue/briefs.md#mask-window-area) |
-| 4 | **8** (4×2)<br>Effort&nbsp;2 | [Tell a rider whether waiting for a later express service gets them there sooner.](prioritization/research-queue/briefs.md#overtaking-departures) |
-| 5 | **8** (4×2)<br>Effort&nbsp;2 | [Turn repeated interactions into a weighted adjacency matrix.](prioritization/research-queue/briefs.md#temporal-edge-coalesce) |
-| 6 | **8** (4×2)<br>Effort&nbsp;2 | [Find the highest temperature in each complete trailing observation window.](prioritization/research-queue/briefs.md#trailing-window-max) |
-| 7 | **8** (4×2)<br>Effort&nbsp;2 | [Count how many records satisfy three category filters together.](prioritization/research-queue/briefs.md#triple-facet-cardinality) |
-| 8 | **8** (4×2)<br>Effort&nbsp;3 | [Advance a search cursor to the first document at or beyond a target.](prioritization/research-queue/briefs.md#compressed-posting-seek) |
-| 9 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
-| 10 | **8** (4×2)<br>Effort&nbsp;3 | [Truncate text to a byte budget without breaking a visible character.](prioritization/research-queue/briefs.md#grapheme-prefix-budget) |
-| 11 | **8** (4×2)<br>Effort&nbsp;3 | [Locate the first matching or larger record for many index lookups.](prioritization/research-queue/briefs.md#probe-run-lower-bounds) |
-| 12 | **8** (4×2)<br>Effort&nbsp;3 | [Count closed triples in an undirected collaboration network.](prioritization/research-queue/briefs.md#triangle-prefix-reuse) |
-| 13 | **8** (4×2)<br>Effort&nbsp;4 | [Read machine-generated decimal measurements with exact IEEE 754 rounding.](prioritization/research-queue/briefs.md#decimal-batch-parse) |
-| 14 | **8** (4×2)<br>Effort&nbsp;4 | [Assign mapped places to administrative areas, including boundary points.](prioritization/research-queue/briefs.md#polygon-cell-covers) |
-| 15 | **6** (3×2)<br>Effort&nbsp;2 | [Count matching catalog records throughout a dashboard’s ID ranges.](prioritization/research-queue/briefs.md#bitmap-window-counts) |
-| 16 | **6** (3×2)<br>Effort&nbsp;2 | [Build exact per-viewer recommendation shortlists with reproducible ties.](prioritization/research-queue/briefs.md#bounded-rating-top-k) |
-| 17 | **6** (3×2)<br>Effort&nbsp;2 | [Tag source files with the diagnostic and logging strings they contain.](prioritization/research-queue/briefs.md#document-pattern-presence) |
-| 18 | **6** (3×2)<br>Effort&nbsp;2 | [Count how often the recorded payment state changes between consecutive trips.](prioritization/research-queue/briefs.md#run-boundary-changes) |
-| 19 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
-| 20 | **6** (3×2)<br>Effort&nbsp;2 | [Identify weather stations with the longest hole in daily coverage.](prioritization/research-queue/briefs.md#weather-observation-gaps) |
-| 21 | **6** (3×2)<br>Effort&nbsp;3 | [Count station measurements of one kind directly from an archived CSV stream.](prioritization/research-queue/briefs.md#bounded-csv-count) |
-| 22 | **6** (3×2)<br>Effort&nbsp;3 | [Find durable clusters in a collaboration graph using vertex core numbers.](prioritization/research-queue/briefs.md#core-bucket-peeling) |
-| 23 | **6** (3×2)<br>Effort&nbsp;3 | [Measure source churn between successive versions of a file.](prioritization/research-queue/briefs.md#minimal-line-edit-count) |
-| 24 | **6** (3×2)<br>Effort&nbsp;3 | [Find spelling suggestions for a place-name lookup without losing matches.](prioritization/research-queue/briefs.md#name-cutoff-search) |
-| 25 | **6** (3×2)<br>Effort&nbsp;3 | [Locate the nearest mapped feature in a local projected coordinate grid.](prioritization/research-queue/briefs.md#neighbor-cell-batches) |
-| 26 | **6** (3×2)<br>Effort&nbsp;3 | [Identify junctions affected by multiple neighboring closures.](prioritization/research-queue/briefs.md#sparse-active-rows) |
+| Active | **12** (4×3)<br>Effort&nbsp;2 | [Count trips paid by a selected set of payment methods.](prioritization/research-queue/briefs.md#dictionary-count) |
+| 1 | **12** (4×3)<br>Effort&nbsp;2 | [Report source locations to editor clients that use UTF-16 columns.](prioritization/research-queue/briefs.md#editor-column-batch) |
+| 2 | **9** (3×3)<br>Effort&nbsp;2 | [Measure how much of a labeled object survives a crop.](prioritization/research-queue/briefs.md#mask-window-area) |
+| 3 | **8** (4×2)<br>Effort&nbsp;2 | [Tell a rider whether waiting for a later express service gets them there sooner.](prioritization/research-queue/briefs.md#overtaking-departures) |
+| 4 | **8** (4×2)<br>Effort&nbsp;2 | [Turn repeated interactions into a weighted adjacency matrix.](prioritization/research-queue/briefs.md#temporal-edge-coalesce) |
+| 5 | **8** (4×2)<br>Effort&nbsp;2 | [Find the highest temperature in each complete trailing observation window.](prioritization/research-queue/briefs.md#trailing-window-max) |
+| 6 | **8** (4×2)<br>Effort&nbsp;2 | [Count how many records satisfy three category filters together.](prioritization/research-queue/briefs.md#triple-facet-cardinality) |
+| 7 | **8** (4×2)<br>Effort&nbsp;3 | [Advance a search cursor to the first document at or beyond a target.](prioritization/research-queue/briefs.md#compressed-posting-seek) |
+| 8 | **8** (4×2)<br>Effort&nbsp;3 | [Count each covered exon base once.](#exon-union-length) |
+| 9 | **8** (4×2)<br>Effort&nbsp;3 | [Truncate text to a byte budget without breaking a visible character.](prioritization/research-queue/briefs.md#grapheme-prefix-budget) |
+| 10 | **8** (4×2)<br>Effort&nbsp;3 | [Locate the first matching or larger record for many index lookups.](prioritization/research-queue/briefs.md#probe-run-lower-bounds) |
+| 11 | **8** (4×2)<br>Effort&nbsp;3 | [Count closed triples in an undirected collaboration network.](prioritization/research-queue/briefs.md#triangle-prefix-reuse) |
+| 12 | **8** (4×2)<br>Effort&nbsp;4 | [Read machine-generated decimal measurements with exact IEEE 754 rounding.](prioritization/research-queue/briefs.md#decimal-batch-parse) |
+| 13 | **8** (4×2)<br>Effort&nbsp;4 | [Assign mapped places to administrative areas, including boundary points.](prioritization/research-queue/briefs.md#polygon-cell-covers) |
+| 14 | **6** (3×2)<br>Effort&nbsp;2 | [Count matching catalog records throughout a dashboard’s ID ranges.](prioritization/research-queue/briefs.md#bitmap-window-counts) |
+| 15 | **6** (3×2)<br>Effort&nbsp;2 | [Build exact per-viewer recommendation shortlists with reproducible ties.](prioritization/research-queue/briefs.md#bounded-rating-top-k) |
+| 16 | **6** (3×2)<br>Effort&nbsp;2 | [Tag source files with the diagnostic and logging strings they contain.](prioritization/research-queue/briefs.md#document-pattern-presence) |
+| 17 | **6** (3×2)<br>Effort&nbsp;2 | [Count how often the recorded payment state changes between consecutive trips.](prioritization/research-queue/briefs.md#run-boundary-changes) |
+| 18 | **6** (3×2)<br>Effort&nbsp;2 | [Show a filter if enough products match.](#threshold-postings) |
+| 19 | **6** (3×2)<br>Effort&nbsp;2 | [Identify weather stations with the longest hole in daily coverage.](prioritization/research-queue/briefs.md#weather-observation-gaps) |
+| 20 | **6** (3×2)<br>Effort&nbsp;3 | [Count station measurements of one kind directly from an archived CSV stream.](prioritization/research-queue/briefs.md#bounded-csv-count) |
+| 21 | **6** (3×2)<br>Effort&nbsp;3 | [Find durable clusters in a collaboration graph using vertex core numbers.](prioritization/research-queue/briefs.md#core-bucket-peeling) |
+| 22 | **6** (3×2)<br>Effort&nbsp;3 | [Measure source churn between successive versions of a file.](prioritization/research-queue/briefs.md#minimal-line-edit-count) |
+| 23 | **6** (3×2)<br>Effort&nbsp;3 | [Find spelling suggestions for a place-name lookup without losing matches.](prioritization/research-queue/briefs.md#name-cutoff-search) |
+| 24 | **6** (3×2)<br>Effort&nbsp;3 | [Locate the nearest mapped feature in a local projected coordinate grid.](prioritization/research-queue/briefs.md#neighbor-cell-batches) |
+| 25 | **6** (3×2)<br>Effort&nbsp;3 | [Identify junctions affected by multiple neighboring closures.](prioritization/research-queue/briefs.md#sparse-active-rows) |
 
-**Why rank 1?** A scalar answer permits skipping allocation of the row mask, though a fused native lookup already benefits from the same opportunity.
+**Why rank 1?** A bitmap count can replace repeated transcoding for sorted offsets, although an existing line index already caches non-ASCII locations.
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
+
+The active experiment keeps its slot. Ranks apply to the ready work behind it.
 
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 4 | 4 | 4 | 3 | 2 | 12 | `dictionary-count` · Count accepted values in an encoded column (aggregation) · [1](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [2](https://arrow.apache.org/docs/python/generated/pyarrow.compute.is_in.html) |
-| 2 | 3 | 4 | 4 | 3 | 2 | 12 | `editor-column-batch` · Translate batches of UTF-8 editor columns to UTF-16 (text) · [1](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) · [2](https://github.com/rust-lang/rust-analyzer) · [3](https://github.com/microsoft/TypeScript) · [4](https://github.com/ruby/ruby) |
-| 3 | 3 | 3 | 3 | 3 | 2 | 9 | `mask-window-area` · Count foreground pixels inside an annotation crop (imaging) · [1](https://cocodataset.org/#download) · [2](https://github.com/cocodataset/cocoapi/blob/master/common/maskApi.c) |
-| 4 | 2 | 4 | 4 | 2 | 2 | 8 | `overtaking-departures` · Find the earliest direct arrival after a departure deadline (searching) · [1](https://gtfs.org/documentation/schedule/reference/) · [2](https://cdn.mbta.com/archive/archived_feeds.txt) · [3](https://duckdb.org/2025/02/19/asof-plans) |
-| 5 | 3 | 4 | 4 | 2 | 2 | 8 | `temporal-edge-coalesce` · Count repeated graph edges in an exact sparse snapshot (sparse-matrices) · [1](https://snap.stanford.edu/data/sx-stackoverflow.html) · [2](https://snap.stanford.edu/data/wiki-talk-temporal.html) · [3](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_matrix.sum_duplicates.html) · [4](https://github.com/DrTimothyAldenDavis/GraphBLAS) |
-| 6 | 3 | 4 | 4 | 2 | 2 | 8 | `trailing-window-max` · Compute repeated trailing maxima in daily series (time-series) · [1](https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/) · [2](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.maximum_filter1d.html) |
-| 7 | 3 | 4 | 4 | 2 | 2 | 8 | `triple-facet-cardinality` · Count three simultaneous bitmap filters (sets) · [1](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) · [2](https://github.com/RoaringBitmap/real-roaring-datasets) |
-| 8 | 3 | 4 | 4 | 2 | 3 | 8 | `compressed-posting-seek` · Find successor IDs in delta-compressed postings (compression) · [1](https://github.com/RoaringBitmap/real-roaring-datasets) · [2](https://github.com/lemire/streamvbyte) · [3](https://github.com/fast-pack/FastPFOR) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
-| 9 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) · [4](https://bedops.readthedocs.io/en/latest/content/summary.html) |
-| 10 | 4 | 3 | 4 | 2 | 3 | 8 | `grapheme-prefix-budget` · Find the longest grapheme-safe UTF-8 prefix (text) · [1](https://www.unicode.org/reports/tr29/) · [2](https://unicode-org.github.io/icu/userguide/boundaryanalysis/) · [3](https://github.com/UniversalDependencies/UD_English-EWT) · [4](https://github.com/UniversalDependencies/UD_French-GSD) · [5](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) |
-| 11 | 4 | 4 | 4 | 2 | 3 | 8 | `probe-run-lower-bounds` · Locate batches of clustered ordered keys (searching) · [1](https://github.com/learnedsystems/SOSD) · [2](https://pgm.di.unipi.it/) · [3](https://github.com/learnedsystems/RadixSpline) · [4](https://github.com/learnedsystems/SOSD/blob/master/scripts/download.sh) |
-| 12 | 3 | 4 | 4 | 2 | 3 | 8 | `triangle-prefix-reuse` · Reuse shared adjacency prefixes when counting triangles (graphs) · [1](https://snap.stanford.edu/data/ca-GrQc.html) · [2](https://snap.stanford.edu/data/ca-HepTh.html) · [3](https://github.com/sbeamer/gapbs) · [4](https://github.com/GraphBLAS/LAGraph) |
-| 13 | 4 | 4 | 4 | 2 | 4 | 8 | `decimal-batch-parse` · Parse same-scale decimal runs to binary64 (parsing) · [1](https://github.com/fastfloat/float-data) · [2](https://github.com/fastfloat/fast_float) |
-| 14 | 3 | 4 | 4 | 2 | 4 | 8 | `polygon-cell-covers` · Classify point batches against prepared map boundaries (geometry) · [1](https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural) · [2](https://libgeos.org/usage/c_api/) · [3](https://shapely.readthedocs.io/en/stable/reference/shapely.prepare.html) · [4](https://shapely.readthedocs.io/en/stable/strtree.html) |
-| 15 | 3 | 3 | 3 | 2 | 2 | 6 | `bitmap-window-counts` · Count set members in batches of numeric windows (sets) · [1](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) · [2](https://github.com/RoaringBitmap/real-roaring-datasets) |
-| 16 | 3 | 3 | 3 | 2 | 2 | 6 | `bounded-rating-top-k` · Return the most highly rated items per viewer (selection) · [1](https://files.grouplens.org/datasets/movielens/) · [2](https://duckdb.org/2024/10/25/topn) |
-| 17 | 3 | 3 | 3 | 2 | 2 | 6 | `document-pattern-presence` · Report which literal patterns occur in each file (text) · [1](https://github.com/BurntSushi/aho-corasick) · [2](https://github.com/ruby/ruby) · [3](https://github.com/python/cpython) |
-| 18 | 3 | 3 | 3 | 2 | 2 | 6 | `run-boundary-changes` · Count state changes in a nullable event column (aggregation) · [1](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [2](https://arrow.apache.org/docs/python/generated/pyarrow.compute.run_end_encode.html) |
-| 19 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
-| 20 | 2 | 3 | 3 | 2 | 2 | 6 | `weather-observation-gaps` · Find the longest run of missing observation dates (time-series) · [1](https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/) · [2](https://numpy.org/doc/stable/reference/generated/numpy.diff.html) · [3](https://duckdb.org/docs/stable/sql/functions/window_functions) |
-| 21 | 3 | 3 | 3 | 2 | 3 | 6 | `bounded-csv-count` · Count matching field values in quoted CSV records (parsing) · [1](https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/) · [2](https://github.com/ruby/csv) · [3](https://arrow.apache.org/docs/python/csv.html) · [4](https://duckdb.org/docs/stable/data/csv/overview) |
-| 22 | 3 | 3 | 3 | 2 | 3 | 6 | `core-bucket-peeling` · Reduce repeated bucket updates during exact core peeling (graphs) · [1](https://snap.stanford.edu/data/ca-GrQc.html) · [2](https://snap.stanford.edu/data/ca-HepTh.html) · [3](https://igraph.org/c/html/latest/igraph-Structural.html#igraph_coreness) · [4](https://github.com/GraphBLAS/LAGraph) |
-| 23 | 3 | 3 | 3 | 2 | 3 | 6 | `minimal-line-edit-count` · Compute the minimum line insertions and deletions across revisions (text) · [1](https://git-scm.com/docs/git-diff) · [2](https://github.com/git/git/tree/master/xdiff) · [3](https://github.com/ruby/ruby) · [4](https://github.com/python/cpython) |
-| 24 | 3 | 3 | 3 | 2 | 3 | 6 | `name-cutoff-search` · Retrieve all place names within a fixed edit radius (text) · [1](https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural) · [2](https://github.com/rapidfuzz/RapidFuzz) · [3](https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/util/automaton/LevenshteinAutomata.html) |
-| 25 | 3 | 3 | 3 | 2 | 3 | 6 | `neighbor-cell-batches` · Find exact nearest map features for clustered requests (geometry) · [1](https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural) · [2](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.cKDTree.query.html) · [3](https://shapely.readthedocs.io/en/stable/strtree.html) |
-| 26 | 3 | 3 | 3 | 2 | 3 | 6 | `sparse-active-rows` · Find graph vertices with at least k active neighbors (sparse-matrices) · [1](https://sparse.tamu.edu/SNAP/roadNet-CA) · [2](https://sparse.tamu.edu/SNAP/roadNet-PA) · [3](https://docs.scipy.org/doc/scipy/reference/sparse.html) · [4](https://github.com/DrTimothyAldenDavis/GraphBLAS) |
+| Active | 4 | 4 | 4 | 3 | 2 | 12 | `dictionary-count` · Count accepted values in an encoded column (aggregation) · [1](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [2](https://arrow.apache.org/docs/python/generated/pyarrow.compute.is_in.html) · [3](https://github.com/apache/arrow/blob/main/cpp/src/arrow/compute/kernels/scalar_set_lookup.cc) · [4](https://duckdb.org/docs/1.5/internals/vector) · [5](https://db.cs.cmu.edu/papers/2021/ngom-damon2021.pdf) |
+| 1 | 3 | 4 | 4 | 3 | 2 | 12 | `editor-column-batch` · Translate batches of UTF-8 editor columns to UTF-16 (text) · [1](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) · [2](https://github.com/rust-lang/rust-analyzer) · [3](https://github.com/microsoft/TypeScript) · [4](https://github.com/ruby/ruby) · [5](https://rust-lang.github.io/rust-analyzer/line_index/index.html) |
+| 2 | 3 | 3 | 3 | 3 | 2 | 9 | `mask-window-area` · Count foreground pixels inside an annotation crop (imaging) · [1](https://cocodataset.org/#download) · [2](https://github.com/cocodataset/cocoapi/blob/master/common/maskApi.c) |
+| 3 | 2 | 4 | 4 | 2 | 2 | 8 | `overtaking-departures` · Find the earliest direct arrival after a departure deadline (searching) · [1](https://gtfs.org/documentation/schedule/reference/) · [2](https://cdn.mbta.com/archive/archived_feeds.txt) · [3](https://duckdb.org/2025/02/19/asof-plans) |
+| 4 | 3 | 4 | 4 | 2 | 2 | 8 | `temporal-edge-coalesce` · Count repeated graph edges in an exact sparse snapshot (sparse-matrices) · [1](https://snap.stanford.edu/data/sx-stackoverflow.html) · [2](https://snap.stanford.edu/data/wiki-talk-temporal.html) · [3](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_matrix.sum_duplicates.html) · [4](https://github.com/DrTimothyAldenDavis/GraphBLAS) |
+| 5 | 3 | 4 | 4 | 2 | 2 | 8 | `trailing-window-max` · Compute repeated trailing maxima in daily series (time-series) · [1](https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/) · [2](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.maximum_filter1d.html) |
+| 6 | 3 | 4 | 4 | 2 | 2 | 8 | `triple-facet-cardinality` · Count three simultaneous bitmap filters (sets) · [1](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) · [2](https://github.com/RoaringBitmap/real-roaring-datasets) |
+| 7 | 3 | 4 | 4 | 2 | 3 | 8 | `compressed-posting-seek` · Find successor IDs in delta-compressed postings (compression) · [1](https://github.com/RoaringBitmap/real-roaring-datasets) · [2](https://github.com/lemire/streamvbyte) · [3](https://github.com/fast-pack/FastPFOR) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
+| 8 | 2 | 4 | 4 | 2 | 3 | 8 | `exon-union-length` · Sum covered positions in sorted annotation intervals (intervals) · [1](https://www.gencodegenes.org/human/release_47.html) · [2](https://www.gencodegenes.org/mouse/release_M36.html) · [3](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html) · [4](https://bedops.readthedocs.io/en/latest/content/summary.html) |
+| 9 | 4 | 3 | 4 | 2 | 3 | 8 | `grapheme-prefix-budget` · Find the longest grapheme-safe UTF-8 prefix (text) · [1](https://www.unicode.org/reports/tr29/) · [2](https://unicode-org.github.io/icu/userguide/boundaryanalysis/) · [3](https://github.com/UniversalDependencies/UD_English-EWT) · [4](https://github.com/UniversalDependencies/UD_French-GSD) · [5](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) |
+| 10 | 4 | 4 | 4 | 2 | 3 | 8 | `probe-run-lower-bounds` · Locate batches of clustered ordered keys (searching) · [1](https://github.com/learnedsystems/SOSD) · [2](https://pgm.di.unipi.it/) · [3](https://github.com/learnedsystems/RadixSpline) · [4](https://github.com/learnedsystems/SOSD/blob/master/scripts/download.sh) |
+| 11 | 3 | 4 | 4 | 2 | 3 | 8 | `triangle-prefix-reuse` · Reuse shared adjacency prefixes when counting triangles (graphs) · [1](https://snap.stanford.edu/data/ca-GrQc.html) · [2](https://snap.stanford.edu/data/ca-HepTh.html) · [3](https://github.com/sbeamer/gapbs) · [4](https://github.com/GraphBLAS/LAGraph) |
+| 12 | 4 | 4 | 4 | 2 | 4 | 8 | `decimal-batch-parse` · Parse same-scale decimal runs to binary64 (parsing) · [1](https://github.com/fastfloat/float-data) · [2](https://github.com/fastfloat/fast_float) |
+| 13 | 3 | 4 | 4 | 2 | 4 | 8 | `polygon-cell-covers` · Classify point batches against prepared map boundaries (geometry) · [1](https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural) · [2](https://libgeos.org/usage/c_api/) · [3](https://shapely.readthedocs.io/en/stable/reference/shapely.prepare.html) · [4](https://shapely.readthedocs.io/en/stable/strtree.html) |
+| 14 | 3 | 3 | 3 | 2 | 2 | 6 | `bitmap-window-counts` · Count set members in batches of numeric windows (sets) · [1](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) · [2](https://github.com/RoaringBitmap/real-roaring-datasets) |
+| 15 | 3 | 3 | 3 | 2 | 2 | 6 | `bounded-rating-top-k` · Return the most highly rated items per viewer (selection) · [1](https://files.grouplens.org/datasets/movielens/) · [2](https://duckdb.org/2024/10/25/topn) |
+| 16 | 3 | 3 | 3 | 2 | 2 | 6 | `document-pattern-presence` · Report which literal patterns occur in each file (text) · [1](https://github.com/BurntSushi/aho-corasick) · [2](https://github.com/ruby/ruby) · [3](https://github.com/python/cpython) |
+| 17 | 3 | 3 | 3 | 2 | 2 | 6 | `run-boundary-changes` · Count state changes in a nullable event column (aggregation) · [1](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [2](https://arrow.apache.org/docs/python/generated/pyarrow.compute.run_end_encode.html) |
+| 18 | 3 | 3 | 3 | 2 | 2 | 6 | `threshold-postings` · Decide whether two posting lists share at least k IDs (sets) · [1](https://github.com/RoaringBitmap/real-roaring-datasets/tree/929d8088817840f43ffaa8592b49373b5a2d43b2) · [2](https://github.com/xdlbx/algorithms/blob/7fc156bf287f2bb5a3e464c5a87c5e0e3ef17cd0/sets/bracket-count/python/benchmarks/discovery/results/fixtures.csv) · [3](https://pyroaringbitmap.readthedocs.io/en/latest/) · [4](https://github.com/RoaringBitmap/CRoaring/blob/master/include/roaring/roaring.h) |
+| 19 | 2 | 3 | 3 | 2 | 2 | 6 | `weather-observation-gaps` · Find the longest run of missing observation dates (time-series) · [1](https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/) · [2](https://numpy.org/doc/stable/reference/generated/numpy.diff.html) · [3](https://duckdb.org/docs/stable/sql/functions/window_functions) |
+| 20 | 3 | 3 | 3 | 2 | 3 | 6 | `bounded-csv-count` · Count matching field values in quoted CSV records (parsing) · [1](https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/) · [2](https://github.com/ruby/csv) · [3](https://arrow.apache.org/docs/python/csv.html) · [4](https://duckdb.org/docs/stable/data/csv/overview) |
+| 21 | 3 | 3 | 3 | 2 | 3 | 6 | `core-bucket-peeling` · Reduce repeated bucket updates during exact core peeling (graphs) · [1](https://snap.stanford.edu/data/ca-GrQc.html) · [2](https://snap.stanford.edu/data/ca-HepTh.html) · [3](https://igraph.org/c/html/latest/igraph-Structural.html#igraph_coreness) · [4](https://github.com/GraphBLAS/LAGraph) |
+| 22 | 3 | 3 | 3 | 2 | 3 | 6 | `minimal-line-edit-count` · Compute the minimum line insertions and deletions across revisions (text) · [1](https://git-scm.com/docs/git-diff) · [2](https://github.com/git/git/tree/master/xdiff) · [3](https://github.com/ruby/ruby) · [4](https://github.com/python/cpython) |
+| 23 | 3 | 3 | 3 | 2 | 3 | 6 | `name-cutoff-search` · Retrieve all place names within a fixed edit radius (text) · [1](https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural) · [2](https://github.com/rapidfuzz/RapidFuzz) · [3](https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/util/automaton/LevenshteinAutomata.html) |
+| 24 | 3 | 3 | 3 | 2 | 3 | 6 | `neighbor-cell-batches` · Find exact nearest map features for clustered requests (geometry) · [1](https://github.com/nvkelso/natural-earth-vector/tree/master/10m_cultural) · [2](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.cKDTree.query.html) · [3](https://shapely.readthedocs.io/en/stable/strtree.html) |
+| 25 | 3 | 3 | 3 | 2 | 3 | 6 | `sparse-active-rows` · Find graph vertices with at least k active neighbors (sparse-matrices) · [1](https://sparse.tamu.edu/SNAP/roadNet-CA) · [2](https://sparse.tamu.edu/SNAP/roadNet-PA) · [3](https://docs.scipy.org/doc/scipy/reference/sparse.html) · [4](https://github.com/DrTimothyAldenDavis/GraphBLAS) |
 
 </details>
 
-0 active · 26 ready · 0 blocked · 7 closed.
+1 active · 25 ready · 0 blocked · 7 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
@@ -106,6 +108,8 @@ Effort is 1 for a small local pilot, 2 for a pilot feasible in one cycle, and 4�
 </details>
 
 ## Experiments
+
+**November 29, 18:04 Chicago** · Dictionary Count takes the next slot after reviewing Arrow's membership kernel, DuckDB's dictionary vectors, and rust-analyzer's existing line index. Both leading studies retain score 12 and effort 2. The ID tie-break selects Dictionary Count. [Frozen study protocol](aggregation/dictionary-count/python/benchmarks/PREREGISTRATION.md)
 
 Each example gives a small input and the answer a caller needs.
 

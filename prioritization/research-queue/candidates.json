@@ -242,16 +242,21 @@
       "title": "Count accepted values in an encoded column",
       "application": "Count trips paid by a selected set of payment methods.",
       "category": "aggregation",
-      "stage": "ready",
+      "stage": "active",
       "reach": 4,
       "depth": 4,
       "likelihood": 3,
       "effort": 2,
       "evidence": [
         "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
-        "https://arrow.apache.org/docs/python/generated/pyarrow.compute.is_in.html"
+        "https://arrow.apache.org/docs/python/generated/pyarrow.compute.is_in.html",
+        "https://github.com/apache/arrow/blob/main/cpp/src/arrow/compute/kernels/scalar_set_lookup.cc",
+        "https://duckdb.org/docs/1.5/internals/vector",
+        "https://db.cs.cmu.edu/papers/2021/ngom-damon2021.pdf"
       ],
-      "rationale": "A scalar answer permits skipping allocation of the row mask, though a fused native lookup already benefits from the same opportunity."
+      "rationale": "A scalar answer can avoid a row mask and predicate evaluation can happen once per dictionary value. A fused native lookup, code-based PyArrow and DuckDB's dictionary vectors already constrain that opportunity. Test caller-ready dictionaries and raw inputs separately.",
+      "claimant": "Algorithms research chat",
+      "claimed": "2026-11-29"
     },
     {
       "id": "run-boundary-changes",
@@ -320,7 +325,8 @@
         "https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/",
         "https://github.com/rust-lang/rust-analyzer",
         "https://github.com/microsoft/TypeScript",
-        "https://github.com/ruby/ruby"
+        "https://github.com/ruby/ruby",
+        "https://rust-lang.github.io/rust-analyzer/line_index/index.html"
       ],
       "rationale": "A bitmap count can replace repeated transcoding for sorted offsets, although an existing line index already caches non-ASCII locations."
     },
