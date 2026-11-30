@@ -2,7 +2,7 @@
 
 [![CC0 1.0 Universal for original work](sorting/exact-slot-sort/python/paper/badges/cc0-1.0.svg)](README.md#reuse) [![Algorithm proofs checked by Lean 4.36.0](sorting/exact-slot-sort/python/paper/badges/lean-4.36.0.svg)](sorting/exact-slot-sort/python/paper/badges/lean-receipt.json) [![Catalog Rust and Python CI](https://github.com/xdlbx/algorithms/actions/workflows/catalog-portability.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/catalog-portability.yml?query=branch%3Amain) [![Catalog seven-language CI](https://github.com/xdlbx/algorithms/actions/workflows/catalog-language-platforms.yml/badge.svg?branch=main)](https://github.com/xdlbx/algorithms/actions/workflows/catalog-language-platforms.yml?query=branch%3Amain)
 
-Runnable code, Lean proofs and performance comparisons for 16 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
+Runnable code, Lean proofs and performance comparisons for 17 studies. [Fastest methods by workload](sorting/exact-slot-sort/python/release/alternatives.md) · [Ranked research queue](RESEARCH_QUEUE.md)
 
 ## Released implementations
 
@@ -78,6 +78,10 @@ Cap and Select uses a small histogram to answer four exact rank queries on viewe
 ### How do I count a particular event type in JSON lines?
 
 Guarded JSON Field checks a common record opening before scanning to the next line. On Apple M1 Pro, the Ruby prototype saved **9.7–10.7%** on the March GH Archive hour and used **4.5–5.7% more time** on the October confirmation hour. A change in event ID width forced every October record through fallback. The prototype remains research only. [Guarded JSON Field study](parsing/guarded-json-field/)
+
+### How do I count matches in an Arrow dictionary column?
+
+A payments analyst can count trips with selected payment codes without decoding a value for every row. On January 2024 yellow-taxi data, Dictionary Count was slower overall than the fixed native table loop on prepared dictionaries and direct native membership on raw Arrow integers. The prepared prototype won one of nine group checks and remains research only. [Dictionary Count and faster alternatives](aggregation/dictionary-count/)
 
 ## Using and verifying a result
 

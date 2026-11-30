@@ -1,0 +1,105 @@
+{
+  "worker": 2,
+  "platform": "macOS-15.7.7-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.13",
+  "pyarrow": "26.0.1",
+  "numpy": "2.5.5",
+  "duckdb": "2.0.1",
+  "import_ns": 169777500,
+  "rows": 2964624,
+  "clock": {
+    "implementation": "mach_absolute_time()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 4.166666666666667e-08
+  },
+  "fixtures": [
+    {
+      "location": "head",
+      "offset": 0,
+      "length": 65536,
+      "nulls": 0,
+      "dictionary": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "frequencies": [
+        [
+          1,
+          49876
+        ],
+        [
+          2,
+          13645
+        ],
+        [
+          3,
+          546
+        ],
+        [
+          4,
+          1469
+        ]
+      ]
+    },
+    {
+      "location": "middle",
+      "offset": 1449544,
+      "length": 65536,
+      "nulls": 0,
+      "dictionary": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "frequencies": [
+        [
+          1,
+          55560
+        ],
+        [
+          2,
+          8551
+        ],
+        [
+          3,
+          368
+        ],
+        [
+          4,
+          1057
+        ]
+      ]
+    },
+    {
+      "location": "tail",
+      "offset": 2899088,
+      "length": 65536,
+      "nulls": 0,
+      "dictionary": [
+        0
+      ],
+      "frequencies": [
+        [
+          0,
+          65536
+        ]
+      ]
+    }
+  ],
+  "file_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "seed": 14563,
+  "threads": 1,
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+  "build_flags": "-O3 -std=c11 -Wall -Wextra -Werror -fPIC -shared",
+  "hashes": {
+    "run.py": "1e688299b2e3d74d9d3a59a28f91b005e4c18c3845a433dd3dcb01fbbd6c40e9",
+    "dictionary_count.py": "66963f792421d5f72528eca4c040494f44d7945edf38c26b1d7f5ba23eb52571",
+    "kernels.c": "5187080144e0b79561f9d0552d1b472011db21e8b45420bf9e0ca36b70702d59",
+    "kernels.so": "4c869b7e2b99151cb0a0f64050c55640eb3fe65d975e7f2c8b5a6e7992e6647c"
+  }
+}

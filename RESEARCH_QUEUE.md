@@ -4,8 +4,7 @@
 
 | Rank | Score | Use and test plan |
 | --- | --- | --- |
-| Active | **12** (4×3)<br>Effort&nbsp;2 | [Count trips paid by a selected set of payment methods.](prioritization/research-queue/briefs.md#dictionary-count) |
-| 1 | **12** (4×3)<br>Effort&nbsp;2 | [Report source locations to editor clients that use UTF-16 columns.](prioritization/research-queue/briefs.md#editor-column-batch) |
+| **1 · next** | **12** (4×3)<br>Effort&nbsp;2 | [Report source locations to editor clients that use UTF-16 columns.](prioritization/research-queue/briefs.md#editor-column-batch) |
 | 2 | **9** (3×3)<br>Effort&nbsp;2 | [Measure how much of a labeled object survives a crop.](prioritization/research-queue/briefs.md#mask-window-area) |
 | 3 | **8** (4×2)<br>Effort&nbsp;2 | [Tell a rider whether waiting for a later express service gets them there sooner.](prioritization/research-queue/briefs.md#overtaking-departures) |
 | 4 | **8** (4×2)<br>Effort&nbsp;2 | [Turn repeated interactions into a weighted adjacency matrix.](prioritization/research-queue/briefs.md#temporal-edge-coalesce) |
@@ -35,15 +34,12 @@
 
 Score multiplies impact by likelihood. Impact is the higher of reach and depth. Ties go to lower effort, then higher likelihood, then permanent ID in ASCII order.
 
-The active experiment keeps its slot. Ranks apply to the ready work behind it.
-
 <details>
 <summary>Compare all ratings, IDs and primary sources</summary>
 
 | Rank | Reach | Depth | Impact | Likelihood | Effort | Score | Candidate and sources |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Active | 4 | 4 | 4 | 3 | 2 | 12 | `dictionary-count` · Count accepted values in an encoded column (aggregation) · [1](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [2](https://arrow.apache.org/docs/python/generated/pyarrow.compute.is_in.html) · [3](https://github.com/apache/arrow/blob/main/cpp/src/arrow/compute/kernels/scalar_set_lookup.cc) · [4](https://duckdb.org/docs/1.5/internals/vector) · [5](https://db.cs.cmu.edu/papers/2021/ngom-damon2021.pdf) |
-| 1 | 3 | 4 | 4 | 3 | 2 | 12 | `editor-column-batch` · Translate batches of UTF-8 editor columns to UTF-16 (text) · [1](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) · [2](https://github.com/rust-lang/rust-analyzer) · [3](https://github.com/microsoft/TypeScript) · [4](https://github.com/ruby/ruby) · [5](https://rust-lang.github.io/rust-analyzer/line_index/index.html) |
+| 1 | 3 | 4 | 4 | 3 | 2 | 12 | `editor-column-batch` · Translate batches of UTF-8 editor columns to UTF-16 (text) · [1](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/) · [2](https://github.com/rust-lang/rust-analyzer) · [3](https://github.com/microsoft/TypeScript) · [4](https://github.com/ruby/ruby) · [5](https://rust-lang.github.io/rust-analyzer/line_index/struct.LineIndex.html) |
 | 2 | 3 | 3 | 3 | 3 | 2 | 9 | `mask-window-area` · Count foreground pixels inside an annotation crop (imaging) · [1](https://cocodataset.org/#download) · [2](https://github.com/cocodataset/cocoapi/blob/master/common/maskApi.c) |
 | 3 | 2 | 4 | 4 | 2 | 2 | 8 | `overtaking-departures` · Find the earliest direct arrival after a departure deadline (searching) · [1](https://gtfs.org/documentation/schedule/reference/) · [2](https://cdn.mbta.com/archive/archived_feeds.txt) · [3](https://duckdb.org/2025/02/19/asof-plans) |
 | 4 | 3 | 4 | 4 | 2 | 2 | 8 | `temporal-edge-coalesce` · Count repeated graph edges in an exact sparse snapshot (sparse-matrices) · [1](https://snap.stanford.edu/data/sx-stackoverflow.html) · [2](https://snap.stanford.edu/data/wiki-talk-temporal.html) · [3](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_matrix.sum_duplicates.html) · [4](https://github.com/DrTimothyAldenDavis/GraphBLAS) |
@@ -71,7 +67,7 @@ The active experiment keeps its slot. Ranks apply to the ready work behind it.
 
 </details>
 
-1 active · 25 ready · 0 blocked · 7 closed.
+0 active · 25 ready · 0 blocked · 8 closed.
 
 <details>
 <summary>Blocked and closed studies</summary>
@@ -79,6 +75,7 @@ The active experiment keeps its slot. Ranks apply to the ready work behind it.
 - **Closed.** [Match each wind sample to its latest station report.](#asof-clock-repair)
 - **Closed.** [Show how many products match two catalog filters.](#bracket-count)
 - **Closed.** [Find percentiles of hourly Wikipedia page views.](#capped-exact-quantiles)
+- **Closed.** [Count trips paid by a selected set of payment methods.](prioritization/research-queue/briefs.md#dictionary-count)
 - **Closed.** [Count pull-request events per hour.](#guarded-json-field)
 - **Closed.** [Test the faster event counter on independently chosen hours.](#guarded-json-replication)
 - **Closed.** [Read lines around an error in archived logs.](#indexed-log-windows)
@@ -241,6 +238,8 @@ Close every research run, scheduled or manual, by checking the work it touched a
 Once per Chicago calendar day, spend up to ten minutes on one rotating check after the experiment. Run `python3 prioritization/research-queue/python/housekeeping.py --due` and log the date, check, evidence and outcome. Queue larger improvements and preserve published version pins. [Housekeeping ledger](prioritization/research-queue/housekeeping.json)
 
 ## Completed studies
+
+**Dictionary Count.** On January yellow-taxi data, pooled prepared calls took **1.01–1.59×** the fixed native vector loop's time. Raw calls took **7.05–7.10×** the time of direct native membership. The constant-column shortcut helped only the constant slice. July confirmation remained sealed. [Study, paper and proof](aggregation/dictionary-count/) · [Closeout and queue review](prioritization/research-queue/audits/2026-11-29-dictionary-count.md)
 
 **Catalog reassessment.** The strict-win rule leaves all three release scopes intact. A Ruby-only Peak Pair result passed its narrower comparison, and the wider native-control comparison still failed. A checked Java Anchor arithmetic change also missed its development gate. [Audit, proof checks and raw replay](prioritization/research-queue/audits/2026-11-29-catalog-review.md)
 

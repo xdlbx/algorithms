@@ -242,7 +242,7 @@
       "title": "Count accepted values in an encoded column",
       "application": "Count trips paid by a selected set of payment methods.",
       "category": "aggregation",
-      "stage": "active",
+      "stage": "closed",
       "reach": 4,
       "depth": 4,
       "likelihood": 3,
@@ -256,7 +256,14 @@
       ],
       "rationale": "A scalar answer can avoid a row mask and predicate evaluation can happen once per dictionary value. A fused native lookup, code-based PyArrow and DuckDB's dictionary vectors already constrain that opportunity. Test caller-ready dictionaries and raw inputs separately.",
       "claimant": "Algorithms research chat",
-      "claimed": "2026-11-29"
+      "claimed": "2026-11-29",
+      "closed": "2026-11-29",
+      "outcome": "Against the fixed native vector table, pooled prepared time was 1.01–1.59×. Against direct native membership, pooled raw time was 7.05–7.10×. One of nine prepared groups passed and no raw group passed. July confirmation remained sealed.",
+      "refinement": {
+        "strongest_check": "Three independent worker processes and 2,457 public timing rows; differential tests on two CPython/Arrow combinations; twelve kernel-checked Lean obligations; an exploratory constant-column and encoding ablation.",
+        "next_question": "Does constant or run metadata already present at a real caller boundary admit a cheaper exact count than a simple metadata-aware incumbent on fresh workloads?",
+        "reopen_when": "A public mixed-cardinality input with genuine pre-existing metadata and a matched control is available, or a new full-call raw mechanism avoids materializing the dictionary."
+      }
     },
     {
       "id": "run-boundary-changes",
@@ -326,7 +333,7 @@
         "https://github.com/rust-lang/rust-analyzer",
         "https://github.com/microsoft/TypeScript",
         "https://github.com/ruby/ruby",
-        "https://rust-lang.github.io/rust-analyzer/line_index/index.html"
+        "https://rust-lang.github.io/rust-analyzer/line_index/struct.LineIndex.html"
       ],
       "rationale": "A bitmap count can replace repeated transcoding for sorted offsets, although an existing line index already caches non-ASCII locations."
     },

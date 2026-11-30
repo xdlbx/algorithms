@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "algorithm": "Dictionary Count",
+  "stage": "discovery",
+  "qualified": [],
+  "evidence": "python/benchmarks/discovery/summary.csv"
+}

@@ -303,6 +303,34 @@ def quantile_section():
             + link(INDEX, "Upstream four-table histogram", "https://github.com/facebook/zstd/blob/v1.5.7/lib/compress/hist.c"))
 
 
+
+def dictionary_count_section():
+    study = ROOT / "aggregation/dictionary-count"
+    results = study / "python/benchmarks/discovery/summary.csv"
+    rows = [row for row in data(results) if row["binding"] == "1" and row["group"] == "all"]
+    expected = {"prepared": "vector", "raw": "direct"}
+    ranges = {}
+    for boundary, control in expected.items():
+        arm = [row for row in rows if row["boundary"] == boundary]
+        if len(arm) != 3 or any(row["control"] != control for row in arm):
+            raise ValueError(f"Update Dictionary Count speed guidance for {boundary}")
+        ratios = [Decimal(row["median_ratio"]) for row in arm]
+        ranges[boundary] = f"{min(ratios):.2f}×–{max(ratios):.2f}×"
+    return (
+        "## Dictionary Count\n\n"
+        "On three 65,536-row January 2024 yellow-taxi slices, the Python candidate took "
+        f"**{ranges['prepared']}** the elapsed time of the fixed native table loop on prepared "
+        f"Arrow dictionaries and **{ranges['raw']}** the time of direct native membership on raw "
+        "Arrow integers at the three pooled worker medians. The native controls won the pooled "
+        "comparisons on Apple Arm64. For a library-only approach, PyArrow can build the mask "
+        "and sum it. "
+        + link(INDEX, "Matched native controls", study / "python/kernels.c")
+        + " · " + link(INDEX, "Paired measurements", results)
+        + " · " + link(INDEX, "PyArrow membership", "https://arrow.apache.org/docs/python/generated/pyarrow.compute.is_in.html")
+        + " · " + link(INDEX, "Study and proof", study / "README.md")
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="update the index and generated sorting verdicts")
@@ -322,7 +350,8 @@ The counting methods use the known key bound. The PBBS study used five rounds pe
 """
     sections = [preface.rstrip(), *sorts.values(),
                 "## Counting and profiling time intervals\n\nA counter reports how many clock alignments stay within one capacity limit. A profile reports the full distribution of peaks.",
-                *interval_sections(), intersection_section(), road_section(), log_section(), clock_section(), quantile_section()]
+                *interval_sections(), intersection_section(), road_section(), log_section(), clock_section(), quantile_section(),
+                dictionary_count_section()]
     apply(INDEX, "\n\n".join(sections) + "\n", args.write)
     print(f"Verified {len(sorts)} sorting studies and the measured alternatives across the research catalog.")
 

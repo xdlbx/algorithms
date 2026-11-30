@@ -11,6 +11,27 @@
   ],
   "files": [
     {
+      "path": "aggregation/dictionary-count/DictionaryCount.lean",
+      "role": "algorithm",
+      "sha256": "e6021374d608730486fe57a0600e3142359904370ebdbbdd3be4fb2ef7e37322",
+      "exit_code": 0,
+      "axiom_queries": 12,
+      "lean_output": [
+        "'DictionaryCount.agreed_on_present' depends on axioms: [propext]",
+        "'DictionaryCount.masked_payload' does not depend on any axioms",
+        "'DictionaryCount.length_complement_counterexample' does not depend on any axioms",
+        "'DictionaryCount.encoded_count' depends on axioms: [propext, Quot.sound]",
+        "'DictionaryCount.append_count' depends on axioms: [propext]",
+        "'DictionaryCount.bound' depends on axioms: [propext, Quot.sound]",
+        "'DictionaryCount.complement' depends on axioms: [propext, Quot.sound]",
+        "'DictionaryCount.singleton_dispatch' depends on axioms: [Quot.sound]",
+        "'DictionaryCount.reject_one' depends on axioms: [propext, Quot.sound]",
+        "'DictionaryCount.fits_accumulator' depends on axioms: [propext, Quot.sound]",
+        "'DictionaryCount.narrow_lane' depends on axioms: [propext, Quot.sound]",
+        "'DictionaryCount.empty_dictionary_value' depends on axioms: [propext]"
+      ]
+    },
+    {
       "path": "compression/line-seek/LineSeek.lean",
       "role": "algorithm",
       "sha256": "f8afdfe9ccb8a1ca26e21153fea3fcdb9b0c9426dbf3d99754a0421b0bdb0c81",
