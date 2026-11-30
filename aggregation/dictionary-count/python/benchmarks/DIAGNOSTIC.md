@@ -1,0 +1,7 @@
+# Follow-up on the January discovery loss
+
+All three original workers lost on their pooled prepared and raw calls. The third slice had one physical dictionary entry, zero, and every slice had 65,536 valid rows. The mixed and all-but-cash predicates selected the same slots on the two nonconstant dictionaries. These are observed inputs.
+
+Compare two focused refinements with the frozen adaptive and fixed vector routines. The first reads a one-entry dictionary directly and returns the number of valid indices or zero. For larger dictionaries it calls the vector path. The second tests whether every dictionary slot has the same membership outcome and otherwise uses the same vector path. Both include ordinary input checks, tuple handling, metadata and result boxing. The specific falsifier is loss to a simpler constant-mask or fixed table method on a nonconstant slice, or failure of both shortcuts to reduce time on the constant slice.
+
+Measure raw Arrow dictionary encoding separately alongside the complete raw adaptive call and the direct C incumbent. Report this as a phase measurement, with a different return type. Each worker uses the original three slices and three queries, checks outputs, then makes 13 complete calls per method in deterministic random order across paired rounds. Use two fresh serial workers with one Arrow thread on the pinned discovery environment. Retain per-slice observations and order. July remains reserved for an independently justified, fixed hypothesis. These diagnostic timings cannot qualify any port.
